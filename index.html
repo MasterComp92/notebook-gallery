@@ -694,4 +694,292 @@
         tag: "",
         price: 7000,
         cpuBrand: "Intel",
-        cpu
+        cpuShort: "Intel Core i5-6300U",
+        cpuFull: "Intel Core i5-6300U (2 ядра / 4 потоки)",
+        display: '12.5" 1366x768',
+        diagonal: '12.5"',
+        resolution: "1366x768",
+        refreshRate: "60 Гц",
+        touchscreen: "Ні",
+        ram: "8 GB",
+        storage: "240 GB SSD",
+        igpu: "Intel® HD Graphics 520",
+        igpuVram: "2 GB",
+        dgpu: "",
+        dgpuVram: "",
+        battery: "Хороший стан",
+        ports: "3x USB 3.0, HDMI, Mini DisplayPort, RJ-45, SD Card Reader, WebCam",
+        keyboardBacklight: "+",
+        condition: "У хорошому стані!",
+        pictures: [
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131853672.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131927955.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132034105.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132114254.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132203386.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132242739.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132353244.jpg"
+        ]
+      }
+    ];
+
+    function detectPurpose(item) {
+      if (item.category) return item.category;
+      const gpuText = `${item.dgpu || ""} ${item.igpu || ""}`.toLowerCase();
+      const modelText = `${item.model || ""}`.toLowerCase();
+      const ramNum = parseInt(item.ram, 10) || 0;
+      const priceNum = Number(item.price) || 0;
+
+      const hasGamingGpu = /(rtx|gtx|radeon rx|arc|quadro|firepro|legion|rog|tuf|omen|nitro|victus|predator|alienware|vostro\s*15\s*7)/.test(gpuText + " " + modelText);
+      if (hasGamingGpu && (ramNum >= 12 || priceNum >= 16000)) {
+        return "Ігровий";
+      }
+
+      const isBusinessSeries = /(latitude|thinkpad|elitebook|probook|vostro|precision|zenbook|xps)/.test(modelText);
+      if (isBusinessSeries && (ramNum >= 16 || priceNum >= 12000)) {
+        return "Бізнес";
+      }
+
+      return "Навчання";
+    }
+
+    const FILTER_DEFS = [
+      { key: "purpose", label: "Призначення", getter: (x) => detectPurpose(x) },
+      { key: "cpuIntel", label: "Процесор Intel", getter: (x) => x.cpuBrand === "Intel" ? x.cpuShort : null },
+      { key: "cpuAmd", label: "Процесор AMD", getter: (x) => x.cpuBrand === "AMD" ? x.cpuShort : null },
+      { key: "gpu", label: "Відеокарта", getter: (x) => x.dgpu || x.igpu },
+      { key: "vram", label: "Об'єм відеопам'яті", getter: (x) => x.dgpuVram || x.igpuVram },
+      { key: "ram", label: "Оперативна пам'ять", getter: (x) => x.ram },
+      { key: "storage", label: "Накопичувач", getter: (x) => x.storage },
+      { key: "diagonal", label: "Діагональ екрану", getter: (x) => x.diagonal },
+      { key: "resolution", label: "Розширення екрану", getter: (x) => x.resolution },
+      { key: "refreshRate", label: "Частота оновлення", getter: (x) => x.refreshRate },
+      { key: "touchscreen", label: "Сенсорний екран", getter: (x) => x.touchscreen }
+    ];
+
+    const state = { search: "", category: "all", minPrice: null, maxPrice: null, checked: {} };
+
+    function toggleFiltersPanel() {
+      const panel = document.getElementById("filtersPanel");
+      const arrow = document.getElementById("filtersArrow");
+      const isOpen = panel.classList.toggle("open");
+      arrow.textContent = isOpen ? "−" : "+";
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("mc_theme", next);
+      document.getElementById("themeToggle").textContent = next === "dark" ? "☀️ Тема" : "🌙 Тема";
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem("mc_theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+        document.getElementById("themeToggle").textContent = saved === "dark" ? "☀️ Тема" : "🌙 Тема";
+      }
+    })();
+
+    function buildFilters() {
+      const container = document.getElementById("dynamicFilters");
+      container.innerHTML = "";
+      FILTER_DEFS.forEach((def) => {
+        const values = [...new Set(LAPTOPS.map(def.getter).filter(Boolean))];
+        if (!values.length) return;
+        if (!state.checked[def.key]) state.checked[def.key] = new Set();
+
+        const group = document.createElement("div");
+        group.className = "filter-group";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-title";
+        btn.innerHTML = `<span>${def.label}</span><span>▾</span>`;
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "filter-options";
+        btn.onclick = () => { optsWrap.style.display = optsWrap.style.display === "none" ? "flex" : "none"; };
+
+        values.forEach((val) => {
+          const lbl = document.createElement("label");
+          lbl.className = "filter-opt";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = state.checked[def.key].has(val);
+          cb.onchange = () => {
+            if (cb.checked) state.checked[def.key].add(val);
+            else state.checked[def.key].delete(val);
+            renderCards();
+          };
+          const span = document.createElement("span");
+          span.textContent = val;
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          optsWrap.appendChild(lbl);
+        });
+
+        group.appendChild(btn);
+        group.appendChild(optsWrap);
+        container.appendChild(group);
+      });
+    }
+
+    function setCategory(cat, el) {
+      state.category = cat;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderCards();
+    }
+
+    function resetAll() {
+      state.search = "";
+      state.category = "all";
+      state.minPrice = null;
+      state.maxPrice = null;
+      Object.keys(state.checked).forEach((k) => state.checked[k].clear());
+      document.getElementById("searchInput").value = "";
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
+      document.querySelectorAll('#dynamicFilters input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+      renderCards();
+    }
+
+    function matchesFilters(item) {
+      const purpose = detectPurpose(item);
+      if (state.category !== "all" && purpose !== state.category) return false;
+      if (state.minPrice !== null && (item.price === null || item.price < state.minPrice)) return false;
+      if (state.maxPrice !== null && (item.price === null || item.price > state.maxPrice)) return false;
+      if (state.search) {
+        const hay = [item.sku, item.model, purpose, item.cpuShort, item.cpuFull, item.ram, item.storage, item.igpu, item.dgpu, item.display].join(" ").toLowerCase();
+        if (!hay.includes(state.search.toLowerCase())) return false;
+      }
+      for (const def of FILTER_DEFS) {
+        const selected = state.checked[def.key];
+        if (selected && selected.size > 0) {
+          const val = def.getter(item);
+          if (!val || !selected.has(val)) return false;
+        }
+      }
+      return true;
+    }
+
+    function formatPrice(price) {
+      if (price === null || price === undefined || price === "") return "7 000 грн";
+      return `${Number(price).toLocaleString("uk-UA")} грн`;
+    }
+
+    function renderCards() {
+      const list = LAPTOPS.filter(matchesFilters);
+      const grid = document.getElementById("cardsGrid");
+      document.getElementById("countLabel").textContent = `Знайдено ноутбуків: ${list.length}`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">За обраними параметрами ноутбуків не знайдено.</div>`;
+        return;
+      }
+      grid.innerHTML = "";
+      list.forEach((item) => {
+        const purpose = detectPurpose(item);
+        const card = document.createElement("article");
+        card.className = "card";
+        const thumb = item.pictures && item.pictures[0] ? item.pictures[0] : "";
+        card.innerHTML = `
+          <div class="card-thumb-wrap" onclick="openDetail('${item.sku}')">
+            ${thumb ? `<img src="${thumb}" alt="${item.model}" loading="lazy" />` : `<span>Немає фото</span>`}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.model}</div>
+            <div class="card-sku">Код: ${item.sku} · ${purpose}</div>
+            <div class="card-price">${formatPrice(item.price)}</div>
+            <ul class="specs-list">
+              <li><strong>${item.cpuShort}</strong></li>
+              <li>${item.display} <span class="pill">${item.refreshRate}</span></li>
+              <li><strong>${item.ram}</strong></li>
+              <li><strong>${item.storage}</strong></li>
+              ${item.igpu ? `<li>інт: ${item.igpu} ${item.igpuVram ? `<span class="pill">${item.igpuVram}</span>` : ""}</li>` : ""}
+              ${item.dgpu ? `<li>дискр: ${item.dgpu} ${item.dgpuVram ? `<span class="pill">${item.dgpuVram}</span>` : ""}</li>` : ""}
+            </ul>
+            <div class="card-footer">
+              <button class="btn btn-details" type="button" onclick="openDetail('${item.sku}')">Детальніше</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetail(sku) {
+      const item = LAPTOPS.find((x) => x.sku.toLowerCase() === String(sku).toLowerCase());
+      if (!item) return;
+      const purpose = detectPurpose(item);
+      document.getElementById("detailHeading").textContent = `${item.model} (${item.sku})`;
+      const photosEl = document.getElementById("detailPhotos");
+      photosEl.innerHTML = "";
+      (item.pictures || []).forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = item.model;
+        img.onclick = () => openLightbox(src);
+        photosEl.appendChild(img);
+      });
+      const tgText = encodeURIComponent(`Добрий день! Цікавить ${item.model} (код ${item.sku}). Підкажіть, чи актуальний і яка ціна?`);
+      const tgUrl = `https://t.me/b_myron?text=${tgText}`;
+      document.getElementById("detailContent").innerHTML = `
+        <div class="info-card">
+          <h3>Основна інформація</h3>
+          <div class="info-row"><div class="info-label">Модель:</div><div class="info-val">${item.model}</div></div>
+          <div class="info-row"><div class="info-label">Код товару:</div><div class="info-val">${item.sku}</div></div>
+          <div class="info-row"><div class="info-label">Призначення:</div><div class="info-val">${purpose}</div></div>
+          <div class="info-row"><div class="info-label">Ціна:</div><div class="info-val">${formatPrice(item.price)}</div></div>
+        </div>
+        <div class="info-card">
+          <h3>Технічні характеристики</h3>
+          <div class="info-row"><div class="info-label">Процесор:</div><div class="info-val">${item.cpuFull}</div></div>
+          <div class="info-row"><div class="info-label">Екран:</div><div class="info-val">${item.display} <span class="pill">${item.refreshRate}</span></div></div>
+          <div class="info-row"><div class="info-label">ОЗП:</div><div class="info-val">${item.ram}</div></div>
+          <div class="info-row"><div class="info-label">Накопичувач:</div><div class="info-val">${item.storage}</div></div>
+          <div class="info-row"><div class="info-label">Інтегрована відеокарта:</div><div class="info-val">${item.igpu || "—"} ${item.igpuVram ? `<span class="pill">${item.igpuVram}</span>` : ""}</div></div>
+          <div class="info-row"><div class="info-label">Дискретна відеокарта:</div><div class="info-val">${item.dgpu || "Відсутня"} ${item.dgpuVram ? `<span class="pill">${item.dgpuVram}</span>` : ""}</div></div>
+          <div class="info-row"><div class="info-label">Батарея:</div><div class="info-val">${item.battery || "—"}</div></div>
+        </div>
+        <div class="info-card">
+          <h3>Додатково</h3>
+          <div class="info-row"><div class="info-label">Додаткові характеристики:</div><div class="info-val">${item.ports || "—"}</div></div>
+          <div class="info-row"><div class="info-label">Підсвітка клавіатури:</div><div class="info-val">${item.keyboardBacklight || "—"}</div></div>
+          <div class="info-row"><div class="info-label">Стан:</div><div class="info-val">${item.condition || "—"}</div></div>
+        </div>
+        <div class="detail-actions">
+          <a class="btn btn-tg btn-tg-wide" href="${tgUrl}" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
+            </svg>
+            <span>Запитати про модель</span>
+          </a>
+        </div>
+      `;
+      document.getElementById("detailBackdrop").classList.add("open");
+    }
+
+    function closeDetail() { document.getElementById("detailBackdrop").classList.remove("open"); }
+    function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightbox").classList.add("open"); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.search = e.target.value.trim(); renderCards(); });
+    document.getElementById("minPrice").addEventListener("input", (e) => { const v = parseFloat(e.target.value); state.minPrice = Number.isFinite(v) ? v : null; renderCards(); });
+    document.getElementById("maxPrice").addEventListener("input", (e) => { const v = parseFloat(e.target.value); state.maxPrice = Number.isFinite(v) ? v : null; renderCards(); });
+
+    buildFilters();
+    renderCards();
+
+    const initialQ = new URLSearchParams(window.location.search).get("q");
+    if (initialQ) {
+      document.getElementById("searchInput").value = initialQ;
+      state.search = initialQ.trim();
+      renderCards();
+      const exact = LAPTOPS.find((x) => x.sku.toLowerCase() === initialQ.trim().toLowerCase());
+      if (exact) openDetail(exact.sku);
+    }
+  </script>
+</body>
+</html>
