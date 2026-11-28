@@ -890,7 +890,7 @@
         return "Навчання, бізнес, офіс";
       }
 
-      return "Навчання";
+      return "Навчання, бізнес, офіс";
     }
 
     const FILTER_DEFS = [
@@ -1000,7 +1000,7 @@
 
     function matchesFilters(item) {
       const purpose = detectPurpose(item);
-      if (state.category !== "all" && purpose !== state.category) return false;
+      if (state.category !== "all" && !purpose.toLowerCase().includes(state.category.toLowerCase())) return false;
       if (state.minPrice !== null && (item.price === null || item.price < state.minPrice)) return false;
       if (state.maxPrice !== null && (item.price === null || item.price > state.maxPrice)) return false;
       if (state.search) {
