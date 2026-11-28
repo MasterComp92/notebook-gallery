@@ -6,47 +6,49 @@
   <title>MasterComp — Каталог ноутбуків</title>
   <style>
     :root {
-      --bg: #f2f7fc;
+      --bg: #f5f3fa;
       --surface: #ffffff;
-      --surface-2: #edf6fd;
-      --text: #0f172a;
-      --muted: #5b6b82;
-      --border: #cfe4f7;
-      --accent: #00a8e8;
-      --accent-hover: #0088c4;
-      --accent-soft: #dff3fc;
-      --header-bg: linear-gradient(90deg, #0099dc 0%, #00b0f0 55%, #0288d1 100%);
+      --surface-2: #f1ecfb;
+      --text: #161126;
+      --muted: #5c5470;
+      --border: #cbbcf0;
+      --border-strong: #8b5cf6;
+      --accent: #6f32d2;
+      --accent-hover: #5821b0;
+      --accent-soft: #ede6fc;
+      --header-bg: linear-gradient(90deg, #270e4f 0%, #461985 52%, #2f115e 100%);
       --header-text: #ffffff;
-      --header-border: rgba(255, 255, 255, 0.25);
-      --header-pill-bg: rgba(255, 255, 255, 0.16);
-      --header-pill-hover: rgba(255, 255, 255, 0.28);
-      --quick-bg: #e3f3fd;
-      --filter-head-bg: #d9effc;
-      --badge-bg: #e1f3fc;
-      --badge-text: #0277bd;
-      --shadow: 0 6px 20px rgba(0, 136, 196, 0.09);
+      --header-border: rgba(216, 180, 254, 0.45);
+      --header-pill-bg: rgba(255, 255, 255, 0.14);
+      --header-pill-hover: rgba(255, 255, 255, 0.25);
+      --quick-bg: #ebe2fc;
+      --filter-head-bg: #e4d6fb;
+      --badge-bg: #ede5fc;
+      --badge-text: #5b21b6;
+      --shadow: 0 6px 20px rgba(70, 25, 133, 0.11);
     }
 
     html[data-theme="dark"] {
-      --bg: #0b1016;
-      --surface: #131b24;
-      --surface-2: #192431;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #233344;
-      --accent: #29b6f6;
-      --accent-hover: #0288d1;
-      --accent-soft: rgba(41, 182, 246, 0.16);
-      --header-bg: linear-gradient(90deg, #0b2d48 0%, #0e3f64 60%, #09253b 100%);
+      --bg: #0e0a17;
+      --surface: #171126;
+      --surface-2: #211836;
+      --text: #f5f3ff;
+      --muted: #a79ec0;
+      --border: #3d2c63;
+      --border-strong: #9d6bff;
+      --accent: #9d6bff;
+      --accent-hover: #8347f5;
+      --accent-soft: rgba(157, 107, 255, 0.18);
+      --header-bg: linear-gradient(90deg, #1b0938 0%, #341366 55%, #200b42 100%);
       --header-text: #f8fafc;
-      --header-border: rgba(125, 211, 252, 0.28);
+      --header-border: rgba(192, 132, 252, 0.45);
       --header-pill-bg: rgba(255, 255, 255, 0.1);
-      --header-pill-hover: rgba(255, 255, 255, 0.18);
-      --quick-bg: #112233;
-      --filter-head-bg: #152b40;
-      --badge-bg: rgba(41, 182, 246, 0.16);
-      --badge-text: #81d4fa;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --header-pill-hover: rgba(255, 255, 255, 0.2);
+      --quick-bg: #1b122e;
+      --filter-head-bg: #24183d;
+      --badge-bg: rgba(157, 107, 255, 0.2);
+      --badge-text: #d8b4fe;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,11 +72,11 @@
     .topbar {
       background: var(--header-bg);
       color: var(--header-text);
-      border-bottom: 1px solid var(--header-border);
+      border-bottom: 2px solid var(--header-border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 6px 22px rgba(0, 125, 185, 0.22);
+      box-shadow: 0 6px 24px rgba(39, 14, 79, 0.34);
     }
 
     .topbar-inner {
@@ -90,16 +92,40 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 900;
       color: #ffffff;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(168, 85, 247, 0.25));
+      border: 1.5px solid rgba(233, 213, 255, 0.55);
+      box-shadow: 0 2px 12px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+      border-color: #ffffff;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #f43f5e 0%, #a855f7 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.45);
+      flex-shrink: 0;
     }
 
     .search-wrap {
@@ -108,19 +134,19 @@
 
     .search-wrap input {
       width: 100%;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(216, 180, 254, 0.75);
       background: var(--surface);
       color: var(--text);
       font-size: 14px;
       outline: none;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
 
     .search-wrap input:focus {
       border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.4);
     }
 
     .header-actions {
@@ -137,7 +163,7 @@
       gap: 6px;
       padding: 9px 13px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
       font-size: 13px;
@@ -148,11 +174,12 @@
 
     .btn:hover {
       border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(111, 50, 210, 0.18);
     }
 
     .topbar .btn {
       background: var(--header-pill-bg);
-      border-color: var(--header-border);
+      border: 1.5px solid var(--header-border);
       color: #ffffff;
     }
 
@@ -166,27 +193,28 @@
       height: 38px;
       padding: 0;
       background: #ffffff !important;
-      border-color: #ffffff !important;
-      color: #0095d9 !important;
+      border: 1.5px solid #e9d5ff !important;
+      color: #6f32d2 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
 
     .btn-tg:hover {
-      background: #e6f6fe !important;
+      background: #f3e8ff !important;
       border-color: #ffffff !important;
-      color: #0077b6 !important;
+      color: #4c1d95 !important;
     }
 
     .btn-tg-wide {
       width: auto;
       padding: 9px 14px;
-      background: #00a8e8 !important;
-      border-color: #00a8e8 !important;
+      background: #6f32d2 !important;
+      border: 1.5px solid #5821b0 !important;
       color: #ffffff !important;
     }
 
     .btn-tg-wide:hover {
-      background: #0088c4 !important;
-      border-color: #0088c4 !important;
+      background: #5821b0 !important;
+      border-color: #4c1d95 !important;
       color: #ffffff !important;
     }
 
@@ -197,6 +225,83 @@
       flex-shrink: 0;
     }
 
+    .contacts-dropdown {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .contacts-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 230px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(39, 14, 79, 0.28);
+      z-index: 90;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contacts-dropdown.open .contacts-menu {
+      display: flex;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .contact-phone {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .contact-phone:hover {
+      color: var(--accent);
+    }
+
+    .contact-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .mini-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
     .theme-select-wrap {
       display: inline-flex;
       align-items: center;
@@ -204,7 +309,7 @@
       padding: 0 10px;
       height: 38px;
       border-radius: 10px;
-      border: 1px solid var(--header-border);
+      border: 1.5px solid var(--header-border);
       background: var(--header-pill-bg);
       color: #ffffff;
       font-size: 13px;
@@ -229,9 +334,9 @@
 
     .quick-bar {
       background: var(--quick-bg);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
       padding: 10px 0;
-      box-shadow: 0 2px 10px rgba(0, 148, 204, 0.06);
+      box-shadow: 0 2px 10px rgba(70, 25, 133, 0.07);
     }
 
     .quick-inner {
@@ -244,18 +349,13 @@
     .chip {
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid #9ad3f5;
+      border: 1.5px solid var(--border-strong);
       background: var(--surface);
-      color: #026aa7;
+      color: var(--badge-text);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
-    }
-
-    html[data-theme="dark"] .chip {
-      color: #7dd3fc;
-      border-color: #2b4c6b;
     }
 
     .chip:hover {
@@ -267,7 +367,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 168, 232, 0.28);
+      box-shadow: 0 3px 12px rgba(111, 50, 210, 0.32);
     }
 
     .price-range {
@@ -276,16 +376,12 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: #0369a1;
+      color: var(--badge-text);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 999px;
       padding: 3px 10px;
       margin-left: 4px;
-    }
-
-    html[data-theme="dark"] .price-range {
-      color: #93c5fd;
     }
 
     .price-range input {
@@ -324,7 +420,7 @@
 
     .filters-panel {
       background: var(--surface);
-      border: 1px solid #9fd4f5;
+      border: 1.5px solid var(--border-strong);
       border-radius: 14px;
       overflow: hidden;
       box-shadow: var(--shadow);
@@ -340,7 +436,7 @@
     }
 
     .filters-panel.open .filters-head {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
     }
 
     .filters-toggle-btn {
@@ -350,16 +446,12 @@
       align-items: center;
       background: none;
       border: none;
-      color: #026aa7;
+      color: var(--badge-text);
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       text-align: left;
       padding: 2px 0;
-    }
-
-    html[data-theme="dark"] .filters-toggle-btn {
-      color: #7dd3fc;
     }
 
     .filters-body {
@@ -373,20 +465,18 @@
 
     .reset-link {
       font-size: 12px;
-      color: #0277bd;
+      color: var(--badge-text);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 8px;
       padding: 4px 8px;
       cursor: pointer;
       font-weight: 700;
     }
 
-    html[data-theme="dark"] .reset-link {
-      color: #81d4fa;
-    }
-
     .reset-link:hover {
+      background: var(--accent);
+      color: #ffffff;
       border-color: var(--accent);
     }
 
@@ -446,12 +536,12 @@
       display: inline-flex;
       align-items: center;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 10px;
       padding: 7px 14px;
       font-size: 13px;
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: var(--shadow);
     }
 
@@ -463,18 +553,19 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 26px rgba(111, 50, 210, 0.18);
     }
 
     .card-thumb-wrap {
@@ -486,7 +577,7 @@
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
     }
 
     .card-thumb-wrap img {
@@ -541,6 +632,7 @@
       display: inline-block;
       background: var(--badge-bg);
       color: var(--badge-text);
+      border: 1px solid var(--border);
       font-size: 10px;
       font-weight: 700;
       padding: 1px 6px;
@@ -561,44 +653,38 @@
       width: 100%;
       justify-content: center;
       background: var(--accent-soft);
-      color: #0277bd;
-      border-color: transparent;
+      color: var(--badge-text);
+      border: 1.5px solid var(--border-strong);
       font-weight: 700;
-    }
-
-    html[data-theme="dark"] .btn-details {
-      color: #7dd3fc;
     }
 
     .btn-details:hover {
       background: var(--accent);
-      color: #fff;
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .btn-card-tg {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       padding: 0;
       border-radius: 10px;
       background: var(--accent-soft);
-      color: #0277bd;
-      border: 1px solid transparent;
-    }
-
-    html[data-theme="dark"] .btn-card-tg {
-      color: #7dd3fc;
+      color: var(--badge-text);
+      border: 1.5px solid var(--border-strong);
     }
 
     .btn-card-tg:hover {
       background: var(--accent);
-      color: #fff;
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .detail-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(14, 10, 23, 0.72);
       z-index: 60;
       overflow-y: auto;
       padding: 24px 14px;
@@ -612,10 +698,10 @@
       max-width: 920px;
       margin: 0 auto;
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: 18px;
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     .detail-top {
@@ -638,13 +724,13 @@
       height: 130px;
       object-fit: cover;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       cursor: pointer;
     }
 
     .info-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
@@ -713,11 +799,12 @@
       max-width: 95%;
       max-height: 90vh;
       border-radius: 8px;
+      border: 2px solid var(--border-strong);
     }
 
     .empty-state {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: 14px;
       padding: 24px;
       text-align: center;
@@ -728,7 +815,10 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" onclick="resetAll()">MasterComp</div>
+      <div class="brand" onclick="resetAll()">
+        <span class="brand-mark">M</span>
+        <span>MasterComp</span>
+      </div>
 
       <div class="search-wrap">
         <input type="text" id="searchInput" placeholder="Пошук за моделлю, SKU, процесором, відеокартою..." />
@@ -736,8 +826,32 @@
 
       <div class="header-actions">
         <a class="btn" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс-лист</a>
-        <a class="btn" href="tel:+380993601614">(099) 360-16-14</a>
-        <a class="btn" href="tel:+380936157573">(093) 615-75-73</a>
+        <div class="contacts-dropdown" id="contactsDropdown">
+          <button class="btn" type="button" id="contactsBtn" onclick="toggleContactsMenu(event)" aria-expanded="false">
+            <span>Контакти</span>
+            <span>▾</span>
+          </button>
+          <div class="contacts-menu" id="contactsMenu">
+            <div class="contact-item">
+              <a class="contact-phone" href="tel:+380993601614">(099) 360-16-14</a>
+              <div class="contact-badges">
+                <a class="mini-icon-btn" href="https://t.me/b_myron" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
+                  </svg>
+                </a>
+                <a class="mini-icon-btn" href="viber://chat?number=%2B380993601614" title="Viber" aria-label="Viber">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19.4 3.6C17.6 2 14.9 1.5 11.8 1.5 7.4 1.5 4.2 3.8 3.6 7.8c-.4 2.7.1 5.8 1.8 7.6.6.7 1.3 1.2 1.8 1.6v2.7c0 .5.5.8.9.5l2.5-1.7c1.4.4 2.9.5 4.3.3 4.3-.6 7.1-3.6 7.5-7.9.3-3.1-.7-5.6-3-7.2zm-1.1 11.6c-.4.9-1.5 1.8-2.4 2-.7.1-1.3-.1-2.5-.6-2.5-1-4.8-3-6.2-5.5-.6-1.1-.9-1.8-.7-2.5.2-.9 1.1-2 2-2.4.4-.2.8-.1 1.1.2.4.5 1 1.4 1.2 1.9.2.4.1.8-.2 1.1l-.5.6c-.2.2-.2.5-.1.8.6 1.2 1.6 2.2 2.8 2.8.3.1.6.1.8-.1l.6-.5c.3-.3.7-.4 1.1-.2.5.2 1.4.8 1.9 1.2.3.3.4.7.2 1.1z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <a class="contact-phone" href="tel:+380936157573">(093) 615-75-73</a>
+            </div>
+          </div>
+        </div>
         <a class="btn btn-tg" href="https://t.me/b_myron" target="_blank" rel="noopener" aria-label="Telegram">
           <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
@@ -759,6 +873,7 @@
       <button class="chip active" data-cat="all" onclick="setCategory('all', this)">Усі</button>
       <button class="chip" data-cat="Навчання" onclick="setCategory('Навчання', this)">🎓 Навчання</button>
       <button class="chip" data-cat="Бізнес" onclick="setCategory('Бізнес', this)">💻 Бізнес</button>
+      <button class="chip" data-cat="Офіс" onclick="setCategory('Офіс', this)">🏢 Офіс</button>
       <button class="chip" data-cat="Ігровий" onclick="setCategory('Ігровий', this)">🎮 Ігрові</button>
 
       <div class="price-range">
@@ -885,8 +1000,8 @@
         return "Ігровий";
       }
 
-      const isBusinessSeries = /(latitude|thinkpad|elitebook|probook|vostro|precision|zenbook|xps)/.test(modelText);
-      if (isBusinessSeries && (ramNum >= 16 || priceNum >= 12000)) {
+      const isOfficeBusinessCompact = /(latitude|thinkpad|elitebook|probook|vostro|precision|zenbook|xps)/.test(modelText);
+      if (isOfficeBusinessCompact) {
         return "Навчання, бізнес, офіс";
       }
 
@@ -908,6 +1023,23 @@
     ];
 
     const state = { search: "", category: "all", minPrice: null, maxPrice: null, checked: {} };
+
+    function toggleContactsMenu(event) {
+      event.stopPropagation();
+      const dd = document.getElementById("contactsDropdown");
+      const btn = document.getElementById("contactsBtn");
+      const isOpen = dd.classList.toggle("open");
+      if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    document.addEventListener("click", (event) => {
+      const dd = document.getElementById("contactsDropdown");
+      if (dd && !dd.contains(event.target)) {
+        dd.classList.remove("open");
+        const btn = document.getElementById("contactsBtn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
 
     function toggleFiltersPanel() {
       const panel = document.getElementById("filtersPanel");
