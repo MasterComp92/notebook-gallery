@@ -16,6 +16,10 @@
       --accent: #6f32d2;
       --accent-hover: #5821b0;
       --accent-soft: #ede6fc;
+      --tg-color: #0088cc;
+      --tg-hover: #006fa6;
+      --tg-bg: #eef8ff;
+      --tg-border: #7ccbf2;
       --header-bg: linear-gradient(90deg, #270e4f 0%, #461985 52%, #2f115e 100%);
       --header-text: #ffffff;
       --header-border: rgba(216, 180, 254, 0.45);
@@ -39,6 +43,10 @@
       --accent: #9d6bff;
       --accent-hover: #8347f5;
       --accent-soft: rgba(157, 107, 255, 0.18);
+      --tg-color: #38bdf8;
+      --tg-hover: #0ea5e9;
+      --tg-bg: #0c2233;
+      --tg-border: #38bdf8;
       --header-bg: linear-gradient(90deg, #1b0938 0%, #341366 55%, #200b42 100%);
       --header-text: #f8fafc;
       --header-border: rgba(192, 132, 252, 0.45);
@@ -192,29 +200,41 @@
       width: 38px;
       height: 38px;
       padding: 0;
-      background: #ffffff !important;
-      border: 1.5px solid #e9d5ff !important;
-      color: #6f32d2 !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      background: #e8f6ff !important;
+      border: 1.5px solid #38bdf8 !important;
+      color: #0088cc !important;
+      box-shadow: 0 2px 10px rgba(0, 136, 204, 0.28);
+    }
+
+    html[data-theme="dark"] .btn-tg {
+      background: #0c2233 !important;
+      border: 1.5px solid #38bdf8 !important;
+      color: #38bdf8 !important;
     }
 
     .btn-tg:hover {
-      background: #f3e8ff !important;
-      border-color: #ffffff !important;
-      color: #4c1d95 !important;
+      background: #0088cc !important;
+      border-color: #7dd3fc !important;
+      color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .btn-tg:hover {
+      background: #0284c7 !important;
+      border-color: #bae6fd !important;
+      color: #ffffff !important;
     }
 
     .btn-tg-wide {
       width: auto;
       padding: 9px 14px;
-      background: #6f32d2 !important;
-      border: 1.5px solid #5821b0 !important;
+      background: #0088cc !important;
+      border: 1.5px solid #006fa6 !important;
       color: #ffffff !important;
     }
 
     .btn-tg-wide:hover {
-      background: #5821b0 !important;
-      border-color: #4c1d95 !important;
+      background: #006fa6 !important;
+      border-color: #005580 !important;
       color: #ffffff !important;
     }
 
@@ -282,9 +302,9 @@
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
+      background: var(--tg-bg);
+      border: 1.5px solid var(--tg-border);
+      color: var(--tg-color);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -292,7 +312,8 @@
     }
 
     .mini-icon-btn:hover {
-      background: var(--accent);
+      background: var(--tg-color);
+      border-color: var(--tg-color);
       color: #ffffff;
     }
 
@@ -669,14 +690,14 @@
       height: 38px;
       padding: 0;
       border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--badge-text);
-      border: 1.5px solid var(--border-strong);
+      background: var(--tg-bg);
+      color: var(--tg-color);
+      border: 1.5px solid var(--tg-border);
     }
 
     .btn-card-tg:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--tg-color);
+      border-color: var(--tg-color);
       color: #ffffff;
     }
 
