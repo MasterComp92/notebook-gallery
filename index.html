@@ -6,33 +6,47 @@
   <title>MasterComp — Каталог ноутбуків</title>
   <style>
     :root {
-      --bg: #f4f8fb;
+      --bg: #f2f7fc;
       --surface: #ffffff;
-      --surface-2: #f0f6fb;
+      --surface-2: #edf6fd;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #dce7f2;
+      --muted: #5b6b82;
+      --border: #cfe4f7;
       --accent: #00a8e8;
-      --accent-hover: #008ec4;
-      --accent-soft: #e0f4fc;
-      --badge-bg: #e3f2fd;
+      --accent-hover: #0088c4;
+      --accent-soft: #dff3fc;
+      --header-bg: linear-gradient(90deg, #0099dc 0%, #00b0f0 55%, #0288d1 100%);
+      --header-text: #ffffff;
+      --header-border: rgba(255, 255, 255, 0.25);
+      --header-pill-bg: rgba(255, 255, 255, 0.16);
+      --header-pill-hover: rgba(255, 255, 255, 0.28);
+      --quick-bg: #e3f3fd;
+      --filter-head-bg: #d9effc;
+      --badge-bg: #e1f3fc;
       --badge-text: #0277bd;
-      --shadow: 0 4px 16px rgba(0, 168, 232, 0.08);
+      --shadow: 0 6px 20px rgba(0, 136, 196, 0.09);
     }
 
     html[data-theme="dark"] {
-      --bg: #0c1218;
-      --surface: #141c24;
-      --surface-2: #1c2733;
+      --bg: #0b1016;
+      --surface: #131b24;
+      --surface-2: #192431;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #263545;
+      --border: #233344;
       --accent: #29b6f6;
       --accent-hover: #0288d1;
       --accent-soft: rgba(41, 182, 246, 0.16);
+      --header-bg: linear-gradient(90deg, #0b2d48 0%, #0e3f64 60%, #09253b 100%);
+      --header-text: #f8fafc;
+      --header-border: rgba(125, 211, 252, 0.28);
+      --header-pill-bg: rgba(255, 255, 255, 0.1);
+      --header-pill-hover: rgba(255, 255, 255, 0.18);
+      --quick-bg: #112233;
+      --filter-head-bg: #152b40;
       --badge-bg: rgba(41, 182, 246, 0.16);
       --badge-text: #81d4fa;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,18 +62,19 @@
     a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: var(--header-bg);
+      color: var(--header-text);
+      border-bottom: 1px solid var(--header-border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: var(--shadow);
+      box-shadow: 0 6px 22px rgba(0, 125, 185, 0.22);
     }
 
     .topbar-inner {
@@ -67,8 +82,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
-      max-width: 1360px;
+      padding: 11px 16px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -78,29 +93,34 @@
       gap: 8px;
       font-size: 20px;
       font-weight: 800;
-      color: var(--accent);
+      color: #ffffff;
       letter-spacing: -0.3px;
       cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
     }
 
     .search-wrap {
       flex: 1 1 280px;
-      position: relative;
     }
 
     .search-wrap input {
       width: 100%;
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: var(--surface);
       color: var(--text);
       font-size: 14px;
       outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .search-wrap input:focus {
-      border-color: var(--accent);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
     }
 
     .header-actions {
@@ -130,23 +150,44 @@
       border-color: var(--accent);
     }
 
+    .topbar .btn {
+      background: var(--header-pill-bg);
+      border-color: var(--header-border);
+      color: #ffffff;
+    }
+
+    .topbar .btn:hover {
+      background: var(--header-pill-hover);
+      border-color: #ffffff;
+    }
+
     .btn-tg {
       width: 38px;
       height: 38px;
       padding: 0;
-      background: #00a8e8;
-      border-color: #00a8e8;
-      color: #fff;
+      background: #ffffff !important;
+      border-color: #ffffff !important;
+      color: #0095d9 !important;
     }
 
     .btn-tg:hover {
-      background: #008ec4;
-      border-color: #008ec4;
+      background: #e6f6fe !important;
+      border-color: #ffffff !important;
+      color: #0077b6 !important;
     }
 
     .btn-tg-wide {
       width: auto;
       padding: 9px 14px;
+      background: #00a8e8 !important;
+      border-color: #00a8e8 !important;
+      color: #ffffff !important;
+    }
+
+    .btn-tg-wide:hover {
+      background: #0088c4 !important;
+      border-color: #0088c4 !important;
+      color: #ffffff !important;
     }
 
     .tg-icon {
@@ -156,10 +197,41 @@
       flex-shrink: 0;
     }
 
-    .quick-bar {
+    .theme-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--header-border);
+      background: var(--header-pill-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .theme-select-wrap select {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      padding-right: 2px;
+    }
+
+    .theme-select-wrap select option {
       background: var(--surface);
+      color: var(--text);
+    }
+
+    .quick-bar {
+      background: var(--quick-bg);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0, 148, 204, 0.06);
     }
 
     .quick-inner {
@@ -170,20 +242,32 @@
     }
 
     .chip {
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid #9ad3f5;
+      background: var(--surface);
+      color: #026aa7;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    html[data-theme="dark"] .chip {
+      color: #7dd3fc;
+      border-color: #2b4c6b;
+    }
+
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .chip.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 168, 232, 0.28);
     }
 
     .price-range {
@@ -191,17 +275,32 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 600;
+      color: #0369a1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-left: 4px;
+    }
+
+    html[data-theme="dark"] .price-range {
+      color: #93c5fd;
     }
 
     .price-range input {
-      width: 82px;
-      padding: 6px 8px;
-      border-radius: 8px;
+      width: 78px;
+      padding: 4px 7px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 12px;
+      outline: none;
+    }
+
+    .price-range input:focus {
+      border-color: var(--accent);
     }
 
     .main-grid {
@@ -212,17 +311,22 @@
       align-items: start;
     }
 
+    .main-grid.filters-collapsed {
+      grid-template-columns: 240px 1fr;
+    }
+
     @media (max-width: 960px) {
-      .main-grid {
+      .main-grid,
+      .main-grid.filters-collapsed {
         grid-template-columns: 1fr;
       }
     }
 
     .filters-panel {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid #9fd4f5;
       border-radius: 14px;
-      padding: 14px;
+      overflow: hidden;
       box-shadow: var(--shadow);
     }
 
@@ -231,11 +335,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding: 10px 14px;
+      background: var(--filter-head-bg);
     }
 
     .filters-panel.open .filters-head {
-      margin-bottom: 12px;
-      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -246,16 +350,21 @@
       align-items: center;
       background: none;
       border: none;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
+      color: #026aa7;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       text-align: left;
       padding: 2px 0;
     }
 
+    html[data-theme="dark"] .filters-toggle-btn {
+      color: #7dd3fc;
+    }
+
     .filters-body {
       display: none;
+      padding: 4px 14px 12px;
     }
 
     .filters-panel.open .filters-body {
@@ -264,11 +373,21 @@
 
     .reset-link {
       font-size: 12px;
-      color: var(--accent);
-      background: none;
-      border: none;
+      color: #0277bd;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    html[data-theme="dark"] .reset-link {
+      color: #81d4fa;
+    }
+
+    .reset-link:hover {
+      border-color: var(--accent);
     }
 
     .filter-group {
@@ -323,15 +442,22 @@
       margin-bottom: 14px;
     }
 
-    .count-label {
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text);
       font-weight: 600;
+      box-shadow: var(--shadow);
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
       gap: 16px;
     }
 
@@ -353,13 +479,14 @@
 
     .card-thumb-wrap {
       position: relative;
-      height: 175px;
+      height: 185px;
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
+      border-bottom: 1px solid var(--border);
     }
 
     .card-thumb-wrap img {
@@ -368,51 +495,41 @@
       object-fit: cover;
     }
 
-    .card-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
     .card-body {
       padding: 14px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 8px;
+      gap: 6px;
     }
 
     .card-title {
       font-size: 15px;
       font-weight: 700;
+      color: var(--text);
     }
 
     .card-sku {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     .card-price {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--accent);
+      margin: 2px 0 4px;
     }
 
     .specs-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
     }
 
     .specs-list li strong {
@@ -427,25 +544,52 @@
       font-size: 10px;
       font-weight: 700;
       padding: 1px 6px;
-      border-radius: 5px;
+      border-radius: 6px;
       margin-left: 4px;
+      text-transform: uppercase;
     }
 
     .card-footer {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
     .btn-details {
       width: 100%;
       justify-content: center;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #0277bd;
       border-color: transparent;
       font-weight: 700;
     }
 
+    html[data-theme="dark"] .btn-details {
+      color: #7dd3fc;
+    }
+
     .btn-details:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-card-tg {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: #0277bd;
+      border: 1px solid transparent;
+    }
+
+    html[data-theme="dark"] .btn-card-tg {
+      color: #7dd3fc;
+    }
+
+    .btn-card-tg:hover {
       background: var(--accent);
       color: #fff;
     }
@@ -587,7 +731,7 @@
       <div class="brand" onclick="resetAll()">MasterComp</div>
 
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Пошук за моделлю, кодом, процесором, відеокартою..." />
+        <input type="text" id="searchInput" placeholder="Пошук за моделлю, SKU, процесором, відеокартою..." />
       </div>
 
       <div class="header-actions">
@@ -599,7 +743,13 @@
             <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
           </svg>
         </a>
-        <button class="btn" id="themeToggle" type="button" onclick="toggleTheme()">🌙 Тема</button>
+        <label class="theme-select-wrap" for="themeSelect">
+          <span>Тема:</span>
+          <select id="themeSelect" onchange="setTheme(this.value)">
+            <option value="light">Світла</option>
+            <option value="dark">Чорна</option>
+          </select>
+        </label>
       </div>
     </div>
   </header>
@@ -607,20 +757,20 @@
   <div class="quick-bar">
     <div class="container quick-inner">
       <button class="chip active" data-cat="all" onclick="setCategory('all', this)">Усі</button>
-      <button class="chip" data-cat="Навчання" onclick="setCategory('Навчання', this)">🎓 Навчання</button>
-      <button class="chip" data-cat="Бізнес" onclick="setCategory('Бізнес', this)">💻 Бізнес</button>
-      <button class="chip" data-cat="Ігровий" onclick="setCategory('Ігровий', this)">🎮 Ігрові</button>
+      <button class="chip" data-cat="Навчання" onclick="setCategory('Навчання', this)">Навчання</button>
+      <button class="chip" data-cat="Бізнес" onclick="setCategory('Бізнес', this)">Бізнес</button>
+      <button class="chip" data-cat="Ігровий" onclick="setCategory('Ігровий', this)">Ігрові</button>
 
       <div class="price-range">
-        <span>Ціна від</span>
-        <input type="number" id="minPrice" placeholder="0" min="0" />
-        <span>до</span>
-        <input type="number" id="maxPrice" placeholder="999999" min="0" />
+        <span>Ціна:</span>
+        <input type="number" id="minPrice" placeholder="від" min="0" />
+        <span>—</span>
+        <input type="number" id="maxPrice" placeholder="до" min="0" />
       </div>
     </div>
   </div>
 
-  <div class="container main-grid">
+  <div class="container main-grid filters-collapsed" id="mainGrid">
     <aside class="filters-panel" id="filtersPanel">
       <div class="filters-head">
         <button class="filters-toggle-btn" id="filtersToggleBtn" type="button" onclick="toggleFiltersPanel()">
@@ -636,7 +786,7 @@
 
     <section>
       <div class="catalog-top">
-        <div class="count-label" id="countLabel">Знайдено ноутбуків: 0</div>
+        <div class="count-badge" id="countLabel">Знайдено ноутбуків: 0</div>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
@@ -761,25 +911,27 @@
 
     function toggleFiltersPanel() {
       const panel = document.getElementById("filtersPanel");
+      const grid = document.getElementById("mainGrid");
       const arrow = document.getElementById("filtersArrow");
       const isOpen = panel.classList.toggle("open");
+      grid.classList.toggle("filters-collapsed", !isOpen);
       arrow.textContent = isOpen ? "−" : "+";
     }
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
+    function setTheme(themeValue) {
+      const next = themeValue === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("mc_theme", next);
-      document.getElementById("themeToggle").textContent = next === "dark" ? "☀️ Тема" : "🌙 Тема";
+      const select = document.getElementById("themeSelect");
+      if (select) select.value = next;
     }
 
     (function initTheme() {
       const saved = localStorage.getItem("mc_theme");
-      if (saved === "dark" || saved === "light") {
-        document.documentElement.setAttribute("data-theme", saved);
-        document.getElementById("themeToggle").textContent = saved === "dark" ? "☀️ Тема" : "🌙 Тема";
-      }
+      const theme = saved === "dark" || saved === "light" ? saved : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const select = document.getElementById("themeSelect");
+      if (select) select.value = theme;
     })();
 
     function buildFilters() {
@@ -870,6 +1022,11 @@
       return `${Number(price).toLocaleString("uk-UA")} грн`;
     }
 
+    function buildTgUrl(item) {
+      const tgText = encodeURIComponent(`Добрий день! Цікавить ${item.model} (SKU: ${item.sku}). Підкажіть, чи актуальний і яка ціна?`);
+      return `https://t.me/b_myron?text=${tgText}`;
+    }
+
     function renderCards() {
       const list = LAPTOPS.filter(matchesFilters);
       const grid = document.getElementById("cardsGrid");
@@ -890,7 +1047,7 @@
           </div>
           <div class="card-body">
             <div class="card-title">${item.model}</div>
-            <div class="card-sku">Код: ${item.sku} · ${purpose}</div>
+            <div class="card-sku">SKU: ${item.sku} · ${purpose}</div>
             <div class="card-price">${formatPrice(item.price)}</div>
             <ul class="specs-list">
               <li><strong>${item.cpuShort}</strong></li>
@@ -902,6 +1059,11 @@
             </ul>
             <div class="card-footer">
               <button class="btn btn-details" type="button" onclick="openDetail('${item.sku}')">Детальніше</button>
+              <a class="btn btn-card-tg" href="${buildTgUrl(item)}" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
+                </svg>
+              </a>
             </div>
           </div>
         `;
@@ -923,8 +1085,6 @@
         img.onclick = () => openLightbox(src);
         photosEl.appendChild(img);
       });
-      const tgText = encodeURIComponent(`Добрий день! Цікавить ${item.model} (код ${item.sku}). Підкажіть, чи актуальний і яка ціна?`);
-      const tgUrl = `https://t.me/b_myron?text=${tgText}`;
       document.getElementById("detailContent").innerHTML = `
         <div class="info-card">
           <h3>Основна інформація</h3>
@@ -950,7 +1110,7 @@
           <div class="info-row"><div class="info-label">Стан:</div><div class="info-val">${item.condition || "—"}</div></div>
         </div>
         <div class="detail-actions">
-          <a class="btn btn-tg btn-tg-wide" href="${tgUrl}" target="_blank" rel="noopener" aria-label="Telegram">
+          <a class="btn btn-tg btn-tg-wide" href="${buildTgUrl(item)}" target="_blank" rel="noopener" aria-label="Telegram">
             <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
             </svg>
