@@ -1171,6 +1171,7 @@
       document.getElementById("maxPrice").value = "";
       document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
       document.querySelectorAll('#dynamicFilters input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+      window.history.replaceState({}, "", window.location.pathname);
       renderCards();
     }
 
