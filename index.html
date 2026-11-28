@@ -176,7 +176,21 @@
   </div>
 
   <script>
-    const FEED_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
+    // Додавай сюди нові моделі: "КОД": { name: "Назва", pictures: ["посилання1", "посилання2"] }
+    const GALLERY_DATA = {
+      "U2341": {
+        name: "Ноутбук Dell Latitude E7270 | 12,5\" | Intel I5 - 6300U | 240GB SSD | 8GB",
+        pictures: [
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131853672.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131927955.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132034105.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132114254.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132203386.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132242739.jpg",
+          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132353244.jpg"
+        ]
+      }
+    };
 
     const params = new URLSearchParams(window.location.search);
     const initialCode = (params.get("q") || "").trim();
@@ -211,64 +225,47 @@
       document.getElementById("lightbox").classList.remove("open");
     }
 
-    async function loadGallery(code) {
+    function loadGallery(code) {
       if (!code) return;
 
-      galleryEl.innerHTML = '<div class="status">Завантаження фотографій...</div>';
+      const matchedKey = Object.keys(GALLERY_DATA).find(
+        (key) => key.toLowerCase() === code.toLowerCase()
+      );
 
-      try {
-        const response = await fetch(FEED_URL);
-        if (!response.ok) throw new Error("Не вдалося завантажити XML-фід");
-
-        const xmlText = await response.text();
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-
-        const offers = Array.from(xmlDoc.querySelectorAll("offer"));
-        const target = offers.find((offer) => {
-          const vendorCode = (offer.querySelector("vendorCode")?.textContent || "").trim();
-          return vendorCode.toLowerCase() === code.toLowerCase();
-        });
-
-        if (!target) {
-          galleryEl.innerHTML = `<div class="status">Ноутбук з кодом <strong>${code}</strong> не знайдено.</div>`;
-          return;
-        }
-
-        const name = (target.querySelector("name")?.textContent || code).trim();
-        const codeText = (target.querySelector("vendorCode")?.textContent || code).trim();
-        const pictures = Array.from(target.querySelectorAll("picture"))
-          .map((p) => p.textContent.trim())
-          .filter(Boolean);
-
-        titleBarEl.style.display = "block";
-        modelTitleEl.textContent = name;
-        modelCodeEl.textContent = `Код: ${codeText}`;
-        document.title = `${name} — MasterComp`;
-
-        if (!pictures.length) {
-          galleryEl.innerHTML = '<div class="status">Для цієї моделі немає фотографій.</div>';
-          return;
-        }
-
-        galleryEl.innerHTML = "";
-        pictures.forEach((picUrl) => {
-          const card = document.createElement("div");
-          card.className = "card";
-          card.onclick = () => openLightbox(picUrl);
-
-          const img = document.createElement("img");
-          img.src = picUrl;
-          img.alt = name;
-          img.loading = "lazy";
-
-          card.appendChild(img);
-          galleryEl.appendChild(card);
-        });
-      } catch (err) {
-        galleryEl.innerHTML =
-          '<div class="status">Не вдалося прочитати фід напряму через обмеження доступу (CORS). Якщо так станеться, підключимо завантаження через Google Apps Script або скинь код їхнього <code>Gallerynew.html</code>.</div>';
+      if (!matchedKey) {
+        titleBarEl.style.display = "none";
+        galleryEl.innerHTML = `<div class="status">Ноутбук з кодом <strong>${code}</strong> ще не додано в галерею.</div>`;
+        return;
       }
+
+      const item = GALLERY_DATA[matchedKey];
+      const title = item.name || matchedKey;
+      const pictures = Array.isArray(item.pictures) ? item.pictures.filter(Boolean) : [];
+
+      titleBarEl.style.display = "block";
+      modelTitleEl.textContent = title;
+      modelCodeEl.textContent = `Код: ${matchedKey}`;
+      document.title = `${title} — MasterComp`;
+
+      if (!pictures.length) {
+        galleryEl.innerHTML = '<div class="status">Для цієї моделі немає фотографій.</div>';
+        return;
+      }
+
+      galleryEl.innerHTML = "";
+      pictures.forEach((picUrl) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openLightbox(picUrl);
+
+        const img = document.createElement("img");
+        img.src = picUrl;
+        img.alt = title;
+        img.loading = "lazy";
+
+        card.appendChild(img);
+        galleryEl.appendChild(card);
+      });
     }
 
     loadGallery(initialCode);
