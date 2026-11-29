@@ -1977,13 +1977,11 @@ function detectPurposes(title, detail, price) {
         const ctx = c.getContext("2d");
         if (!ctx) return;
 
-        // Фон картки
         ctx.fillStyle = "#6d28d9";
         ctx.beginPath();
         ctx.roundRect(0, 0, 64, 64, 14);
         ctx.fill();
 
-        // Екран ноутбука
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 3.5;
         ctx.beginPath();
@@ -1993,7 +1991,6 @@ function detectPurposes(title, detail, price) {
         ctx.fillStyle = "#a78bfa";
         ctx.fillRect(18.5, 19.5, 27, 14);
 
-        // Нижня база ноутбука
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.moveTo(8, 43);
@@ -2012,6 +2009,7 @@ function detectPurposes(title, detail, price) {
         link.href = c.toDataURL("image/png");
       } catch (_) {}
     })();
+    
   </script>
 </body>
 </html>
