@@ -351,6 +351,16 @@
       object-fit: cover;
       display: block;
     }
+    .thumb-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+    }
     .tag-purpose {
       position: absolute;
       top: 10px;
@@ -513,6 +523,7 @@
               <option value="i3">Core i3</option>
               <option value="i5">Core i5</option>
               <option value="i7">Core i7</option>
+              <option value="i9">Core i9</option>
               <option value="xeon">Xeon</option>
             </select>
           </div>
@@ -526,6 +537,7 @@
               <option value="ryzen 3">Ryzen 3</option>
               <option value="ryzen 5">Ryzen 5</option>
               <option value="ryzen 7">Ryzen 7</option>
+              <option value="ryzen 9">Ryzen 9</option>
             </select>
           </div>
         </details>
@@ -536,9 +548,9 @@
             <select id="fGpu">
               <option value="all">Усі</option>
               <option value="інтегрована">Інтегрована</option>
-              <option value="quadro">NVIDIA Quadro</option>
+              <option value="quadro">NVIDIA Quadro / RTX A</option>
               <option value="gtx">NVIDIA GTX</option>
-              <option value="rtx">NVIDIA RTX</option>
+              <option value="rtx">NVIDIA GeForce RTX</option>
               <option value="radeon">AMD Radeon</option>
             </select>
           </div>
@@ -553,6 +565,7 @@
               <option value="4">4 ГБ</option>
               <option value="6">6 ГБ</option>
               <option value="8">8 ГБ</option>
+              <option value="16">16 ГБ</option>
             </select>
           </div>
         </details>
@@ -579,7 +592,7 @@
               <option value="128">128 ГБ SSD</option>
               <option value="240">240–256 ГБ SSD</option>
               <option value="512">512 ГБ SSD</option>
-              <option value="1000">1 ТБ SSD</option>
+              <option value="1 tb">1 ТБ SSD</option>
             </select>
           </div>
         </details>
@@ -604,9 +617,9 @@
             <select id="fRes">
               <option value="all">Усі</option>
               <option value="hd">HD / HD+</option>
-              <option value="fullhd">Full HD (1920x1080)</option>
-              <option value="2k">2K / QHD</option>
-              <option value="4k">4K / UHD</option>
+              <option value="1920">Full HD (1920x1080)</option>
+              <option value="2560">2K / QHD</option>
+              <option value="3840">4K / UHD</option>
             </select>
           </div>
         </details>
@@ -657,6 +670,9 @@
   </div>
 
   <script>
+    const SHEET_ID = "1TKlqgS7mFyoq_84d_c3Rj3e51aM1i0PmQpln0wRV5Xs";
+    const SHEET_GID = "0";
+
     const MY_PRICES = {
       U2214: 6500,
       U2341: 7000,
@@ -679,7 +695,7 @@
       U4516: 12000
     };
 
-    const LAPTOPS = [
+    const FALLBACK_LAPTOPS = [
       { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", price: 6500, specs: "15.6\" • З Європи • Гарантія 30 днів", photos: [] },
       { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", price: 7000, specs: "12.5\" • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
       { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", price: 7000, specs: "14\" • Надійний корпус • Гарантія 30 днів", photos: [] },
@@ -701,10 +717,12 @@
       { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] }
     ];
 
-    const activeItems = LAPTOPS.map(item => ({
+    let activeItems = FALLBACK_LAPTOPS.map(item => ({
       ...item,
       price: MY_PRICES[item.code.toUpperCase()] ?? item.price
     }));
+    const xmlPhotoMap = new Map();
+    const probedCodes = new Set();
     let selectedPurpose = "all";
 
     const grid = document.getElementById("grid");
@@ -736,6 +754,76 @@
     const fHz = document.getElementById("fHz");
     const fTouch = document.getElementById("fTouch");
 
+    function detectBrand(title) {
+      const t = String(title || "").toLowerCase();
+      if (t.includes("dell")) return "Dell";
+      if (t.includes("hp") || t.includes("hewlett")) return "HP";
+      if (t.includes("lenovo") || t.includes("thinkpad") || t.includes("ideapad") || t.includes("legion")) return "Lenovo";
+      if (t.includes("apple") || t.includes("macbook")) return "Apple";
+      if (t.includes("msi")) return "MSI";
+      if (t.includes("asus") || t.includes("rog") || t.includes("tuf") || t.includes("zenbook")) return "Asus";
+      if (t.includes("acer") || t.includes("nitro") || t.includes("predator")) return "Acer";
+      return "Інший";
+    }
+
+    function detectPurpose(title, specs, price) {
+      const text = `${title} ${specs}`.toLowerCase();
+      if (/(quadro|rtx a\d+|precision|zbook|thinkpad p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(text)) {
+        return "Робочі станції";
+      }
+      if (/(gtx|geforce rtx|radeon rx|rog|legion|omen|nitro|tuf|gf\d{2}|gl\d{2}|katana|gf65)/i.test(text)) {
+        return "Ігрові";
+      }
+      if (price > 0 && price <= 7500) {
+        return "Навчання";
+      }
+      return "Бізнес";
+    }
+
+    function buildPhotoCandidates(code) {
+      const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      if (!clean) return [];
+      const urls = [];
+      for (let i = 1; i <= 5; i++) {
+        urls.push(`https://meganotik.com.ua/image/cache/catalog/${clean}/${i}-800x600.jpg`);
+        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.jpg`);
+        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.webp`);
+      }
+      return urls;
+    }
+
+    function checkImageUrl(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function autoResolvePhotos(item) {
+      const key = String(item.code || "").trim().toUpperCase();
+      if (!key || item.photos.length) return;
+      if (xmlPhotoMap.has(key)) {
+        item.photos = [...xmlPhotoMap.get(key)];
+        return;
+      }
+      if (probedCodes.has(key)) return;
+      probedCodes.add(key);
+
+      const candidates = buildPhotoCandidates(key);
+      const found = [];
+      for (const url of candidates) {
+        const ok = await checkImageUrl(url);
+        if (ok) found.push(ok);
+        if (found.length >= 4) break;
+      }
+      if (found.length) {
+        item.photos = found;
+        render();
+      }
+    }
+
     function matchesExtraFilters(item) {
       const text = `${item.title} ${item.specs}`.toLowerCase();
 
@@ -744,15 +832,34 @@
       if (fGpu.value !== "all") {
         if (fGpu.value === "інтегрована") {
           if (/(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
+        } else if (fGpu.value === "quadro") {
+          if (!/(quadro|rtx a\d+)/i.test(text)) return false;
+        } else if (fGpu.value === "rtx") {
+          if (!/geforce rtx|rtx \d{4}/i.test(text)) return false;
         } else if (!text.includes(fGpu.value)) {
           return false;
         }
       }
       if (fVram.value !== "all" && !new RegExp(`\\b${fVram.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
       if (fRam.value !== "all" && !new RegExp(`\\b${fRam.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
-      if (fStorage.value !== "all" && !text.includes(fStorage.value)) return false;
-      if (fScreen.value !== "all" && !text.includes(`${fScreen.value}"`)) return false;
-      if (fRes.value !== "all" && !text.includes(fRes.value)) return false;
+      if (fStorage.value !== "all") {
+        if (fStorage.value === "240") {
+          if (!/(240|256)\s*(гб|gb)/i.test(text)) return false;
+        } else if (!text.includes(fStorage.value)) {
+          return false;
+        }
+      }
+      if (fScreen.value !== "all") {
+        const scrComma = fScreen.value.replace(".", ",");
+        if (!text.includes(`${fScreen.value}"`) && !text.includes(`${scrComma}"`) && !text.includes(fScreen.value)) return false;
+      }
+      if (fRes.value !== "all") {
+        if (fRes.value === "hd") {
+          if (!/\b(1366|1600|hd\+?)\b/i.test(text)) return false;
+        } else if (!text.includes(fRes.value)) {
+          return false;
+        }
+      }
       if (fHz.value !== "all" && !text.includes(`${fHz.value} гц`) && !text.includes(`${fHz.value}hz`)) return false;
       if (fTouch.value !== "all") {
         const isTouch = /сенсор|touch/i.test(text);
@@ -786,12 +893,14 @@
       grid.innerHTML = "";
 
       for (const item of list) {
+        if (!item.photos.length) autoResolvePhotos(item);
+
         const card = document.createElement("div");
         card.className = "card";
         const firstPhoto = item.photos[0] || "";
         card.innerHTML = `
           <div class="thumb" data-code="${item.code}">
-            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;">Фото за запитом (${item.photos.length})</div>`}
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото за запитом (${item.photos.length})</div>`}
             <span class="tag-purpose">${item.purpose}</span>
             <span class="tag-code">${item.code}</span>
           </div>
@@ -814,7 +923,7 @@
     function openModal(code) {
       const item = activeItems.find(x => x.code === code);
       if (!item) return;
-      modalTitle.textContent = `${item.title} [${item.code}] — ${item.price.toLocaleString("uk-UA")} грн`;
+      modalTitle.textContent = `${item.title} [${item.code}] — ${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}`;
       if (item.photos.length) {
         modalImg.src = item.photos[0];
         modalThumbs.innerHTML = "";
@@ -831,9 +940,98 @@
         });
       } else {
         modalImg.removeAttribute("src");
-        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані — звертайтесь у MasterComp.</span>";
+        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані постачальником — звертайтесь у MasterComp.</span>";
       }
       modal.classList.add("open");
+    }
+
+    async function loadXmlPhotos() {
+      try {
+        const res = await fetch(`./meganotik.xml?t=${Date.now()}`);
+        if (!res.ok) return;
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+        doc.querySelectorAll("offer").forEach(offer => {
+          const code = (offer.querySelector("vendorCode")?.textContent || offer.getAttribute("id") || "").trim().toUpperCase();
+          const pics = Array.from(offer.querySelectorAll("picture")).map(p => (p.textContent || "").trim()).filter(Boolean);
+          if (code && pics.length) xmlPhotoMap.set(code, pics);
+        });
+      } catch (_) {}
+    }
+
+    function parseGoogleSheetJson(rawText) {
+      const start = rawText.indexOf("{");
+      const end = rawText.lastIndexOf("}");
+      if (start === -1 || end === -1) return [];
+      const json = JSON.parse(rawText.slice(start, end + 1));
+      const rows = json?.table?.rows || [];
+      const result = [];
+
+      for (const row of rows) {
+        const c = row.c || [];
+        const val = idx => (c[idx] && c[idx].v != null ? String(c[idx].v).trim() : "");
+        const code = val(0);
+        const priceRaw = val(1);
+        const title = val(2);
+
+        if (!code || !title) continue;
+        if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
+
+        const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || MY_PRICES[code.toUpperCase()] || 0;
+        const diag = val(3);
+        const cpu = val(4);
+        const cores = val(5);
+        const ssd = val(6);
+        const ram = val(7);
+        const gpu = val(8);
+        const vram = val(9);
+        const battery = val(12);
+        const state = val(14);
+        const manualPhotos = val(15)
+          .split(/[\s,]+/)
+          .map(s => s.trim())
+          .filter(s => /^https?:\/\//i.test(s));
+
+        const parts = [
+          diag,
+          cpu,
+          cores ? `(${cores})` : "",
+          ram ? `RAM ${ram}` : "",
+          ssd,
+          gpu ? (vram ? `${gpu} (${vram})` : gpu) : "",
+          battery ? `АКБ ~${battery}` : "",
+          state || "Гарантія 30 днів"
+        ].filter(Boolean);
+
+        const specs = parts.join(" • ");
+        const codeUpper = code.toUpperCase();
+        const photos = manualPhotos.length ? manualPhotos : (xmlPhotoMap.get(codeUpper) || []);
+
+        result.push({
+          code,
+          title,
+          brand: detectBrand(title),
+          purpose: detectPurpose(title, specs, numPrice),
+          price: numPrice,
+          specs,
+          photos
+        });
+      }
+      return result;
+    }
+
+    async function loadFromGoogleSheet() {
+      try {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&t=${Date.now()}`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = parseGoogleSheetJson(text);
+        if (parsed.length) {
+          activeItems = parsed;
+          render();
+        }
+      } catch (_) {}
     }
 
     openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
@@ -893,7 +1091,18 @@
       themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
     });
 
-    render();
+    (async () => {
+      render();
+      await loadXmlPhotos();
+      activeItems.forEach(item => {
+        const key = item.code.toUpperCase();
+        if (!item.photos.length && xmlPhotoMap.has(key)) {
+          item.photos = [...xmlPhotoMap.get(key)];
+        }
+      });
+      render();
+      await loadFromGoogleSheet();
+    })();
   </script>
 </body>
 </html>
