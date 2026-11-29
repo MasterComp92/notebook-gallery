@@ -1236,9 +1236,22 @@
         );
       });
 
-      if (currentSort === "newest") list.sort((a, b) => (b.orderIdx || 0) - (a.orderIdx || 0));
-      if (currentSort === "asc") list.sort((a, b) => a.price - b.price);
-      if (currentSort === "desc") list.sort((a, b) => b.price - a.price);
+   function priorityScore(item) {
+        const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+        const hasPrice = Number(item.price) > 0;
+        if (hasPhoto && hasPrice) return 0;
+        if (hasPhoto || hasPrice) return 1;
+        return 2;
+      }
+
+      list.sort((a, b) => {
+        const pDiff = priorityScore(a) - priorityScore(b);
+        if (pDiff !== 0) return pDiff;
+
+        if (currentSort === "asc") return (a.price || 0) - (b.price || 0);
+        if (currentSort === "desc") return (b.price || 0) - (a.price || 0);
+        return (b.orderIdx || 0) - (a.orderIdx || 0);
+      });
 
       countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
       grid.innerHTML = "";
@@ -1425,35 +1438,52 @@
       return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
     }
 
+    const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
+
+    function parseXmlOffers(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      doc.querySelectorAll("offer").forEach(offer => {
+        const urlText = offer.querySelector("url")?.textContent || "";
+        const skuMatch = urlText.match(/[?#&]sku=([^&#]+)/i);
+        const artMatch = (offer.textContent || "").match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
+          || (offer.textContent || "").match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+
+        const rawCode =
+          skuMatch?.[1] ||
+          artMatch?.[1] ||
+          offer.querySelector("vendorCode")?.textContent ||
+          offer.getAttribute("id") ||
+          "";
+
+        const code = decodeURIComponent(rawCode).trim().toUpperCase();
+        const rawPhotos = Array.from(offer.querySelectorAll("picture"))
+          .map(p => (p.textContent || "").trim())
+          .filter(Boolean);
+        const photos = filterOutPaperBlank(rawPhotos);
+        const detail = extractSpecsFromOffer(offer);
+
+        if (code) xmlDataMap.set(code, { photos, detail });
+      });
+    }
+
     async function loadXmlData() {
-      try {
-        const res = await fetch(`./Laptops.xml?t=${Date.now()}`);
-        if (!res.ok) return;
-        const xmlText = await res.text();
-        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-        doc.querySelectorAll("offer").forEach(offer => {
-          const urlText = offer.querySelector("url")?.textContent || "";
-          const skuMatch = urlText.match(/[?#&]sku=([^&#]+)/i);
-          const artMatch = (offer.textContent || "").match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
-            || (offer.textContent || "").match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+      const sources = [
+        `${REMOTE_XML_URL}?t=${Date.now()}`,
+        `./Laptops_Allbat.xml?t=${Date.now()}`,
+        `./Laptops.xml?t=${Date.now()}`
+      ];
 
-          const rawCode =
-            skuMatch?.[1] ||
-            artMatch?.[1] ||
-            offer.querySelector("vendorCode")?.textContent ||
-            offer.getAttribute("id") ||
-            "";
-
-          const code = decodeURIComponent(rawCode).trim().toUpperCase();
-          const rawPhotos = Array.from(offer.querySelectorAll("picture"))
-            .map(p => (p.textContent || "").trim())
-            .filter(Boolean);
-          const photos = filterOutPaperBlank(rawPhotos);
-          const detail = extractSpecsFromOffer(offer);
-
-          if (code) xmlDataMap.set(code, { photos, detail });
-        });
-      } catch (_) {}
+      for (const src of sources) {
+        try {
+          const res = await fetch(src);
+          if (!res.ok) continue;
+          const xmlText = await res.text();
+          if (xmlText && xmlText.includes("<offer")) {
+            parseXmlOffers(xmlText);
+            if (xmlDataMap.size > 0) return;
+          }
+        } catch (_) {}
+      }
     }
 
     function enrichItemWithXml(item) {
