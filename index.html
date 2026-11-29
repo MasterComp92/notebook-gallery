@@ -945,19 +945,35 @@
       modal.classList.add("open");
     }
 
-    async function loadXmlPhotos() {
+   async function loadXmlPhotos() {
       try {
-        const res = await fetch(`./laptops.xml?t=${Date.now()}`);
+        const res = await fetch(`./Laptops.xml?t=${Date.now()}`);
         if (!res.ok) return;
         const xmlText = await res.text();
         const doc = new DOMParser().parseFromString(xmlText, "text/xml");
         doc.querySelectorAll("offer").forEach(offer => {
-          const code = (offer.querySelector("vendorCode")?.textContent || offer.getAttribute("id") || "").trim().toUpperCase();
-          const pics = Array.from(offer.querySelectorAll("picture")).map(p => (p.textContent || "").trim()).filter(Boolean);
+          const urlText = offer.querySelector("url")?.textContent || "";
+          const skuMatch = urlText.match(/[?#&]sku=([^&#]+)/i);
+          const artMatch = (offer.textContent || "").match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
+            || (offer.textContent || "").match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+
+          const rawCode =
+            skuMatch?.[1] ||
+            artMatch?.[1] ||
+            offer.querySelector("vendorCode")?.textContent ||
+            offer.getAttribute("id") ||
+            "";
+
+          const code = decodeURIComponent(rawCode).trim().toUpperCase();
+          const pics = Array.from(offer.querySelectorAll("picture"))
+            .map(p => (p.textContent || "").trim())
+            .filter(Boolean);
+
           if (code && pics.length) xmlPhotoMap.set(code, pics);
         });
       } catch (_) {}
     }
+    
 
     function parseGoogleSheetJson(rawText) {
       const start = rawText.indexOf("{");
