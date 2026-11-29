@@ -1175,7 +1175,8 @@
     function normalizeGpuKey(name) {
       return String(name || "")
         .toLowerCase()
-        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
+        .replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1")
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|quadro|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim()
         .replace(/\s+/g, " ");
