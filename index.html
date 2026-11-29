@@ -1115,23 +1115,51 @@
       };
     }
 
+    function normalizeGpuKey(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe)\b/g, " ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
     function parseGpuWithVram(rawGpu) {
-      if (!rawGpu || /^відсутня$/i.test(rawGpu.trim())) return null;
-      let str = rawGpu.trim();
+      if (!rawGpu || /^(відсутня|ні|no|-|—)$/i.test(rawGpu.trim())) return null;
+      let str = String(rawGpu).trim();
       str = str.replace(/\bNvidia\s+GeForce/i, "NVIDIA GeForce");
       str = str.replace(/\bIntel®?\s*/i, "Intel ");
+      str = str.replace(/(\b\d+\s*(?:GB|ГБ)\b)(?:\s+\1)+/gi, "$1");
+
       const m = str.match(/^(.*?)\s+(\d+\s*(?:GB|ГБ))$/i);
-      if (m) return { name: m[1].trim(), vram: m[2].toUpperCase().replace("ГБ", "GB") };
+      if (m) {
+        const cleanName = m[1].replace(/\s+\d+\s*(?:GB|ГБ)$/i, "").trim();
+        return { name: cleanName || m[1].trim(), vram: m[2].toUpperCase().replace("ГБ", "GB") };
+      }
       return { name: str, vram: "" };
     }
 
     function splitGpuList(d) {
-      const gInt = parseGpuWithVram(d.gpuInt);
-      const gDisc = parseGpuWithVram(d.gpuDisc);
-      const list = [];
-      if (gInt) list.push(gInt);
-      if (gDisc) list.push(gDisc);
-      return list;
+      const rawCandidates = [d.gpuInt, d.gpuDisc]
+        .flatMap(val => String(val || "").split(/\s*[,;/|]\s*/))
+        .map(parseGpuWithVram)
+        .filter(Boolean);
+
+      const unique = [];
+      for (const item of rawCandidates) {
+        const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
+        const existingIdx = unique.findIndex(u => {
+          const uKey = normalizeGpuKey(u.name) || u.name.toLowerCase();
+          return uKey === key || (key && uKey && (uKey.includes(key) || key.includes(uKey)));
+        });
+
+        if (existingIdx === -1) {
+          unique.push({ ...item });
+        } else if (!unique[existingIdx].vram && item.vram) {
+          unique[existingIdx].vram = item.vram;
+        }
+      }
+      return unique;
     }
 
     function detectBrand(title) {
