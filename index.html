@@ -1201,6 +1201,7 @@
         } else if (!unique[idx].vram && current.vram) {
           unique[idx].vram = current.vram;
         }
+        return unique;
       }
 
       function gpuVendorRank(name) {
