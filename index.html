@@ -1151,10 +1151,13 @@
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
       const fullText = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""} ${gpuText}`.toLowerCase();
 
-      if (/(dell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+\w+|thinkpad\s+p\d+|thinkpad\s+w\d+|nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(fullText)) {
+      const isWorkstation = /(dell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+\w+|thinkpad\s+p\d+|thinkpad\s+w\d+|thinkpad\s+t15g|thinkpad\s+t15p|thinkpad\s+p1\b|nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(fullText);
+      if (isWorkstation) {
         return ["Бізнес", "Робочі станції"];
       }
-      if (/(gl\d{2}|ge\d{2}|gp\d{2}|gs\d{2}|gf\d{2}|leopard|katana|crosshair|stealth|raider|vector|titan|cyborg|bravo|alpha|delta|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloq\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|geforce\s*rtx|\brtx\s*\d{4}\b|\bgtx\s*\d{3,4}\b|radeon\s*rx\s*\d{3,4})/i.test(fullText)) {
+
+      const isGaming = /(gl\d{2}|ge\d{2}|gp\d{2}|gs\d{2}|gf\d{2}|leopard|katana|crosshair|stealth|raider|vector|titan|cyborg|bravo|alpha|delta|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloq\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|geforce\s*rtx|\brtx\s*\d{4}\b|\bgtx\s*\d{3,4}\b|radeon\s*rx\s*\d{3,4})/i.test(fullText);
+      if (isGaming) {
         return ["Ігрові"];
       }
 
