@@ -121,7 +121,7 @@
       position: absolute;
       right: 0;
       top: calc(100% + 8px);
-      min-width: 265px;
+      min-width: 270px;
       background: var(--surface);
       color: var(--text);
       border: 1.5px solid var(--purple);
@@ -148,24 +148,20 @@
       font-size: 14px;
     }
     .contact-item:hover { background: var(--purple-soft); }
-    .messenger-icons { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .messenger-icons { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
     .icon-badge svg {
-      width: 15px;
-      height: 15px;
-      fill: #ffffff;
+      width: 28px;
+      height: 28px;
       display: block;
     }
-    .icon-tg { background: #229ED9; }
-    .icon-viber { background: #7360F2; }
 
     .filters-bar {
       max-width: 1320px;
@@ -202,6 +198,62 @@
     .filter-toggle-btn:hover {
       background: var(--purple-2);
       border-color: var(--purple-2);
+      color: #fff;
+    }
+
+    .sort-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .sort-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sort-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .sort-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 215px;
+      background: var(--surface);
+      border: 1.5px solid var(--purple);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 45;
+    }
+    .sort-menu.open { display: flex; }
+    .sort-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .sort-option:hover { background: var(--purple-soft); }
+    .sort-option.active {
+      background: var(--purple);
       color: #fff;
     }
 
@@ -434,7 +486,6 @@
       color: #fff;
     }
 
-    /* Модальне вікно "Детальніше" */
     .modal {
       position: fixed;
       inset: 0;
@@ -596,8 +647,21 @@
             <a class="contact-item" href="tel:+380993601614">
               <span>(099) 360 16 14</span>
               <span class="messenger-icons">
-                <span class="icon-badge icon-tg" title="Telegram">TG</span>
-                <span class="icon-badge icon-viber" title="Viber">V</span>
+                <span class="icon-badge" title="Telegram" aria-label="Telegram">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="#29A9EB"/>
+                    <path fill="#FFFFFF" d="M34.6 14.3c.3-.1.6.1.5.5l-3.4 16.1c-.1.5-.7.7-1.1.4l-4.7-3.5-2.3 2.2c-.2.2-.6.1-.7-.2l-1.5-5-4.5-1.4c-.4-.1-.4-.7 0-.9l18-6.6z"/>
+                    <path fill="#B5E0FA" d="M22 25.1l11.9-10.4-9.5 11.9z"/>
+                    <path fill="#8EC8F2" d="M23.5 28.8l3.6-2.2-2.4-1.8z"/>
+                  </svg>
+                </span>
+                <span class="icon-badge" title="Viber" aria-label="Viber">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#8F5DB7" d="M24 5C12.4 5 4 12.6 4 22.8c0 5.4 2.7 10.2 7.1 13.4l-.9 5.8c-.1.6.6 1 1.1.6l6.4-3.7c1.4.4 2.9.6 4.3.6 11.6 0 20-7.6 20-17.8S35.6 5 24 5z"/>
+                    <path fill="#FFFFFF" d="M33.2 28.4c-.5-.3-2.9-1.4-3.4-1.6-.4-.2-.8-.2-1.1.3-.3.5-1.2 1.5-1.5 1.8-.3.3-.6.3-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.3-.3.4-.5.5-.9.1-.3.1-.6-.1-.9-.1-.3-1.1-2.6-1.5-3.6-.4-.9-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.3.6-.5.5-1.8 1.7-1.8 4.2 0 2.5 1.8 4.9 2.1 5.2.3.4 3.5 5.4 8.6 7.5 1.2.5 2.1.8 2.9 1 1.2.4 2.3.3 3.2.2 1-.1 2.9-1.2 3.3-2.3.4-1.1.4-2.1.3-2.3-.1-.2-.5-.4-1-.6z"/>
+                    <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M26.5 14.5c4.2.3 7.2 3.3 7.5 7.5M26.5 18c2.2.2 3.8 1.8 4 4M26.5 21.3c.7.1 1.2.6 1.3 1.3"/>
+                  </svg>
+                </span>
               </span>
             </a>
             <a class="contact-item" href="tel:+380936157573">
@@ -614,6 +678,7 @@
     <div class="purpose-tabs" id="purposeTabs">
       <button class="tab-btn active" data-purpose="all" type="button">Усі</button>
       <button class="tab-btn" data-purpose="Навчання" type="button">Навчання</button>
+      <button class="tab-btn" data-purpose="Офіс" type="button">Офіс</button>
       <button class="tab-btn" data-purpose="Бізнес" type="button">Бізнес</button>
       <button class="tab-btn" data-purpose="Робочі станції" type="button">Робочі станції</button>
       <button class="tab-btn" data-purpose="Ігрові" type="button">Ігрові</button>
@@ -631,11 +696,17 @@
         <option value="Asus">Asus</option>
         <option value="Acer">Acer</option>
       </select>
-      <select id="sortSelect" aria-label="Сортування">
-        <option value="price">Ціна</option>
-        <option value="asc">Ціна: від дешевих</option>
-        <option value="desc">Ціна: від дорогих</option>
-      </select>
+      <div class="sort-wrap" id="sortWrap">
+        <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
+          <span id="sortLabel">Сортувати</span>
+          <span>▾</span>
+        </button>
+        <div class="sort-menu" id="sortMenu">
+          <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
+          <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
+          <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -843,25 +914,25 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", status: "available", price: 6500, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", status: "available", price: 7000, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", status: "available", price: 7000, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", status: "available", price: 6700, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", status: "available", price: 8000, detail: {}, photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", status: "available", price: 8000, detail: {}, photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", status: "available", price: 9000, detail: {}, photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", status: "available", price: 9500, detail: {}, photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", status: "available", price: 10000, detail: {}, photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 10500, detail: {}, photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, detail: {}, photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", status: "available", price: 11500, detail: {}, photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, detail: {}, photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, detail: {}, photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", status: "available", price: 12000, detail: {}, photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", status: "available", price: 12000, detail: {}, photos: [] }
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", status: "available", price: 6500, orderIdx: 1, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Офіс", status: "available", price: 7000, orderIdx: 2, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", status: "available", price: 6700, orderIdx: 4, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", status: "available", price: 8000, orderIdx: 5, detail: {}, photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", status: "available", price: 8000, orderIdx: 6, detail: {}, photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 7, detail: {}, photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 8, detail: {}, photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 9, detail: {}, photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 10, detail: {}, photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", status: "available", price: 9500, orderIdx: 11, detail: {}, photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", status: "available", price: 10000, orderIdx: 12, detail: {}, photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 10500, orderIdx: 13, detail: {}, photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 19, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({
@@ -871,6 +942,7 @@
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
+    let currentSort = "newest";
     let modalPhotos = [];
     let modalPhotoIndex = 0;
 
@@ -878,7 +950,9 @@
     const countInfo = document.getElementById("countInfo");
     const searchInput = document.getElementById("searchInput");
     const brandFilter = document.getElementById("brandFilter");
-    const sortSelect = document.getElementById("sortSelect");
+    const sortToggle = document.getElementById("sortToggle");
+    const sortMenu = document.getElementById("sortMenu");
+    const sortLabel = document.getElementById("sortLabel");
     const themeToggle = document.getElementById("themeToggle");
     const contactsToggle = document.getElementById("contactsToggle");
     const contactsMenu = document.getElementById("contactsMenu");
@@ -911,7 +985,7 @@
       return clean;
     }
 
-    function formatCpuFull(rawCpu) {
+    function formatCpuFull(rawCpu, rawCores) {
       if (!rawCpu) return "";
       let cpu = String(rawCpu).trim();
       cpu = cpu.replace(/\bIntel\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
@@ -920,10 +994,8 @@
       if (/\(\d+\s*яд/i.test(cpu)) return cpu;
 
       const norm = cpu.toLowerCase().replace(/\s+/g, " ");
-      for (const [key, cores] of Object.entries(CPU_CORES_MAP)) {
-        if (norm.includes(key)) return `${cpu} (${cores})`;
-      }
-      return cpu;
+      const coresText = (rawCores && String(rawCores).trim()) || CPU_CORES_MAP[norm] || Object.entries(CPU_CORES_MAP).find(([k]) => norm.includes(k))?.[1] || "";
+      return coresText ? `${cpu} (${coresText})` : cpu;
     }
 
     function formatScreenFull(d) {
@@ -961,16 +1033,25 @@
 
     function detectPurpose(title, detail, price) {
       const text = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""}`.toLowerCase();
-      if (/(quadro|rtx a\d+|precision|zbook|thinkpad p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(text)) {
+      if (/(quadro|rtx a\d+|precision|zbook|thinkpad p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(text) || price >= 18000) {
         return "Робочі станції";
       }
-      if (/(gtx|geforce rtx|radeon rx|rog|legion|omen|nitro|tuf|gf\d{2}|gl\d{2}|katana|gf65)/i.test(text)) {
+      if (/(gtx|geforce rtx|radeon rx|rog|legion|omen|nitro|tuf|gf\d{2}|gl\d{2}|katana|gf65)/i.test(text) || price >= 15000) {
         return "Ігрові";
       }
-      if (price > 0 && price <= 7500) {
+      if (price > 0 && price <= 7000) {
         return "Навчання";
       }
+      if (price > 7000 && price <= 8500) {
+        return "Офіс";
+      }
       return "Бізнес";
+    }
+
+    function formatPurposeSingular(purpose) {
+      if (purpose === "Робочі станції") return "Робоча станція";
+      if (purpose === "Ігрові") return "Ігровий";
+      return purpose || "Бізнес";
     }
 
     function buildPhotoCandidates(code) {
@@ -1022,7 +1103,7 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title, d.cpu, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.purpose, d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -1072,7 +1153,7 @@
 
     function renderCardSpecs(d = {}) {
       const rows = [];
-      const cpuFull = formatCpuFull(d.cpu);
+      const cpuFull = formatCpuFull(d.cpu, d.cores);
       if (cpuFull) {
         rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
       }
@@ -1116,8 +1197,9 @@
         );
       });
 
-      if (sortSelect.value === "asc") list.sort((a, b) => a.price - b.price);
-      if (sortSelect.value === "desc") list.sort((a, b) => b.price - a.price);
+      if (currentSort === "newest") list.sort((a, b) => (b.orderIdx || 0) - (a.orderIdx || 0));
+      if (currentSort === "asc") list.sort((a, b) => a.price - b.price);
+      if (currentSort === "desc") list.sort((a, b) => b.price - a.price);
 
       countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
       grid.innerHTML = "";
@@ -1199,7 +1281,7 @@
       }
 
       const d = item.detail || {};
-      const cpuFull = formatCpuFull(d.cpu) || "Уточнюйте";
+      const cpuFull = formatCpuFull(d.cpu, d.cores) || "Уточнюйте";
       const scr = formatScreenFull(d);
       const screenDisplay = [
         scr.text,
@@ -1229,6 +1311,7 @@
           <div class="detail-table">
             <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
             <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
+            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposeSingular(item.purpose)}</span></div>
             <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
           </div>
         </div>
@@ -1341,6 +1424,7 @@
       if (!entry) return item;
       const mergedDetail = {
         cpu: item.detail?.cpu || entry.detail.cpu || "",
+        cores: item.detail?.cores || "",
         screen: item.detail?.screen || entry.detail.screen || "",
         res: item.detail?.res || entry.detail.res || "",
         hz: item.detail?.hz || entry.detail.hz || "",
@@ -1370,7 +1454,7 @@
       return "available";
     }
 
-  function parseCsvRows(text) {
+    function parseCsvRows(text) {
       const rows = [];
       let row = [];
       let cell = "";
@@ -1409,6 +1493,7 @@
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
       const result = [];
+      let idxCounter = 0;
 
       for (const allVals of rows) {
         const val = idx => (allVals[idx] || "").trim();
@@ -1419,6 +1504,7 @@
         if (!code || !title) continue;
         if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
 
+        idxCounter++;
         const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || MY_PRICES[code.toUpperCase()] || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const detail = {
@@ -1451,6 +1537,7 @@
           purpose: detectPurpose(title, detail, numPrice),
           status: detectRowStatus(allVals),
           price: numPrice,
+          orderIdx: idxCounter,
           detail,
           photos: filterOutPaperBlank(manualPhotos)
         }));
@@ -1470,6 +1557,24 @@
         }
       } catch (_) {}
     }
+
+    sortToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = sortMenu.classList.toggle("open");
+      sortToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    sortMenu.addEventListener("click", e => {
+      const btn = e.target.closest(".sort-option");
+      if (!btn) return;
+      currentSort = btn.dataset.sort;
+      sortLabel.textContent = btn.textContent.trim();
+      sortMenu.querySelectorAll(".sort-option").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      sortMenu.classList.remove("open");
+      sortToggle.setAttribute("aria-expanded", "false");
+      render();
+    });
 
     document.getElementById("galPrev").addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
     document.getElementById("galNext").addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
@@ -1504,6 +1609,10 @@
         contactsMenu.classList.remove("open");
         contactsToggle.setAttribute("aria-expanded", "false");
       }
+      if (!document.getElementById("sortWrap").contains(e.target)) {
+        sortMenu.classList.remove("open");
+        sortToggle.setAttribute("aria-expanded", "false");
+      }
     });
 
     document.getElementById("purposeTabs").addEventListener("click", e => {
@@ -1531,7 +1640,6 @@
 
     searchInput.addEventListener("input", render);
     brandFilter.addEventListener("change", render);
-    sortSelect.addEventListener("change", render);
 
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
