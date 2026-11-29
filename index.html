@@ -1144,15 +1144,13 @@
     function splitCombinedGpuString(rawGpu) {
       let s = String(rawGpu || "").trim();
       if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
-
-      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
-      s = s.replace(/\bIntel®?\s*/gi, "Intel ");
-      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
-
-      return s
-        .split(/\s*[,;/|]\s*|\s+\|\s+/)
-        .map(part => part.trim())
-        .filter(Boolean);
+      s = s
+        .replace(/\\n|\r?\n/g, " | ")
+        .replace(/\bn(?=(?:nvidia|amd|intel)\b)/gi, " | ")
+        .replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce")
+        .replace(/\bIntel®?\s*/gi, "Intel ")
+        .replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
+      return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
     }
 
     function parseGpuWithVram(rawGpu) {
@@ -1237,16 +1235,15 @@
         .map(parseGpuWithVram)
         .filter(Boolean);
 
-      const fallbackVram = d.vram && /^\d+\s*(?:GB|ГБ)$/i.test(String(d.vram).trim())
-        ? String(d.vram).trim().toUpperCase().replace("ГБ", "GB")
-        : "";
+      const vramParts = String(d.vram || "")
+        .split(/\\n|\r?\n|,|;|\||\/|\s+(?=\d+\s*(?:GB|ГБ))/i)
+        .map(v => v.trim().match(/^(\d+\s*(?:GB|ГБ))$/i))
+        .filter(Boolean)
+        .map(m => m[1].toUpperCase().replace("ГБ", "GB"));
 
       const unique = [];
       for (const item of rawCandidates) {
         const current = { ...item };
-        if (!current.vram && /\bintel\b/i.test(current.name) && fallbackVram) {
-          current.vram = fallbackVram;
-        }
         const key = normalizeGpuKey(current.name) || current.name.toLowerCase();
         const idx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
         if (idx === -1) {
@@ -1256,7 +1253,15 @@
         }
       }
 
-      return unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
+      unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
+
+      if (vramParts.length) {
+        unique.forEach((gpu, i) => {
+          if (!gpu.vram && vramParts[i]) gpu.vram = vramParts[i];
+        });
+      }
+
+      return unique;
     }
 
     function detectBrand(title) {
