@@ -480,6 +480,7 @@
     .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
     .hz-pill {
       display: inline-block;
+      white-space: nowrap;
       background: #0d9488;
       color: #fff;
       font-size: 10.5px;
@@ -487,9 +488,11 @@
       padding: 1px 6px;
       border-radius: 999px;
       margin-left: 4px;
+      vertical-align: middle;
     }
     .vram-pill {
       display: inline-block;
+      white-space: nowrap;
       background: var(--purple-soft);
       color: var(--purple);
       border: 1px solid var(--border);
@@ -497,7 +500,8 @@
       font-weight: 700;
       padding: 0 5px;
       border-radius: 5px;
-      margin-left: 4px;
+      margin-left: 5px;
+      vertical-align: middle;
     }
     .price-row {
       margin-top: auto;
@@ -1212,13 +1216,20 @@
 
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
-      if (vramParts.length) {
-        unique.forEach((gpu, i) => {
-          if (!gpu.vram && vramParts[i]) {
+      const dedicatedGpus = unique.filter(g => gpuVendorRank(g.name) > 0);
+      if (vramParts.length && dedicatedGpus.length) {
+        dedicatedGpus.forEach((gpu, i) => {
+          if (vramParts[i]) {
             gpu.vram = vramParts[i];
           }
         });
       }
+
+      unique.forEach(gpu => {
+        if (gpuVendorRank(gpu.name) === 0) {
+          gpu.vram = "";
+        }
+      });
 
       return unique;
     }
@@ -1820,9 +1831,6 @@
           condition: val(14),
           wear: wearMatch ? wearMatch[1] : ""
         };
-        if (detail.vram && detail.gpuInt && !/\d+\s*(gb|r6)/i.test(detail.gpuInt)) {
-          detail.gpuInt = `${detail.gpuInt} ${detail.vram}`;
-        }
 
         const manualPhotos = val(15)
           .split(/[\s,]+/)
