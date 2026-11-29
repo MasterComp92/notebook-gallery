@@ -1134,6 +1134,7 @@
     function normalizeGpuKey(name) {
       return String(name || "")
         .toLowerCase()
+        .replace(/\brtx\s*a?(\d{3,4})\b/g, "rtx$1")
         .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim()
@@ -1157,21 +1158,14 @@
     function parseGpuWithVram(rawGpu) {
       let str = String(rawGpu || "").trim();
       if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
-
-      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
-      str = str.replace(/\bIntel®?\s*/gi, "Intel ");
-
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
       const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
-      let vram = "";
-      if (memMatches.length) {
-        const lastMem = memMatches[memMatches.length - 1][1];
-        vram = lastMem.toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ");
-        str = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
-      }
-
-      return { name: str, vram };
+      const vram = memMatches.length
+        ? memMatches[memMatches.length - 1][1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ")
+        : "";
+      const name = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
+      return { name, vram };
     }
-
     function gpuVendorRank(name) {
       const n = String(name || "").toLowerCase();
       if (/\bintel\b/.test(n)) return 0;
@@ -1221,21 +1215,44 @@
       return { name: str, vram };
     }
 
+    function gpuVendorRank(name) {
+      const n = String(name || "").toLowerCase();
+      if (/\bintel\b/.test(n)) return 0;
+      if (/\b(nvidia|geforce|quadro|rtx|gtx)\b/.test(n)) return 1;
+      if (/\b(amd|radeon)\b/.test(n)) return 2;
+      return 3;
+    }
+
+    function splitCombinedGpuString(rawGpu) {
+      let s = String(rawGpu || "").trim();
+      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
+      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
+      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
+      return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
+    }
+
     function splitGpuList(d) {
       const rawCandidates = [d.gpuInt, d.gpuDisc]
         .flatMap(splitCombinedGpuString)
         .map(parseGpuWithVram)
         .filter(Boolean);
 
+      const fallbackVram = d.vram && /^\d+\s*(?:GB|ГБ)$/i.test(String(d.vram).trim())
+        ? String(d.vram).trim().toUpperCase().replace("ГБ", "GB")
+        : "";
+
       const unique = [];
       for (const item of rawCandidates) {
-        const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
-        const existingIdx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
-
-        if (existingIdx === -1) {
-          unique.push({ ...item });
-        } else if (!unique[existingIdx].vram && item.vram) {
-          unique[existingIdx].vram = item.vram;
+        const current = { ...item };
+        if (!current.vram && /\bintel\b/i.test(current.name) && fallbackVram) {
+          current.vram = fallbackVram;
+        }
+        const key = normalizeGpuKey(current.name) || current.name.toLowerCase();
+        const idx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
+        if (idx === -1) {
+          unique.push(current);
+        } else if (!unique[idx].vram && current.vram) {
+          unique[idx].vram = current.vram;
         }
       }
 
