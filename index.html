@@ -1820,7 +1820,7 @@
           condition: val(14),
           wear: wearMatch ? wearMatch[1] : ""
         };
-        if (detail.vram && detail.gpuInt && !/\d+\s*(gb|гб)/i.test(detail.gpuInt)) {
+        if (detail.vram && detail.gpuInt && !/\d+\s*(gb|r6)/i.test(detail.gpuInt)) {
           detail.gpuInt = `${detail.gpuInt} ${detail.vram}`;
         }
 
