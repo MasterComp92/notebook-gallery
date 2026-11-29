@@ -947,7 +947,7 @@
 
     async function loadXmlPhotos() {
       try {
-        const res = await fetch(`./meganotik.xml?t=${Date.now()}`);
+        const res = await fetch(`./laptops.xml?t=${Date.now()}`);
         if (!res.ok) return;
         const xmlText = await res.text();
         const doc = new DOMParser().parseFromString(xmlText, "text/xml");
