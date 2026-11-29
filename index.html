@@ -324,7 +324,7 @@
       margin: 14px auto 48px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 18px;
     }
     .card {
@@ -391,7 +391,29 @@
       flex: 1;
     }
     .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
-    .specs { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .spec-line {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .spec-label {
+      color: var(--text);
+      font-weight: 600;
+      min-width: 58px;
+      flex-shrink: 0;
+    }
+    .spec-val {
+      color: var(--muted);
+      word-break: break-word;
+    }
     .price-row {
       margin-top: auto;
       padding-top: 8px;
@@ -696,32 +718,32 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", price: 6500, specs: "15.6\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", price: 7000, specs: "12.5\" • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", price: 7000, specs: "14\" • Надійний корпус • Гарантія 30 днів", photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", price: 6700, specs: "13.3\" сенсорний трансформер • Гарантія 30 днів", photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", price: 8000, specs: "14\" • Лінійка ThinkPad • Гарантія 30 днів", photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", price: 8000, specs: "14\" • Бізнес-серія • Гарантія 30 днів", photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", price: 9000, specs: "13.3\" • Алюмінієвий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "15.6\" • З цифровим блоком • Гарантія 30 днів", photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "15.6\" • Бізнес-ноутбук • Гарантія 30 днів", photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "13.3\" • Тонкий бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", price: 9500, specs: "15.6\" • Металевий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", price: 10000, specs: "15.6\" • Сучасна платформа • Гарантія 30 днів", photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 10500, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 11000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", price: 11500, specs: "14\" • Захищений корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", price: 11500, specs: "14\" • Преміум бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] }
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", price: 6500, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", price: 7000, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", price: 7000, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", price: 6700, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", price: 8000, detail: {}, photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", price: 8000, detail: {}, photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", price: 9000, detail: {}, photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", price: 9500, detail: {}, photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", price: 10000, detail: {}, photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 10500, detail: {}, photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 11000, detail: {}, photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", price: 11500, detail: {}, photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", price: 11500, detail: {}, photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 12000, detail: {}, photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, detail: {}, photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({
       ...item,
       price: MY_PRICES[item.code.toUpperCase()] ?? item.price
     }));
-    const xmlPhotoMap = new Map();
+    const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
 
@@ -766,8 +788,8 @@
       return "Інший";
     }
 
-    function detectPurpose(title, specs, price) {
-      const text = `${title} ${specs}`.toLowerCase();
+    function detectPurpose(title, detail, price) {
+      const text = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""}`.toLowerCase();
       if (/(quadro|rtx a\d+|precision|zbook|thinkpad p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(text)) {
         return "Робочі станції";
       }
@@ -804,8 +826,10 @@
     async function autoResolvePhotos(item) {
       const key = String(item.code || "").trim().toUpperCase();
       if (!key || item.photos.length) return;
-      if (xmlPhotoMap.has(key)) {
-        item.photos = [...xmlPhotoMap.get(key)];
+      const xmlEntry = xmlDataMap.get(key);
+      if (xmlEntry?.photos?.length) {
+        item.photos = [...xmlEntry.photos];
+        render();
         return;
       }
       if (probedCodes.has(key)) return;
@@ -824,8 +848,23 @@
       }
     }
 
+    function buildSpecText(item) {
+      const d = item.detail || {};
+      return [
+        item.title,
+        d.cpu,
+        d.screen,
+        d.res,
+        d.hz,
+        d.ram,
+        d.storage,
+        d.gpuInt,
+        d.gpuDisc
+      ].filter(Boolean).join(" ").toLowerCase();
+    }
+
     function matchesExtraFilters(item) {
-      const text = `${item.title} ${item.specs}`.toLowerCase();
+      const text = buildSpecText(item);
 
       if (fIntelCpu.value !== "all" && !text.includes(fIntelCpu.value)) return false;
       if (fAmdCpu.value !== "all" && !text.includes(fAmdCpu.value)) return false;
@@ -870,6 +909,23 @@
       return true;
     }
 
+    function renderSpecRows(d = {}) {
+      const rows = [];
+      if (d.cpu) rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${d.cpu}</span></div>`);
+      const disp = [d.screen, d.res, d.hz].filter(Boolean).join(" • ");
+      if (disp) rows.push(`<div class="spec-line"><span class="spec-label">Екран:</span><span class="spec-val">${disp}</span></div>`);
+      if (d.ram) rows.push(`<div class="spec-line"><span class="spec-label">ОЗП:</span><span class="spec-val">${d.ram}</span></div>`);
+      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
+      if (d.gpuInt) rows.push(`<div class="spec-line"><span class="spec-label">Інтегр.:</span><span class="spec-val">${d.gpuInt}</span></div>`);
+      if (d.gpuDisc && !/^відсутня$/i.test(d.gpuDisc.trim())) {
+        rows.push(`<div class="spec-line"><span class="spec-label">Дискр.:</span><span class="spec-val">${d.gpuDisc}</span></div>`);
+      }
+      if (!rows.length) {
+        rows.push(`<div class="spec-line"><span class="spec-val">З Європи • Гарантія 30 днів</span></div>`);
+      }
+      return rows.join("");
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const brand = brandFilter.value;
@@ -882,7 +938,7 @@
           !q ||
           item.title.toLowerCase().includes(q) ||
           item.code.toLowerCase().includes(q) ||
-          item.specs.toLowerCase().includes(q)
+          buildSpecText(item).includes(q)
         );
       });
 
@@ -906,7 +962,7 @@
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
-            <div class="specs">${item.specs}</div>
+            <div class="specs-list">${renderSpecRows(item.detail)}</div>
             <div class="price-row">
               <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
             </div>
@@ -945,7 +1001,52 @@
       modal.classList.add("open");
     }
 
-   async function loadXmlPhotos() {
+    function extractSpecsFromOffer(offer) {
+      const descHtml = offer.querySelector("description")?.textContent || "";
+      const nameText = offer.querySelector("name")?.textContent || "";
+      const liMap = new Map();
+
+      if (descHtml) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = descHtml;
+        tmp.querySelectorAll("li").forEach(li => {
+          const strong = li.querySelector("strong");
+          if (!strong) return;
+          const label = strong.textContent.replace(/:/g, "").trim().toLowerCase();
+          const fullText = li.textContent.trim();
+          const val = fullText.replace(strong.textContent, "").replace(/^:\s*/, "").trim();
+          if (label && val) liMap.set(label, val);
+        });
+      }
+
+      const cpu =
+        liMap.get("процесор") ||
+        liMap.get("модель процесора") ||
+        (nameText.match(/\b((?:intel\s+)?core\s+i[3579][^\s|]*|ryzen\s+[3579][^\s|]*|xeon[^\s|]*)\b/i)?.[1] || "").trim();
+
+      const screen =
+        liMap.get("екран") ||
+        (nameText.match(/\b(\d{2}(?:[.,]\d)?)\s*["”]/i)?.[1] ? `${nameText.match(/\b(\d{2}(?:[.,]\d)?)\s*["”]/i)[1]}"` : "");
+
+      const res = liMap.get("розширення") || "";
+      const hz = liMap.get("частота оновлення") || "";
+
+      const ram =
+        liMap.get("озп") ||
+        (nameText.match(/\b(\d+\s*(?:GB|ГБ))\b(?![^|]*SSD)/i)?.[1] || "").trim();
+
+      const storage =
+        liMap.get("вінчестер") ||
+        liMap.get("об'єм ssd") ||
+        (nameText.match(/\b(\d+\s*(?:GB|TB|ГБ|ТБ)\s*SSD)\b/i)?.[1] || "").trim();
+
+      const gpuInt = liMap.get("відеокарта інтегрована") || "";
+      const gpuDisc = liMap.get("відеокарта дискретна") || "";
+
+      return { cpu, screen, res, hz, ram, storage, gpuInt, gpuDisc };
+    }
+
+    async function loadXmlData() {
       try {
         const res = await fetch(`./Laptops.xml?t=${Date.now()}`);
         if (!res.ok) return;
@@ -965,15 +1066,38 @@
             "";
 
           const code = decodeURIComponent(rawCode).trim().toUpperCase();
-          const pics = Array.from(offer.querySelectorAll("picture"))
+          const photos = Array.from(offer.querySelectorAll("picture"))
             .map(p => (p.textContent || "").trim())
             .filter(Boolean);
+          const detail = extractSpecsFromOffer(offer);
 
-          if (code && pics.length) xmlPhotoMap.set(code, pics);
+          if (code) {
+            xmlDataMap.set(code, { photos, detail });
+          }
         });
       } catch (_) {}
     }
-    
+
+    function enrichItemWithXml(item) {
+      const entry = xmlDataMap.get(String(item.code || "").trim().toUpperCase());
+      if (!entry) return item;
+      const mergedDetail = {
+        cpu: item.detail?.cpu || entry.detail.cpu || "",
+        screen: item.detail?.screen || entry.detail.screen || "",
+        res: item.detail?.res || entry.detail.res || "",
+        hz: item.detail?.hz || entry.detail.hz || "",
+        ram: item.detail?.ram || entry.detail.ram || "",
+        storage: item.detail?.storage || entry.detail.storage || "",
+        gpuInt: item.detail?.gpuInt || entry.detail.gpuInt || "",
+        gpuDisc: item.detail?.gpuDisc || entry.detail.gpuDisc || ""
+      };
+      return {
+        ...item,
+        detail: mergedDetail,
+        purpose: detectPurpose(item.title, mergedDetail, item.price),
+        photos: item.photos.length ? item.photos : [...(entry.photos || [])]
+      };
+    }
 
     function parseGoogleSheetJson(rawText) {
       const start = rawText.indexOf("{");
@@ -994,44 +1118,28 @@
         if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
 
         const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || MY_PRICES[code.toUpperCase()] || 0;
-        const diag = val(3);
-        const cpu = val(4);
-        const cores = val(5);
-        const ssd = val(6);
-        const ram = val(7);
-        const gpu = val(8);
-        const vram = val(9);
-        const battery = val(12);
-        const state = val(14);
+        const detail = {
+          screen: val(3),
+          cpu: val(4),
+          storage: val(6),
+          ram: val(7),
+          gpuInt: val(8),
+          gpuDisc: val(9)
+        };
         const manualPhotos = val(15)
           .split(/[\s,]+/)
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
 
-        const parts = [
-          diag,
-          cpu,
-          cores ? `(${cores})` : "",
-          ram ? `RAM ${ram}` : "",
-          ssd,
-          gpu ? (vram ? `${gpu} (${vram})` : gpu) : "",
-          battery ? `АКБ ~${battery}` : "",
-          state || "Гарантія 30 днів"
-        ].filter(Boolean);
-
-        const specs = parts.join(" • ");
-        const codeUpper = code.toUpperCase();
-        const photos = manualPhotos.length ? manualPhotos : (xmlPhotoMap.get(codeUpper) || []);
-
-        result.push({
+        result.push(enrichItemWithXml({
           code,
           title,
           brand: detectBrand(title),
-          purpose: detectPurpose(title, specs, numPrice),
+          purpose: detectPurpose(title, detail, numPrice),
           price: numPrice,
-          specs,
-          photos
-        });
+          detail,
+          photos: manualPhotos
+        }));
       }
       return result;
     }
@@ -1109,13 +1217,8 @@
 
     (async () => {
       render();
-      await loadXmlPhotos();
-      activeItems.forEach(item => {
-        const key = item.code.toUpperCase();
-        if (!item.photos.length && xmlPhotoMap.has(key)) {
-          item.photos = [...xmlPhotoMap.get(key)];
-        }
-      });
+      await loadXmlData();
+      activeItems = activeItems.map(enrichItemWithXml);
       render();
       await loadFromGoogleSheet();
     })();
