@@ -963,13 +963,6 @@
     const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
     const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
 
-    const MY_PRICES = {
-      U2214: 6500, U2341: 7000, U1995: 7000, U1457: 6700, U3642: 8000,
-      U3643: 8000, U3901: 9000, U4051: 9000, U4088: 9000, U4097: 9000,
-      U4011: 9500, U4039: 10000, U4210: 10500, U4212: 11000, U4284: 11500,
-      U4524: 11500, U4511: 12000, U4515: 12000, U4516: 12000
-    };
-
     const CPU_CORES_MAP = {
       "i9-10885h": "8 ядер / 16 потоків",
       "i9-12950hx": "16 ядер / 24 потоки",
@@ -1013,18 +1006,12 @@
       { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
       { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
       { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: 12000, orderIdx: 17, detail: {}, photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
       { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
       { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 19, detail: {}, photos: [] }
-    ].map(item => ({
-      ...item,
-      status: item.status === 12000 ? "available" : item.status
-    }));
+    ];
 
-    let activeItems = FALLBACK_LAPTOPS.map(item => ({
-      ...item,
-      price: MY_PRICES[item.code.toUpperCase()] ?? item.price
-    }));
+    let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
@@ -1171,10 +1158,24 @@
       return purpose || "Бізнес";
     }
 
-    function detectStatusFromText(raw) {
-      const text = String(raw || "").toLowerCase();
-      if (/(продано|проданий|немає в наявності|sold)/i.test(text)) return "sold";
-      if (/(бронь|заброньовано|резерв|reserved)/i.test(text)) return "reserved";
+    function isPositiveFlag(val) {
+      return /^(так|yes|true|1|\+|бронь|продано)$/i.test(String(val || "").trim());
+    }
+
+    function detectStatusFromSheetRow(headers, allVals) {
+      const cleanHeaders = (headers || []).map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+      const soldIdx = cleanHeaders.findIndex(h => h === "продано");
+      const reservedIdx = cleanHeaders.findIndex(h => h === "бронь");
+
+      if (soldIdx !== -1 || reservedIdx !== -1) {
+        if (soldIdx !== -1 && isPositiveFlag(allVals[soldIdx])) return "sold";
+        if (reservedIdx !== -1 && isPositiveFlag(allVals[reservedIdx])) return "reserved";
+        return "available";
+      }
+
+      // Запасний варіант для структури A..Q: P (15) = Бронь, Q (16) = Продано
+      if (isPositiveFlag(allVals[16])) return "sold";
+      if (isPositiveFlag(allVals[15])) return "reserved";
       return "available";
     }
 
@@ -1518,16 +1519,8 @@
       const backlight = liMap.get("підсвітка клавіатури") || "";
       const extra = liMap.get("додаткові характеристики") || "";
       const condition = liMap.get("специфікації") || liMap.get("стан") || "";
-      const statusText = [
-        offer.querySelector("available")?.textContent === "false" ? "немає в наявності" : "",
-        liMap.get("статус") || "",
-        liMap.get("наявність") || "",
-        condition,
-        extra
-      ].join(" ");
-      const status = detectStatusFromText(statusText);
 
-      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition, status };
+      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
     }
 
     function parseXmlOffers(xmlText) {
@@ -1552,7 +1545,7 @@
         const photos = filterOutPaperBlank(rawPhotos);
         const detail = extractSpecsFromOffer(offer);
 
-        if (code) xmlDataMap.set(code, { photos, detail, status: detail.status || "available" });
+        if (code) xmlDataMap.set(code, { photos, detail });
       });
     }
 
@@ -1579,8 +1572,7 @@
     function enrichItemWithXml(item) {
       const upperCode = String(item.code || "").trim().toUpperCase();
       const entry = xmlDataMap.get(upperCode);
-      const itemStatus = item.status && item.status !== "available" ? item.status : (entry?.status || "available");
-      if (!entry) return { ...item, status: itemStatus };
+      if (!entry) return item;
       const mergedDetail = {
         cpu: item.detail?.cpu || entry.detail.cpu || "",
         cores: item.detail?.cores || "",
@@ -1600,7 +1592,6 @@
       };
       return {
         ...item,
-        status: itemStatus,
         detail: mergedDetail,
         purpose: detectPurpose(item.title, mergedDetail, item.price),
         photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
@@ -1645,6 +1636,7 @@
 
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
+      const headerRow = rows.find(r => r.some(c => /код\s*товару/i.test(c))) || rows[0] || [];
       const result = [];
       let idxCounter = 0;
 
@@ -1658,7 +1650,7 @@
         if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
 
         idxCounter++;
-        const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || MY_PRICES[code.toUpperCase()] || 0;
+        const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const detail = {
           screen: val(3),
@@ -1683,7 +1675,7 @@
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
 
-        const rowStatus = detectStatusFromText([priceRaw, ...allVals.slice(3)].join(" "));
+        const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
 
         result.push(enrichItemWithXml({
           code,
