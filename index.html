@@ -1654,4 +1654,34 @@
 
     grid.addEventListener("click", e => {
       const el = e.target.closest("[data-code]");
-      if (el) open
+      if (el) openModal(el.dataset.code);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
+      if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
+    });
+
+    searchInput.addEventListener("input", render);
+    brandFilter.addEventListener("change", render);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
+    });
+
+    (async () => {
+      render();
+      await loadXmlData();
+      activeItems = activeItems.map(enrichItemWithXml);
+      render();
+      await loadFromGoogleSheet();
+    })();
+  </script>
+</body>
+</html>
