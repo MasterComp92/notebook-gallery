@@ -1206,15 +1206,11 @@
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
       if (vramParts.length) {
-        const maxVram = [...vramParts].sort((a, b) => parseInt(b, 10) - parseInt(a, 10))[0];
-        const discreteGpus = unique.filter(gpu => gpuVendorRank(gpu.name) > 0);
-        if (discreteGpus.length) {
-          discreteGpus.forEach(gpu => {
-            if (!gpu.vram) gpu.vram = maxVram;
-          });
-        } else if (unique.length === 1 && !unique[0].vram) {
-          unique[0].vram = maxVram;
-        }
+        unique.forEach((gpu, i) => {
+          if (!gpu.vram && vramParts[i]) {
+            gpu.vram = vramParts[i];
+          }
+        });
       }
 
       return unique;
