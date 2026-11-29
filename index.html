@@ -1220,15 +1220,30 @@
         }
       }
 
+      // Зберігаємо порядок, як у рядку (інтегрована першою, дискретна другою), якщо ранги різні
+      const originalOrder = [...unique];
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
       const dedicatedGpus = unique.filter(g => gpuVendorRank(g.name) > 0);
       if (vramParts.length && dedicatedGpus.length) {
-        dedicatedGpus.forEach((gpu, i) => {
-          if (vramParts[i]) {
-            gpu.vram = vramParts[i];
-          }
-        });
+        if (vramParts.length === unique.length) {
+          // Якщо в клітинці об'єму вказано по значенню на кожну карту (наприклад "2 GB, 16 GB" для Intel + RTX A5000)
+          originalOrder.forEach((gpu, idx) => {
+            if (gpuVendorRank(gpu.name) > 0 && vramParts[idx]) {
+              gpu.vram = vramParts[idx];
+            }
+          });
+        } else if (dedicatedGpus.length === 1 && vramParts.length > 1) {
+          // Якщо дискретна карта одна, а значень у клітинці кілька (наприклад вписали об'єм вбудованої + дискретної) — беремо останнє/більше
+          const sortedNums = [...vramParts].sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0));
+          dedicatedGpus[0].vram = sortedNums[0];
+        } else {
+          dedicatedGpus.forEach((gpu, i) => {
+            if (vramParts[i]) {
+              gpu.vram = vramParts[i];
+            }
+          });
+        }
       }
 
       unique.forEach(gpu => {
@@ -1861,11 +1876,6 @@
       const headerRow = headerRowIdx !== -1 ? rows[headerRowIdx] : (rows[0] || []);
       const cleanHeaders = headerRow.map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
 
-      // Поточна структура A..S:
-      // A(0): Код товару | B(1): Ціна | C(2): Ігровий | D(3): Робоча станція | E(4): Марка/Модель
-      // F(5): Діагональ | G(6): Процесор | H(7): Ядра/Потоки | I(8): SSD/HDD | J(9): Ram
-      // K(10): Відеокарта | L(11): Об'єм | M(12)-N(13): Роз'єми | O(14): Батарея
-      // P(15): Підсвітка | Q(16): Стан | R(17): Бронь | S(18): Продано
       const idxCode = findHeaderIndex(cleanHeaders, [h => /код\s*товару|артикул|sku/i.test(h)], 0);
       const idxPrice = findHeaderIndex(cleanHeaders, [h => /^ціна\b|вартість/i.test(h)], 1);
       const idxGaming = findHeaderIndex(cleanHeaders, [h => /ігров|игров|gaming/i.test(h)], 2);
