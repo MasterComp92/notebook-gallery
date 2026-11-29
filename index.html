@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MasterComp — Галерея ноутбуків</title>
+  <title>MasterComp — Якісні ноутбуки з Європи та США</title>
   <style>
     :root {
-      --bg: #f5f6fa;
+      --bg: #f4f5f9;
       --surface: #ffffff;
-      --surface-2: #f0effa;
+      --surface-2: #f1effb;
       --text: #18181b;
       --muted: #52525b;
       --purple: #6d28d9;
-      --purple-2: #7c3aed;
+      --purple-2: #5b21b6;
       --purple-soft: rgba(109, 40, 217, 0.1);
-      --border: #d8d4ee;
-      --shadow: 0 6px 20px rgba(109, 40, 217, 0.08);
+      --border: #dcd7f2;
+      --shadow: 0 8px 24px rgba(109, 40, 217, 0.08);
     }
     [data-theme="dark"] {
-      --bg: #12111a;
-      --surface: #1b1927;
-      --surface-2: #242136;
+      --bg: #111018;
+      --surface: #191724;
+      --surface-2: #232033;
       --text: #f4f4f6;
       --muted: #a1a1aa;
       --purple: #8b5cf6;
-      --purple-2: #a78bfa;
+      --purple-2: #7c3aed;
       --purple-soft: rgba(139, 92, 246, 0.16);
-      --border: #322d4a;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --border: #312c49;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       transition: background 0.2s, color 0.2s;
@@ -40,14 +40,14 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: var(--surface);
       border-bottom: 2px solid var(--purple);
-      padding: 12px 20px;
       box-shadow: var(--shadow);
+      padding: 12px 20px;
     }
-    .header-top {
-      max-width: 1320px;
+    .header-inner {
+      max-width: 1340px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -58,88 +58,166 @@
     .brand {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       font-weight: 800;
       font-size: 20px;
       color: var(--purple);
     }
-    .brand-badge {
+    .brand-sub {
       background: var(--purple);
       color: #fff;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 7px;
     }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn, .file-label, select, input[type="search"] {
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn, select, input[type="search"] {
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 8px;
-      padding: 8px 12px;
+      border-radius: 9px;
+      padding: 8px 13px;
       font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .btn, .file-label {
+    .btn {
       cursor: pointer;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
-    .btn:hover, .file-label:hover {
+    .btn:hover, select:hover, input[type="search"]:hover {
       border-color: var(--purple);
-      background: var(--purple-soft);
+    }
+    .btn:focus, select:focus, input[type="search"]:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px var(--purple-soft);
     }
     .btn-primary {
       background: var(--purple);
-      color: #fff;
       border-color: var(--purple);
+      color: #fff;
     }
-    .btn-primary:hover { background: var(--purple-2); border-color: var(--purple-2); }
-    input[type="file"] { display: none; }
+    .btn-primary:hover {
+      background: var(--purple-2);
+      border-color: var(--purple-2);
+    }
 
-    .filters-bar {
-      max-width: 1320px;
-      margin: 18px auto 0;
+    .container {
+      max-width: 1340px;
+      margin: 18px auto 48px;
       padding: 0 20px;
+    }
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--purple); }
+    .tab-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .filters-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filters-top {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
+    .filters-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sort-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
       border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sort-label {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      border-right: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .sort-select {
+      border: 0 !important;
+      background: transparent !important;
       font-weight: 600;
+      padding: 8px 12px !important;
+      cursor: pointer;
+      min-width: 215px;
+    }
+    .sort-select:focus { box-shadow: none !important; }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-reset {
+      padding: 8px 12px;
       font-size: 13px;
     }
-    .tab-btn.active {
-      background: var(--purple);
-      color: #fff;
-      border-color: var(--purple);
-    }
-    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .count-info {
-      max-width: 1320px;
-      margin: 12px auto 0;
-      padding: 0 20px;
+
+    .results-bar {
+      margin: 14px 0;
       color: var(--muted);
       font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .grid {
-      max-width: 1320px;
-      margin: 14px auto 48px;
-      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 18px;
     }
     .card {
@@ -152,7 +230,10 @@
       flex-direction: column;
       transition: transform 0.15s, border-color 0.15s;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
     .thumb {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -166,7 +247,7 @@
       object-fit: cover;
       display: block;
     }
-    .tag-purpose {
+    .badge-purpose {
       position: absolute;
       top: 10px;
       left: 10px;
@@ -174,17 +255,21 @@
       color: #fff;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      max-width: calc(100% - 20px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tag-code {
+    .badge-code {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(24, 24, 27, 0.82);
+      background: rgba(17, 16, 24, 0.84);
       color: #fff;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
     }
@@ -192,22 +277,48 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       flex: 1;
     }
-    .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
-    .specs { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .price-row {
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .specs-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .price-block {
       margin-top: auto;
       padding-top: 8px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .price { font-size: 19px; font-weight: 800; color: var(--purple); }
-    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .card-actions .btn { flex: 1; justify-content: center; font-size: 13px; padding: 8px; }
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+    .card-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .card-btns .btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
 
     .modal {
       position: fixed;
@@ -217,7 +328,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal.open { display: flex; }
     .modal-box {
@@ -227,6 +338,7 @@
       max-width: 860px;
       width: 100%;
       padding: 18px;
+      box-shadow: var(--shadow);
     }
     .modal-head {
       display: flex;
@@ -237,81 +349,134 @@
     }
     .modal-img {
       width: 100%;
-      max-height: 62vh;
+      max-height: 60vh;
       object-fit: contain;
       border-radius: 10px;
       background: var(--surface-2);
     }
-    .thumbs-row { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
     .thumbs-row img {
-      width: 74px;
-      height: 54px;
+      width: 76px;
+      height: 56px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
       opacity: 0.65;
       border: 2px solid transparent;
     }
-    .thumbs-row img.active { opacity: 1; border-color: var(--purple); }
+    .thumbs-row img.active {
+      opacity: 1;
+      border-color: var(--purple);
+    }
+    .contacts-box p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-top">
+    <div class="header-inner">
       <div class="brand">
         <span>MasterComp</span>
-        <span class="brand-badge">Галерея ноутбуків</span>
+        <span class="brand-sub">Якісні ноутбуки з Європи та США</span>
       </div>
-      <div class="top-actions">
-        <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Мій прайс</a>
-        <label class="file-label">
-          Завантажити XML
-          <input id="xmlInput" type="file" accept=".xml,text/xml" />
-        </label>
-        <button id="themeToggle" class="btn" type="button">Тема: Світла</button>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
+        <button id="contactsBtn" class="btn" type="button">Контакти</button>
+        <button id="themeBtn" class="btn" type="button">Тема: Світла</button>
       </div>
     </div>
   </header>
 
-  <div class="filters-bar">
-    <div class="purpose-tabs" id="purposeTabs">
+  <main class="container">
+    <div class="tabs-row" id="purposeTabs">
       <button class="tab-btn active" data-purpose="all" type="button">Усі</button>
-      <button class="tab-btn" data-purpose="Навчання" type="button">Навчання</button>
-      <button class="tab-btn" data-purpose="Бізнес" type="button">Бізнес</button>
+      <button class="tab-btn" data-purpose="Офіс • Навчання • Бізнес" type="button">Офіс • Навчання • Бізнес</button>
+      <button class="tab-btn" data-purpose="Для графіки" type="button">Для графіки</button>
       <button class="tab-btn" data-purpose="Ігрові" type="button">Ігрові</button>
     </div>
-    <div class="filter-right">
-      <input id="searchInput" type="search" placeholder="Пошук за моделлю або кодом..." />
-      <select id="maxPriceSelect">
-        <option value="0">Будь-яка ціна</option>
-        <option value="8000">До 8 000 грн</option>
-        <option value="10000">До 10 000 грн</option>
-        <option value="12000">До 12 000 грн</option>
-      </select>
-      <select id="sortSelect">
-        <option value="default">За замовчуванням</option>
-        <option value="asc">Ціна: від дешевих</option>
-        <option value="desc">Ціна: від дорогих</option>
-      </select>
+
+    <section class="filters-panel">
+      <div class="filters-top">
+        <div class="filters-title">Фільтри</div>
+        <div class="sort-box">
+          <span class="sort-label">Сортувати:</span>
+          <select id="sortSelect" class="sort-select" aria-label="Сортувати">
+            <option value="default" selected>За замовчуванням</option>
+            <option value="name-asc">Назва (А - Я)</option>
+            <option value="name-desc">Назва (Я - А)</option>
+            <option value="price-asc">Ціна (низька &gt; висока)</option>
+            <option value="price-desc">Ціна (висока &gt; низька)</option>
+            <option value="code-asc">Код товару (А - Я)</option>
+            <option value="code-desc">Код товару (Я - А)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-grid">
+        <input id="searchInput" type="search" placeholder="Пошук за моделлю або кодом..." />
+        <select id="brandFilter">
+          <option value="all">Усі бренди</option>
+          <option value="Dell">Dell</option>
+          <option value="HP">HP</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="Apple">Apple</option>
+        </select>
+        <select id="ramFilter">
+          <option value="all">Будь-яка ОЗП</option>
+          <option value="8GB">8 ГБ</option>
+          <option value="16GB">16 ГБ</option>
+        </select>
+        <select id="diagFilter">
+          <option value="all">Будь-який екран</option>
+          <option value="12.5">12.5"</option>
+          <option value="13.3">13.3"</option>
+          <option value="14">14"</option>
+          <option value="15.6">15.6"</option>
+        </select>
+        <button id="resetFiltersBtn" class="btn filter-reset" type="button">Скинути фільтри</button>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="resultsCount"></span>
+      <span>Гарантія 30 днів • Перевірена техніка з Європи та США</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="photoModalTitle"></strong>
+        <button id="closePhotoModal" class="btn" type="button">Закрити</button>
+      </div>
+      <img id="photoModalImg" class="modal-img" alt="" />
+      <div class="thumbs-row" id="photoModalThumbs"></div>
     </div>
   </div>
 
-  <div class="count-info" id="countInfo"></div>
-  <div class="grid" id="grid"></div>
-
-  <div class="modal" id="modal">
-    <div class="modal-box">
+  <div class="modal" id="contactsModal">
+    <div class="modal-box contacts-box">
       <div class="modal-head">
-        <strong id="modalTitle"></strong>
-        <button id="closeModal" class="btn" type="button">Закрити</button>
+        <strong>MasterComp — Контакти</strong>
+        <button id="closeContactsModal" class="btn" type="button">Закрити</button>
       </div>
-      <img id="modalImg" class="modal-img" alt="" />
-      <div class="thumbs-row" id="modalThumbs"></div>
+      <p>- Місто: Ужгород, Закарпатська область</p>
+      <p>- Актуальний прайс: <a href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">tinyurl.com/notebook-price</a></p>
+      <p>- Умови: перевірені ноутбуки з Європи та США, гарантія 30 днів.</p>
     </div>
   </div>
 
   <script>
-    // Основні ціни з вашого прайсу (пріоритет над ціною з XML)
     const MY_PRICES = {
       U2214: 6500,
       U2341: 7000,
@@ -335,130 +500,497 @@
     };
 
     const LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", purpose: "Навчання", price: 6500, specs: "15.6\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", purpose: "Бізнес", price: 7000, specs: "12.5\" • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", purpose: "Навчання", price: 7000, specs: "14\" • Надійний корпус • Гарантія 30 днів", photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", purpose: "Навчання", price: 6700, specs: "13.3\" сенсорний трансформер • Гарантія 30 днів", photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", purpose: "Бізнес", price: 8000, specs: "14\" • Лінійка ThinkPad • Гарантія 30 днів", photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", purpose: "Бізнес", price: 8000, specs: "14\" • Бізнес-серія • Гарантія 30 днів", photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", purpose: "Навчання", price: 9000, specs: "13.3\" • Алюмінієвий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", purpose: "Бізнес", price: 9000, specs: "15.6\" • З цифровим блоком • Гарантія 30 днів", photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", purpose: "Бізнес", price: 9000, specs: "15.6\" • Бізнес-ноутбук • Гарантія 30 днів", photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", purpose: "Бізнес", price: 9000, specs: "13.3\" • Тонкий бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", purpose: "Бізнес", price: 9500, specs: "15.6\" • Металевий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", purpose: "Бізнес", price: 10000, specs: "15.6\" • Сучасна платформа • Гарантія 30 днів", photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 10500, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 11000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", purpose: "Ігрові", price: 11500, specs: "14\" • Захищений корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", purpose: "Бізнес", price: 11500, specs: "14\" • Преміум бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] }
+      {
+        code: "U2214",
+        title: "Dell Latitude 3590",
+        brand: "Dell",
+        diag: "15.6",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 6500,
+        specs: [
+          "- Екран: 15.6\" HD",
+          "- Процесор: Intel Core i3-7130U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u2214/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u2214/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u2214/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U2341",
+        title: "Dell Latitude E7270",
+        brand: "Dell",
+        diag: "12.5",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 7000,
+        specs: [
+          "- Екран: 12.5\" HD",
+          "- Процесор: Intel Core i5-6300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u2341/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u2341/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u2341/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U1995",
+        title: "HP Probook 640 G1",
+        brand: "HP",
+        diag: "14",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 7000,
+        specs: [
+          "- Екран: 14\" HD+",
+          "- Процесор: Intel Core i5-4300M",
+          "- ОЗП: 8 ГБ DDR3",
+          "- Накопичувач: SSD 240 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u1995/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u1995/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u1995/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U1457",
+        title: "HP Pavilion x360 13-a010nr",
+        brand: "HP",
+        diag: "13.3",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 6700,
+        specs: [
+          "- Екран: 13.3\" Touch IPS трансформер",
+          "- Процесор: Intel Core i3-4030U",
+          "- ОЗП: 8 ГБ",
+          "- Накопичувач: SSD 240 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u1457/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u1457/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u1457/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U3642",
+        title: "Lenovo ThinkPad T470",
+        brand: "Lenovo",
+        diag: "14",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 8000,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-7300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u3642/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3642/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3642/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U3643",
+        title: "Dell Latitude E5470",
+        brand: "Dell",
+        diag: "14",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 8000,
+        specs: [
+          "- Екран: 14\" FullHD",
+          "- Процесор: Intel Core i5-6300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u3643/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3643/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3643/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U3901",
+        title: "Apple MacBook Air A1466",
+        brand: "Apple",
+        diag: "13.3",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 9000,
+        specs: [
+          "- Екран: 13.3\"",
+          "- Процесор: Intel Core i5",
+          "- ОЗП: 8 ГБ",
+          "- Накопичувач: SSD 128 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u3901/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3901/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u3901/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4051",
+        title: "Dell Latitude E5570",
+        brand: "Dell",
+        diag: "15.6",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 9000,
+        specs: [
+          "- Екран: 15.6\" FullHD IPS",
+          "- Процесор: Intel Core i5-6300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4051/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4051/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4051/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4088",
+        title: "Dell Latitude E5570",
+        brand: "Dell",
+        diag: "15.6",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 9000,
+        specs: [
+          "- Екран: 15.6\" FullHD",
+          "- Процесор: Intel Core i5-6440HQ",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4088/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4088/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4088/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4097",
+        title: "Dell Latitude 7370",
+        brand: "Dell",
+        diag: "13.3",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 9000,
+        specs: [
+          "- Екран: 13.3\" FullHD IPS",
+          "- Процесор: Intel Core m5-6Y57",
+          "- ОЗП: 8 ГБ",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4097/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4097/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4097/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4011",
+        title: "HP EliteBook 850 G3",
+        brand: "HP",
+        diag: "15.6",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 9500,
+        specs: [
+          "- Екран: 15.6\" FullHD",
+          "- Процесор: Intel Core i5-6300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4011/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4011/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4011/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4039",
+        title: "Dell Latitude 5590",
+        brand: "Dell",
+        diag: "15.6",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 10000,
+        specs: [
+          "- Екран: 15.6\" FullHD IPS",
+          "- Процесор: Intel Core i5-8350U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4039/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4039/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4039/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4210",
+        title: "HP ProBook 640 G5",
+        brand: "HP",
+        diag: "14",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 10500,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8265U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4210/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4210/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4210/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4212",
+        title: "HP ProBook 640 G5",
+        brand: "HP",
+        diag: "14",
+        ram: "16GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 11000,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8365U",
+          "- ОЗП: 16 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4212/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4212/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4212/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4284",
+        title: "Dell Latitude 14 Rugged 5414",
+        brand: "Dell",
+        diag: "14",
+        ram: "8GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 11500,
+        specs: [
+          "- Екран: 14\" FullHD",
+          "- Процесор: Intel Core i5-6300U",
+          "- ОЗП: 8 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, захищений корпус, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4284/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4284/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4284/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4524",
+        title: "Dell Latitude 7400",
+        brand: "Dell",
+        diag: "14",
+        ram: "16GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 11500,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8365U",
+          "- ОЗП: 16 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4524/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4524/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4524/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4511",
+        title: "HP ProBook 640 G5",
+        brand: "HP",
+        diag: "14",
+        ram: "16GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 12000,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8365U",
+          "- ОЗП: 16 ГБ DDR4",
+          "- Накопичувач: SSD 512 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4511/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4511/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4511/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4515",
+        title: "HP ProBook 640 G4",
+        brand: "HP",
+        diag: "14",
+        ram: "16GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 12000,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8350U",
+          "- ОЗП: 16 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4515/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4515/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4515/3-800x600.jpg"
+        ]
+      },
+      {
+        code: "U4516",
+        title: "HP ProBook 640 G4",
+        brand: "HP",
+        diag: "14",
+        ram: "16GB",
+        purpose: "Офіс • Навчання • Бізнес",
+        price: 12000,
+        specs: [
+          "- Екран: 14\" FullHD IPS",
+          "- Процесор: Intel Core i5-8350U",
+          "- ОЗП: 16 ГБ DDR4",
+          "- Накопичувач: SSD 256 ГБ",
+          "- Стан: хороший, гарантія 30 днів"
+        ],
+        photos: [
+          "https://meganotik.com.ua/image/cache/catalog/u4516/1-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4516/2-800x600.jpg",
+          "https://meganotik.com.ua/image/cache/catalog/u4516/3-800x600.jpg"
+        ]
+      }
     ];
 
-    let activeItems = LAPTOPS.map(item => ({
-      ...item,
-      price: MY_PRICES[item.code.toUpperCase()] ?? item.price
-    }));
-    let selectedPurpose = "all";
+    const items = LAPTOPS.map((item, index) => {
+      const codeKey = item.code.toUpperCase();
+      return {
+        ...item,
+        orderIndex: index,
+        price: Object.prototype.hasOwnProperty.call(MY_PRICES, codeKey) ? MY_PRICES[codeKey] : item.price
+      };
+    });
+
+    let currentPurpose = "all";
 
     const grid = document.getElementById("grid");
-    const countInfo = document.getElementById("countInfo");
-    const searchInput = document.getElementById("searchInput");
-    const maxPriceSelect = document.getElementById("maxPriceSelect");
+    const resultsCount = document.getElementById("resultsCount");
     const sortSelect = document.getElementById("sortSelect");
-    const themeToggle = document.getElementById("themeToggle");
-    const modal = document.getElementById("modal");
-    const modalImg = document.getElementById("modalImg");
-    const modalThumbs = document.getElementById("modalThumbs");
-    const modalTitle = document.getElementById("modalTitle");
+    const searchInput = document.getElementById("searchInput");
+    const brandFilter = document.getElementById("brandFilter");
+    const ramFilter = document.getElementById("ramFilter");
+    const diagFilter = document.getElementById("diagFilter");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const themeBtn = document.getElementById("themeBtn");
 
-    function resolvePrice(code, fallbackPrice) {
-      const key = String(code || "").trim().toUpperCase();
-      if (key && Object.prototype.hasOwnProperty.call(MY_PRICES, key)) {
-        return MY_PRICES[key];
-      }
-      return Number(fallbackPrice) || 0;
-    }
+    const photoModal = document.getElementById("photoModal");
+    const photoModalTitle = document.getElementById("photoModalTitle");
+    const photoModalImg = document.getElementById("photoModalImg");
+    const photoModalThumbs = document.getElementById("photoModalThumbs");
+    const contactsModal = document.getElementById("contactsModal");
 
-    function detectPurpose(title, desc) {
-      const text = `${title} ${desc}`.toLowerCase();
-      if (text.includes("gtx") || text.includes("rtx") || text.includes("rog") || text.includes("legion") || text.includes("omen") || text.includes("rugged")) {
-        return "Ігрові";
-      }
-      if (text.includes("latitude") || text.includes("thinkpad") || text.includes("elitebook") || text.includes("probook") || text.includes("precision")) {
-        return "Бізнес";
-      }
-      return "Навчання";
-    }
-
-    function parseXml(xmlText) {
-      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-      const offers = Array.from(doc.querySelectorAll("offer"));
-      const parsed = [];
-      for (const offer of offers) {
-        const title = (offer.querySelector("name")?.textContent || "").trim();
-        const code = (offer.querySelector("vendorCode")?.textContent || offer.getAttribute("id") || "").trim();
-        const xmlPrice = Number((offer.querySelector("price")?.textContent || "0").replace(/[^\d.]/g, "")) || 0;
-        const photos = Array.from(offer.querySelectorAll("picture")).map(p => (p.textContent || "").trim()).filter(Boolean);
-        const tmp = document.createElement("div");
-        tmp.innerHTML = (offer.querySelector("description")?.textContent || "").trim();
-        const desc = (tmp.textContent || "").replace(/\s+/g, " ").trim();
-        if (!title && !photos.length) continue;
-        parsed.push({
-          code,
-          title: title || "Без назви",
-          purpose: detectPurpose(title, desc),
-          price: resolvePrice(code, xmlPrice),
-          specs: desc || "З Європи • Гарантія 30 днів",
-          photos
-        });
-      }
-      if (parsed.length) {
-        activeItems = parsed;
-        render();
+    function sortItems(list, mode) {
+      const arr = [...list];
+      switch (mode) {
+        case "name-asc":
+          return arr.sort((a, b) => a.title.localeCompare(b.title, "uk"));
+        case "name-desc":
+          return arr.sort((a, b) => b.title.localeCompare(a.title, "uk"));
+        case "price-asc":
+          return arr.sort((a, b) => a.price - b.price);
+        case "price-desc":
+          return arr.sort((a, b) => b.price - a.price);
+        case "code-asc":
+          return arr.sort((a, b) => a.code.localeCompare(b.code, "uk", { numeric: true }));
+        case "code-desc":
+          return arr.sort((a, b) => b.code.localeCompare(a.code, "uk", { numeric: true }));
+        default:
+          return arr.sort((a, b) => a.orderIndex - b.orderIndex);
       }
     }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const maxPrice = Number(maxPriceSelect.value) || 0;
-      let list = activeItems.filter(item => {
-        if (selectedPurpose !== "all" && item.purpose !== selectedPurpose) return false;
-        if (maxPrice && item.price > maxPrice) return false;
-        return (
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.code.toLowerCase().includes(q) ||
-          item.specs.toLowerCase().includes(q)
-        );
+      const brand = brandFilter.value;
+      const ram = ramFilter.value;
+      const diag = diagFilter.value;
+
+      const filtered = items.filter(item => {
+        if (currentPurpose !== "all" && item.purpose !== currentPurpose) return false;
+        if (brand !== "all" && item.brand !== brand) return false;
+        if (ram !== "all" && item.ram !== ram) return false;
+        if (diag !== "all" && item.diag !== diag) return false;
+        if (q) {
+          const hay = `${item.title} ${item.code} ${item.specs.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      if (sortSelect.value === "asc") list.sort((a, b) => a.price - b.price);
-      if (sortSelect.value === "desc") list.sort((a, b) => b.price - a.price);
-
-      countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
+      const sorted = sortItems(filtered, sortSelect.value);
+      resultsCount.textContent = `Показано моделей: ${sorted.length} з ${items.length}`;
       grid.innerHTML = "";
 
-      for (const item of list) {
-        const card = document.createElement("div");
+      for (const item of sorted) {
+        const card = document.createElement("article");
         card.className = "card";
         const firstPhoto = item.photos[0] || "";
+        const specsHtml = item.specs.map(line => `<li>${line}</li>`).join("");
+
         card.innerHTML = `
           <div class="thumb" data-code="${item.code}">
-            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;">Фото за запитом (${item.photos.length})</div>`}
-            <span class="tag-purpose">${item.purpose}</span>
-            <span class="tag-code">${item.code}</span>
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+            <span class="badge-purpose">${item.purpose}</span>
+            <span class="badge-code">${item.code}</span>
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
-            <div class="specs">${item.specs}</div>
-            <div class="price-row">
-              <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
+            <ul class="specs-list">${specsHtml}</ul>
+            <div class="price-block">
+              <span class="price">${item.price.toLocaleString("uk-UA")} грн</span>
             </div>
-            <div class="card-actions">
+            <div class="card-btns">
               <button class="btn" type="button" data-code="${item.code}">Фото (${item.photos.length})</button>
-              <a class="btn" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
+              <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
             </div>
           </div>
         `;
@@ -466,29 +998,26 @@
       }
     }
 
-    function openModal(code) {
-      const item = activeItems.find(x => x.code === code);
-      if (!item) return;
-      modalTitle.textContent = `${item.title} [${item.code}] — ${item.price.toLocaleString("uk-UA")} грн`;
-      if (item.photos.length) {
-        modalImg.src = item.photos[0];
-        modalThumbs.innerHTML = "";
-        item.photos.forEach((src, i) => {
-          const img = document.createElement("img");
-          img.src = src;
-          if (i === 0) img.classList.add("active");
-          img.addEventListener("click", () => {
-            modalImg.src = src;
-            modalThumbs.querySelectorAll("img").forEach(el => el.classList.remove("active"));
-            img.classList.add("active");
-          });
-          modalThumbs.appendChild(img);
+    function openPhotoModal(code) {
+      const item = items.find(x => x.code === code);
+      if (!item || !item.photos.length) return;
+      photoModalTitle.textContent = `${item.title} [${item.code}] — ${item.price.toLocaleString("uk-UA")} грн`;
+      photoModalImg.src = item.photos[0];
+      photoModalThumbs.innerHTML = "";
+
+      item.photos.forEach((src, idx) => {
+        const thumb = document.createElement("img");
+        thumb.src = src;
+        if (idx === 0) thumb.classList.add("active");
+        thumb.addEventListener("click", () => {
+          photoModalImg.src = src;
+          photoModalThumbs.querySelectorAll("img").forEach(el => el.classList.remove("active"));
+          thumb.classList.add("active");
         });
-      } else {
-        modalImg.removeAttribute("src");
-        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані — звертайтесь у MasterComp.</span>";
-      }
-      modal.classList.add("open");
+        photoModalThumbs.appendChild(thumb);
+      });
+
+      photoModal.classList.add("open");
     }
 
     document.getElementById("purposeTabs").addEventListener("click", e => {
@@ -496,39 +1025,46 @@
       if (!btn) return;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      selectedPurpose = btn.dataset.purpose;
+      currentPurpose = btn.dataset.purpose;
       render();
     });
 
     grid.addEventListener("click", e => {
       const el = e.target.closest("[data-code]");
-      if (el) openModal(el.dataset.code);
+      if (el) openPhotoModal(el.dataset.code);
     });
 
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-    searchInput.addEventListener("input", render);
-    maxPriceSelect.addEventListener("change", render);
-    sortSelect.addEventListener("change", render);
+    resetFiltersBtn.addEventListener("click", () => {
+      currentPurpose = "all";
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.purpose === "all"));
+      searchInput.value = "";
+      brandFilter.value = "all";
+      ramFilter.value = "all";
+      diagFilter.value = "all";
+      sortSelect.value = "default";
+      render();
+    });
 
-    themeToggle.addEventListener("click", () => {
+    sortSelect.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+    brandFilter.addEventListener("change", render);
+    ramFilter.addEventListener("change", render);
+    diagFilter.addEventListener("change", render);
+
+    themeBtn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
+      themeBtn.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
     });
 
-    document.getElementById("xmlInput").addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (file) parseXml(await file.text());
-    });
+    document.getElementById("closePhotoModal").addEventListener("click", () => photoModal.classList.remove("open"));
+    photoModal.addEventListener("click", e => { if (e.target === photoModal) photoModal.classList.remove("open"); });
 
-    (async () => {
-      try {
-        const res = await fetch(`./meganotik.xml?t=${Date.now()}`);
-        if (res.ok) parseXml(await res.text());
-      } catch (_) {}
-      render();
-    })();
+    document.getElementById("contactsBtn").addEventListener("click", () => contactsModal.classList.add("open"));
+    document.getElementById("closeContactsModal").addEventListener("click", () => contactsModal.classList.remove("open"));
+    contactsModal.addEventListener("click", e => { if (e.target === contactsModal) contactsModal.classList.remove("open"); });
+
+    render();
   </script>
 </body>
 </html>
