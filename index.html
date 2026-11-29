@@ -1090,27 +1090,43 @@
       return coresText ? `${cpu} (${coresText})` : cpu;
     }
 
-    function formatScreenFull(d) {
+ function formatScreenFull(d) {
       let rawScreen = String(d.screen || "").trim();
       let rawRes = String(d.res || "").trim();
       const isTouch = /сенсор|touch/i.test(`${rawScreen} ${rawRes} ${d.touch || ""} ${d.extra || ""}`);
 
-      rawScreen = rawScreen.replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "").replace(/touch\s*screen/gi, "").trim();
-      rawRes = rawRes.replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "").replace(/touch\s*screen/gi, "").trim();
+      rawScreen = rawScreen
+        .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
+        .replace(/touch\s*screen/gi, "")
+        .replace(/["”](?=\s|$)/g, "")
+        .trim();
 
-      const resMatch = rawScreen.match(/(\d{3,4}\s*[*x×]\s*\d{3,4})/i);
-      if (resMatch && !rawRes) {
-        rawRes = resMatch[1].replace(/\s+/g, "");
-        rawScreen = rawScreen.replace(resMatch[0], "").trim();
-      }
-      if (rawRes && rawScreen.toLowerCase().includes(rawRes.toLowerCase())) {
-        rawRes = "";
+      rawRes = rawRes
+        .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
+        .replace(/touch\s*screen/gi, "")
+        .trim();
+
+      const resMatches = [...rawScreen.matchAll(/(\d{3,4}\s*[*x×]\s*\d{3,4})/gi)].map(m => m[0]);
+      if (resMatches.length) {
+        if (!rawRes) rawRes = resMatches[0].replace(/\s+/g, "");
+        for (const rm of resMatches) rawScreen = rawScreen.replace(rm, " ");
       }
 
-      const base = [rawScreen, rawRes].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      const hzFromScreen = [...rawScreen.matchAll(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/gi)].map(m => `${m[1]}Hz`);
+      rawScreen = rawScreen.replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ");
+
+      const diagMatch = rawScreen.match(/(\d{2}(?:[.,]\d)?)/);
+      const diag = diagMatch ? `${diagMatch[1].replace(".", ",")}"` : rawScreen.replace(/\s+/g, " ").trim();
+
+      const cleanRes = rawRes ? rawRes.replace(/[x×]/gi, "*").replace(/\s+/g, "") : "";
+      const text = [diag, cleanRes].filter(Boolean).join(" ").trim();
+
+      const rawHz = String(d.hz || hzFromScreen[0] || "").replace(/[()]/g, "").trim();
+      const hz = rawHz ? rawHz.replace(/\s*гц\b/i, "Hz") : "";
+
       return {
-        text: base,
-        hz: d.hz || "",
+        text,
+        hz,
         touchLabel: isTouch ? "Touch Screen (сенсорний)" : ""
       };
     }
@@ -1118,40 +1134,103 @@
     function normalizeGpuKey(name) {
       return String(name || "")
         .toLowerCase()
-        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe)\b/g, " ")
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim()
         .replace(/\s+/g, " ");
     }
 
-    function parseGpuWithVram(rawGpu) {
-      if (!rawGpu || /^(відсутня|ні|no|-|—)$/i.test(rawGpu.trim())) return null;
-      let str = String(rawGpu).trim();
-      str = str.replace(/\bNvidia\s+GeForce/i, "NVIDIA GeForce");
-      str = str.replace(/\bIntel®?\s*/i, "Intel ");
-      str = str.replace(/(\b\d+\s*(?:GB|ГБ)\b)(?:\s+\1)+/gi, "$1");
+    function splitCombinedGpuString(rawGpu) {
+      let s = String(rawGpu || "").trim();
+      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
 
-      const m = str.match(/^(.*?)\s+(\d+\s*(?:GB|ГБ))$/i);
-      if (m) {
-        const cleanName = m[1].replace(/\s+\d+\s*(?:GB|ГБ)$/i, "").trim();
-        return { name: cleanName || m[1].trim(), vram: m[2].toUpperCase().replace("ГБ", "GB") };
+      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
+      s = s.replace(/\bIntel®?\s*/gi, "Intel ");
+      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
+
+      return s
+        .split(/\s*[,;/|]\s*|\s+\|\s+/)
+        .map(part => part.trim())
+        .filter(Boolean);
+    }
+
+    function parseGpuWithVram(rawGpu) {
+      let str = String(rawGpu || "").trim();
+      if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
+
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
+      str = str.replace(/\bIntel®?\s*/gi, "Intel ");
+
+      const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
+      let vram = "";
+      if (memMatches.length) {
+        const lastMem = memMatches[memMatches.length - 1][1];
+        vram = lastMem.toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ");
+        str = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
       }
-      return { name: str, vram: "" };
+
+      return { name: str, vram };
+    }
+
+    function gpuVendorRank(name) {
+      const n = String(name || "").toLowerCase();
+      if (/\bintel\b/.test(n)) return 0;
+      if (/\b(nvidia|geforce|quadro|rtx|gtx)\b/.test(n)) return 1;
+      if (/\b(amd|radeon)\b/.test(n)) return 2;
+      return 3;
+    }
+
+    function normalizeGpuKey(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    function splitCombinedGpuString(rawGpu) {
+      let s = String(rawGpu || "").trim();
+      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
+
+      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
+      s = s.replace(/\bIntel®?\s*/gi, "Intel ");
+      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
+
+      return s
+        .split(/\s*[,;/|]\s*|\s+\|\s+/)
+        .map(part => part.trim())
+        .filter(Boolean);
+    }
+
+    function parseGpuWithVram(rawGpu) {
+      let str = String(rawGpu || "").trim();
+      if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
+
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
+      str = str.replace(/\bIntel®?\s*/gi, "Intel ");
+
+      const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
+      let vram = "";
+      if (memMatches.length) {
+        const lastMem = memMatches[memMatches.length - 1][1];
+        vram = lastMem.toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ");
+        str = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
+      }
+
+      return { name: str, vram };
     }
 
     function splitGpuList(d) {
       const rawCandidates = [d.gpuInt, d.gpuDisc]
-        .flatMap(val => String(val || "").split(/\s*[,;/|]\s*/))
+        .flatMap(splitCombinedGpuString)
         .map(parseGpuWithVram)
         .filter(Boolean);
 
       const unique = [];
       for (const item of rawCandidates) {
         const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
-        const existingIdx = unique.findIndex(u => {
-          const uKey = normalizeGpuKey(u.name) || u.name.toLowerCase();
-          return uKey === key || (key && uKey && (uKey.includes(key) || key.includes(uKey)));
-        });
+        const existingIdx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
 
         if (existingIdx === -1) {
           unique.push({ ...item });
@@ -1159,7 +1238,8 @@
           unique[existingIdx].vram = item.vram;
         }
       }
-      return unique;
+
+      return unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
     }
 
     function detectBrand(title) {
