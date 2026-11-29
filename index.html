@@ -437,7 +437,7 @@
       line-height: 1.35;
     }
     .spec-line { display: flex; gap: 6px; align-items: flex-start; }
-    .spec-label { color: var(--text); font-weight: 600; min-width: 60px; flex-shrink: 0; }
+    .spec-label { color: var(--text); font-weight: 600; min-width: 68px; flex-shrink: 0; }
     .spec-val { color: var(--muted); word-break: break-word; }
     .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
     .hz-pill {
@@ -897,17 +897,20 @@
       "i7-1185g7": "4 ядра / 8 потоків",
       "i7-11800h": "8 ядер / 16 потоків",
       "i7-10610u": "4 ядра / 8 потоків",
+      "i7-8665u": "4 ядра / 8 потоків",
+      "i7-8650u": "4 ядра / 8 потоків",
       "i7-7820hq": "4 ядра / 8 потоків",
-      "i5-8265u": "4 ядра / 8 потоків",
-      "i5-8350u": "4 ядра / 8 потоків",
+      "i5-1145g7": "4 ядра / 8 потоків",
+      "i5-1135g7": "4 ядра / 8 потоків",
+      "i5-1035g1": "4 ядра / 8 потоків",
       "i5-8365u": "4 ядра / 8 потоків",
+      "i5-8350u": "4 ядра / 8 потоків",
+      "i5-8265u": "4 ядра / 8 потоків",
       "i5-7300u": "2 ядра / 4 потоки",
       "i5-6300u": "2 ядра / 4 потоки",
       "i5-6200u": "2 ядра / 4 потоки",
       "i5-5300u": "2 ядра / 4 потоки",
       "i5-4300m": "2 ядра / 4 потоки",
-      "i5-1135g7": "4 ядра / 8 потоків",
-      "i5-1145g7": "4 ядра / 8 потоків",
       "ryzen 5 5600h": "6 ядер / 12 потоків",
       "ryzen 7 5800h": "8 ядер / 16 потоків",
       "ryzen 5 4600h": "6 ядер / 12 потоків"
@@ -928,7 +931,7 @@
       { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", status: "available", price: 10000, orderIdx: 12, detail: {}, photos: [] },
       { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 10500, orderIdx: 13, detail: {}, photos: [] },
       { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
       { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
       { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
       { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
@@ -999,11 +1002,23 @@
     }
 
     function formatScreenFull(d) {
-      const parts = [];
-      if (d.screen) parts.push(d.screen);
-      if (d.res) parts.push(d.res);
-      const base = parts.join(" ");
-      const isTouch = /сенсор|touch/i.test(`${d.screen || ""} ${d.touch || ""} ${d.extra || ""}`);
+      let rawScreen = String(d.screen || "").trim();
+      let rawRes = String(d.res || "").trim();
+      const isTouch = /сенсор|touch/i.test(`${rawScreen} ${rawRes} ${d.touch || ""} ${d.extra || ""}`);
+
+      rawScreen = rawScreen.replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "").replace(/touch\s*screen/gi, "").trim();
+      rawRes = rawRes.replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "").replace(/touch\s*screen/gi, "").trim();
+
+      const resMatch = rawScreen.match(/(\d{3,4}\s*[*x×]\s*\d{3,4})/i);
+      if (resMatch && !rawRes) {
+        rawRes = resMatch[1].replace(/\s+/g, "");
+        rawScreen = rawScreen.replace(resMatch[0], "").trim();
+      }
+      if (rawRes && rawScreen.toLowerCase().includes(rawRes.toLowerCase())) {
+        rawRes = "";
+      }
+
+      const base = [rawScreen, rawRes].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
       return {
         text: base,
         hz: d.hz || "",
@@ -1013,10 +1028,21 @@
 
     function parseGpuWithVram(rawGpu) {
       if (!rawGpu || /^відсутня$/i.test(rawGpu.trim())) return null;
-      const str = rawGpu.trim();
+      let str = rawGpu.trim();
+      str = str.replace(/\bNvidia\s+GeForce/i, "NVIDIA GeForce");
+      str = str.replace(/\bIntel®?\s*/i, "Intel ");
       const m = str.match(/^(.*?)\s+(\d+\s*(?:GB|ГБ))$/i);
       if (m) return { name: m[1].trim(), vram: m[2].toUpperCase().replace("ГБ", "GB") };
       return { name: str, vram: "" };
+    }
+
+    function splitGpuList(d) {
+      const gInt = parseGpuWithVram(d.gpuInt);
+      const gDisc = parseGpuWithVram(d.gpuDisc);
+      const list = [];
+      if (gInt) list.push(gInt);
+      if (gDisc) list.push(gDisc);
+      return list;
     }
 
     function detectBrand(title) {
@@ -1032,20 +1058,28 @@
     }
 
     function detectPurpose(title, detail, price) {
-      const text = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""}`.toLowerCase();
-      if (/(quadro|rtx a\d+|precision|zbook|thinkpad p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(text) || price >= 18000) {
+      const gpus = splitGpuList(detail);
+      const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
+      const fullText = `${title} ${detail.cpu || ""} ${gpuText}`.toLowerCase();
+
+      if (/(quadro|rtx\s*a\d+|precision|zbook|thinkpad\s*p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(fullText)) {
         return "Робочі станції";
       }
-      if (/(gtx|geforce rtx|radeon rx|rog|legion|omen|nitro|tuf|gf\d{2}|gl\d{2}|katana|gf65)/i.test(text) || price >= 15000) {
+      if (/(geforce\s*rtx|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon\s*rx|rog|legion|omen|nitro|tuf|katana)/i.test(fullText)) {
         return "Ігрові";
       }
-      if (price > 0 && price <= 7000) {
-        return "Навчання";
+      const ramNum = parseInt(String(detail.ram || "").match(/\d+/)?.[0] || "0", 10);
+      const cpuText = String(detail.cpu || "").toLowerCase();
+      const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro)/i.test(fullText);
+      const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[4-8]\d{3})/i.test(cpuText);
+
+      if (isBusinessLine && (isStrongCpu || ramNum >= 16 || price >= 8500)) {
+        return "Бізнес";
       }
-      if (price > 7000 && price <= 8500) {
+      if (ramNum >= 8 || price >= 7000) {
         return "Офіс";
       }
-      return "Бізнес";
+      return "Навчання";
     }
 
     function formatPurposeSingular(purpose) {
@@ -1151,8 +1185,10 @@
       return true;
     }
 
-    function renderCardSpecs(d = {}) {
+    function renderCardSpecs(item) {
+      const d = item.detail || {};
       const rows = [];
+      rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${formatPurposeSingular(item.purpose)}</span></div>`);
       const cpuFull = formatCpuFull(d.cpu, d.cores);
       if (cpuFull) {
         rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
@@ -1167,16 +1203,10 @@
       if (d.storage) {
         rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
       }
-      const gInt = parseGpuWithVram(d.gpuInt);
-      const gDisc = parseGpuWithVram(d.gpuDisc);
-      if (gInt || gDisc) {
-        const lines = [];
-        if (gInt) lines.push(`<div>${gInt.name}${gInt.vram ? `<span class="vram-pill">${gInt.vram}</span>` : ""}</div>`);
-        if (gDisc) lines.push(`<div>${gDisc.name}${gDisc.vram ? `<span class="vram-pill">${gDisc.vram}</span>` : ""}</div>`);
+      const gpus = splitGpuList(d);
+      if (gpus.length) {
+        const lines = gpus.map(g => `<div>${g.name}${g.vram ? `<span class="vram-pill">${g.vram}</span>` : ""}</div>`);
         rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${lines.join("")}</div></div>`);
-      }
-      if (!rows.length) {
-        rows.push(`<div class="spec-line"><span class="spec-val">З Європи • Гарантія 30 днів</span></div>`);
       }
       return rows.join("");
     }
@@ -1226,7 +1256,7 @@
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
-            <div class="specs-list">${renderCardSpecs(item.detail)}</div>
+            <div class="specs-list">${renderCardSpecs(item)}</div>
             <div class="price-row">
               <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
             </div>
@@ -1289,12 +1319,10 @@
         scr.touchLabel ? `<div><b>${scr.touchLabel}</b></div>` : ""
       ].filter(Boolean).join(" ") || "Уточнюйте";
 
-      const gInt = parseGpuWithVram(d.gpuInt);
-      const gDisc = parseGpuWithVram(d.gpuDisc);
-      const gpuLines = [];
-      if (gInt) gpuLines.push(`<div>${gInt.name}${gInt.vram ? `<span class="vram-pill">${gInt.vram}</span>` : ""}</div>`);
-      if (gDisc) gpuLines.push(`<div>${gDisc.name}${gDisc.vram ? `<span class="vram-pill">${gDisc.vram}</span>` : ""}</div>`);
-      const gpuDisplay = gpuLines.length ? `<div class="gpu-stack">${gpuLines.join("")}</div>` : "Інтегрована";
+      const gpus = splitGpuList(d);
+      const gpuDisplay = gpus.length
+        ? `<div class="gpu-stack">${gpus.map(g => `<div>${g.name}${g.vram ? `<span class="vram-pill">${g.vram}</span>` : ""}</div>`).join("")}</div>`
+        : "Інтегрована";
 
       const batteryBase = d.battery || "";
       const wearVal = d.wear ? `(рівень зносу ${d.wear.replace(/[()]/g, "").replace(/рівень зносу/i, "").trim()})` : "";
@@ -1626,34 +1654,4 @@
 
     grid.addEventListener("click", e => {
       const el = e.target.closest("[data-code]");
-      if (el) openModal(el.dataset.code);
-    });
-
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-    document.addEventListener("keydown", e => {
-      if (!modal.classList.contains("open")) return;
-      if (e.key === "Escape") modal.classList.remove("open");
-      if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
-      if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
-    });
-
-    searchInput.addEventListener("input", render);
-    brandFilter.addEventListener("change", render);
-
-    themeToggle.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
-    });
-
-    (async () => {
-      render();
-      await loadXmlData();
-      activeItems = activeItems.map(enrichItemWithXml);
-      render();
-      await loadFromGoogleSheet();
-    })();
-  </script>
-</body>
-</html>
+      if (el) open
