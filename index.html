@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MasterComp — Галерея ноутбуків</title>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("mastercomp_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -416,6 +426,10 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
+      max-width: calc(100% - 105px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tag-status {
       position: absolute;
@@ -990,25 +1004,25 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", status: "available", price: 6500, orderIdx: 1, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Офіс", status: "available", price: 7000, orderIdx: 2, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", status: "available", price: 6700, orderIdx: 4, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", status: "available", price: 8000, orderIdx: 5, detail: {}, photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", status: "available", price: 8000, orderIdx: 6, detail: {}, photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 7, detail: {}, photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 8, detail: {}, photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 9, detail: {}, photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, orderIdx: 10, detail: {}, photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", status: "available", price: 9500, orderIdx: 11, detail: {}, photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", status: "available", price: 10000, orderIdx: 12, detail: {}, photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 10500, orderIdx: 13, detail: {}, photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, orderIdx: 19, detail: {}, photos: [] }
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 6500, orderIdx: 1, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 2, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Навчання", "Офіс"], status: "available", price: 6700, orderIdx: 4, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 8000, orderIdx: 5, detail: {}, photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 8000, orderIdx: 6, detail: {}, photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 7, detail: {}, photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 8, detail: {}, photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 9, detail: {}, photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 10, detail: {}, photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9500, orderIdx: 11, detail: {}, photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 10000, orderIdx: 12, detail: {}, photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 10500, orderIdx: 13, detail: {}, photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 19, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1050,6 +1064,11 @@
     const fRes = document.getElementById("fRes");
     const fHz = document.getElementById("fHz");
     const fTouch = document.getElementById("fTouch");
+
+    function syncThemeLabel() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = isDark ? "Тема: Темна" : "Тема: Світла";
+    }
 
     function filterOutPaperBlank(urls) {
       if (!Array.isArray(urls)) return [];
@@ -1127,35 +1146,41 @@
       return "Інший";
     }
 
-    function detectPurpose(title, detail, price) {
+    function detectPurposes(title, detail, price) {
       const gpus = splitGpuList(detail);
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
-      const fullText = `${title} ${detail.cpu || ""} ${gpuText}`.toLowerCase();
+      const fullText = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""} ${gpuText}`.toLowerCase();
 
       if (/(quadro|rtx\s*a\d+|precision|zbook|thinkpad\s*p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(fullText)) {
-        return "Робочі станції";
+        return ["Робочі станції", "Бізнес"];
       }
       if (/(geforce\s*rtx|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon\s*rx|rog|legion|omen|nitro|tuf|katana)/i.test(fullText)) {
-        return "Ігрові";
+        return ["Ігрові", "Робочі станції"];
       }
-      const ramNum = parseInt(String(detail.ram || "").match(/\d+/)?.[0] || "0", 10);
-      const cpuText = String(detail.cpu || "").toLowerCase();
-      const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro)/i.test(fullText);
-      const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[4-8]\d{3})/i.test(cpuText);
 
-      if (isBusinessLine && (isStrongCpu || ramNum >= 16 || price >= 8500)) {
-        return "Бізнес";
+      const hasDedicatedGpu = Boolean(
+        (detail.gpuDisc && !/^(відсутня|ні|no|-|—)$/i.test(detail.gpuDisc.trim())) ||
+        /(quadro|rtx\s*a\d+|geforce\s*rtx|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon\s*rx\s*\d{3,4})/i.test(gpuText)
+      );
+
+      if (!hasDedicatedGpu) {
+        const ramNum = parseInt(String(detail.ram || "").match(/\d+/)?.[0] || "0", 10);
+        const cpuText = String(detail.cpu || "").toLowerCase();
+        const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro)/i.test(fullText);
+        const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
+
+        if (isBusinessLine || isStrongCpu || ramNum >= 8 || price <= 14000) {
+          return ["Навчання", "Офіс", "Бізнес"];
+        }
+        return ["Навчання", "Офіс"];
       }
-      if (ramNum >= 8 || price >= 7000) {
-        return "Офіс";
-      }
-      return "Навчання";
+
+      return ["Бізнес", "Офіс"];
     }
 
-    function formatPurposeSingular(purpose) {
-      if (purpose === "Робочі станції") return "Робоча станція";
-      if (purpose === "Ігрові") return "Ігровий";
-      return purpose || "Бізнес";
+    function formatPurposesList(purposes) {
+      const list = Array.isArray(purposes) && purposes.length ? purposes : ["Навчання", "Офіс", "Бізнес"];
+      return list.join(", ");
     }
 
     function isPositiveFlag(val) {
@@ -1173,7 +1198,6 @@
         return "available";
       }
 
-      // Запасний варіант для структури A..Q: P (15) = Бронь, Q (16) = Продано
       if (isPositiveFlag(allVals[16])) return "sold";
       if (isPositiveFlag(allVals[15])) return "reserved";
       return "available";
@@ -1241,7 +1265,7 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title, item.purpose, statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, formatPurposesList(item.purposes), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -1292,7 +1316,8 @@
     function renderCardSpecs(item) {
       const d = item.detail || {};
       const rows = [];
-      rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${formatPurposeSingular(item.purpose)}</span></div>`);
+      const purposesText = formatPurposesList(item.purposes);
+      rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${purposesText}</span></div>`);
       const cpuFull = formatCpuFull(d.cpu, d.cores);
       if (cpuFull) {
         rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
@@ -1328,7 +1353,10 @@
       const brand = brandFilter.value;
 
       let list = activeItems.filter(item => {
-        if (selectedPurpose !== "all" && item.purpose !== selectedPurpose) return false;
+        const itemPurposes = Array.isArray(item.purposes) && item.purposes.length
+          ? item.purposes
+          : detectPurposes(item.title, item.detail || {}, item.price);
+        if (selectedPurpose !== "all" && !itemPurposes.includes(selectedPurpose)) return false;
         if (brand !== "all" && item.brand !== brand) return false;
         if (!matchesExtraFilters(item)) return false;
         return (
@@ -1355,6 +1383,7 @@
         if (!item.photos.length) autoResolvePhotos(item);
 
         const status = item.status || "available";
+        const purposesText = formatPurposesList(item.purposes);
         const card = document.createElement("div");
         card.className = `card${status === "sold" ? " is-sold" : ""}`;
         const firstPhoto = item.photos[0] || "";
@@ -1362,7 +1391,7 @@
         card.innerHTML = `
           <div class="thumb" data-code="${item.code}">
             ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
-            <span class="tag-purpose">${item.purpose}</span>
+            <span class="tag-purpose" title="${purposesText.replace(/"/g, "&quot;")}">${purposesText}</span>
             ${statusBadgeHtml(status)}
             <span class="tag-code">${item.code}</span>
           </div>
@@ -1445,7 +1474,7 @@
           <div class="detail-table">
             <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
             <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
-            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposeSingular(item.purpose)}</span></div>
+            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes)}</span></div>
             <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
             <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
           </div>
@@ -1593,7 +1622,7 @@
       return {
         ...item,
         detail: mergedDetail,
-        purpose: detectPurpose(item.title, mergedDetail, item.price),
+        purposes: detectPurposes(item.title, mergedDetail, item.price),
         photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
       };
     }
@@ -1681,7 +1710,7 @@
           code,
           title,
           brand: detectBrand(title),
-          purpose: detectPurpose(title, detail, numPrice),
+          purposes: detectPurposes(title, detail, numPrice),
           status: rowStatus,
           price: numPrice,
           orderIdx: idxCounter,
@@ -1791,8 +1820,13 @@
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
+      try {
+        localStorage.setItem("mastercomp_theme", next);
+      } catch (_) {}
+      syncThemeLabel();
     });
+
+    syncThemeLabel();
 
     (async () => {
       render();
