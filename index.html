@@ -1945,13 +1945,15 @@
 
     syncThemeLabel();
 
-    (async () => {
-      render();
+  (async () => {
       await loadXmlData();
-      activeItems = activeItems.map(enrichItemWithXml);
-      render();
       await loadFromGoogleSheet();
+      if (xmlDataMap.size > 0) {
+        activeItems = activeItems.map(enrichItemWithXml);
+      }
+      render();
     })();
+    
   </script>
 </body>
 </html>
