@@ -1182,21 +1182,13 @@
       return { name: str, vram };
     }
 
-    function gpuVendorRank(name) {
-      const n = String(name || "").toLowerCase();
-      if (/\bintel\b/.test(n)) return 0;
-      if (/\b(nvidia|geforce|quadro|rtx|gtx)\b/.test(n)) return 1;
-      if (/\b(amd|radeon)\b/.test(n)) return 2;
-      return 3;
-    }
-
     function splitGpuList(d) {
       const rawCandidates = [d.gpuInt, d.gpuDisc]
         .flatMap(splitCombinedGpuString)
         .map(parseGpuWithVram)
         .filter(Boolean);
 
-      const vramParts = [...String(d.vram || "").matchAll(/(\d+\s*(?:GB|ГБ))/gi)]
+      const vramParts = [...String(d.vram || "").matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)]
         .map(m => m[1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " "));
 
       const unique = [];
@@ -1213,14 +1205,16 @@
 
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
-      const discreteGpus = unique.filter(gpu => gpuVendorRank(gpu.name) > 0);
-      if (vramParts.length && discreteGpus.length) {
-        const sortedVram = [...vramParts].sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
-        discreteGpus.forEach((gpu, i) => {
-          if (!gpu.vram && sortedVram[i]) {
-            gpu.vram = sortedVram[i];
-          }
-        });
+      if (vramParts.length) {
+        const maxVram = [...vramParts].sort((a, b) => parseInt(b, 10) - parseInt(a, 10))[0];
+        const discreteGpus = unique.filter(gpu => gpuVendorRank(gpu.name) > 0);
+        if (discreteGpus.length) {
+          discreteGpus.forEach(gpu => {
+            if (!gpu.vram) gpu.vram = maxVram;
+          });
+        } else if (unique.length === 1 && !unique[0].vram) {
+          unique[0].vram = maxVram;
+        }
       }
 
       return unique;
