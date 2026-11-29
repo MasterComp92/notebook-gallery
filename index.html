@@ -1039,25 +1039,12 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 6500, orderIdx: 1, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 2, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Навчання", "Офіс"], status: "available", price: 6700, orderIdx: 4, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 8000, orderIdx: 5, detail: {}, photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 8000, orderIdx: 6, detail: {}, photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 7, detail: {}, photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 8, detail: {}, photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 9, detail: {}, photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9000, orderIdx: 10, detail: {}, photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 9500, orderIdx: 11, detail: {}, photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 10000, orderIdx: 12, detail: {}, photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 10500, orderIdx: 13, detail: {}, photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11000, orderIdx: 14, detail: {}, photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11500, orderIdx: 15, detail: {}, photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 11500, orderIdx: 16, detail: {}, photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 17, detail: {}, photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 18, detail: {}, photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 12000, orderIdx: 19, detail: {}, photos: [] }
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: {}, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1178,7 +1165,7 @@
 
     function splitCombinedGpuString(rawGpu) {
       let s = String(rawGpu || "").trim();
-      if (!s || /^(відсутня|ні|немає|no|-|—)$/i.test(s)) return [];
+      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
       s = s
         .replace(/\\n|\r?\n/g, " | ")
         .replace(/\bn(?=(?:nvidia|amd|intel)\b)/gi, " | ")
@@ -1190,7 +1177,7 @@
 
     function parseGpuWithVram(rawGpu) {
       let str = String(rawGpu || "").trim();
-      if (!str || /^(відсутня|ні|немає|no|-|—)$/i.test(str)) return null;
+      if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
 
       str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
 
@@ -1265,8 +1252,61 @@
       return "Інший";
     }
 
+    function isPositiveFlag(val) {
+      return /^(так|yes|true|1|\+|бронь|продано|ігровий|ігрові|станція|станції|робоча станція|робочі станції)$/i.test(String(val || "").trim());
+    }
+
+    function parseSheetPurposes(d) {
+      const combined = [
+        d.purposeRaw,
+        d.gamingFlag ? `ігрові: ${d.gamingFlag}` : "",
+        d.stationFlag ? `станції: ${d.stationFlag}` : ""
+      ].filter(Boolean).join(" ").trim();
+
+      if (!combined) return null;
+
+      const lower = combined.toLowerCase();
+      const result = [];
+
+      const wantsGaming =
+        isPositiveFlag(d.gamingFlag) ||
+        /(ігров[аіій]|игров[аіій]|gaming)/i.test(lower);
+
+      const wantsWorkstation =
+        isPositiveFlag(d.stationFlag) ||
+        /(станц[іії]|станция|станций|workstation)/i.test(lower);
+
+      const wantsOffice = /(офіс|офис|office)/i.test(lower);
+      const wantsStudy = /(навчан|учеб|study|student)/i.test(lower);
+      const wantsBusiness = /(бізнес|бизнес|business)/i.test(lower);
+
+      if (wantsStudy) result.push("Навчання");
+      if (wantsOffice) result.push("Офіс");
+      if (wantsBusiness) result.push("Бізнес");
+      if (wantsWorkstation) {
+        if (!result.includes("Бізнес")) result.push("Бізнес");
+        result.push("Робочі станції");
+      }
+      if (wantsGaming) result.push("Ігрові");
+
+      if (!result.length && d.purposeRaw) {
+        String(d.purposeRaw)
+          .split(/[,;/|]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(part => result.push(part));
+      }
+
+      return result.length ? [...new Set(result)] : null;
+    }
+
     function detectPurposes(title, detail, price) {
       const d = detail || {};
+      const manual = parseSheetPurposes(d);
+      if (manual && manual.length) {
+        return manual;
+      }
+
       const gpus = splitGpuList(d);
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
       const titleText = String(title || "").toLowerCase();
@@ -1305,14 +1345,10 @@
       return list.join(", ");
     }
 
-    function isPositiveFlag(val) {
-      return /^(так|yes|true|1|\+|бронь|продано)$/i.test(String(val || "").trim());
-    }
-
     function detectStatusFromSheetRow(headers, allVals) {
       const cleanHeaders = (headers || []).map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
-      const soldIdx = cleanHeaders.findIndex(h => h === "продано");
-      const reservedIdx = cleanHeaders.findIndex(h => h === "бронь");
+      const soldIdx = cleanHeaders.findIndex(h => h === "продано" || h.includes("продано"));
+      const reservedIdx = cleanHeaders.findIndex(h => h === "бронь" || h.includes("бронь"));
 
       if (soldIdx !== -1 || reservedIdx !== -1) {
         if (soldIdx !== -1 && isPositiveFlag(allVals[soldIdx])) return "sold";
@@ -1320,8 +1356,8 @@
         return "available";
       }
 
-      if (isPositiveFlag(allVals[16])) return "sold";
-      if (isPositiveFlag(allVals[15])) return "reserved";
+      if (isPositiveFlag(allVals[18])) return "sold";
+      if (isPositiveFlag(allVals[17])) return "reserved";
       return "available";
     }
 
@@ -1749,6 +1785,7 @@
       );
 
       const mergedDetail = {
+        ...item.detail,
         cpu: item.detail?.cpu || entry.detail.cpu || "",
         cores: item.detail?.cores || "",
         screen: item.detail?.screen || entry.detail.screen || "",
@@ -1810,41 +1847,82 @@
       return rows;
     }
 
+    function findHeaderIndex(cleanHeaders, predicates, fallbackIdx) {
+      for (const pred of predicates) {
+        const idx = cleanHeaders.findIndex(pred);
+        if (idx !== -1) return idx;
+      }
+      return fallbackIdx;
+    }
+
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
-      const headerRow = rows.find(r => r.some(c => /код\s*товару|артикул|sku/i.test(c))) || rows[0] || [];
+      const headerRowIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
+      const headerRow = headerRowIdx !== -1 ? rows[headerRowIdx] : (rows[0] || []);
+      const cleanHeaders = headerRow.map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+
+      // Поточна структура A..S:
+      // A(0): Код товару | B(1): Ціна | C(2): Ігровий | D(3): Робоча станція | E(4): Марка/Модель
+      // F(5): Діагональ | G(6): Процесор | H(7): Ядра/Потоки | I(8): SSD/HDD | J(9): Ram
+      // K(10): Відеокарта | L(11): Об'єм | M(12)-N(13): Роз'єми | O(14): Батарея
+      // P(15): Підсвітка | Q(16): Стан | R(17): Бронь | S(18): Продано
+      const idxCode = findHeaderIndex(cleanHeaders, [h => /код\s*товару|артикул|sku/i.test(h)], 0);
+      const idxPrice = findHeaderIndex(cleanHeaders, [h => /^ціна\b|вартість/i.test(h)], 1);
+      const idxGaming = findHeaderIndex(cleanHeaders, [h => /ігров|игров|gaming/i.test(h)], 2);
+      const idxStation = findHeaderIndex(cleanHeaders, [h => /станц|workstation/i.test(h)], 3);
+      const idxTitle = findHeaderIndex(cleanHeaders, [h => /модель|марка|назва|найменування/i.test(h)], 4);
+      const idxScreen = findHeaderIndex(cleanHeaders, [h => /^екран\b|діагональ/i.test(h)], 5);
+      const idxCpu = findHeaderIndex(cleanHeaders, [h => /^процесор\b|^cpu\b/i.test(h)], 6);
+      const idxCores = findHeaderIndex(cleanHeaders, [h => /ядр|поток/i.test(h)], 7);
+      const idxStorage = findHeaderIndex(cleanHeaders, [h => /ssd|hdd|накопичувач|диск|вінчестер/i.test(h)], 8);
+      const idxRam = findHeaderIndex(cleanHeaders, [h => /^ram\b|^озп\b|оперативн/i.test(h)], 9);
+      const idxGpu = findHeaderIndex(cleanHeaders, [h => /відеокарт|^відео\b|^gpu\b/i.test(h)], 10);
+      const idxVram = findHeaderIndex(cleanHeaders, [h => /^об'єм\b|відеопам|vram/i.test(h)], 11);
+      const idxExtra1 = findHeaderIndex(cleanHeaders, [h => /роз'єм|додатков/i.test(h)], 12);
+      const idxExtra2 = cleanHeaders[13] && /роз'єм|приміт|опис|коментар/i.test(cleanHeaders[13]) ? 13 : -1;
+      const idxBattery = findHeaderIndex(cleanHeaders, [h => /батаре|акб/i.test(h)], 14);
+      const idxBacklight = findHeaderIndex(cleanHeaders, [h => /підсвіт/i.test(h)], 15);
+      const idxCondition = findHeaderIndex(cleanHeaders, [h => /^стан\b/i.test(h)], 16);
+      const idxPhotos = findHeaderIndex(cleanHeaders, [h => /фото|зображен|посилан|url/i.test(h)], -1);
+      const idxPurpose = findHeaderIndex(cleanHeaders, [h => /призначен|категор|^тип\b|для чого/i.test(h)], -1);
+
       const result = [];
       let idxCounter = 0;
 
-      for (const allVals of rows) {
-        if (!Array.isArray(allVals) || allVals.length < 3) continue;
-        const val = idx => (allVals[idx] || "").trim();
-        const code = val(0);
-        const priceRaw = val(1);
-        const title = val(2);
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        if (rIdx === headerRowIdx) continue;
+        const allVals = rows[rIdx];
+        if (!Array.isArray(allVals) || allVals.length < 5) continue;
+        const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
+        const code = val(idxCode);
+        const priceRaw = val(idxPrice);
+        const title = val(idxTitle);
 
         if (!code || !title) continue;
-        if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва)$/i.test(title)) continue;
+        if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва|інформація)$/i.test(title)) continue;
 
         idxCounter++;
         const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const detail = {
-          screen: val(3),
-          cpu: val(4),
-          cores: val(5),
-          storage: val(6),
-          ram: val(7),
-          gpuInt: val(8),
-          vram: val(9),
-          extra: [val(10), val(11)].filter(Boolean).join(" / "),
-          battery: val(12),
-          backlight: val(13),
-          condition: val(14),
-          wear: wearMatch ? wearMatch[1] : ""
+          screen: val(idxScreen),
+          cpu: val(idxCpu),
+          cores: val(idxCores),
+          storage: val(idxStorage),
+          ram: val(idxRam),
+          gpuInt: val(idxGpu),
+          vram: val(idxVram),
+          extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
+          battery: val(idxBattery),
+          backlight: val(idxBacklight),
+          condition: val(idxCondition),
+          wear: wearMatch ? wearMatch[1] : "",
+          purposeRaw: val(idxPurpose),
+          gamingFlag: val(idxGaming),
+          stationFlag: val(idxStation)
         };
 
-        const manualPhotos = val(15)
+        const manualPhotos = val(idxPhotos)
           .split(/[\s,]+/)
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
