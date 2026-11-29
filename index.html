@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MasterComp — Галерея з моїм прайсом</title>
+  <title>MasterComp • Галерея</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -30,15 +30,15 @@
       background: rgba(15, 17, 21, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-weight: 700; font-size: 18px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 auto; justify-content: flex-end; }
     input[type="search"], select, button, .file-btn, textarea {
       background: var(--card-2);
       color: var(--text);
@@ -47,7 +47,8 @@
       padding: 8px 12px;
       font-size: 14px;
     }
-    button, .file-btn { cursor: pointer; }
+    input[type="search"] { min-width: 210px; }
+    button, .file-btn { cursor: pointer; white-space: nowrap; }
     button:hover, .file-btn:hover { border-color: var(--accent); }
     input[type="file"] { display: none; }
     .price-paste-box {
@@ -63,8 +64,8 @@
       align-items: flex-start;
     }
     textarea {
-      width: 100%;
-      min-height: 76px;
+      flex: 1 1 380px;
+      min-height: 68px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
     }
@@ -167,12 +168,12 @@
     <div class="brand">MasterComp • Галерея</div>
     <div class="controls">
       <label class="file-btn">
-        1. XML (meganotik.xml)
+        XML файл
         <input id="xmlFile" type="file" accept=".xml,text/xml" />
       </label>
-      <button id="loadSameDir" type="button">Читати meganotik.xml</button>
+      <button id="loadSameDir" type="button">Оновити meganotik.xml</button>
       <label class="file-btn">
-        2. Мій прайс (CSV/TSV/JSON)
+        Мій прайс
         <input id="priceFile" type="file" accept=".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" />
       </label>
       <input id="search" type="search" placeholder="Пошук за моделлю або кодом..." />
@@ -191,12 +192,12 @@
 
   <div class="price-paste-box">
     <div class="price-paste-row">
-      <textarea id="priceText" placeholder="Вставте сюди рядки з вашого прайсу у форматі: КОД [табуляція / кома / крапка з комою] ЦІНА (наприклад: U4664	14500)"></textarea>
-      <button id="applyPriceText" type="button">Застосувати мій прайс</button>
+      <textarea id="priceText" placeholder="Додаткові або оновлені рядки з прайсу: КОД [табуляція / кома / ;] ЦІНА (наприклад: U4649	12500)"></textarea>
+      <button id="applyPriceText" type="button">Оновити прайс</button>
     </div>
   </div>
 
-  <div class="stats" id="stats">Завантажте meganotik.xml та вкажіть ваш прайс для звірки кодів.</div>
+  <div class="stats" id="stats">Перевіряю наявність meganotik.xml...</div>
   <div class="grid" id="grid"></div>
 
   <div class="modal" id="modal">
@@ -211,8 +212,30 @@
   </div>
 
   <script>
+    const DEFAULT_MY_PRICES = {
+      U2214: 6500,
+      U2341: 7000,
+      U1995: 7000,
+      U1457: 6700,
+      U3642: 8000,
+      U3643: 8000,
+      U3901: 9000,
+      U4051: 9000,
+      U4088: 9000,
+      U4097: 9000,
+      U4011: 9500,
+      U4039: 10000,
+      U4210: 10500,
+      U4212: 11000,
+      U4284: 11500,
+      U4524: 11500,
+      U4511: 12000,
+      U4515: 12000,
+      U4516: 12000
+    };
+
     let allItems = [];
-    let myPrices = new Map(); // normalizedCode -> number
+    let myPrices = new Map(Object.entries(DEFAULT_MY_PRICES));
 
     const grid = document.getElementById('grid');
     const stats = document.getElementById('stats');
@@ -236,7 +259,7 @@
     }
 
     function parsePriceList(rawText) {
-      const map = new Map();
+      const map = new Map(Object.entries(DEFAULT_MY_PRICES));
       const trimmed = String(rawText || '').trim();
       if (!trimmed) return map;
 
@@ -260,8 +283,7 @@
         } catch (_) {}
       }
 
-      const lines = trimmed.split(/\r?\n/);
-      for (const line of lines) {
+      for (const line of trimmed.split(/\r?\n/)) {
         if (!line.trim()) continue;
         const parts = line.split(/[\t;,|]+/).map(s => s.trim().replace(/^["']|["']$/g, ''));
         if (parts.length < 2) continue;
@@ -349,7 +371,9 @@
       if (sortSelect.value === 'price-desc') list.sort((a, b) => b.activePrice - a.activePrice);
 
       const matchedCount = allItems.filter(i => i.priceSource === 'mine').length;
-      stats.textContent = `Показано: ${list.length} з ${allItems.length} | Цін підставлено з вашого прайсу: ${matchedCount} (кодів у прайсі: ${myPrices.size})`;
+      stats.textContent = allItems.length
+        ? `Показано: ${list.length} з ${allItems.length} | Цін з вашого прайсу: ${matchedCount} (кодів у базі: ${myPrices.size})`
+        : 'Файл meganotik.xml у папці галереї не знайдено. Оберіть XML файл вручну або додайте meganotik.xml у репозиторій.';
       grid.innerHTML = '';
 
       for (const item of list) {
@@ -378,6 +402,16 @@
           </div>
         `;
         grid.appendChild(card);
+      }
+    }
+
+    async function tryLoadSameDir() {
+      try {
+        const res = await fetch(`./meganotik.xml?t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        parseXmlText(await res.text());
+      } catch (_) {
+        render();
       }
     }
 
@@ -424,15 +458,7 @@
       parseXmlText(await file.text());
     });
 
-    document.getElementById('loadSameDir').addEventListener('click', async () => {
-      try {
-        const res = await fetch('./meganotik.xml');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        parseXmlText(await res.text());
-      } catch (_) {
-        stats.textContent = 'Не вдалося прочитати ./meganotik.xml (запустіть через вебсервер або оберіть файл кнопкою «1. XML»).';
-      }
-    });
+    document.getElementById('loadSameDir').addEventListener('click', tryLoadSameDir);
 
     grid.addEventListener('click', (e) => {
       const target = e.target.closest('[data-id]');
@@ -444,6 +470,8 @@
     searchInput.addEventListener('input', render);
     sortSelect.addEventListener('change', render);
     filterPriceSource.addEventListener('change', render);
+
+    tryLoadSameDir();
   </script>
 </body>
 </html>
