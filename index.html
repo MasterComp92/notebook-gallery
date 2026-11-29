@@ -1,1322 +1,449 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="light">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MasterComp — Каталог ноутбуків</title>
+  <title>MasterComp — Галерея з моїм прайсом</title>
   <style>
     :root {
-      --bg: #f5f3fa;
-      --surface: #ffffff;
-      --surface-2: #f1ecfb;
-      --text: #161126;
-      --muted: #5c5470;
-      --border: #cbbcf0;
-      --border-strong: #8b5cf6;
-      --accent: #6f32d2;
-      --accent-hover: #5821b0;
-      --accent-soft: #ede6fc;
-      --tg-color: #0088cc;
-      --tg-hover: #006fa6;
-      --tg-bg: #eef8ff;
-      --tg-border: #7ccbf2;
-      --viber-color: #7360f2;
-      --viber-hover: #5e4ae3;
-      --viber-bg: #f3f0ff;
-      --viber-border: #c4b8ff;
-      --header-bg: linear-gradient(90deg, #270e4f 0%, #461985 52%, #2f115e 100%);
-      --header-text: #ffffff;
-      --header-border: rgba(216, 180, 254, 0.45);
-      --header-pill-bg: rgba(255, 255, 255, 0.14);
-      --header-pill-hover: rgba(255, 255, 255, 0.25);
-      --quick-bg: #ebe2fc;
-      --filter-head-bg: #e4d6fb;
-      --badge-bg: #ede5fc;
-      --badge-text: #5b21b6;
-      --shadow: 0 6px 20px rgba(70, 25, 133, 0.11);
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-2: #1f242e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #2a303c;
     }
-
-    html[data-theme="dark"] {
-      --bg: #0e0a17;
-      --surface: #171126;
-      --surface-2: #211836;
-      --text: #f5f3ff;
-      --muted: #a79ec0;
-      --border: #3d2c63;
-      --border-strong: #9d6bff;
-      --accent: #9d6bff;
-      --accent-hover: #8347f5;
-      --accent-soft: rgba(157, 107, 255, 0.18);
-      --tg-color: #38bdf8;
-      --tg-hover: #0ea5e9;
-      --tg-bg: #0c2233;
-      --tg-border: #38bdf8;
-      --viber-color: #8f7eff;
-      --viber-hover: #7360f2;
-      --viber-bg: #1d1638;
-      --viber-border: #8f7eff;
-      --header-bg: linear-gradient(90deg, #1b0938 0%, #341366 55%, #200b42 100%);
-      --header-text: #f8fafc;
-      --header-border: rgba(192, 132, 252, 0.45);
-      --header-pill-bg: rgba(255, 255, 255, 0.1);
-      --header-pill-hover: rgba(255, 255, 255, 0.2);
-      --quick-bg: #1b122e;
-      --filter-head-bg: #24183d;
-      --badge-bg: rgba(157, 107, 255, 0.2);
-      --badge-text: #d8b4fe;
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: Inter, Arial, Helvetica, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      transition: background 0.2s ease, color 0.2s ease;
     }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .topbar {
-      background: var(--header-bg);
-      color: var(--header-text);
-      border-bottom: 2px solid var(--header-border);
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 6px 24px rgba(39, 14, 79, 0.34);
-    }
-
-    .topbar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 16px;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.4px;
-      cursor: pointer;
-      padding: 6px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(168, 85, 247, 0.25));
-      border: 1.5px solid rgba(233, 213, 255, 0.55);
-      box-shadow: 0 2px 12px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .brand:hover {
-      transform: translateY(-1px);
-      border-color: #ffffff;
-    }
-
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #f43f5e 0%, #a855f7 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.45);
-      flex-shrink: 0;
-    }
-
-    .search-wrap {
-      flex: 1 1 280px;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 2px solid rgba(216, 180, 254, 0.75);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-    }
-
-    .search-wrap input:focus {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.4);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      box-shadow: 0 2px 10px rgba(111, 50, 210, 0.18);
-    }
-
-    .topbar .btn {
-      background: var(--header-pill-bg);
-      border: 1.5px solid var(--header-border);
-      color: #ffffff;
-    }
-
-    .topbar .btn:hover {
-      background: var(--header-pill-hover);
-      border-color: #ffffff;
-    }
-
-    .btn-tg {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      background: #e8f6ff !important;
-      border: 1.5px solid #38bdf8 !important;
-      color: #0088cc !important;
-      box-shadow: 0 2px 10px rgba(0, 136, 204, 0.28);
-    }
-
-    html[data-theme="dark"] .btn-tg {
-      background: #0c2233 !important;
-      border: 1.5px solid #38bdf8 !important;
-      color: #38bdf8 !important;
-    }
-
-    .btn-tg:hover {
-      background: #0088cc !important;
-      border-color: #7dd3fc !important;
-      color: #ffffff !important;
-    }
-
-    html[data-theme="dark"] .btn-tg:hover {
-      background: #0284c7 !important;
-      border-color: #bae6fd !important;
-      color: #ffffff !important;
-    }
-
-    .btn-tg-wide {
-      width: auto;
-      padding: 9px 14px;
-      background: #0088cc !important;
-      border: 1.5px solid #006fa6 !important;
-      color: #ffffff !important;
-    }
-
-    .btn-tg-wide:hover {
-      background: #006fa6 !important;
-      border-color: #005580 !important;
-      color: #ffffff !important;
-    }
-
-    .tg-icon {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    .contacts-dropdown {
-      position: relative;
-      display: inline-flex;
-    }
-
-    .contacts-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 230px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 12px 30px rgba(39, 14, 79, 0.28);
-      z-index: 90;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .contacts-dropdown.open .contacts-menu {
-      display: flex;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .contact-phone {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .contact-phone:hover {
-      color: var(--accent);
-    }
-
-    .contact-badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .mini-tg-btn {
-      background: var(--tg-bg);
-      border: 1.5px solid var(--tg-border);
-      color: var(--tg-color);
-    }
-
-    .mini-tg-btn:hover {
-      background: var(--tg-color);
-      border-color: var(--tg-color);
-      color: #ffffff;
-    }
-
-    .mini-viber-btn {
-      background: var(--viber-bg);
-      border: 1.5px solid var(--viber-border);
-      color: var(--viber-color);
-    }
-
-    .mini-viber-btn:hover {
-      background: var(--viber-color);
-      border-color: var(--viber-color);
-      color: #ffffff;
-    }
-
-    .mini-icon-btn svg {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-    }
-
-    .theme-select-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 10px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1.5px solid var(--header-border);
-      background: var(--header-pill-bg);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .theme-select-wrap select {
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-      padding-right: 2px;
-    }
-
-    .theme-select-wrap select option {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .quick-bar {
-      background: var(--quick-bg);
-      border-bottom: 1.5px solid var(--border);
-      padding: 10px 0;
-      box-shadow: 0 2px 10px rgba(70, 25, 133, 0.07);
-    }
-
-    .quick-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--badge-text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 3px 12px rgba(111, 50, 210, 0.32);
-    }
-
-    .price-range {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--badge-text);
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin-left: 4px;
-    }
-
-    .price-range input {
-      width: 78px;
-      padding: 4px 7px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      outline: none;
-    }
-
-    .price-range input:focus {
-      border-color: var(--accent);
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 20px;
-      padding: 20px 0 40px;
-      align-items: start;
-    }
-
-    .main-grid.filters-collapsed {
-      grid-template-columns: 240px 1fr;
-    }
-
-    @media (max-width: 960px) {
-      .main-grid,
-      .main-grid.filters-collapsed {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .filters-panel {
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .filters-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--filter-head-bg);
-    }
-
-    .filters-panel.open .filters-head {
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .filters-toggle-btn {
-      flex: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: none;
-      border: none;
-      color: var(--badge-text);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: left;
-      padding: 2px 0;
-    }
-
-    .filters-body {
-      display: none;
-      padding: 4px 14px 12px;
-    }
-
-    .filters-panel.open .filters-body {
-      display: block;
-    }
-
-    .reset-link {
-      font-size: 12px;
-      color: var(--badge-text);
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 4px 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .reset-link:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .filter-group {
+      z-index: 10;
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-    }
-
-    .filter-group:last-child {
-      border-bottom: none;
-    }
-
-    .filter-title {
-      width: 100%;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 2px 0;
-    }
-
-    .filter-options {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .filter-opt {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .filter-opt input {
-      accent-color: var(--accent);
-    }
-
-    .catalog-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .count-badge {
-      display: inline-flex;
       align-items: center;
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-size: 13px;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"], select, button, .file-btn, textarea {
+      background: var(--card-2);
       color: var(--text);
-      font-weight: 700;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
     }
-
-    .cards-grid {
+    button, .file-btn { cursor: pointer; }
+    button:hover, .file-btn:hover { border-color: var(--accent); }
+    input[type="file"] { display: none; }
+    .price-paste-box {
+      padding: 12px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .price-paste-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .stats { padding: 12px 20px 0; color: var(--muted); font-size: 14px; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
+      padding: 16px 20px 40px;
     }
-
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: 0 10px 26px rgba(111, 50, 210, 0.18);
-    }
-
-    .card-thumb-wrap {
+    .thumb-wrap {
       position: relative;
-      height: 185px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #0b0d10;
       cursor: pointer;
-      border-bottom: 1.5px solid var(--border);
+      overflow: hidden;
     }
-
-    .card-thumb-wrap img {
+    .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card-sku {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .card-price {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 2px 0 4px;
-    }
-
-    .specs-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .specs-list li strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .pill {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--border);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 6px;
-      margin-left: 4px;
-      text-transform: uppercase;
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .btn-details {
-      width: 100%;
-      justify-content: center;
-      background: var(--accent-soft);
-      color: var(--badge-text);
-      border: 1.5px solid var(--border-strong);
-      font-weight: 700;
-    }
-
-    .btn-details:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-card-tg {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 10px;
-      background: var(--tg-bg);
-      color: var(--tg-color);
-      border: 1.5px solid var(--tg-border);
-    }
-
-    .btn-card-tg:hover {
-      background: var(--tg-color);
-      border-color: var(--tg-color);
-      color: #ffffff;
-    }
-
-    .detail-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 10, 23, 0.72);
-      z-index: 60;
-      overflow-y: auto;
-      padding: 24px 14px;
-    }
-
-    .detail-backdrop.open {
       display: block;
     }
-
-    .detail-modal {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--bg);
-      border: 2px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    .photo-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
-
-    .detail-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .detail-photos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .detail-photos img {
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      cursor: pointer;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .info-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-
-    .info-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
+    .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sku-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sku { font-size: 12px; color: var(--muted); }
+    .badge-my { font-size: 11px; color: var(--ok); }
+    .badge-xml { font-size: 11px; color: var(--warn); }
+    .title { font-weight: 600; font-size: 15px; line-height: 1.35; }
+    .price { font-size: 18px; font-weight: 700; color: var(--accent); margin-top: auto; }
+    .desc { font-size: 13px; color: var(--muted); max-height: 64px; overflow: hidden; }
+    .actions { display: flex; gap: 8px; margin-top: 6px; }
+    .actions a, .actions button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
       font-size: 13px;
+      padding: 7px 10px;
     }
-
-    .info-row:last-child {
-      border-bottom: none;
-    }
-
-    @media (max-width: 600px) {
-      .info-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-      }
-    }
-
-    .info-label {
-      color: var(--muted);
-    }
-
-    .info-val {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .detail-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-      margin-top: 12px;
-    }
-
-    .lightbox {
-      display: none;
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 80;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      z-index: 50;
     }
-
-    .lightbox.open {
-      display: flex;
+    .modal.open { display: flex; }
+    .modal-box {
+      max-width: 920px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
     }
-
-    .lightbox img {
-      max-width: 95%;
-      max-height: 90vh;
+    .modal-main {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #090b0e;
       border-radius: 8px;
-      border: 2px solid var(--border-strong);
     }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
+    .thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
+    .thumbs img {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
     }
+    .thumbs img.active { opacity: 1; border-color: var(--accent); }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="resetAll()">
-        <span class="brand-mark">M</span>
-        <span>MasterComp</span>
-      </div>
-
-      <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Пошук за моделлю, SKU, процесором, відеокартою..." />
-      </div>
-
-      <div class="header-actions">
-        <a class="btn" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс-лист</a>
-        <div class="contacts-dropdown" id="contactsDropdown">
-          <button class="btn" type="button" id="contactsBtn" onclick="toggleContactsMenu(event)" aria-expanded="false">
-            <span>Контакти</span>
-            <span>▾</span>
-          </button>
-          <div class="contacts-menu" id="contactsMenu">
-            <div class="contact-item">
-              <a class="contact-phone" href="tel:+380993601614">(099) 360-16-14</a>
-              <div class="contact-badges">
-                <a class="mini-icon-btn mini-tg-btn" href="https://t.me/b_myron" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
-                  </svg>
-                </a>
-                <a class="mini-icon-btn mini-viber-btn" href="viber://chat?number=%2B380993601614" title="Viber" aria-label="Viber">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19.4 3.6C17.6 2 14.9 1.5 11.8 1.5 7.4 1.5 4.2 3.8 3.6 7.8c-.4 2.7.1 5.8 1.8 7.6.6.7 1.3 1.2 1.8 1.6v2.7c0 .5.5.8.9.5l2.5-1.7c1.4.4 2.9.5 4.3.3 4.3-.6 7.1-3.6 7.5-7.9.3-3.1-.7-5.6-3-7.2zm-1.1 11.6c-.4.9-1.5 1.8-2.4 2-.7.1-1.3-.1-2.5-.6-2.5-1-4.8-3-6.2-5.5-.6-1.1-.9-1.8-.7-2.5.2-.9 1.1-2 2-2.4.4-.2.8-.1 1.1.2.4.5 1 1.4 1.2 1.9.2.4.1.8-.2 1.1l-.5.6c-.2.2-.2.5-.1.8.6 1.2 1.6 2.2 2.8 2.8.3.1.6.1.8-.1l.6-.5c.3-.3.7-.4 1.1-.2.5.2 1.4.8 1.9 1.2.3.3.4.7.2 1.1z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="contact-item">
-              <a class="contact-phone" href="tel:+380936157573">(093) 615-75-73</a>
-            </div>
-          </div>
-        </div>
-        <a class="btn btn-tg" href="https://t.me/b_myron" target="_blank" rel="noopener" aria-label="Telegram">
-          <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
-          </svg>
-        </a>
-        <label class="theme-select-wrap" for="themeSelect">
-          <span>Тема:</span>
-          <select id="themeSelect" onchange="setTheme(this.value)">
-            <option value="light">Світла</option>
-            <option value="dark">Чорна</option>
-          </select>
-        </label>
-      </div>
+  <header>
+    <div class="brand">MasterComp • Галерея</div>
+    <div class="controls">
+      <label class="file-btn">
+        1. XML (meganotik.xml)
+        <input id="xmlFile" type="file" accept=".xml,text/xml" />
+      </label>
+      <button id="loadSameDir" type="button">Читати meganotik.xml</button>
+      <label class="file-btn">
+        2. Мій прайс (CSV/TSV/JSON)
+        <input id="priceFile" type="file" accept=".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" />
+      </label>
+      <input id="search" type="search" placeholder="Пошук за моделлю або кодом..." />
+      <select id="filterPriceSource">
+        <option value="all">Усі позиції</option>
+        <option value="mine-only">Тільки з мого прайсу</option>
+        <option value="missing-in-mine">Немає в моєму прайсі</option>
+      </select>
+      <select id="sort">
+        <option value="default">Порядок у файлі</option>
+        <option value="price-asc">Ціна: від дешевих</option>
+        <option value="price-desc">Ціна: від дорогих</option>
+      </select>
     </div>
   </header>
 
-  <div class="quick-bar">
-    <div class="container quick-inner">
-      <button class="chip active" data-cat="all" onclick="setCategory('all', this)">Усі</button>
-      <button class="chip" data-cat="Навчання" onclick="setCategory('Навчання', this)">🎓 Навчання</button>
-      <button class="chip" data-cat="Бізнес" onclick="setCategory('Бізнес', this)">💻 Бізнес</button>
-      <button class="chip" data-cat="Офіс" onclick="setCategory('Офіс', this)">🏢 Офіс</button>
-      <button class="chip" data-cat="Ігровий" onclick="setCategory('Ігровий', this)">🎮 Ігрові</button>
-
-      <div class="price-range">
-        <span>Ціна:</span>
-        <input type="number" id="minPrice" placeholder="від" min="0" />
-        <span>—</span>
-        <input type="number" id="maxPrice" placeholder="до" min="0" />
-      </div>
+  <div class="price-paste-box">
+    <div class="price-paste-row">
+      <textarea id="priceText" placeholder="Вставте сюди рядки з вашого прайсу у форматі: КОД [табуляція / кома / крапка з комою] ЦІНА (наприклад: U4664	14500)"></textarea>
+      <button id="applyPriceText" type="button">Застосувати мій прайс</button>
     </div>
   </div>
 
-  <div class="container main-grid filters-collapsed" id="mainGrid">
-    <aside class="filters-panel" id="filtersPanel">
-      <div class="filters-head">
-        <button class="filters-toggle-btn" id="filtersToggleBtn" type="button" onclick="toggleFiltersPanel()">
-          <span>Фільтри</span>
-          <span id="filtersArrow">+</span>
-        </button>
-        <button class="reset-link" type="button" onclick="resetAll()">Скинути</button>
-      </div>
-      <div class="filters-body" id="filtersBody">
-        <div id="dynamicFilters"></div>
-      </div>
-    </aside>
+  <div class="stats" id="stats">Завантажте meganotik.xml та вкажіть ваш прайс для звірки кодів.</div>
+  <div class="grid" id="grid"></div>
 
-    <section>
-      <div class="catalog-top">
-        <div class="count-badge" id="countLabel">Знайдено ноутбуків: 0</div>
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitle"></strong>
+        <button id="closeModal" type="button">Закрити</button>
       </div>
-      <div class="cards-grid" id="cardsGrid"></div>
-    </section>
-  </div>
-
-  <div class="detail-backdrop" id="detailBackdrop" onclick="closeDetail(event)">
-    <div class="detail-modal" onclick="event.stopPropagation()">
-      <div class="detail-top">
-        <h2 id="detailHeading">Деталі моделі</h2>
-        <button class="btn" type="button" onclick="closeDetail()">✕ Закрити</button>
-      </div>
-      <div class="detail-photos" id="detailPhotos"></div>
-      <div id="detailContent"></div>
+      <img id="modalImg" class="modal-main" alt="" />
+      <div class="thumbs" id="modalThumbs"></div>
     </div>
-  </div>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="Фото ноутбука" />
   </div>
 
   <script>
-    const LAPTOPS = [
-      {
-        sku: "Sh887",
-        model: "Dell Vostro 15 7510",
-        category: "",
-        tag: "",
-        price: 7000,
-        cpuBrand: "Intel",
-        cpuShort: "Intel Core i7-11800H",
-        cpuFull: "Intel Core i7-11800H (8 ядер / 16 потоків)",
-        display: '15.6" 1920x1080',
-        diagonal: '15.6"',
-        resolution: "1920x1080",
-        refreshRate: "60 Гц",
-        touchscreen: "Ні",
-        ram: "16 GB",
-        storage: "1 TB SSD",
-        igpu: "Intel® UHD Graphics",
-        igpuVram: "2 GB",
-        dgpu: "Nvidia GeForce RTX 3050 Ti",
-        dgpuVram: "4 GB",
-        battery: "1,5 години",
-        ports: "2x USB 3.0, 1x USB Type-C, 1x Audio Port Combo, 1x HDMI, 1x Card Reader (SD), 1x WebCam",
-        keyboardBacklight: "+",
-        condition: "У хорошому стані!",
-        pictures: [
-          "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/1.jpg"
-        ]
-      },
-      {
-        sku: "U2341",
-        model: "Dell Latitude E7270",
-        category: "",
-        tag: "",
-        price: 7000,
-        cpuBrand: "Intel",
-        cpuShort: "Intel Core i5-6300U",
-        cpuFull: "Intel Core i5-6300U (2 ядра / 4 потоки)",
-        display: '12.5" 1366x768',
-        diagonal: '12.5"',
-        resolution: "1366x768",
-        refreshRate: "60 Гц",
-        touchscreen: "Ні",
-        ram: "8 GB",
-        storage: "240 GB SSD",
-        igpu: "Intel® HD Graphics 520",
-        igpuVram: "2 GB",
-        dgpu: "",
-        dgpuVram: "",
-        battery: "Хороший стан",
-        ports: "3x USB 3.0, HDMI, Mini DisplayPort, RJ-45, SD Card Reader, WebCam",
-        keyboardBacklight: "+",
-        condition: "У хорошому стані!",
-        pictures: [
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131853672.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_131927955.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132034105.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132114254.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132203386.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132242739.jpg",
-          "https://meganotik.com/image/catalog/notebook/U2341%20Dell%20Latitude%20E7270/PXL_20250703_132353244.jpg"
-        ]
-      }
-    ];
+    let allItems = [];
+    let myPrices = new Map(); // normalizedCode -> number
 
-    function detectPurpose(item) {
-      if (item.category) return item.category;
-      const gpuText = `${item.dgpu || ""} ${item.igpu || ""}`.toLowerCase();
-      const modelText = `${item.model || ""}`.toLowerCase();
-      const ramNum = parseInt(item.ram, 10) || 0;
-      const priceNum = Number(item.price) || 0;
+    const grid = document.getElementById('grid');
+    const stats = document.getElementById('stats');
+    const searchInput = document.getElementById('search');
+    const sortSelect = document.getElementById('sort');
+    const filterPriceSource = document.getElementById('filterPriceSource');
+    const priceText = document.getElementById('priceText');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalThumbs = document.getElementById('modalThumbs');
+    const modalTitle = document.getElementById('modalTitle');
 
-      const hasGamingGpu = /(rtx|gtx|radeon rx|arc|quadro|firepro|legion|rog|tuf|omen|nitro|victus|predator|alienware|vostro\s*15\s*7)/.test(gpuText + " " + modelText);
-      if (hasGamingGpu && (ramNum >= 12 || priceNum >= 16000)) {
-        return "Ігровий";
+    function normCode(code) {
+      return String(code || '').trim().toUpperCase();
+    }
+
+    function parsePriceNum(raw) {
+      const cleaned = String(raw || '').replace(/[^\d.,-]/g, '').replace(',', '.');
+      const num = Number(cleaned);
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function parsePriceList(rawText) {
+      const map = new Map();
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) return map;
+
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) {
+            for (const row of parsed) {
+              const code = normCode(row.code ?? row.vendorCode ?? row.sku ?? row.код);
+              const price = parsePriceNum(row.price ?? row.ціна);
+              if (code && price) map.set(code, price);
+            }
+          } else if (parsed && typeof parsed === 'object') {
+            for (const [k, v] of Object.entries(parsed)) {
+              const code = normCode(k);
+              const price = parsePriceNum(v);
+              if (code && price) map.set(code, price);
+            }
+          }
+          return map;
+        } catch (_) {}
       }
 
-      const isOfficeBusinessCompact = /(latitude|thinkpad|elitebook|probook|vostro|precision|zenbook|xps)/.test(modelText);
-      if (isOfficeBusinessCompact) {
-        return "Навчання, бізнес, офіс";
+      const lines = trimmed.split(/\r?\n/);
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const parts = line.split(/[\t;,|]+/).map(s => s.trim().replace(/^["']|["']$/g, ''));
+        if (parts.length < 2) continue;
+        const code = normCode(parts[0]);
+        if (!code || ['КОД', 'CODE', 'SKU', 'АРТИКУЛ', 'VENDORCODE'].includes(code)) continue;
+
+        let price = null;
+        for (let i = 1; i < parts.length; i++) {
+          const candidate = parsePriceNum(parts[i]);
+          if (candidate) {
+            price = candidate;
+            break;
+          }
+        }
+        if (code && price) map.set(code, price);
       }
-
-      return "Навчання, бізнес, офіс";
+      return map;
     }
 
-    const FILTER_DEFS = [
-      { key: "purpose", label: "Призначення", getter: (x) => detectPurpose(x) },
-      { key: "cpuIntel", label: "Процесор Intel", getter: (x) => x.cpuBrand === "Intel" ? x.cpuShort : null },
-      { key: "cpuAmd", label: "Процесор AMD", getter: (x) => x.cpuBrand === "AMD" ? x.cpuShort : null },
-      { key: "gpu", label: "Відеокарта", getter: (x) => x.dgpu || x.igpu },
-      { key: "vram", label: "Об'єм відеопам'яті", getter: (x) => x.dgpuVram || x.igpuVram },
-      { key: "ram", label: "Оперативна пам'ять", getter: (x) => x.ram },
-      { key: "storage", label: "Накопичувач", getter: (x) => x.storage },
-      { key: "diagonal", label: "Діагональ екрану", getter: (x) => x.diagonal },
-      { key: "resolution", label: "Розширення екрану", getter: (x) => x.resolution },
-      { key: "refreshRate", label: "Частота оновлення", getter: (x) => x.refreshRate },
-      { key: "touchscreen", label: "Сенсорний екран", getter: (x) => x.touchscreen }
-    ];
-
-    const state = { search: "", category: "all", minPrice: null, maxPrice: null, checked: {} };
-
-    function toggleContactsMenu(event) {
-      event.stopPropagation();
-      const dd = document.getElementById("contactsDropdown");
-      const btn = document.getElementById("contactsBtn");
-      const isOpen = dd.classList.toggle("open");
-      if (btn) btn.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    document.addEventListener("click", (event) => {
-      const dd = document.getElementById("contactsDropdown");
-      if (dd && !dd.contains(event.target)) {
-        dd.classList.remove("open");
-        const btn = document.getElementById("contactsBtn");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    function toggleFiltersPanel() {
-      const panel = document.getElementById("filtersPanel");
-      const grid = document.getElementById("mainGrid");
-      const arrow = document.getElementById("filtersArrow");
-      const isOpen = panel.classList.toggle("open");
-      grid.classList.toggle("filters-collapsed", !isOpen);
-      arrow.textContent = isOpen ? "−" : "+";
-    }
-
-    function setTheme(themeValue) {
-      const next = themeValue === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("mc_theme", next);
-      const select = document.getElementById("themeSelect");
-      if (select) select.value = next;
-    }
-
-    (function initTheme() {
-      const saved = localStorage.getItem("mc_theme");
-      const theme = saved === "dark" || saved === "light" ? saved : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      const select = document.getElementById("themeSelect");
-      if (select) select.value = theme;
-    })();
-
-    function buildFilters() {
-      const container = document.getElementById("dynamicFilters");
-      container.innerHTML = "";
-      FILTER_DEFS.forEach((def) => {
-        const values = [...new Set(LAPTOPS.map(def.getter).filter(Boolean))];
-        if (!values.length) return;
-        if (!state.checked[def.key]) state.checked[def.key] = new Set();
-
-        const group = document.createElement("div");
-        group.className = "filter-group";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-title";
-        btn.innerHTML = `<span>${def.label}</span><span>▾</span>`;
-
-        const optsWrap = document.createElement("div");
-        optsWrap.className = "filter-options";
-        btn.onclick = () => { optsWrap.style.display = optsWrap.style.display === "none" ? "flex" : "none"; };
-
-        values.forEach((val) => {
-          const lbl = document.createElement("label");
-          lbl.className = "filter-opt";
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.checked = state.checked[def.key].has(val);
-          cb.onchange = () => {
-            if (cb.checked) state.checked[def.key].add(val);
-            else state.checked[def.key].delete(val);
-            renderCards();
-          };
-          const span = document.createElement("span");
-          span.textContent = val;
-          lbl.appendChild(cb);
-          lbl.appendChild(span);
-          optsWrap.appendChild(lbl);
-        });
-
-        group.appendChild(btn);
-        group.appendChild(optsWrap);
-        container.appendChild(group);
-      });
-    }
-
-    function setCategory(cat, el) {
-      state.category = cat;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      if (el) el.classList.add("active");
-      renderCards();
-    }
-
-    function resetAll() {
-      state.search = "";
-      state.category = "all";
-      state.minPrice = null;
-      state.maxPrice = null;
-      Object.keys(state.checked).forEach((k) => state.checked[k].clear());
-      document.getElementById("searchInput").value = "";
-      document.getElementById("minPrice").value = "";
-      document.getElementById("maxPrice").value = "";
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === "all"));
-      document.querySelectorAll('#dynamicFilters input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
-      window.history.replaceState({}, "", window.location.pathname);
-      renderCards();
-    }
-
-    function matchesFilters(item) {
-      const purpose = detectPurpose(item);
-      if (state.category !== "all" && !purpose.toLowerCase().includes(state.category.toLowerCase())) return false;
-      if (state.minPrice !== null && (item.price === null || item.price < state.minPrice)) return false;
-      if (state.maxPrice !== null && (item.price === null || item.price > state.maxPrice)) return false;
-      if (state.search) {
-        const hay = [item.sku, item.model, purpose, item.cpuShort, item.cpuFull, item.ram, item.storage, item.igpu, item.dgpu, item.display].join(" ").toLowerCase();
-        if (!hay.includes(state.search.toLowerCase())) return false;
-      }
-      for (const def of FILTER_DEFS) {
-        const selected = state.checked[def.key];
-        if (selected && selected.size > 0) {
-          const val = def.getter(item);
-          if (!val || !selected.has(val)) return false;
+    function applyPricesToItems() {
+      for (const item of allItems) {
+        const key = normCode(item.vendorCode || item.id);
+        if (key && myPrices.has(key)) {
+          item.activePrice = myPrices.get(key);
+          item.priceSource = 'mine';
+        } else {
+          item.activePrice = item.xmlPrice;
+          item.priceSource = 'xml';
         }
       }
-      return true;
+      render();
     }
 
-    function formatPrice(price) {
-      if (price === null || price === undefined || price === "") return "7 000 грн";
-      return `${Number(price).toLocaleString("uk-UA")} грн`;
-    }
+    function parseXmlText(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const offers = Array.from(doc.querySelectorAll('offer'));
+      const items = [];
 
-    function buildTgUrl(item) {
-      const tgText = encodeURIComponent(`Добрий день! Цікавить ${item.model} (SKU: ${item.sku}). Підкажіть, чи актуальний і яка ціна?`);
-      return `https://t.me/b_myron?text=${tgText}`;
-    }
+      for (const offer of offers) {
+        const name = (offer.querySelector('name')?.textContent || '').trim();
+        const xmlPrice = parsePriceNum(offer.querySelector('price')?.textContent) || 0;
+        const vendorCode = (offer.querySelector('vendorCode')?.textContent || offer.getAttribute('id') || '').trim();
+        const url = (offer.querySelector('url')?.textContent || '').trim();
+        const descHtml = (offer.querySelector('description')?.textContent || '').trim();
+        const tmp = document.createElement('div');
+        tmp.innerHTML = descHtml;
+        const descText = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
 
-    function renderCards() {
-      const list = LAPTOPS.filter(matchesFilters);
-      const grid = document.getElementById("cardsGrid");
-      document.getElementById("countLabel").textContent = `Знайдено ноутбуків: ${list.length}`;
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">За обраними параметрами ноутбуків не знайдено.</div>`;
-        return;
+        const pictures = Array.from(offer.querySelectorAll('picture'))
+          .map(p => (p.textContent || '').trim())
+          .filter(Boolean);
+
+        if (!name && !pictures.length) continue;
+        items.push({
+          id: offer.getAttribute('id') || vendorCode,
+          name,
+          xmlPrice,
+          activePrice: xmlPrice,
+          priceSource: 'xml',
+          vendorCode,
+          url,
+          descText,
+          pictures
+        });
       }
-      grid.innerHTML = "";
-      list.forEach((item) => {
-        const purpose = detectPurpose(item);
-        const card = document.createElement("article");
-        card.className = "card";
-        const thumb = item.pictures && item.pictures[0] ? item.pictures[0] : "";
+
+      allItems = items;
+      applyPricesToItems();
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      let list = allItems.filter(item => {
+        if (filterPriceSource.value === 'mine-only' && item.priceSource !== 'mine') return false;
+        if (filterPriceSource.value === 'missing-in-mine' && item.priceSource === 'mine') return false;
+        return (
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.vendorCode.toLowerCase().includes(q) ||
+          item.descText.toLowerCase().includes(q)
+        );
+      });
+
+      if (sortSelect.value === 'price-asc') list.sort((a, b) => a.activePrice - b.activePrice);
+      if (sortSelect.value === 'price-desc') list.sort((a, b) => b.activePrice - a.activePrice);
+
+      const matchedCount = allItems.filter(i => i.priceSource === 'mine').length;
+      stats.textContent = `Показано: ${list.length} з ${allItems.length} | Цін підставлено з вашого прайсу: ${matchedCount} (кодів у прайсі: ${myPrices.size})`;
+      grid.innerHTML = '';
+
+      for (const item of list) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const firstImg = item.pictures[0] || '';
+        const isMine = item.priceSource === 'mine';
+
         card.innerHTML = `
-          <div class="card-thumb-wrap" onclick="openDetail('${item.sku}')">
-            ${thumb ? `<img src="${thumb}" alt="${item.model}" loading="lazy" />` : `<span>Немає фото</span>`}
+          <div class="thumb-wrap" data-id="${item.id}">
+            ${firstImg ? `<img src="${firstImg}" alt="${item.name.replace(/"/g, '&quot;')}" loading="lazy" />` : ''}
+            ${item.pictures.length ? `<span class="photo-count">${item.pictures.length} фото</span>` : ''}
           </div>
-          <div class="card-body">
-            <div class="card-title">${item.model}</div>
-            <div class="card-sku">SKU: ${item.sku} · ${purpose}</div>
-            <div class="card-price">${formatPrice(item.price)}</div>
-            <ul class="specs-list">
-              <li><strong>${item.cpuShort}</strong></li>
-              <li>${item.display} <span class="pill">${item.refreshRate}</span></li>
-              <li><strong>${item.ram}</strong></li>
-              <li><strong>${item.storage}</strong></li>
-              ${item.igpu ? `<li>інт: ${item.igpu} ${item.igpuVram ? `<span class="pill">${item.igpuVram}</span>` : ""}</li>` : ""}
-              ${item.dgpu ? `<li>дискр: ${item.dgpu} ${item.dgpuVram ? `<span class="pill">${item.dgpuVram}</span>` : ""}</li>` : ""}
-            </ul>
-            <div class="card-footer">
-              <button class="btn btn-details" type="button" onclick="openDetail('${item.sku}')">Детальніше</button>
-              <a class="btn btn-card-tg" href="${buildTgUrl(item)}" target="_blank" rel="noopener" aria-label="Telegram">
-                <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
-                </svg>
-              </a>
+          <div class="body">
+            <div class="sku-row">
+              <span class="sku">Код: ${item.vendorCode || '—'}</span>
+              <span class="${isMine ? 'badge-my' : 'badge-xml'}">${isMine ? 'Мій прайс' : 'Ціна MegaNotik'}</span>
+            </div>
+            <div class="title">${item.name || 'Без назви'}</div>
+            <div class="desc">${item.descText}</div>
+            <div class="price">${item.activePrice ? item.activePrice.toLocaleString('uk-UA') + ' грн' : 'Ціну уточнюйте'}</div>
+            <div class="actions">
+              <button type="button" class="open-btn" data-id="${item.id}">Фото</button>
+              ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Картка</a>` : ''}
             </div>
           </div>
         `;
         grid.appendChild(card);
+      }
+    }
+
+    function openGallery(id) {
+      const item = allItems.find(x => x.id === id);
+      if (!item || !item.pictures.length) return;
+      const priceLabel = item.activePrice ? ` — ${item.activePrice.toLocaleString('uk-UA')} грн` : '';
+      modalTitle.textContent = `${item.name} (${item.vendorCode})${priceLabel}`;
+      modalImg.src = item.pictures[0];
+      modalThumbs.innerHTML = '';
+
+      item.pictures.forEach((src, idx) => {
+        const t = document.createElement('img');
+        t.src = src;
+        if (idx === 0) t.classList.add('active');
+        t.addEventListener('click', () => {
+          modalImg.src = src;
+          modalThumbs.querySelectorAll('img').forEach(img => img.classList.remove('active'));
+          t.classList.add('active');
+        });
+        modalThumbs.appendChild(t);
       });
+
+      modal.classList.add('open');
     }
 
-    function openDetail(sku) {
-      const item = LAPTOPS.find((x) => x.sku.toLowerCase() === String(sku).toLowerCase());
-      if (!item) return;
-      const purpose = detectPurpose(item);
-      document.getElementById("detailHeading").textContent = `${item.model} (${item.sku})`;
-      const photosEl = document.getElementById("detailPhotos");
-      photosEl.innerHTML = "";
-      (item.pictures || []).forEach((src) => {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = item.model;
-        img.onclick = () => openLightbox(src);
-        photosEl.appendChild(img);
-      });
-      document.getElementById("detailContent").innerHTML = `
-        <div class="info-card">
-          <h3>Основна інформація</h3>
-          <div class="info-row"><div class="info-label">Модель:</div><div class="info-val">${item.model}</div></div>
-          <div class="info-row"><div class="info-label">Код товару:</div><div class="info-val">${item.sku}</div></div>
-          <div class="info-row"><div class="info-label">Призначення:</div><div class="info-val">${purpose}</div></div>
-          <div class="info-row"><div class="info-label">Ціна:</div><div class="info-val">${formatPrice(item.price)}</div></div>
-        </div>
-        <div class="info-card">
-          <h3>Технічні характеристики</h3>
-          <div class="info-row"><div class="info-label">Процесор:</div><div class="info-val">${item.cpuFull}</div></div>
-          <div class="info-row"><div class="info-label">Екран:</div><div class="info-val">${item.display} <span class="pill">${item.refreshRate}</span></div></div>
-          <div class="info-row"><div class="info-label">ОЗП:</div><div class="info-val">${item.ram}</div></div>
-          <div class="info-row"><div class="info-label">Накопичувач:</div><div class="info-val">${item.storage}</div></div>
-          <div class="info-row"><div class="info-label">Інтегрована відеокарта:</div><div class="info-val">${item.igpu || "—"} ${item.igpuVram ? `<span class="pill">${item.igpuVram}</span>` : ""}</div></div>
-          <div class="info-row"><div class="info-label">Дискретна відеокарта:</div><div class="info-val">${item.dgpu || "Відсутня"} ${item.dgpuVram ? `<span class="pill">${item.dgpuVram}</span>` : ""}</div></div>
-          <div class="info-row"><div class="info-label">Батарея:</div><div class="info-val">${item.battery || "—"}</div></div>
-        </div>
-        <div class="info-card">
-          <h3>Додатково</h3>
-          <div class="info-row"><div class="info-label">Додаткові характеристики:</div><div class="info-val">${item.ports || "—"}</div></div>
-          <div class="info-row"><div class="info-label">Підсвітка клавіатури:</div><div class="info-val">${item.keyboardBacklight || "—"}</div></div>
-          <div class="info-row"><div class="info-label">Стан:</div><div class="info-val">${item.condition || "—"}</div></div>
-        </div>
-        <div class="detail-actions">
-          <a class="btn btn-tg btn-tg-wide" href="${buildTgUrl(item)}" target="_blank" rel="noopener" aria-label="Telegram">
-            <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.27 1.36.17 1.12 1.27l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.83.41z" />
-            </svg>
-            <span>Запитати про модель</span>
-          </a>
-        </div>
-      `;
-      document.getElementById("detailBackdrop").classList.add("open");
-    }
+    document.getElementById('applyPriceText').addEventListener('click', () => {
+      myPrices = parsePriceList(priceText.value);
+      applyPricesToItems();
+    });
 
-    function closeDetail() { document.getElementById("detailBackdrop").classList.remove("open"); }
-    function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightbox").classList.add("open"); }
-    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    document.getElementById('priceFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      priceText.value = text;
+      myPrices = parsePriceList(text);
+      applyPricesToItems();
+    });
 
-    document.getElementById("searchInput").addEventListener("input", (e) => { state.search = e.target.value.trim(); renderCards(); });
-    document.getElementById("minPrice").addEventListener("input", (e) => { const v = parseFloat(e.target.value); state.minPrice = Number.isFinite(v) ? v : null; renderCards(); });
-    document.getElementById("maxPrice").addEventListener("input", (e) => { const v = parseFloat(e.target.value); state.maxPrice = Number.isFinite(v) ? v : null; renderCards(); });
+    document.getElementById('xmlFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      parseXmlText(await file.text());
+    });
 
-    buildFilters();
-    renderCards();
+    document.getElementById('loadSameDir').addEventListener('click', async () => {
+      try {
+        const res = await fetch('./meganotik.xml');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        parseXmlText(await res.text());
+      } catch (_) {
+        stats.textContent = 'Не вдалося прочитати ./meganotik.xml (запустіть через вебсервер або оберіть файл кнопкою «1. XML»).';
+      }
+    });
 
-    const initialQ = new URLSearchParams(window.location.search).get("q");
-    if (initialQ) {
-      document.getElementById("searchInput").value = initialQ;
-      state.search = initialQ.trim();
-      renderCards();
-      const exact = LAPTOPS.find((x) => x.sku.toLowerCase() === initialQ.trim().toLowerCase());
-      if (exact) openDetail(exact.sku);
-    }
+    grid.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-id]');
+      if (target) openGallery(target.getAttribute('data-id'));
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    searchInput.addEventListener('input', render);
+    sortSelect.addEventListener('change', render);
+    filterPriceSource.addEventListener('change', render);
   </script>
 </body>
 </html>
