@@ -1970,5 +1970,48 @@ function detectPurposes(title, detail, price) {
       await loadFromGoogleSheet();
     })();
   </script>
+  (function setLaptopFavicon() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext("2d");
+        if (!ctx) return;
+
+        // Фон картки
+        ctx.fillStyle = "#6d28d9";
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 64, 64, 14);
+        ctx.fill();
+
+        // Екран ноутбука
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(14, 15, 36, 23, 3);
+        ctx.stroke();
+
+        ctx.fillStyle = "#a78bfa";
+        ctx.fillRect(18.5, 19.5, 27, 14);
+
+        // Нижня база ноутбука
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(8, 43);
+        ctx.lineTo(56, 43);
+        ctx.lineTo(53, 48);
+        ctx.lineTo(11, 48);
+        ctx.closePath();
+        ctx.fill();
+
+        let link = document.querySelector("link[rel~='icon']");
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = "icon";
+          document.head.appendChild(link);
+        }
+        link.href = c.toDataURL("image/png");
+      } catch (_) {}
+    })();
 </body>
 </html>
