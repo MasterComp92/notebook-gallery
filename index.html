@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MasterComp — Галерея ноутбуків</title>
-<link rel="icon" type="image/png" href="./favicon.png?v=2">
-<script>
+  <link rel="icon" type="image/png" href="./favicon.png?v=2">
+  <script>
     (function () {
       try {
         const saved = localStorage.getItem("mastercomp_theme");
@@ -816,10 +816,17 @@
           <div class="filter-acc-body">
             <select id="fIntelCpu">
               <option value="all">Усі</option>
+              <option value="celeron">Celeron</option>
+              <option value="pentium">Pentium</option>
               <option value="i3">Core i3</option>
               <option value="i5">Core i5</option>
               <option value="i7">Core i7</option>
               <option value="i9">Core i9</option>
+              <option value="ultra 5">Core Ultra 5</option>
+              <option value="ultra 7">Core Ultra 7</option>
+              <option value="ultra 9">Core Ultra 9</option>
+              <option value="ultra x7">Core Ultra X7</option>
+              <option value="ultra x9">Core Ultra X9</option>
               <option value="xeon">Xeon</option>
             </select>
           </div>
@@ -887,8 +894,10 @@
               <option value="all">Усі</option>
               <option value="128">128 ГБ SSD</option>
               <option value="240">240–256 ГБ SSD</option>
+              <option value="480">480 ГБ SSD</option>
               <option value="512">512 ГБ SSD</option>
               <option value="1 tb">1 ТБ SSD</option>
+              <option value="2 tb">2 ТБ SSD</option>
             </select>
           </div>
         </details>
@@ -928,7 +937,9 @@
               <option value="60">60 Гц</option>
               <option value="120">120 Гц</option>
               <option value="144">144 Гц</option>
-              <option value="165">165 Гц+</option>
+              <option value="165">165 Гц</option>
+              <option value="240">240 Гц</option>
+              <option value="360">360 Гц</option>
             </select>
           </div>
         </details>
@@ -1091,7 +1102,7 @@
       return coresText ? `${cpu} (${coresText})` : cpu;
     }
 
- function formatScreenFull(d) {
+    function formatScreenFull(d) {
       let rawScreen = String(d.screen || "").trim();
       let rawRes = String(d.res || "").trim();
       const isTouch = /сенсор|touch/i.test(`${rawScreen} ${rawRes} ${d.touch || ""} ${d.extra || ""}`);
@@ -1135,8 +1146,8 @@
     function normalizeGpuKey(name) {
       return String(name || "")
         .toLowerCase()
-        .replace(/\brtx\s*a?(\d{3,4})\b/g, "rtx$1")
-        .replace(/\b(nvidia|amd|intel|geforce|radeon|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
+        .replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1")
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|quadro|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
         .replace(/[^a-z0-9]+/g, " ")
         .trim()
         .replace(/\s+/g, " ");
@@ -1152,49 +1163,6 @@
         .replace(/\bIntel®?\s*/gi, "Intel ")
         .replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
       return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
-    }
-
-    function parseGpuWithVram(rawGpu) {
-      let str = String(rawGpu || "").trim();
-      if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
-      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
-      const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
-      const vram = memMatches.length
-        ? memMatches[memMatches.length - 1][1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ")
-        : "";
-      const name = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
-      return { name, vram };
-    }
-    function gpuVendorRank(name) {
-      const n = String(name || "").toLowerCase();
-      if (/\bintel\b/.test(n)) return 0;
-      if (/\b(nvidia|geforce|quadro|rtx|gtx)\b/.test(n)) return 1;
-      if (/\b(amd|radeon)\b/.test(n)) return 2;
-      return 3;
-    }
-
-    function normalizeGpuKey(name) {
-      return String(name || "")
-        .toLowerCase()
-        .replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1")
-        .replace(/\b(nvidia|amd|intel|geforce|radeon|quadro|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim()
-        .replace(/\s+/g, " ");
-    }
-
-    function splitCombinedGpuString(rawGpu) {
-      let s = String(rawGpu || "").trim();
-      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
-
-      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
-      s = s.replace(/\bIntel®?\s*/gi, "Intel ");
-      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
-
-      return s
-        .split(/\s*[,;/|]\s*|\s+\|\s+/)
-        .map(part => part.trim())
-        .filter(Boolean);
     }
 
     function parseGpuWithVram(rawGpu) {
@@ -1221,14 +1189,6 @@
       if (/\b(nvidia|geforce|quadro|rtx|gtx)\b/.test(n)) return 1;
       if (/\b(amd|radeon)\b/.test(n)) return 2;
       return 3;
-    }
-
-    function splitCombinedGpuString(rawGpu) {
-      let s = String(rawGpu || "").trim();
-      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
-      s = s.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
-      s = s.replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
-      return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
     }
 
     function splitGpuList(d) {
@@ -1279,7 +1239,7 @@
       return "Інший";
     }
 
-function detectPurposes(title, detail, price) {
+    function detectPurposes(title, detail, price) {
       const d = detail || {};
       const gpus = splitGpuList(d);
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
@@ -1304,7 +1264,7 @@ function detectPurposes(title, detail, price) {
         const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
         const cpuText = String(d.cpu || "").toLowerCase();
         const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro|rugged|precision|zbook)/i.test(fullText);
-        const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
+        const isStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
         return (isBusinessLine || isStrongCpu || ramNum >= 8 || Number(price) <= 14000)
           ? ["Навчання", "Офіс", "Бізнес"]
           : ["Навчання", "Офіс"];
@@ -1405,9 +1365,21 @@ function detectPurposes(title, detail, price) {
     }
 
     function matchesExtraFilters(item) {
+      const d = item.detail || {};
       const text = buildSpecText(item);
-      if (fIntelCpu.value !== "all" && !text.includes(fIntelCpu.value)) return false;
-      if (fAmdCpu.value !== "all" && !text.includes(fAmdCpu.value)) return false;
+      const cpuText = `${item.title || ""} ${d.cpu || ""}`.toLowerCase();
+
+      if (fIntelCpu.value !== "all") {
+        if (fIntelCpu.value.startsWith("ultra ")) {
+          const modelPart = fIntelCpu.value.replace("ultra ", "");
+          if (!new RegExp(`ultra\\s+${modelPart}(?:\\b|\\d)`, "i").test(cpuText)) return false;
+        } else if (!new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\d])`, "i").test(cpuText)) {
+          return false;
+        }
+      }
+
+      if (fAmdCpu.value !== "all" && !cpuText.includes(fAmdCpu.value)) return false;
+
       if (fGpu.value !== "all") {
         if (fGpu.value === "інтегрована") {
           if (/(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
@@ -1419,19 +1391,37 @@ function detectPurposes(title, detail, price) {
           return false;
         }
       }
-      if (fVram.value !== "all" && !new RegExp(`\\b${fVram.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
-      if (fRam.value !== "all" && !new RegExp(`\\b${fRam.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
+
+      if (fVram.value !== "all") {
+        const gpus = splitGpuList(d);
+        const vramRaw = [d.vram, ...gpus.map(g => g.vram)].filter(Boolean).join(" ");
+        const vramNums = [...vramRaw.matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]);
+        if (!vramNums.includes(fVram.value)) return false;
+      }
+
+      if (fRam.value !== "all") {
+        const ramStr = String(d.ram || "");
+        if (!new RegExp(`\\b${fRam.value}\\s*(?:гб|gb)\\b`, "i").test(ramStr)) return false;
+      }
+
       if (fStorage.value !== "all") {
+        const storageStr = String(d.storage || "").toLowerCase();
         if (fStorage.value === "240") {
-          if (!/(240|256)\s*(гб|gb)/i.test(text)) return false;
-        } else if (!text.includes(fStorage.value)) {
+          if (!/(240|256)\s*(гб|gb)/i.test(storageStr)) return false;
+        } else if (fStorage.value === "1 tb") {
+          if (!/(1\s*(tb|тб)|1000\s*(gb|гб)|1024\s*(gb|гб))/i.test(storageStr)) return false;
+        } else if (fStorage.value === "2 tb") {
+          if (!/(2\s*(tb|тб)|2000\s*(gb|гб)|2048\s*(gb|гб))/i.test(storageStr)) return false;
+        } else if (!new RegExp(`\\b${fStorage.value}\\s*(?:гб|gb)\\b`, "i").test(storageStr)) {
           return false;
         }
       }
+
       if (fScreen.value !== "all") {
         const scrComma = fScreen.value.replace(".", ",");
         if (!text.includes(`${fScreen.value}"`) && !text.includes(`${scrComma}"`) && !text.includes(fScreen.value)) return false;
       }
+
       if (fRes.value !== "all") {
         if (fRes.value === "hd") {
           if (!/\b(1366|1600|hd\+?)\b/i.test(text)) return false;
@@ -1439,12 +1429,15 @@ function detectPurposes(title, detail, price) {
           return false;
         }
       }
+
       if (fHz.value !== "all" && !text.includes(`${fHz.value} гц`) && !text.includes(`${fHz.value}hz`)) return false;
+
       if (fTouch.value !== "all") {
         const isTouch = /сенсор|touch/i.test(text);
         if (fTouch.value === "yes" && !isTouch) return false;
         if (fTouch.value === "no" && isTouch) return false;
       }
+
       return true;
     }
 
@@ -1657,7 +1650,7 @@ function detectPurposes(title, detail, price) {
       const cpu =
         liMap.get("процесор") ||
         liMap.get("модель процесора") ||
-        (nameText.match(/\b((?:intel\s+)?core\s+i[3579][^\s|]*|ryzen\s+[3579][^\s|]*|xeon[^\s|]*)\b/i)?.[1] || "").trim();
+        (nameText.match(/\b((?:intel\s+)?core\s+(?:i[3579]|ultra\s+(?:x?[579]))[^\s|]*|pentium[^\s|]*|celeron[^\s|]*|ryzen\s+[3579][^\s|]*|xeon[^\s|]*)\b/i)?.[1] || "").trim();
 
       const screen =
         liMap.get("екран") ||
@@ -1970,7 +1963,6 @@ function detectPurposes(title, detail, price) {
       render();
       await loadFromGoogleSheet();
     })();
-    
   </script>
 </body>
 </html>
