@@ -67,9 +67,6 @@
       font-size: 20px;
       color: #fff;
     }
-    .brand-title {
-      letter-spacing: 0.2px;
-    }
     .brand-badge {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -119,9 +116,7 @@
       border-color: #f3e8ff !important;
     }
 
-    .contacts-dropdown {
-      position: relative;
-    }
+    .contacts-dropdown { position: relative; }
     .contacts-menu {
       position: absolute;
       right: 0;
@@ -138,9 +133,7 @@
       gap: 6px;
       z-index: 40;
     }
-    .contacts-menu.open {
-      display: flex;
-    }
+    .contacts-menu.open { display: flex; }
     .contact-item {
       display: flex;
       align-items: center;
@@ -153,17 +146,9 @@
       background: var(--surface-2);
       font-weight: 600;
       font-size: 14px;
-      transition: background 0.15s;
     }
-    .contact-item:hover {
-      background: var(--purple-soft);
-    }
-    .messenger-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .contact-item:hover { background: var(--purple-soft); }
+    .messenger-icons { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-badge {
       width: 24px;
       height: 24px;
@@ -175,12 +160,8 @@
       font-size: 11px;
       font-weight: 800;
     }
-    .icon-tg {
-      background: #229ED9;
-    }
-    .icon-viber {
-      background: #7360F2;
-    }
+    .icon-tg { background: #229ED9; }
+    .icon-viber { background: #7360F2; }
 
     .filters-bar {
       max-width: 1320px;
@@ -228,9 +209,7 @@
       justify-content: flex-end;
       z-index: 55;
     }
-    .drawer-backdrop.open {
-      display: flex;
-    }
+    .drawer-backdrop.open { display: flex; }
     .filter-drawer {
       width: 100%;
       max-width: 380px;
@@ -276,19 +255,9 @@
       justify-content: space-between;
       user-select: none;
     }
-    .filter-acc summary::-webkit-details-marker {
-      display: none;
-    }
-    .filter-acc-body {
-      padding: 0 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .filter-acc-body select {
-      width: 100%;
-      background: var(--surface);
-    }
+    .filter-acc summary::-webkit-details-marker { display: none; }
+    .filter-acc-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .filter-acc-body select { width: 100%; background: var(--surface); }
     .drawer-footer {
       padding: 12px 16px;
       border-top: 1.5px solid var(--border);
@@ -296,10 +265,7 @@
       display: flex;
       gap: 8px;
     }
-    .drawer-footer .btn {
-      flex: 1;
-      justify-content: center;
-    }
+    .drawer-footer .btn { flex: 1; justify-content: center; }
     .drawer-apply {
       background: var(--purple);
       color: #fff;
@@ -338,6 +304,7 @@
       transition: transform 0.15s, border-color 0.15s;
     }
     .card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .card.is-sold { opacity: 0.78; }
     .thumb {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -372,6 +339,20 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
+    .tag-status {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .tag-status.reserved { background: #0284c7; }
+    .tag-status.sold { background: #1e3a8a; }
     .tag-code {
       position: absolute;
       bottom: 10px;
@@ -399,20 +380,30 @@
       color: var(--muted);
       line-height: 1.35;
     }
-    .spec-line {
-      display: flex;
-      gap: 6px;
-      align-items: flex-start;
+    .spec-line { display: flex; gap: 6px; align-items: flex-start; }
+    .spec-label { color: var(--text); font-weight: 600; min-width: 60px; flex-shrink: 0; }
+    .spec-val { color: var(--muted); word-break: break-word; }
+    .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
+    .hz-pill {
+      display: inline-block;
+      background: #0d9488;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
     }
-    .spec-label {
-      color: var(--text);
-      font-weight: 600;
-      min-width: 58px;
-      flex-shrink: 0;
-    }
-    .spec-val {
-      color: var(--muted);
-      word-break: break-word;
+    .vram-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 5px;
+      margin-left: 4px;
     }
     .price-row {
       margin-top: auto;
@@ -424,8 +415,22 @@
     }
     .price { font-size: 19px; font-weight: 800; color: var(--purple); }
     .card-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .card-actions .btn { flex: 1; justify-content: center; font-size: 13px; padding: 8px; }
+    .card-actions .btn-details {
+      flex: 1;
+      justify-content: center;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .card-actions .btn-details:hover {
+      background: var(--purple-2);
+      border-color: var(--purple-2);
+      color: #fff;
+    }
 
+    /* Модальне вікно "Детальніше" */
     .modal {
       position: fixed;
       inset: 0;
@@ -433,43 +438,143 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 60;
     }
     .modal.open { display: flex; }
     .modal-box {
       background: var(--surface);
       border: 2px solid var(--purple);
-      border-radius: 14px;
-      max-width: 860px;
+      border-radius: 16px;
+      max-width: 1060px;
       width: 100%;
-      padding: 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-head-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .modal-content { grid-template-columns: 1fr; }
+    }
+    .gallery-stage {
+      position: relative;
+      background: var(--surface-2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
     }
     .modal-img {
       width: 100%;
-      max-height: 62vh;
+      max-height: 52vh;
       object-fit: contain;
-      border-radius: 10px;
-      background: var(--surface-2);
+      display: block;
+      cursor: zoom-in;
     }
-    .thumbs-row { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .modal-img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: #18181b;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .gal-prev { left: 10px; }
+    .gal-next { right: 10px; }
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
     .thumbs-row img {
-      width: 74px;
-      height: 54px;
+      width: 68px;
+      height: 50px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
       opacity: 0.65;
       border: 2px solid transparent;
     }
     .thumbs-row img.active { opacity: 1; border-color: var(--purple); }
+
+    .detail-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .detail-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .detail-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .detail-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-key { color: var(--muted); font-weight: 600; }
+    .detail-val { color: var(--text); font-weight: 600; }
+    .detail-price { font-size: 18px; font-weight: 800; color: var(--purple); }
   </style>
 </head>
 <body>
@@ -683,11 +788,20 @@
   <div class="modal" id="modal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="modalTitle"></strong>
+        <div class="modal-head-title" id="modalTitle"></div>
         <button id="closeModal" class="btn" type="button">Закрити</button>
       </div>
-      <img id="modalImg" class="modal-img" alt="" />
-      <div class="thumbs-row" id="modalThumbs"></div>
+      <div class="modal-content">
+        <div>
+          <div class="gallery-stage">
+            <button id="galPrev" class="gal-nav gal-prev" type="button" aria-label="Попереднє фото">‹</button>
+            <img id="modalImg" class="modal-img" alt="" title="Натисніть, щоб збільшити" />
+            <button id="galNext" class="gal-nav gal-next" type="button" aria-label="Наступне фото">›</button>
+          </div>
+          <div class="thumbs-row" id="modalThumbs"></div>
+        </div>
+        <div class="detail-sections" id="modalDetails"></div>
+      </div>
     </div>
   </div>
 
@@ -696,47 +810,55 @@
     const SHEET_GID = "0";
 
     const MY_PRICES = {
-      U2214: 6500,
-      U2341: 7000,
-      U1995: 7000,
-      U1457: 6700,
-      U3642: 8000,
-      U3643: 8000,
-      U3901: 9000,
-      U4051: 9000,
-      U4088: 9000,
-      U4097: 9000,
-      U4011: 9500,
-      U4039: 10000,
-      U4210: 10500,
-      U4212: 11000,
-      U4284: 11500,
-      U4524: 11500,
-      U4511: 12000,
-      U4515: 12000,
-      U4516: 12000
+      U2214: 6500, U2341: 7000, U1995: 7000, U1457: 6700, U3642: 8000,
+      U3643: 8000, U3901: 9000, U4051: 9000, U4088: 9000, U4097: 9000,
+      U4011: 9500, U4039: 10000, U4210: 10500, U4212: 11000, U4284: 11500,
+      U4524: 11500, U4511: 12000, U4515: 12000, U4516: 12000
+    };
+
+    const CPU_CORES_MAP = {
+      "i9-10885h": "8 ядер / 16 потоків",
+      "i9-12950hx": "16 ядер / 24 потоки",
+      "i9-8950hk": "6 ядер / 12 потоків",
+      "i7-1185g7": "4 ядра / 8 потоків",
+      "i7-11800h": "8 ядер / 16 потоків",
+      "i7-10610u": "4 ядра / 8 потоків",
+      "i7-7820hq": "4 ядра / 8 потоків",
+      "i5-8265u": "4 ядра / 8 потоків",
+      "i5-8350u": "4 ядра / 8 потоків",
+      "i5-8365u": "4 ядра / 8 потоків",
+      "i5-7300u": "2 ядра / 4 потоки",
+      "i5-6300u": "2 ядра / 4 потоки",
+      "i5-6200u": "2 ядра / 4 потоки",
+      "i5-5300u": "2 ядра / 4 потоки",
+      "i5-4300m": "2 ядра / 4 потоки",
+      "i5-1135g7": "4 ядра / 8 потоків",
+      "i5-1145g7": "4 ядра / 8 потоків",
+      "ryzen 5 5600h": "6 ядер / 12 потоків",
+      "ryzen 7 5800h": "8 ядер / 16 потоків",
+      "ryzen 5 4600h": "6 ядер / 12 потоків"
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", price: 6500, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", price: 7000, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", price: 7000, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", price: 6700, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", price: 8000, detail: {}, photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", price: 8000, detail: {}, photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", price: 9000, detail: {}, photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", price: 9000, detail: {}, photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", price: 9500, detail: {}, photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", price: 10000, detail: {}, photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 10500, detail: {}, photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 11000, detail: {}, photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", price: 11500, detail: {}, photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", price: 11500, detail: {}, photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 12000, detail: {}, photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, detail: {}, photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, detail: {}, photos: [] }
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", status: "available", price: 6500, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", status: "available", price: 7000, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", status: "available", price: 7000, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", status: "available", price: 6700, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", status: "available", price: 8000, detail: {}, photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", status: "available", price: 8000, detail: {}, photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", status: "available", price: 9000, detail: {}, photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", status: "available", price: 9000, detail: {}, photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", status: "available", price: 9500, detail: {}, photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", status: "available", price: 10000, detail: {}, photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 10500, detail: {}, photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 11000, detail: {}, photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", status: "available", price: 11500, detail: {}, photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", status: "available", price: 11500, detail: {}, photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", status: "available", price: 12000, detail: {}, photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", status: "available", price: 12000, detail: {}, photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", status: "available", price: 12000, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({
@@ -746,6 +868,8 @@
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
+    let modalPhotos = [];
+    let modalPhotoIndex = 0;
 
     const grid = document.getElementById("grid");
     const countInfo = document.getElementById("countInfo");
@@ -764,6 +888,7 @@
     const modalImg = document.getElementById("modalImg");
     const modalThumbs = document.getElementById("modalThumbs");
     const modalTitle = document.getElementById("modalTitle");
+    const modalDetails = document.getElementById("modalDetails");
 
     const fIntelCpu = document.getElementById("fIntelCpu");
     const fAmdCpu = document.getElementById("fAmdCpu");
@@ -775,6 +900,49 @@
     const fRes = document.getElementById("fRes");
     const fHz = document.getElementById("fHz");
     const fTouch = document.getElementById("fTouch");
+
+    function filterOutPaperBlank(urls) {
+      if (!Array.isArray(urls)) return [];
+      const clean = urls.filter(u => !/(blank|sheet|spec|passport|list|анкета|бланк)/i.test(u));
+      if (clean.length > 1) return clean.slice(0, clean.length - 1);
+      return clean;
+    }
+
+    function formatCpuFull(rawCpu) {
+      if (!rawCpu) return "";
+      let cpu = String(rawCpu).trim();
+      cpu = cpu.replace(/\bIntel\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
+      cpu = cpu.replace(/\bIntel\s+Core\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
+      cpu = cpu.replace(/\bIntel\s+i([3579])\s+/i, "Intel Core i$1-");
+      if (/\(\d+\s*яд/i.test(cpu)) return cpu;
+
+      const norm = cpu.toLowerCase().replace(/\s+/g, " ");
+      for (const [key, cores] of Object.entries(CPU_CORES_MAP)) {
+        if (norm.includes(key)) return `${cpu} (${cores})`;
+      }
+      return cpu;
+    }
+
+    function formatScreenFull(d) {
+      const parts = [];
+      if (d.screen) parts.push(d.screen);
+      if (d.res) parts.push(d.res);
+      const base = parts.join(" ");
+      const isTouch = /сенсор|touch/i.test(`${d.screen || ""} ${d.touch || ""} ${d.extra || ""}`);
+      return {
+        text: base,
+        hz: d.hz || "",
+        touchLabel: isTouch ? "Touch Screen (сенсорний)" : ""
+      };
+    }
+
+    function parseGpuWithVram(rawGpu) {
+      if (!rawGpu || /^відсутня$/i.test(rawGpu.trim())) return null;
+      const str = rawGpu.trim();
+      const m = str.match(/^(.*?)\s+(\d+\s*(?:GB|ГБ))$/i);
+      if (m) return { name: m[1].trim(), vram: m[2].toUpperCase().replace("ГБ", "GB") };
+      return { name: str, vram: "" };
+    }
 
     function detectBrand(title) {
       const t = String(title || "").toLowerCase();
@@ -828,7 +996,7 @@
       if (!key || item.photos.length) return;
       const xmlEntry = xmlDataMap.get(key);
       if (xmlEntry?.photos?.length) {
-        item.photos = [...xmlEntry.photos];
+        item.photos = filterOutPaperBlank(xmlEntry.photos);
         render();
         return;
       }
@@ -840,10 +1008,10 @@
       for (const url of candidates) {
         const ok = await checkImageUrl(url);
         if (ok) found.push(ok);
-        if (found.length >= 4) break;
+        if (found.length >= 5) break;
       }
       if (found.length) {
-        item.photos = found;
+        item.photos = filterOutPaperBlank(found);
         render();
       }
     }
@@ -851,21 +1019,12 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title,
-        d.cpu,
-        d.screen,
-        d.res,
-        d.hz,
-        d.ram,
-        d.storage,
-        d.gpuInt,
-        d.gpuDisc
+        item.title, d.cpu, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
     function matchesExtraFilters(item) {
       const text = buildSpecText(item);
-
       if (fIntelCpu.value !== "all" && !text.includes(fIntelCpu.value)) return false;
       if (fAmdCpu.value !== "all" && !text.includes(fAmdCpu.value)) return false;
       if (fGpu.value !== "all") {
@@ -905,20 +1064,32 @@
         if (fTouch.value === "yes" && !isTouch) return false;
         if (fTouch.value === "no" && isTouch) return false;
       }
-
       return true;
     }
 
-    function renderSpecRows(d = {}) {
+    function renderCardSpecs(d = {}) {
       const rows = [];
-      if (d.cpu) rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${d.cpu}</span></div>`);
-      const disp = [d.screen, d.res, d.hz].filter(Boolean).join(" • ");
-      if (disp) rows.push(`<div class="spec-line"><span class="spec-label">Екран:</span><span class="spec-val">${disp}</span></div>`);
-      if (d.ram) rows.push(`<div class="spec-line"><span class="spec-label">ОЗП:</span><span class="spec-val">${d.ram}</span></div>`);
-      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
-      if (d.gpuInt) rows.push(`<div class="spec-line"><span class="spec-label">Інтегр.:</span><span class="spec-val">${d.gpuInt}</span></div>`);
-      if (d.gpuDisc && !/^відсутня$/i.test(d.gpuDisc.trim())) {
-        rows.push(`<div class="spec-line"><span class="spec-label">Дискр.:</span><span class="spec-val">${d.gpuDisc}</span></div>`);
+      const cpuFull = formatCpuFull(d.cpu);
+      if (cpuFull) {
+        rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
+      }
+      const scr = formatScreenFull(d);
+      if (scr.text || scr.touchLabel) {
+        rows.push(`<div class="spec-line"><span class="spec-label">Екран:</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}${scr.touchLabel ? ` • <b>${scr.touchLabel}</b>` : ""}</span></div>`);
+      }
+      if (d.ram) {
+        rows.push(`<div class="spec-line"><span class="spec-label">ОЗП:</span><span class="spec-val">${d.ram}</span></div>`);
+      }
+      if (d.storage) {
+        rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
+      }
+      const gInt = parseGpuWithVram(d.gpuInt);
+      const gDisc = parseGpuWithVram(d.gpuDisc);
+      if (gInt || gDisc) {
+        const lines = [];
+        if (gInt) lines.push(`<div>${gInt.name}${gInt.vram ? `<span class="vram-pill">${gInt.vram}</span>` : ""}</div>`);
+        if (gDisc) lines.push(`<div>${gDisc.name}${gDisc.vram ? `<span class="vram-pill">${gDisc.vram}</span>` : ""}</div>`);
+        rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${lines.join("")}</div></div>`);
       }
       if (!rows.length) {
         rows.push(`<div class="spec-line"><span class="spec-val">З Європи • Гарантія 30 днів</span></div>`);
@@ -952,23 +1123,30 @@
         if (!item.photos.length) autoResolvePhotos(item);
 
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = `card${item.status === "sold" ? " is-sold" : ""}`;
         const firstPhoto = item.photos[0] || "";
+        const statusBadge =
+          item.status === "reserved"
+            ? `<span class="tag-status reserved">Бронь</span>`
+            : item.status === "sold"
+              ? `<span class="tag-status sold">Продано</span>`
+              : "";
+
         card.innerHTML = `
           <div class="thumb" data-code="${item.code}">
-            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото за запитом (${item.photos.length})</div>`}
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
             <span class="tag-purpose">${item.purpose}</span>
+            ${statusBadge}
             <span class="tag-code">${item.code}</span>
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
-            <div class="specs-list">${renderSpecRows(item.detail)}</div>
+            <div class="specs-list">${renderCardSpecs(item.detail)}</div>
             <div class="price-row">
               <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
             </div>
             <div class="card-actions">
-              <button class="btn" type="button" data-code="${item.code}">Фото (${item.photos.length})</button>
-              <a class="btn" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
+              <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
             </div>
           </div>
         `;
@@ -976,28 +1154,100 @@
       }
     }
 
+    function setModalPhoto(index) {
+      if (!modalPhotos.length) return;
+      modalPhotoIndex = (index + modalPhotos.length) % modalPhotos.length;
+      modalImg.classList.remove("zoomed");
+      modalImg.src = modalPhotos[modalPhotoIndex];
+      modalThumbs.querySelectorAll("img").forEach((el, idx) => {
+        el.classList.toggle("active", idx === modalPhotoIndex);
+      });
+    }
+
     function openModal(code) {
       const item = activeItems.find(x => x.code === code);
       if (!item) return;
-      modalTitle.textContent = `${item.title} [${item.code}] — ${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}`;
-      if (item.photos.length) {
-        modalImg.src = item.photos[0];
+
+      const statusText =
+        item.status === "reserved"
+          ? `<span class="tag-status reserved" style="position:static;">Бронь</span>`
+          : item.status === "sold"
+            ? `<span class="tag-status sold" style="position:static;">Продано</span>`
+            : "";
+
+      modalTitle.innerHTML = `<span>${item.title}</span> ${statusText}`;
+      modalPhotos = [...item.photos];
+      modalPhotoIndex = 0;
+
+      if (modalPhotos.length) {
+        modalImg.style.display = "block";
         modalThumbs.innerHTML = "";
-        item.photos.forEach((src, i) => {
+        modalPhotos.forEach((src, i) => {
           const img = document.createElement("img");
           img.src = src;
-          if (i === 0) img.classList.add("active");
-          img.addEventListener("click", () => {
-            modalImg.src = src;
-            modalThumbs.querySelectorAll("img").forEach(el => el.classList.remove("active"));
-            img.classList.add("active");
-          });
+          img.addEventListener("click", () => setModalPhoto(i));
           modalThumbs.appendChild(img);
         });
+        setModalPhoto(0);
       } else {
         modalImg.removeAttribute("src");
-        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані постачальником — звертайтесь у MasterComp.</span>";
+        modalImg.style.display = "none";
+        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані — звертайтесь у MasterComp.</span>";
       }
+
+      const d = item.detail || {};
+      const cpuFull = formatCpuFull(d.cpu) || "Уточнюйте";
+      const scr = formatScreenFull(d);
+      const screenDisplay = [
+        scr.text,
+        scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : "",
+        scr.touchLabel ? `<div><b>${scr.touchLabel}</b></div>` : ""
+      ].filter(Boolean).join(" ") || "Уточнюйте";
+
+      const gInt = parseGpuWithVram(d.gpuInt);
+      const gDisc = parseGpuWithVram(d.gpuDisc);
+      const gpuLines = [];
+      if (gInt) gpuLines.push(`<div>${gInt.name}${gInt.vram ? `<span class="vram-pill">${gInt.vram}</span>` : ""}</div>`);
+      if (gDisc) gpuLines.push(`<div>${gDisc.name}${gDisc.vram ? `<span class="vram-pill">${gDisc.vram}</span>` : ""}</div>`);
+      const gpuDisplay = gpuLines.length ? `<div class="gpu-stack">${gpuLines.join("")}</div>` : "Інтегрована";
+
+      const batteryBase = d.battery || "";
+      const wearVal = d.wear ? `(рівень зносу ${d.wear.replace(/[()]/g, "").replace(/рівень зносу/i, "").trim()})` : "";
+      const batteryDisplay = [batteryBase, wearVal].filter(Boolean).join(" ") || "Перевірена (гарантія 30 днів)";
+
+      const extraRows = [];
+      if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
+      if (d.backlight) extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight}</span></div>`);
+      extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "Хороший"}</span></div>`);
+
+      modalDetails.innerHTML = `
+        <div class="detail-card">
+          <div class="detail-card-title">Основна інформація</div>
+          <div class="detail-table">
+            <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
+            <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
+            <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">Технічні характеристики</div>
+          <div class="detail-table">
+            <div class="detail-row"><span class="detail-key">Процесор:</span><span class="detail-val">${cpuFull}</span></div>
+            <div class="detail-row"><span class="detail-key">Екран:</span><span class="detail-val">${screenDisplay}</span></div>
+            <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${d.ram || "Уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">Накопичувач:</span><span class="detail-val">${d.storage || "Уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">Відеокарта:</span><span class="detail-val">${gpuDisplay}</span></div>
+            <div class="detail-row"><span class="detail-key">Батарея:</span><span class="detail-val">${batteryDisplay}</span></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">Додатково</div>
+          <div class="detail-table">${extraRows.join("")}</div>
+        </div>
+      `;
+
       modal.classList.add("open");
     }
 
@@ -1030,6 +1280,7 @@
 
       const res = liMap.get("розширення") || "";
       const hz = liMap.get("частота оновлення") || "";
+      const touch = liMap.get("сенсорний екран") || liMap.get("сенсорний") || "";
 
       const ram =
         liMap.get("озп") ||
@@ -1042,8 +1293,13 @@
 
       const gpuInt = liMap.get("відеокарта інтегрована") || "";
       const gpuDisc = liMap.get("відеокарта дискретна") || "";
+      const battery = liMap.get("батарея") || liMap.get("акб") || "";
+      const wear = liMap.get("рівень зносу") || liMap.get("знос") || "";
+      const backlight = liMap.get("підсвітка клавіатури") || "";
+      const extra = liMap.get("додаткові характеристики") || "";
+      const condition = liMap.get("специфікації") || liMap.get("стан") || "";
 
-      return { cpu, screen, res, hz, ram, storage, gpuInt, gpuDisc };
+      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
     }
 
     async function loadXmlData() {
@@ -1066,14 +1322,13 @@
             "";
 
           const code = decodeURIComponent(rawCode).trim().toUpperCase();
-          const photos = Array.from(offer.querySelectorAll("picture"))
+          const rawPhotos = Array.from(offer.querySelectorAll("picture"))
             .map(p => (p.textContent || "").trim())
             .filter(Boolean);
+          const photos = filterOutPaperBlank(rawPhotos);
           const detail = extractSpecsFromOffer(offer);
 
-          if (code) {
-            xmlDataMap.set(code, { photos, detail });
-          }
+          if (code) xmlDataMap.set(code, { photos, detail });
         });
       } catch (_) {}
     }
@@ -1086,17 +1341,30 @@
         screen: item.detail?.screen || entry.detail.screen || "",
         res: item.detail?.res || entry.detail.res || "",
         hz: item.detail?.hz || entry.detail.hz || "",
+        touch: item.detail?.touch || entry.detail.touch || "",
         ram: item.detail?.ram || entry.detail.ram || "",
         storage: item.detail?.storage || entry.detail.storage || "",
         gpuInt: item.detail?.gpuInt || entry.detail.gpuInt || "",
-        gpuDisc: item.detail?.gpuDisc || entry.detail.gpuDisc || ""
+        gpuDisc: item.detail?.gpuDisc || entry.detail.gpuDisc || "",
+        battery: item.detail?.battery || entry.detail.battery || "",
+        wear: item.detail?.wear || entry.detail.wear || "",
+        backlight: item.detail?.backlight || entry.detail.backlight || "",
+        extra: item.detail?.extra || entry.detail.extra || "",
+        condition: item.detail?.condition || entry.detail.condition || ""
       };
       return {
         ...item,
         detail: mergedDetail,
         purpose: detectPurpose(item.title, mergedDetail, item.price),
-        photos: item.photos.length ? item.photos : [...(entry.photos || [])]
+        photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
       };
+    }
+
+    function detectRowStatus(cellsText) {
+      const joined = cellsText.join(" ").toLowerCase();
+      if (/(бронь|заброньовано|резерв)/i.test(joined)) return "reserved";
+      if (/(продано|проданий|немає в наявності)/i.test(joined)) return "sold";
+      return "available";
     }
 
     function parseGoogleSheetJson(rawText) {
@@ -1109,7 +1377,8 @@
 
       for (const row of rows) {
         const c = row.c || [];
-        const val = idx => (c[idx] && c[idx].v != null ? String(c[idx].v).trim() : "");
+        const allVals = c.map(cell => (cell && cell.v != null ? String(cell.v).trim() : ""));
+        const val = idx => allVals[idx] || "";
         const code = val(0);
         const priceRaw = val(1);
         const title = val(2);
@@ -1118,13 +1387,16 @@
         if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
 
         const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || MY_PRICES[code.toUpperCase()] || 0;
+        const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const detail = {
           screen: val(3),
           cpu: val(4),
           storage: val(6),
           ram: val(7),
           gpuInt: val(8),
-          gpuDisc: val(9)
+          gpuDisc: val(9),
+          wear: val(10) || (wearMatch ? wearMatch[1] : ""),
+          condition: val(11)
         };
         const manualPhotos = val(15)
           .split(/[\s,]+/)
@@ -1136,9 +1408,10 @@
           title,
           brand: detectBrand(title),
           purpose: detectPurpose(title, detail, numPrice),
+          status: detectRowStatus(allVals),
           price: numPrice,
           detail,
-          photos: manualPhotos
+          photos: filterOutPaperBlank(manualPhotos)
         }));
       }
       return result;
@@ -1157,6 +1430,10 @@
         }
       } catch (_) {}
     }
+
+    document.getElementById("galPrev").addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
+    document.getElementById("galNext").addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
+    modalImg.addEventListener("click", () => modalImg.classList.toggle("zoomed"));
 
     openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
     closeFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
@@ -1205,6 +1482,13 @@
 
     document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
+      if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
+    });
+
     searchInput.addEventListener("input", render);
     brandFilter.addEventListener("change", render);
     sortSelect.addEventListener("change", render);
