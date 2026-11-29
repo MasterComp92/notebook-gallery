@@ -1782,21 +1782,22 @@
 
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
-      const headerRow = rows.find(r => r.some(c => /код\s*товару/i.test(c))) || rows[0] || [];
+      const headerRow = rows.find(r => r.some(c => /код\s*товару|артикул|sku/i.test(c))) || rows[0] || [];
       const result = [];
       let idxCounter = 0;
 
       for (const allVals of rows) {
+        if (!Array.isArray(allVals) || allVals.length < 3) continue;
         const val = idx => (allVals[idx] || "").trim();
         const code = val(0);
         const priceRaw = val(1);
         const title = val(2);
 
         if (!code || !title) continue;
-        if (code.toLowerCase().includes("код") || title.toLowerCase().includes("марка")) continue;
+        if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва)$/i.test(title)) continue;
 
         idxCounter++;
-        const numPrice = Number(priceRaw.replace(/[^\d.]/g, "")) || 0;
+        const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const detail = {
           screen: val(3),
@@ -1839,18 +1840,19 @@
     }
 
     async function loadFromGoogleSheet() {
-      try {
-        const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
-        if (!res.ok) return;
-        const text = await res.text();
-        const parsed = parseGoogleSheetCsv(text);
-        if (parsed.length) {
-          activeItems = parsed;
-          render();
-        }
-      } catch (_) {}
+  try {
+    const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
+    if (!res.ok) return;
+    const text = await res.text();
+    const parsed = parseGoogleSheetCsv(text);
+    if (parsed.length) {
+      activeItems = parsed;
+      render();
     }
-
+  } catch (err) {
+    console.error("Помилка завантаження CSV:", err);
+  }
+}
     sortToggle.addEventListener("click", e => {
       e.stopPropagation();
       const isOpen = sortMenu.classList.toggle("open");
@@ -1945,13 +1947,18 @@
 
     syncThemeLabel();
 
-  (async () => {
-      await loadXmlData();
+(async () => {
+      render();
+      try {
+        await loadXmlData();
+      } catch (e) {
+        console.error("Помилка завантаження XML:", e);
+      }
       await loadFromGoogleSheet();
       if (xmlDataMap.size > 0) {
         activeItems = activeItems.map(enrichItemWithXml);
+        render();
       }
-      render();
     })();
     
   </script>
