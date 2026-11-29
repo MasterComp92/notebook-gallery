@@ -1146,7 +1146,7 @@
       return "Інший";
     }
 
-   function detectPurposes(title, detail, price) {
+function detectPurposes(title, detail, price) {
       const gpus = splitGpuList(detail);
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
       const fullText = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""} ${gpuText}`.toLowerCase();
@@ -1156,8 +1156,8 @@
         return ["Бізнес", "Робочі станції"];
       }
 
-      const isGaming = /(gl\d{2}|ge\d{2}|gp\d{2}|gs\d{2}|gf\d{2}|leopard|katana|crosshair|stealth|raider|vector|titan|cyborg|bravo|alpha|delta|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloq\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|geforce\s*rtx|\brtx\s*\d{4}\b|\bgtx\s*\d{3,4}\b|radeon\s*rx\s*\d{3,4})/i.test(fullText);
-      if (isGaming) {
+      const isGamingLine = /(\bgl\d{2}\b|\bge\d{2}\b|\bgp\d{2}\b|\bgs\d{2}\b|\bgf\d{2}\b|\bleopard\b|\bkatana\b|\bcrosshair\b|\bstealth\b|\braider\b|\bvector\b|\btitan\b|\bcyborg\b|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloq\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b)/i.test(fullText);
+      if (isGamingLine) {
         return ["Ігрові"];
       }
 
@@ -1169,12 +1169,13 @@
       if (!hasDedicatedGpu) {
         const ramNum = parseInt(String(detail.ram || "").match(/\d+/)?.[0] || "0", 10);
         const cpuText = String(detail.cpu || "").toLowerCase();
-        const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro)/i.test(fullText);
+        const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro|rugged)/i.test(fullText);
         const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
         return (isBusinessLine || isStrongCpu || ramNum >= 8 || price <= 14000)
           ? ["Навчання", "Офіс", "Бізнес"]
           : ["Навчання", "Офіс"];
       }
+
       return ["Бізнес", "Офіс"];
     }
 
