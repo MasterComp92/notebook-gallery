@@ -810,8 +810,7 @@
   </div>
 
   <script>
-    const SHEET_ID = "1TKlqgS7mFyoq_84d_c3Rj3e51aM1i0PmQpln0wRV5Xs";
-    const SHEET_GID = "0";
+    const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
 
     const MY_PRICES = {
       U2214: 6500, U2341: 7000, U1995: 7000, U1457: 6700, U3642: 8000,
@@ -1371,18 +1370,48 @@
       return "available";
     }
 
-    function parseGoogleSheetJson(rawText) {
-      const start = rawText.indexOf("{");
-      const end = rawText.lastIndexOf("}");
-      if (start === -1 || end === -1) return [];
-      const json = JSON.parse(rawText.slice(start, end + 1));
-      const rows = json?.table?.rows || [];
+  function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
+          if (ch === "\r") i++;
+          row.push(cell.trim());
+          rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function parseGoogleSheetCsv(csvText) {
+      const rows = parseCsvRows(csvText);
       const result = [];
 
-      for (const row of rows) {
-        const c = row.c || [];
-        const allVals = c.map(cell => (cell && cell.v != null ? String(cell.v).trim() : ""));
-        const val = idx => allVals[idx] || "";
+      for (const allVals of rows) {
+        const val = idx => (allVals[idx] || "").trim();
         const code = val(0);
         const priceRaw = val(1);
         const title = val(2);
@@ -1395,13 +1424,21 @@
         const detail = {
           screen: val(3),
           cpu: val(4),
+          cores: val(5),
           storage: val(6),
           ram: val(7),
           gpuInt: val(8),
-          gpuDisc: val(9),
-          wear: val(10) || (wearMatch ? wearMatch[1] : ""),
-          condition: val(11)
+          vram: val(9),
+          extra: [val(10), val(11)].filter(Boolean).join(" / "),
+          battery: val(12),
+          backlight: val(13),
+          condition: val(14),
+          wear: wearMatch ? wearMatch[1] : ""
         };
+        if (detail.vram && detail.gpuInt && !/\d+\s*(gb|гб)/i.test(detail.gpuInt)) {
+          detail.gpuInt = `${detail.gpuInt} ${detail.vram}`;
+        }
+
         const manualPhotos = val(15)
           .split(/[\s,]+/)
           .map(s => s.trim())
@@ -1423,11 +1460,10 @@
 
     async function loadFromGoogleSheet() {
       try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&t=${Date.now()}`;
-        const res = await fetch(url);
+        const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
         if (!res.ok) return;
         const text = await res.text();
-        const parsed = parseGoogleSheetJson(text);
+        const parsed = parseGoogleSheetCsv(text);
         if (parsed.length) {
           activeItems = parsed;
           render();
