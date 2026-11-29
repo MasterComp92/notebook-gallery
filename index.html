@@ -1146,16 +1146,16 @@
       return "Інший";
     }
 
-    function detectPurposes(title, detail, price) {
+   function detectPurposes(title, detail, price) {
       const gpus = splitGpuList(detail);
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
       const fullText = `${title} ${detail.cpu || ""} ${detail.gpuInt || ""} ${detail.gpuDisc || ""} ${gpuText}`.toLowerCase();
 
-      if (/(quadro|rtx\s*a\d+|precision|zbook|thinkpad\s*p\d{2}|p50|p51|p52|p53|p15|p17|w540|w541)/i.test(fullText)) {
-        return ["Робочі станції", "Бізнес"];
+      if (/(dell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+\w+|thinkpad\s+p\d+|thinkpad\s+w\d+|nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(fullText)) {
+        return ["Бізнес", "Робочі станції"];
       }
-      if (/(geforce\s*rtx|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon\s*rx|rog|legion|omen|nitro|tuf|katana)/i.test(fullText)) {
-        return ["Ігрові", "Робочі станції"];
+      if (/(gl\d{2}|ge\d{2}|gp\d{2}|gs\d{2}|gf\d{2}|leopard|katana|crosshair|stealth|raider|vector|titan|cyborg|bravo|alpha|delta|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloq\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|geforce\s*rtx|\brtx\s*\d{4}\b|\bgtx\s*\d{3,4}\b|radeon\s*rx\s*\d{3,4})/i.test(fullText)) {
+        return ["Ігрові"];
       }
 
       const hasDedicatedGpu = Boolean(
@@ -1168,13 +1168,10 @@
         const cpuText = String(detail.cpu || "").toLowerCase();
         const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro)/i.test(fullText);
         const isStrongCpu = /(i7|i9|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
-
-        if (isBusinessLine || isStrongCpu || ramNum >= 8 || price <= 14000) {
-          return ["Навчання", "Офіс", "Бізнес"];
-        }
-        return ["Навчання", "Офіс"];
+        return (isBusinessLine || isStrongCpu || ramNum >= 8 || price <= 14000)
+          ? ["Навчання", "Офіс", "Бізнес"]
+          : ["Навчання", "Офіс"];
       }
-
       return ["Бізнес", "Офіс"];
     }
 
