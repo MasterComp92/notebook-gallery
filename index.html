@@ -1970,46 +1970,6 @@ function detectPurposes(title, detail, price) {
       render();
       await loadFromGoogleSheet();
     })();
-    (function setLaptopFavicon() {
-      try {
-        const c = document.createElement("canvas");
-        c.width = 64;
-        c.height = 64;
-        const ctx = c.getContext("2d");
-        if (!ctx) return;
-
-        ctx.fillStyle = "#6d28d9";
-        ctx.beginPath();
-        ctx.roundRect(0, 0, 64, 64, 14);
-        ctx.fill();
-
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.roundRect(14, 15, 36, 23, 3);
-        ctx.stroke();
-
-        ctx.fillStyle = "#a78bfa";
-        ctx.fillRect(18.5, 19.5, 27, 14);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(8, 43);
-        ctx.lineTo(56, 43);
-        ctx.lineTo(53, 48);
-        ctx.lineTo(11, 48);
-        ctx.closePath();
-        ctx.fill();
-
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-          link = document.createElement("link");
-          link.rel = "icon";
-          document.head.appendChild(link);
-        }
-        link.href = c.toDataURL("image/png");
-      } catch (_) {}
-    })();
     
   </script>
 </body>
