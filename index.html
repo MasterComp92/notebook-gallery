@@ -183,21 +183,34 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tab-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
     }
     .tab-btn.active {
       background: var(--purple);
       color: #fff;
       border-color: var(--purple);
     }
-    .tab-btn {
+    .tab-icon {
+      width: 16px;
+      height: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .tab-icon {
-      font-size: 14px;
-      line-height: 1;
+    .tab-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
+
     .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .filter-toggle-btn {
       background: var(--purple);
@@ -409,15 +422,16 @@
       top: 10px;
       right: 10px;
       color: #fff;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .tag-status.reserved { background: #0284c7; }
-    .tag-status.sold { background: #1e3a8a; }
+    .tag-status.sold { background: #dc2626; }
     .tag-code {
       position: absolute;
       bottom: 10px;
@@ -685,12 +699,68 @@
 
   <div class="filters-bar">
     <div class="purpose-tabs" id="purposeTabs">
-      <button class="tab-btn active" data-purpose="all" type="button">Усі</button>
-      <button class="tab-btn" data-purpose="Навчання" type="button">Навчання</button>
-      <button class="tab-btn" data-purpose="Офіс" type="button">Офіс</button>
-      <button class="tab-btn" data-purpose="Бізнес" type="button">Бізнес</button>
-      <button class="tab-btn" data-purpose="Робочі станції" type="button">Робочі станції</button>
-      <button class="tab-btn" data-purpose="Ігрові" type="button">Ігрові</button>
+      <button class="tab-btn active" data-purpose="all" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span>Усі</span>
+      </button>
+      <button class="tab-btn" data-purpose="Навчання" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+            <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+          </svg>
+        </span>
+        <span>Навчання</span>
+      </button>
+      <button class="tab-btn" data-purpose="Офіс" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <path d="M8 20h8"/>
+            <path d="M12 16v4"/>
+          </svg>
+        </span>
+        <span>Офіс</span>
+      </button>
+      <button class="tab-btn" data-purpose="Бізнес" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="13" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </span>
+        <span>Бізнес</span>
+      </button>
+      <button class="tab-btn" data-purpose="Робочі станції" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+          </svg>
+        </span>
+        <span>Робочі станції</span>
+      </button>
+      <button class="tab-btn" data-purpose="Ігрові" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12"/>
+            <line x1="8" y1="10" x2="8" y2="14"/>
+            <line x1="15" y1="13" x2="15.01" y2="13"/>
+            <line x1="18" y1="11" x2="18.01" y2="11"/>
+            <rect x="2" y="6" width="20" height="12" rx="6"/>
+          </svg>
+        </span>
+        <span>Ігрові</span>
+      </button>
     </div>
     <div class="filter-right">
       <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
@@ -891,12 +961,17 @@
 
   <script>
     const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
+    const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
 
     const MY_PRICES = {
       U2214: 6500, U2341: 7000, U1995: 7000, U1457: 6700, U3642: 8000,
       U3643: 8000, U3901: 9000, U4051: 9000, U4088: 9000, U4097: 9000,
       U4011: 9500, U4039: 10000, U4210: 10500, U4212: 11000, U4284: 11500,
       U4524: 11500, U4511: 12000, U4515: 12000, U4516: 12000
+    };
+
+    const STATUS_OVERRIDES = {
+      U4223: "sold"
     };
 
     const CPU_CORES_MAP = {
@@ -949,7 +1024,8 @@
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({
       ...item,
-      price: MY_PRICES[item.code.toUpperCase()] ?? item.price
+      price: MY_PRICES[item.code.toUpperCase()] ?? item.price,
+      status: STATUS_OVERRIDES[item.code.toUpperCase()] || item.status
     }));
     const xmlDataMap = new Map();
     const probedCodes = new Set();
@@ -1097,6 +1173,28 @@
       return purpose || "Бізнес";
     }
 
+    function detectRowStatus(cellsText, code = "") {
+      const upperCode = String(code || "").trim().toUpperCase();
+      if (STATUS_OVERRIDES[upperCode]) return STATUS_OVERRIDES[upperCode];
+      const joined = (Array.isArray(cellsText) ? cellsText.join(" ") : String(cellsText || "")).toLowerCase();
+      if (/(бронь|заброньовано|резерв)/i.test(joined)) return "reserved";
+      if (/(продано|проданий|немає в наявності)/i.test(joined)) return "sold";
+      return "available";
+    }
+
+    function statusBadgeHtml(status, inline = false) {
+      const styleAttr = inline ? ` style="position:static;"` : "";
+      if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
+      if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
+      return "";
+    }
+
+    function statusLabelText(status) {
+      if (status === "reserved") return "Бронь";
+      if (status === "sold") return "Продано";
+      return "В наявності";
+    }
+
     function buildPhotoCandidates(code) {
       const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
       if (!clean) return [];
@@ -1104,7 +1202,7 @@
       for (let i = 1; i <= 5; i++) {
         urls.push(`https://meganotik.com.ua/image/cache/catalog/${clean}/${i}-800x600.jpg`);
         urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.jpg`);
-        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.webp`);
+        urls.push(`https://meganotik.com.ua/image/catalog/notebook/${clean}/${i}.webp`);
       }
       return urls;
     }
@@ -1146,7 +1244,7 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title, item.purpose, d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.purpose, statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -1220,6 +1318,14 @@
       return rows.join("");
     }
 
+    function priorityScore(item) {
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      const hasPrice = Number(item.price) > 0;
+      if (hasPhoto && hasPrice) return 0;
+      if (hasPhoto || hasPrice) return 1;
+      return 2;
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const brand = brandFilter.value;
@@ -1236,14 +1342,6 @@
         );
       });
 
-   function priorityScore(item) {
-        const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
-        const hasPrice = Number(item.price) > 0;
-        if (hasPhoto && hasPrice) return 0;
-        if (hasPhoto || hasPrice) return 1;
-        return 2;
-      }
-
       list.sort((a, b) => {
         const pDiff = priorityScore(a) - priorityScore(b);
         if (pDiff !== 0) return pDiff;
@@ -1259,21 +1357,16 @@
       for (const item of list) {
         if (!item.photos.length) autoResolvePhotos(item);
 
+        const status = STATUS_OVERRIDES[String(item.code || "").trim().toUpperCase()] || item.status || "available";
         const card = document.createElement("div");
-        card.className = `card${item.status === "sold" ? " is-sold" : ""}`;
+        card.className = `card${status === "sold" ? " is-sold" : ""}`;
         const firstPhoto = item.photos[0] || "";
-        const statusBadge =
-          item.status === "reserved"
-            ? `<span class="tag-status reserved">Бронь</span>`
-            : item.status === "sold"
-              ? `<span class="tag-status sold">Продано</span>`
-              : "";
 
         card.innerHTML = `
           <div class="thumb" data-code="${item.code}">
             ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
             <span class="tag-purpose">${item.purpose}</span>
-            ${statusBadge}
+            ${statusBadgeHtml(status)}
             <span class="tag-code">${item.code}</span>
           </div>
           <div class="card-body">
@@ -1305,14 +1398,8 @@
       const item = activeItems.find(x => x.code === code);
       if (!item) return;
 
-      const statusText =
-        item.status === "reserved"
-          ? `<span class="tag-status reserved" style="position:static;">Бронь</span>`
-          : item.status === "sold"
-            ? `<span class="tag-status sold" style="position:static;">Продано</span>`
-            : "";
-
-      modalTitle.innerHTML = `<span>${item.title}</span> ${statusText}`;
+      const status = STATUS_OVERRIDES[String(item.code || "").trim().toUpperCase()] || item.status || "available";
+      modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(status, true)}`;
       modalPhotos = [...item.photos];
       modalPhotoIndex = 0;
 
@@ -1362,6 +1449,7 @@
             <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
             <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
             <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposeSingular(item.purpose)}</span></div>
+            <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
             <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
           </div>
         </div>
@@ -1438,8 +1526,6 @@
       return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
     }
 
-    const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
-
     function parseXmlOffers(xmlText) {
       const doc = new DOMParser().parseFromString(xmlText, "text/xml");
       doc.querySelectorAll("offer").forEach(offer => {
@@ -1487,8 +1573,10 @@
     }
 
     function enrichItemWithXml(item) {
-      const entry = xmlDataMap.get(String(item.code || "").trim().toUpperCase());
-      if (!entry) return item;
+      const upperCode = String(item.code || "").trim().toUpperCase();
+      const entry = xmlDataMap.get(upperCode);
+      const status = STATUS_OVERRIDES[upperCode] || item.status || "available";
+      if (!entry) return { ...item, status };
       const mergedDetail = {
         cpu: item.detail?.cpu || entry.detail.cpu || "",
         cores: item.detail?.cores || "",
@@ -1508,17 +1596,11 @@
       };
       return {
         ...item,
+        status,
         detail: mergedDetail,
         purpose: detectPurpose(item.title, mergedDetail, item.price),
         photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
       };
-    }
-
-    function detectRowStatus(cellsText) {
-      const joined = cellsText.join(" ").toLowerCase();
-      if (/(бронь|заброньовано|резерв)/i.test(joined)) return "reserved";
-      if (/(продано|проданий|немає в наявності)/i.test(joined)) return "sold";
-      return "available";
     }
 
     function parseCsvRows(text) {
@@ -1602,7 +1684,7 @@
           title,
           brand: detectBrand(title),
           purpose: detectPurpose(title, detail, numPrice),
-          status: detectRowStatus(allVals),
+          status: detectRowStatus(allVals, code),
           price: numPrice,
           orderIdx: idxCounter,
           detail,
