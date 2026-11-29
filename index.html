@@ -1,20 +1,33 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MasterComp • Галерея</title>
+  <title>MasterComp — Галерея ноутбуків</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --card-2: #1f242e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: #2a303c;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-2: #f0effa;
+      --text: #18181b;
+      --muted: #52525b;
+      --purple: #6d28d9;
+      --purple-2: #7c3aed;
+      --purple-soft: rgba(109, 40, 217, 0.1);
+      --border: #d8d4ee;
+      --shadow: 0 6px 20px rgba(109, 40, 217, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #12111a;
+      --surface: #1b1927;
+      --surface-2: #242136;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --purple: #8b5cf6;
+      --purple-2: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --border: #322d4a;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
@@ -22,111 +35,184 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      transition: background 0.2s, color 0.2s;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(15, 17, 21, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 2px solid var(--purple);
       padding: 12px 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--purple);
+    }
+    .brand-badge {
+      background: var(--purple);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn, .file-label, select, input[type="search"] {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .btn, .file-label {
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover, .file-label:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .btn-primary:hover { background: var(--purple-2); border-color: var(--purple-2); }
+    input[type="file"] { display: none; }
+
+    .filters-bar {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      padding: 0 20px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 auto; justify-content: flex-end; }
-    input[type="search"], select, button, .file-btn, textarea {
-      background: var(--card-2);
+    .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .count-info {
+      max-width: 1320px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      color: var(--muted);
       font-size: 14px;
     }
-    input[type="search"] { min-width: 210px; }
-    button, .file-btn { cursor: pointer; white-space: nowrap; }
-    button:hover, .file-btn:hover { border-color: var(--accent); }
-    input[type="file"] { display: none; }
-    .price-paste-box {
-      padding: 12px 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .price-paste-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    textarea {
-      flex: 1 1 380px;
-      min-height: 68px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-    }
-    .stats { padding: 12px 20px 0; color: var(--muted); font-size: 14px; }
+
     .grid {
+      max-width: 1320px;
+      margin: 14px auto 48px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
-      padding: 16px 20px 40px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .thumb-wrap {
+    .card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .thumb {
       position: relative;
       aspect-ratio: 16 / 10;
-      background: #0b0d10;
+      background: var(--surface-2);
       cursor: pointer;
       overflow: hidden;
     }
-    .thumb-wrap img {
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .photo-count {
+    .tag-purpose {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(0, 0, 0, 0.72);
+      top: 10px;
+      left: 10px;
+      background: var(--purple);
       color: #fff;
-      font-size: 12px;
-      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
     }
-    .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .sku-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sku { font-size: 12px; color: var(--muted); }
-    .badge-my { font-size: 11px; color: var(--ok); }
-    .badge-xml { font-size: 11px; color: var(--warn); }
-    .title { font-weight: 600; font-size: 15px; line-height: 1.35; }
-    .price { font-size: 18px; font-weight: 700; color: var(--accent); margin-top: auto; }
-    .desc { font-size: 13px; color: var(--muted); max-height: 64px; overflow: hidden; }
-    .actions { display: flex; gap: 8px; margin-top: 6px; }
-    .actions a, .actions button {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      font-size: 13px;
-      padding: 7px 10px;
+    .tag-code {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(24, 24, 27, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .specs { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .price-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price { font-size: 19px; font-weight: 800; color: var(--purple); }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .card-actions .btn { flex: 1; justify-content: center; font-size: 13px; padding: 8px; }
+
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(10, 9, 18, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -135,84 +221,98 @@
     }
     .modal.open { display: flex; }
     .modal-box {
-      max-width: 920px;
+      background: var(--surface);
+      border: 2px solid var(--purple);
+      border-radius: 14px;
+      max-width: 860px;
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
     }
-    .modal-main {
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 62vh;
       object-fit: contain;
-      background: #090b0e;
-      border-radius: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
     }
-    .thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
-    .thumbs img {
-      width: 72px;
+    .thumbs-row { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .thumbs-row img {
+      width: 74px;
       height: 54px;
       object-fit: cover;
       border-radius: 6px;
       cursor: pointer;
-      opacity: 0.6;
+      opacity: 0.65;
       border: 2px solid transparent;
     }
-    .thumbs img.active { opacity: 1; border-color: var(--accent); }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+    .thumbs-row img.active { opacity: 1; border-color: var(--purple); }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">MasterComp • Галерея</div>
-    <div class="controls">
-      <label class="file-btn">
-        XML файл
-        <input id="xmlFile" type="file" accept=".xml,text/xml" />
-      </label>
-      <button id="loadSameDir" type="button">Оновити meganotik.xml</button>
-      <label class="file-btn">
-        Мій прайс
-        <input id="priceFile" type="file" accept=".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" />
-      </label>
-      <input id="search" type="search" placeholder="Пошук за моделлю або кодом..." />
-      <select id="filterPriceSource">
-        <option value="all">Усі позиції</option>
-        <option value="mine-only">Тільки з мого прайсу</option>
-        <option value="missing-in-mine">Немає в моєму прайсі</option>
-      </select>
-      <select id="sort">
-        <option value="default">Порядок у файлі</option>
-        <option value="price-asc">Ціна: від дешевих</option>
-        <option value="price-desc">Ціна: від дорогих</option>
-      </select>
+    <div class="header-top">
+      <div class="brand">
+        <span>MasterComp</span>
+        <span class="brand-badge">Галерея ноутбуків</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Мій прайс</a>
+        <label class="file-label">
+          Завантажити XML
+          <input id="xmlInput" type="file" accept=".xml,text/xml" />
+        </label>
+        <button id="themeToggle" class="btn" type="button">Тема: Світла</button>
+      </div>
     </div>
   </header>
 
-  <div class="price-paste-box">
-    <div class="price-paste-row">
-      <textarea id="priceText" placeholder="Додаткові або оновлені рядки з прайсу: КОД [табуляція / кома / ;] ЦІНА (наприклад: U4649	12500)"></textarea>
-      <button id="applyPriceText" type="button">Оновити прайс</button>
+  <div class="filters-bar">
+    <div class="purpose-tabs" id="purposeTabs">
+      <button class="tab-btn active" data-purpose="all" type="button">Усі</button>
+      <button class="tab-btn" data-purpose="Навчання" type="button">Навчання</button>
+      <button class="tab-btn" data-purpose="Бізнес" type="button">Бізнес</button>
+      <button class="tab-btn" data-purpose="Ігрові" type="button">Ігрові</button>
+    </div>
+    <div class="filter-right">
+      <input id="searchInput" type="search" placeholder="Пошук за моделлю або кодом..." />
+      <select id="maxPriceSelect">
+        <option value="0">Будь-яка ціна</option>
+        <option value="8000">До 8 000 грн</option>
+        <option value="10000">До 10 000 грн</option>
+        <option value="12000">До 12 000 грн</option>
+      </select>
+      <select id="sortSelect">
+        <option value="default">За замовчуванням</option>
+        <option value="asc">Ціна: від дешевих</option>
+        <option value="desc">Ціна: від дорогих</option>
+      </select>
     </div>
   </div>
 
-  <div class="stats" id="stats">Перевіряю наявність meganotik.xml...</div>
+  <div class="count-info" id="countInfo"></div>
   <div class="grid" id="grid"></div>
 
   <div class="modal" id="modal">
     <div class="modal-box">
-      <div class="modal-top">
+      <div class="modal-head">
         <strong id="modalTitle"></strong>
-        <button id="closeModal" type="button">Закрити</button>
+        <button id="closeModal" class="btn" type="button">Закрити</button>
       </div>
-      <img id="modalImg" class="modal-main" alt="" />
-      <div class="thumbs" id="modalThumbs"></div>
+      <img id="modalImg" class="modal-img" alt="" />
+      <div class="thumbs-row" id="modalThumbs"></div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_MY_PRICES = {
+    // Основні ціни з вашого прайсу (пріоритет над ціною з XML)
+    const MY_PRICES = {
       U2214: 6500,
       U2341: 7000,
       U1995: 7000,
@@ -234,170 +334,131 @@
       U4516: 12000
     };
 
-    let allItems = [];
-    let myPrices = new Map(Object.entries(DEFAULT_MY_PRICES));
+    const LAPTOPS = [
+      { code: "U2214", title: "Dell Latitude 3590", purpose: "Навчання", price: 6500, specs: "15.6\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", purpose: "Бізнес", price: 7000, specs: "12.5\" • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", purpose: "Навчання", price: 7000, specs: "14\" • Надійний корпус • Гарантія 30 днів", photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", purpose: "Навчання", price: 6700, specs: "13.3\" сенсорний трансформер • Гарантія 30 днів", photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", purpose: "Бізнес", price: 8000, specs: "14\" • Лінійка ThinkPad • Гарантія 30 днів", photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", purpose: "Бізнес", price: 8000, specs: "14\" • Бізнес-серія • Гарантія 30 днів", photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", purpose: "Навчання", price: 9000, specs: "13.3\" • Алюмінієвий корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", purpose: "Бізнес", price: 9000, specs: "15.6\" • З цифровим блоком • Гарантія 30 днів", photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", purpose: "Бізнес", price: 9000, specs: "15.6\" • Бізнес-ноутбук • Гарантія 30 днів", photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", purpose: "Бізнес", price: 9000, specs: "13.3\" • Тонкий бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", purpose: "Бізнес", price: 9500, specs: "15.6\" • Металевий корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", purpose: "Бізнес", price: 10000, specs: "15.6\" • Сучасна платформа • Гарантія 30 днів", photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 10500, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 11000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", purpose: "Ігрові", price: 11500, specs: "14\" • Захищений корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", purpose: "Бізнес", price: 11500, specs: "14\" • Преміум бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", purpose: "Бізнес", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] }
+    ];
 
-    const grid = document.getElementById('grid');
-    const stats = document.getElementById('stats');
-    const searchInput = document.getElementById('search');
-    const sortSelect = document.getElementById('sort');
-    const filterPriceSource = document.getElementById('filterPriceSource');
-    const priceText = document.getElementById('priceText');
-    const modal = document.getElementById('modal');
-    const modalImg = document.getElementById('modalImg');
-    const modalThumbs = document.getElementById('modalThumbs');
-    const modalTitle = document.getElementById('modalTitle');
+    let activeItems = LAPTOPS.map(item => ({
+      ...item,
+      price: MY_PRICES[item.code.toUpperCase()] ?? item.price
+    }));
+    let selectedPurpose = "all";
 
-    function normCode(code) {
-      return String(code || '').trim().toUpperCase();
-    }
+    const grid = document.getElementById("grid");
+    const countInfo = document.getElementById("countInfo");
+    const searchInput = document.getElementById("searchInput");
+    const maxPriceSelect = document.getElementById("maxPriceSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const themeToggle = document.getElementById("themeToggle");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const modalTitle = document.getElementById("modalTitle");
 
-    function parsePriceNum(raw) {
-      const cleaned = String(raw || '').replace(/[^\d.,-]/g, '').replace(',', '.');
-      const num = Number(cleaned);
-      return Number.isFinite(num) && num > 0 ? num : null;
-    }
-
-    function parsePriceList(rawText) {
-      const map = new Map(Object.entries(DEFAULT_MY_PRICES));
-      const trimmed = String(rawText || '').trim();
-      if (!trimmed) return map;
-
-      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-        try {
-          const parsed = JSON.parse(trimmed);
-          if (Array.isArray(parsed)) {
-            for (const row of parsed) {
-              const code = normCode(row.code ?? row.vendorCode ?? row.sku ?? row.код);
-              const price = parsePriceNum(row.price ?? row.ціна);
-              if (code && price) map.set(code, price);
-            }
-          } else if (parsed && typeof parsed === 'object') {
-            for (const [k, v] of Object.entries(parsed)) {
-              const code = normCode(k);
-              const price = parsePriceNum(v);
-              if (code && price) map.set(code, price);
-            }
-          }
-          return map;
-        } catch (_) {}
+    function resolvePrice(code, fallbackPrice) {
+      const key = String(code || "").trim().toUpperCase();
+      if (key && Object.prototype.hasOwnProperty.call(MY_PRICES, key)) {
+        return MY_PRICES[key];
       }
-
-      for (const line of trimmed.split(/\r?\n/)) {
-        if (!line.trim()) continue;
-        const parts = line.split(/[\t;,|]+/).map(s => s.trim().replace(/^["']|["']$/g, ''));
-        if (parts.length < 2) continue;
-        const code = normCode(parts[0]);
-        if (!code || ['КОД', 'CODE', 'SKU', 'АРТИКУЛ', 'VENDORCODE'].includes(code)) continue;
-
-        let price = null;
-        for (let i = 1; i < parts.length; i++) {
-          const candidate = parsePriceNum(parts[i]);
-          if (candidate) {
-            price = candidate;
-            break;
-          }
-        }
-        if (code && price) map.set(code, price);
-      }
-      return map;
+      return Number(fallbackPrice) || 0;
     }
 
-    function applyPricesToItems() {
-      for (const item of allItems) {
-        const key = normCode(item.vendorCode || item.id);
-        if (key && myPrices.has(key)) {
-          item.activePrice = myPrices.get(key);
-          item.priceSource = 'mine';
-        } else {
-          item.activePrice = item.xmlPrice;
-          item.priceSource = 'xml';
-        }
+    function detectPurpose(title, desc) {
+      const text = `${title} ${desc}`.toLowerCase();
+      if (text.includes("gtx") || text.includes("rtx") || text.includes("rog") || text.includes("legion") || text.includes("omen") || text.includes("rugged")) {
+        return "Ігрові";
       }
-      render();
+      if (text.includes("latitude") || text.includes("thinkpad") || text.includes("elitebook") || text.includes("probook") || text.includes("precision")) {
+        return "Бізнес";
+      }
+      return "Навчання";
     }
 
-    function parseXmlText(xmlText) {
-      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-      const offers = Array.from(doc.querySelectorAll('offer'));
-      const items = [];
-
+    function parseXml(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const offers = Array.from(doc.querySelectorAll("offer"));
+      const parsed = [];
       for (const offer of offers) {
-        const name = (offer.querySelector('name')?.textContent || '').trim();
-        const xmlPrice = parsePriceNum(offer.querySelector('price')?.textContent) || 0;
-        const vendorCode = (offer.querySelector('vendorCode')?.textContent || offer.getAttribute('id') || '').trim();
-        const url = (offer.querySelector('url')?.textContent || '').trim();
-        const descHtml = (offer.querySelector('description')?.textContent || '').trim();
-        const tmp = document.createElement('div');
-        tmp.innerHTML = descHtml;
-        const descText = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
-
-        const pictures = Array.from(offer.querySelectorAll('picture'))
-          .map(p => (p.textContent || '').trim())
-          .filter(Boolean);
-
-        if (!name && !pictures.length) continue;
-        items.push({
-          id: offer.getAttribute('id') || vendorCode,
-          name,
-          xmlPrice,
-          activePrice: xmlPrice,
-          priceSource: 'xml',
-          vendorCode,
-          url,
-          descText,
-          pictures
+        const title = (offer.querySelector("name")?.textContent || "").trim();
+        const code = (offer.querySelector("vendorCode")?.textContent || offer.getAttribute("id") || "").trim();
+        const xmlPrice = Number((offer.querySelector("price")?.textContent || "0").replace(/[^\d.]/g, "")) || 0;
+        const photos = Array.from(offer.querySelectorAll("picture")).map(p => (p.textContent || "").trim()).filter(Boolean);
+        const tmp = document.createElement("div");
+        tmp.innerHTML = (offer.querySelector("description")?.textContent || "").trim();
+        const desc = (tmp.textContent || "").replace(/\s+/g, " ").trim();
+        if (!title && !photos.length) continue;
+        parsed.push({
+          code,
+          title: title || "Без назви",
+          purpose: detectPurpose(title, desc),
+          price: resolvePrice(code, xmlPrice),
+          specs: desc || "З Європи • Гарантія 30 днів",
+          photos
         });
       }
-
-      allItems = items;
-      applyPricesToItems();
+      if (parsed.length) {
+        activeItems = parsed;
+        render();
+      }
     }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      let list = allItems.filter(item => {
-        if (filterPriceSource.value === 'mine-only' && item.priceSource !== 'mine') return false;
-        if (filterPriceSource.value === 'missing-in-mine' && item.priceSource === 'mine') return false;
+      const maxPrice = Number(maxPriceSelect.value) || 0;
+      let list = activeItems.filter(item => {
+        if (selectedPurpose !== "all" && item.purpose !== selectedPurpose) return false;
+        if (maxPrice && item.price > maxPrice) return false;
         return (
           !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.vendorCode.toLowerCase().includes(q) ||
-          item.descText.toLowerCase().includes(q)
+          item.title.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          item.specs.toLowerCase().includes(q)
         );
       });
 
-      if (sortSelect.value === 'price-asc') list.sort((a, b) => a.activePrice - b.activePrice);
-      if (sortSelect.value === 'price-desc') list.sort((a, b) => b.activePrice - a.activePrice);
+      if (sortSelect.value === "asc") list.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === "desc") list.sort((a, b) => b.price - a.price);
 
-      const matchedCount = allItems.filter(i => i.priceSource === 'mine').length;
-      stats.textContent = allItems.length
-        ? `Показано: ${list.length} з ${allItems.length} | Цін з вашого прайсу: ${matchedCount} (кодів у базі: ${myPrices.size})`
-        : 'Файл meganotik.xml у папці галереї не знайдено. Оберіть XML файл вручну або додайте meganotik.xml у репозиторій.';
-      grid.innerHTML = '';
+      countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
+      grid.innerHTML = "";
 
       for (const item of list) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        const firstImg = item.pictures[0] || '';
-        const isMine = item.priceSource === 'mine';
-
+        const card = document.createElement("div");
+        card.className = "card";
+        const firstPhoto = item.photos[0] || "";
         card.innerHTML = `
-          <div class="thumb-wrap" data-id="${item.id}">
-            ${firstImg ? `<img src="${firstImg}" alt="${item.name.replace(/"/g, '&quot;')}" loading="lazy" />` : ''}
-            ${item.pictures.length ? `<span class="photo-count">${item.pictures.length} фото</span>` : ''}
+          <div class="thumb" data-code="${item.code}">
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;">Фото за запитом (${item.photos.length})</div>`}
+            <span class="tag-purpose">${item.purpose}</span>
+            <span class="tag-code">${item.code}</span>
           </div>
-          <div class="body">
-            <div class="sku-row">
-              <span class="sku">Код: ${item.vendorCode || '—'}</span>
-              <span class="${isMine ? 'badge-my' : 'badge-xml'}">${isMine ? 'Мій прайс' : 'Ціна MegaNotik'}</span>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="specs">${item.specs}</div>
+            <div class="price-row">
+              <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
             </div>
-            <div class="title">${item.name || 'Без назви'}</div>
-            <div class="desc">${item.descText}</div>
-            <div class="price">${item.activePrice ? item.activePrice.toLocaleString('uk-UA') + ' грн' : 'Ціну уточнюйте'}</div>
-            <div class="actions">
-              <button type="button" class="open-btn" data-id="${item.id}">Фото</button>
-              ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Картка</a>` : ''}
+            <div class="card-actions">
+              <button class="btn" type="button" data-code="${item.code}">Фото (${item.photos.length})</button>
+              <a class="btn" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
             </div>
           </div>
         `;
@@ -405,73 +466,69 @@
       }
     }
 
-    async function tryLoadSameDir() {
+    function openModal(code) {
+      const item = activeItems.find(x => x.code === code);
+      if (!item) return;
+      modalTitle.textContent = `${item.title} [${item.code}] — ${item.price.toLocaleString("uk-UA")} грн`;
+      if (item.photos.length) {
+        modalImg.src = item.photos[0];
+        modalThumbs.innerHTML = "";
+        item.photos.forEach((src, i) => {
+          const img = document.createElement("img");
+          img.src = src;
+          if (i === 0) img.classList.add("active");
+          img.addEventListener("click", () => {
+            modalImg.src = src;
+            modalThumbs.querySelectorAll("img").forEach(el => el.classList.remove("active"));
+            img.classList.add("active");
+          });
+          modalThumbs.appendChild(img);
+        });
+      } else {
+        modalImg.removeAttribute("src");
+        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані — звертайтесь у MasterComp.</span>";
+      }
+      modal.classList.add("open");
+    }
+
+    document.getElementById("purposeTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPurpose = btn.dataset.purpose;
+      render();
+    });
+
+    grid.addEventListener("click", e => {
+      const el = e.target.closest("[data-code]");
+      if (el) openModal(el.dataset.code);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    searchInput.addEventListener("input", render);
+    maxPriceSelect.addEventListener("change", render);
+    sortSelect.addEventListener("change", render);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      themeToggle.textContent = next === "dark" ? "Тема: Темна" : "Тема: Світла";
+    });
+
+    document.getElementById("xmlInput").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (file) parseXml(await file.text());
+    });
+
+    (async () => {
       try {
         const res = await fetch(`./meganotik.xml?t=${Date.now()}`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        parseXmlText(await res.text());
-      } catch (_) {
-        render();
-      }
-    }
-
-    function openGallery(id) {
-      const item = allItems.find(x => x.id === id);
-      if (!item || !item.pictures.length) return;
-      const priceLabel = item.activePrice ? ` — ${item.activePrice.toLocaleString('uk-UA')} грн` : '';
-      modalTitle.textContent = `${item.name} (${item.vendorCode})${priceLabel}`;
-      modalImg.src = item.pictures[0];
-      modalThumbs.innerHTML = '';
-
-      item.pictures.forEach((src, idx) => {
-        const t = document.createElement('img');
-        t.src = src;
-        if (idx === 0) t.classList.add('active');
-        t.addEventListener('click', () => {
-          modalImg.src = src;
-          modalThumbs.querySelectorAll('img').forEach(img => img.classList.remove('active'));
-          t.classList.add('active');
-        });
-        modalThumbs.appendChild(t);
-      });
-
-      modal.classList.add('open');
-    }
-
-    document.getElementById('applyPriceText').addEventListener('click', () => {
-      myPrices = parsePriceList(priceText.value);
-      applyPricesToItems();
-    });
-
-    document.getElementById('priceFile').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const text = await file.text();
-      priceText.value = text;
-      myPrices = parsePriceList(text);
-      applyPricesToItems();
-    });
-
-    document.getElementById('xmlFile').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      parseXmlText(await file.text());
-    });
-
-    document.getElementById('loadSameDir').addEventListener('click', tryLoadSameDir);
-
-    grid.addEventListener('click', (e) => {
-      const target = e.target.closest('[data-id]');
-      if (target) openGallery(target.getAttribute('data-id'));
-    });
-
-    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-    searchInput.addEventListener('input', render);
-    sortSelect.addEventListener('change', render);
-    filterPriceSource.addEventListener('change', render);
-
-    tryLoadSameDir();
+        if (res.ok) parseXml(await res.text());
+      } catch (_) {}
+      render();
+    })();
   </script>
 </body>
 </html>
