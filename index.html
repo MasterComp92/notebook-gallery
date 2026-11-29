@@ -209,6 +209,108 @@
       border-color: var(--purple);
     }
     .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-toggle-btn {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .filter-toggle-btn:hover {
+      background: var(--purple-2);
+      border-color: var(--purple-2);
+      color: #fff;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 9, 18, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 55;
+    }
+    .drawer-backdrop.open {
+      display: flex;
+    }
+    .filter-drawer {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 2px solid var(--purple);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+    }
+    .drawer-header {
+      padding: 14px 16px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--purple);
+    }
+    .drawer-list {
+      padding: 10px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-acc {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .filter-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .filter-acc summary::-webkit-details-marker {
+      display: none;
+    }
+    .filter-acc-body {
+      padding: 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filter-acc-body select {
+      width: 100%;
+      background: var(--surface);
+    }
+    .drawer-footer {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+    .drawer-footer .btn {
+      flex: 1;
+      justify-content: center;
+    }
+    .drawer-apply {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .drawer-apply:hover {
+      background: var(--purple-2);
+      border-color: var(--purple-2);
+      color: #fff;
+    }
+
     .count-info {
       max-width: 1320px;
       margin: 12px auto 0;
@@ -300,7 +402,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 60;
     }
     .modal.open { display: flex; }
     .modal-box {
@@ -372,9 +474,11 @@
       <button class="tab-btn active" data-purpose="all" type="button">Усі</button>
       <button class="tab-btn" data-purpose="Навчання" type="button">Навчання</button>
       <button class="tab-btn" data-purpose="Бізнес" type="button">Бізнес</button>
+      <button class="tab-btn" data-purpose="Робочі станції" type="button">Робочі станції</button>
       <button class="tab-btn" data-purpose="Ігрові" type="button">Ігрові</button>
     </div>
     <div class="filter-right">
+      <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
       <input id="searchInput" type="search" placeholder="Пошук за моделлю або кодом..." />
       <select id="brandFilter" aria-label="Бренд">
         <option value="all">Усі бренди</option>
@@ -386,34 +490,156 @@
         <option value="Asus">Asus</option>
         <option value="Acer">Acer</option>
       </select>
-      <select id="ramFilter" aria-label="ОЗП">
-        <option value="all">Будь-яка ОЗП</option>
-        <option value="8">8 ГБ</option>
-        <option value="16">16 ГБ</option>
-        <option value="32">32 ГБ</option>
-        <option value="64">64 ГБ</option>
-        <option value="128">128 ГБ</option>
-      </select>
-      <select id="screenFilter" aria-label="Екран">
-        <option value="all">Будь-який екран</option>
-        <option value="12.5">12.5"</option>
-        <option value="13.3">13.3"</option>
-        <option value="14">14"</option>
-        <option value="15.6">15.6"</option>
-        <option value="17.3">17.3"</option>
-      </select>
-      <select id="maxPriceSelect">
-        <option value="0">Будь-яка ціна</option>
-        <option value="8000">До 8 000 грн</option>
-        <option value="10000">До 10 000 грн</option>
-        <option value="12000">До 12 000 грн</option>
-      </select>
-      <select id="sortSelect">
-        <option value="default">За замовчуванням</option>
+      <select id="sortSelect" aria-label="Сортування">
+        <option value="price">Ціна</option>
         <option value="asc">Ціна: від дешевих</option>
         <option value="desc">Ціна: від дорогих</option>
       </select>
     </div>
+  </div>
+
+  <div class="drawer-backdrop" id="filtersDrawerBackdrop">
+    <aside class="filter-drawer" id="filterDrawer" aria-label="Фільтри">
+      <div class="drawer-header">
+        <span>Фільтри</span>
+        <button id="closeFiltersDrawer" class="btn" type="button">✕</button>
+      </div>
+      <div class="drawer-list">
+        <details class="filter-acc">
+          <summary><span>Процесор Intel</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fIntelCpu">
+              <option value="all">Усі</option>
+              <option value="i3">Core i3</option>
+              <option value="i5">Core i5</option>
+              <option value="i7">Core i7</option>
+              <option value="xeon">Xeon</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Процесор AMD</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fAmdCpu">
+              <option value="all">Усі</option>
+              <option value="ryzen 3">Ryzen 3</option>
+              <option value="ryzen 5">Ryzen 5</option>
+              <option value="ryzen 7">Ryzen 7</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Відеокарта</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fGpu">
+              <option value="all">Усі</option>
+              <option value="інтегрована">Інтегрована</option>
+              <option value="quadro">NVIDIA Quadro</option>
+              <option value="gtx">NVIDIA GTX</option>
+              <option value="rtx">NVIDIA RTX</option>
+              <option value="radeon">AMD Radeon</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Об'єм відеопам'яті</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fVram">
+              <option value="all">Усі</option>
+              <option value="2">2 ГБ</option>
+              <option value="4">4 ГБ</option>
+              <option value="6">6 ГБ</option>
+              <option value="8">8 ГБ</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Оперативна пам'ять</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fRam">
+              <option value="all">Усі</option>
+              <option value="8">8 ГБ</option>
+              <option value="16">16 ГБ</option>
+              <option value="32">32 ГБ</option>
+              <option value="64">64 ГБ</option>
+              <option value="128">128 ГБ</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Накопичувач</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fStorage">
+              <option value="all">Усі</option>
+              <option value="128">128 ГБ SSD</option>
+              <option value="240">240–256 ГБ SSD</option>
+              <option value="512">512 ГБ SSD</option>
+              <option value="1000">1 ТБ SSD</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Діагональ екрану</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fScreen">
+              <option value="all">Усі</option>
+              <option value="12.5">12.5"</option>
+              <option value="13.3">13.3"</option>
+              <option value="14">14"</option>
+              <option value="15.6">15.6"</option>
+              <option value="17.3">17.3"</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Розширення екрану</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fRes">
+              <option value="all">Усі</option>
+              <option value="hd">HD / HD+</option>
+              <option value="fullhd">Full HD (1920x1080)</option>
+              <option value="2k">2K / QHD</option>
+              <option value="4k">4K / UHD</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Частота оновлення</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fHz">
+              <option value="all">Усі</option>
+              <option value="60">60 Гц</option>
+              <option value="120">120 Гц</option>
+              <option value="144">144 Гц</option>
+              <option value="165">165 Гц+</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Сенсорний екран</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fTouch">
+              <option value="all">Усі</option>
+              <option value="yes">Так (сенсорний)</option>
+              <option value="no">Ні (звичайний)</option>
+            </select>
+          </div>
+        </details>
+      </div>
+      <div class="drawer-footer">
+        <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
+        <button id="applyDrawerBtn" class="btn drawer-apply" type="button">Показати</button>
+      </div>
+    </aside>
   </div>
 
   <div class="count-info" id="countInfo"></div>
@@ -454,25 +680,25 @@
     };
 
     const LAPTOPS = [
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", ram: 8, screen: 15.6, purpose: "Навчання", price: 6500, specs: "15.6\" • 8 ГБ • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", ram: 8, screen: 12.5, purpose: "Бізнес", price: 7000, specs: "12.5\" • 8 ГБ • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", ram: 8, screen: 14, purpose: "Навчання", price: 7000, specs: "14\" • 8 ГБ • Надійний корпус • Гарантія 30 днів", photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", ram: 8, screen: 13.3, purpose: "Навчання", price: 6700, specs: "13.3\" сенсорний трансформер • 8 ГБ • Гарантія 30 днів", photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", ram: 8, screen: 14, purpose: "Бізнес", price: 8000, specs: "14\" • 8 ГБ • Лінійка ThinkPad • Гарантія 30 днів", photos: [] },
-      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", ram: 8, screen: 14, purpose: "Бізнес", price: 8000, specs: "14\" • 8 ГБ • Бізнес-серія • Гарантія 30 днів", photos: [] },
-      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", ram: 8, screen: 13.3, purpose: "Навчання", price: 9000, specs: "13.3\" • 8 ГБ • Алюмінієвий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", ram: 8, screen: 15.6, purpose: "Бізнес", price: 9000, specs: "15.6\" • 8 ГБ • З цифровим блоком • Гарантія 30 днів", photos: [] },
-      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", ram: 8, screen: 15.6, purpose: "Бізнес", price: 9000, specs: "15.6\" • 8 ГБ • Бізнес-ноутбук • Гарантія 30 днів", photos: [] },
-      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", ram: 8, screen: 13.3, purpose: "Бізнес", price: 9000, specs: "13.3\" • 8 ГБ • Тонкий бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", ram: 8, screen: 15.6, purpose: "Бізнес", price: 9500, specs: "15.6\" • 8 ГБ • Металевий корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", ram: 8, screen: 15.6, purpose: "Бізнес", price: 10000, specs: "15.6\" • 8 ГБ • Сучасна платформа • Гарантія 30 днів", photos: [] },
-      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", ram: 8, screen: 14, purpose: "Бізнес", price: 10500, specs: "14\" • 8 ГБ • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", ram: 16, screen: 14, purpose: "Бізнес", price: 11000, specs: "14\" • 16 ГБ • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", ram: 8, screen: 14, purpose: "Ігрові", price: 11500, specs: "14\" • 8 ГБ • Захищений корпус • Гарантія 30 днів", photos: [] },
-      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", ram: 16, screen: 14, purpose: "Бізнес", price: 11500, specs: "14\" • 16 ГБ • Преміум бізнес-клас • Гарантія 30 днів", photos: [] },
-      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", ram: 16, screen: 14, purpose: "Бізнес", price: 12000, specs: "14\" • 16 ГБ • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", ram: 16, screen: 14, purpose: "Навчання", price: 12000, specs: "14\" • 16 ГБ • З Європи • Гарантія 30 днів", photos: [] },
-      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", ram: 16, screen: 14, purpose: "Навчання", price: 12000, specs: "14\" • 16 ГБ • З Європи • Гарантія 30 днів", photos: [] }
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purpose: "Навчання", price: 6500, specs: "15.6\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purpose: "Бізнес", price: 7000, specs: "12.5\" • Компактний бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purpose: "Навчання", price: 7000, specs: "14\" • Надійний корпус • Гарантія 30 днів", photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purpose: "Навчання", price: 6700, specs: "13.3\" сенсорний трансформер • Гарантія 30 днів", photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purpose: "Бізнес", price: 8000, specs: "14\" • Лінійка ThinkPad • Гарантія 30 днів", photos: [] },
+      { code: "U3643", title: "Dell Latitude E5470", brand: "Dell", purpose: "Бізнес", price: 8000, specs: "14\" • Бізнес-серія • Гарантія 30 днів", photos: [] },
+      { code: "U3901", title: "Apple MacBook Air A1466", brand: "Apple", purpose: "Навчання", price: 9000, specs: "13.3\" • Алюмінієвий корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4051", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "15.6\" • З цифровим блоком • Гарантія 30 днів", photos: [] },
+      { code: "U4088", title: "Dell Latitude E5570", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "15.6\" • Бізнес-ноутбук • Гарантія 30 днів", photos: [] },
+      { code: "U4097", title: "Dell Latitude 7370", brand: "Dell", purpose: "Бізнес", price: 9000, specs: "13.3\" • Тонкий бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U4011", title: "HP EliteBook 850 G3", brand: "HP", purpose: "Бізнес", price: 9500, specs: "15.6\" • Металевий корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4039", title: "Dell Latitude 5590", brand: "Dell", purpose: "Бізнес", price: 10000, specs: "15.6\" • Сучасна платформа • Гарантія 30 днів", photos: [] },
+      { code: "U4210", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 10500, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4212", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 11000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4284", title: "Dell Latitude 14 Rugged 5414", brand: "Dell", purpose: "Ігрові", price: 11500, specs: "14\" • Захищений корпус • Гарантія 30 днів", photos: [] },
+      { code: "U4524", title: "Dell Latitude 7400", brand: "Dell", purpose: "Бізнес", price: 11500, specs: "14\" • Преміум бізнес-клас • Гарантія 30 днів", photos: [] },
+      { code: "U4511", title: "HP ProBook 640 G5", brand: "HP", purpose: "Бізнес", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4515", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] },
+      { code: "U4516", title: "HP ProBook 640 G4", brand: "HP", purpose: "Навчання", price: 12000, specs: "14\" • З Європи • Гарантія 30 днів", photos: [] }
     ];
 
     const activeItems = LAPTOPS.map(item => ({
@@ -485,31 +711,66 @@
     const countInfo = document.getElementById("countInfo");
     const searchInput = document.getElementById("searchInput");
     const brandFilter = document.getElementById("brandFilter");
-    const ramFilter = document.getElementById("ramFilter");
-    const screenFilter = document.getElementById("screenFilter");
-    const maxPriceSelect = document.getElementById("maxPriceSelect");
     const sortSelect = document.getElementById("sortSelect");
     const themeToggle = document.getElementById("themeToggle");
     const contactsToggle = document.getElementById("contactsToggle");
     const contactsMenu = document.getElementById("contactsMenu");
+    const drawerBackdrop = document.getElementById("filtersDrawerBackdrop");
+    const openFiltersDrawer = document.getElementById("openFiltersDrawer");
+    const closeFiltersDrawer = document.getElementById("closeFiltersDrawer");
+    const applyDrawerBtn = document.getElementById("applyDrawerBtn");
+    const resetDrawerBtn = document.getElementById("resetDrawerBtn");
     const modal = document.getElementById("modal");
     const modalImg = document.getElementById("modalImg");
     const modalThumbs = document.getElementById("modalThumbs");
     const modalTitle = document.getElementById("modalTitle");
 
+    const fIntelCpu = document.getElementById("fIntelCpu");
+    const fAmdCpu = document.getElementById("fAmdCpu");
+    const fGpu = document.getElementById("fGpu");
+    const fVram = document.getElementById("fVram");
+    const fRam = document.getElementById("fRam");
+    const fStorage = document.getElementById("fStorage");
+    const fScreen = document.getElementById("fScreen");
+    const fRes = document.getElementById("fRes");
+    const fHz = document.getElementById("fHz");
+    const fTouch = document.getElementById("fTouch");
+
+    function matchesExtraFilters(item) {
+      const text = `${item.title} ${item.specs}`.toLowerCase();
+
+      if (fIntelCpu.value !== "all" && !text.includes(fIntelCpu.value)) return false;
+      if (fAmdCpu.value !== "all" && !text.includes(fAmdCpu.value)) return false;
+      if (fGpu.value !== "all") {
+        if (fGpu.value === "інтегрована") {
+          if (/(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
+        } else if (!text.includes(fGpu.value)) {
+          return false;
+        }
+      }
+      if (fVram.value !== "all" && !new RegExp(`\\b${fVram.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
+      if (fRam.value !== "all" && !new RegExp(`\\b${fRam.value}\\s*(гб|gb)\\b`, "i").test(text)) return false;
+      if (fStorage.value !== "all" && !text.includes(fStorage.value)) return false;
+      if (fScreen.value !== "all" && !text.includes(`${fScreen.value}"`)) return false;
+      if (fRes.value !== "all" && !text.includes(fRes.value)) return false;
+      if (fHz.value !== "all" && !text.includes(`${fHz.value} гц`) && !text.includes(`${fHz.value}hz`)) return false;
+      if (fTouch.value !== "all") {
+        const isTouch = /сенсор|touch/i.test(text);
+        if (fTouch.value === "yes" && !isTouch) return false;
+        if (fTouch.value === "no" && isTouch) return false;
+      }
+
+      return true;
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const brand = brandFilter.value;
-      const ram = ramFilter.value === "all" ? 0 : Number(ramFilter.value);
-      const screen = screenFilter.value === "all" ? 0 : Number(screenFilter.value);
-      const maxPrice = Number(maxPriceSelect.value) || 0;
 
       let list = activeItems.filter(item => {
         if (selectedPurpose !== "all" && item.purpose !== selectedPurpose) return false;
         if (brand !== "all" && item.brand !== brand) return false;
-        if (ram && item.ram !== ram) return false;
-        if (screen && item.screen !== screen) return false;
-        if (maxPrice && item.price > maxPrice) return false;
+        if (!matchesExtraFilters(item)) return false;
         return (
           !q ||
           item.title.toLowerCase().includes(q) ||
@@ -575,6 +836,24 @@
       modal.classList.add("open");
     }
 
+    openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
+    closeFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", e => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    });
+
+    applyDrawerBtn.addEventListener("click", () => {
+      render();
+      drawerBackdrop.classList.remove("open");
+    });
+
+    resetDrawerBtn.addEventListener("click", () => {
+      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => {
+        sel.value = "all";
+      });
+      render();
+    });
+
     contactsToggle.addEventListener("click", e => {
       e.stopPropagation();
       const isOpen = contactsMenu.classList.toggle("open");
@@ -606,9 +885,6 @@
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
     searchInput.addEventListener("input", render);
     brandFilter.addEventListener("change", render);
-    ramFilter.addEventListener("change", render);
-    screenFilter.addEventListener("change", render);
-    maxPriceSelect.addEventListener("change", render);
     sortSelect.addEventListener("change", render);
 
     themeToggle.addEventListener("click", () => {
