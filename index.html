@@ -1236,11 +1236,8 @@
         .map(parseGpuWithVram)
         .filter(Boolean);
 
-      const vramParts = String(d.vram || "")
-        .split(/\\n|\r?\n|,|;|\||\/|\s+(?=\d+\s*(?:GB|ГБ))/i)
-        .map(v => v.trim().match(/^(\d+\s*(?:GB|ГБ))$/i))
-        .filter(Boolean)
-        .map(m => m[1].toUpperCase().replace("ГБ", "GB"));
+      const vramParts = [...String(d.vram || "").matchAll(/(\d+\s*(?:GB|ГБ))/gi)]
+        .map(m => m[1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " "));
 
       const unique = [];
       for (const item of rawCandidates) {
@@ -1258,7 +1255,11 @@
 
       if (vramParts.length) {
         unique.forEach((gpu, i) => {
-          if (!gpu.vram && vramParts[i]) gpu.vram = vramParts[i];
+          if (!gpu.vram && vramParts[i]) {
+            gpu.vram = vramParts[i];
+          } else if (!gpu.vram && vramParts.length === 1 && gpuVendorRank(gpu.name) === 0) {
+            gpu.vram = vramParts[0];
+          }
         });
       }
 
