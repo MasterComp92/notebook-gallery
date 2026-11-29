@@ -1169,8 +1169,7 @@
       let str = String(rawGpu || "").trim();
       if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
 
-      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
-      str = str.replace(/\bIntel®?\s*/gi, "Intel ");
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
 
       const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
       let vram = "";
@@ -1214,12 +1213,12 @@
 
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
-      if (vramParts.length) {
-        unique.forEach((gpu, i) => {
-          if (!gpu.vram && vramParts[i]) {
-            gpu.vram = vramParts[i];
-          } else if (!gpu.vram && vramParts.length === 1 && gpuVendorRank(gpu.name) === 0) {
-            gpu.vram = vramParts[0];
+      const discreteGpus = unique.filter(gpu => gpuVendorRank(gpu.name) > 0);
+      if (vramParts.length && discreteGpus.length) {
+        const sortedVram = [...vramParts].sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+        discreteGpus.forEach((gpu, i) => {
+          if (!gpu.vram && sortedVram[i]) {
+            gpu.vram = sortedVram[i];
           }
         });
       }
