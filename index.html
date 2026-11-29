@@ -1284,14 +1284,14 @@ function detectPurposes(title, detail, price) {
       const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
       const fullText = `${title || ""} ${d.cpu || ""} ${d.gpuInt || ""} ${d.gpuDisc || ""} ${gpuText}`.toLowerCase();
 
-      const isWorkstation = /(\bdell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+w|thinkpad\s+p\d+|thinkpad\s+w\d+|thinkpad\s+t15g|thinkpad\s+t15p|thinkpad\s+p1\b|nvidia\s+quadro|\bquadro\b|\brtx\s*a?\d{3,4}\b)/i.test(fullText);
-      if (isWorkstation) {
-        return ["Бізнес", "Робочі станції"];
-      }
-
       const isGamingLine = /(\bgl\s*\d{2}\b|\bge\s*\d{2}\b|\bbgp\s*\d{2}\b|\bbgs\s*\d{2}\b|\bgf\s*\d{2}\b|\bleopard\b|\bkatana\b|\bcrosshair\b|\bstealth\b|\braider\b|\bvector\b|\btitan\b|\bcyborg\b|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloqing?\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b)/i.test(fullText);
       if (isGamingLine) {
         return ["Ігрові"];
+      }
+
+      const isWorkstation = /(\bdell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+w|thinkpad\s+p\d+|thinkpad\s+w\d+|thinkpad\s+t15g|thinkpad\s+t15p|thinkpad\s+p1\b|nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(fullText);
+      if (isWorkstation) {
+        return ["Бізнес", "Робочі станції"];
       }
 
       const hasDedicatedGpu = Boolean(
