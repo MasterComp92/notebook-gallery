@@ -1182,6 +1182,13 @@
       return { name: str, vram };
     }
 
+    function gpuVendorRank(name) {
+      const s = String(name || "").toLowerCase();
+      if (/\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(s)) return 2;
+      if (/\b(amd|radeon|vega)\b/i.test(s) && !/\bgraphics\b/i.test(s)) return 1;
+      return 0;
+    }
+
     function splitGpuList(d) {
       const rawCandidates = [d.gpuInt, d.gpuDisc]
         .flatMap(splitCombinedGpuString)
@@ -1201,14 +1208,19 @@
         } else if (!unique[idx].vram && current.vram) {
           unique[idx].vram = current.vram;
         }
-        return unique;
       }
 
-      function gpuVendorRank(name) {
-      const s = String(name || "").toLowerCase();
-      if (/\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(s)) return 2;
-      if (/\b(amd|radeon|vega)\b/i.test(s) && !/\bgraphics\b/i.test(s)) return 1;
-      return 0;
+      unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
+
+      if (vramParts.length) {
+        unique.forEach((gpu, i) => {
+          if (!gpu.vram && vramParts[i]) {
+            gpu.vram = vramParts[i];
+          }
+        });
+      }
+
+      return unique;
     }
 
     function detectBrand(title) {
@@ -1835,19 +1847,20 @@
     }
 
     async function loadFromGoogleSheet() {
-  try {
-    const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
-    if (!res.ok) return;
-    const text = await res.text();
-    const parsed = parseGoogleSheetCsv(text);
-    if (parsed.length) {
-      activeItems = parsed;
-      render();
+      try {
+        const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = parseGoogleSheetCsv(text);
+        if (parsed.length) {
+          activeItems = parsed;
+          render();
+        }
+      } catch (err) {
+        console.error("Помилка завантаження CSV:", err);
+      }
     }
-  } catch (err) {
-    console.error("Помилка завантаження CSV:", err);
-  }
-}
+
     sortToggle.addEventListener("click", e => {
       e.stopPropagation();
       const isOpen = sortMenu.classList.toggle("open");
@@ -1942,7 +1955,7 @@
 
     syncThemeLabel();
 
-(async () => {
+    (async () => {
       render();
       try {
         await loadXmlData();
@@ -1955,7 +1968,6 @@
         render();
       }
     })();
-    
   </script>
 </body>
 </html>
