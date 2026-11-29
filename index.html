@@ -1203,7 +1203,7 @@
         }
       }
 
-      function gpuVendorRank(name) {
+      unction gpuVendorRank(name) {
       const s = String(name || "").toLowerCase();
       if (/\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(s)) return 2;
       if (/\b(amd|radeon|vega)\b/i.test(s) && !/\bgraphics\b/i.test(s)) return 1;
