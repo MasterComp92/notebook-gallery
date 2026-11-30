@@ -1832,15 +1832,19 @@
 
    async function loadXmlData() {
       const ts = Date.now();
+      const targetUrl = `${REMOTE_XML_URL}?t=${ts}`;
       const sources = [
-        `${REMOTE_XML_URL}?t=${ts}`,
-        `./Laptops_Allbat.xml?t=${ts}`,
-        `./Laptops.xml?t=${ts}`
+        targetUrl,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
       ];
 
       for (const src of sources) {
         try {
-          const res = await fetch(src);
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(src, { signal: controller.signal });
+          clearTimeout(timer);
           if (!res.ok) continue;
           const xmlText = await res.text();
           if (xmlText && xmlText.includes("<offer")) {
