@@ -201,7 +201,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    
+
     .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
       border: 1.5px solid var(--border);
@@ -1962,10 +1962,12 @@
       for (let rIdx = 0; rIdx < rows.length; rIdx++) {
         if (rIdx === headerRowIdx) continue;
         const allVals = rows[rIdx];
-        if (!Array.isArray(allVals) || allVals.length < 5) continue;
+        if (!Array.isArray(allVals)) continue;
 
         const rowJoined = allVals.join(" ").replace(/\s+/g, " ").toLowerCase();
         if (rowJoined.includes("інший постачальник")) break;
+
+        if (allVals.length < 5) continue;
 
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
         const code = val(idxCode);
