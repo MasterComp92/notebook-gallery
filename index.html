@@ -1628,11 +1628,11 @@
           return (b.price || 0) - (a.price || 0);
         }
 
-        const dateA = a.addedDateMs || 0;
-        const dateB = b.addedDateMs || 0;
-        if (!dateA && !dateB) return (b.orderIdx || 0) - (a.orderIdx || 0);
-        if (!dateA) return 1;
-        if (!dateB) return -1;
+        const dateA = Number(a.addedDateMs) || 0;
+        const dateB = Number(b.addedDateMs) || 0;
+        if (dateA === 0 && dateB === 0) return (b.orderIdx || 0) - (a.orderIdx || 0);
+        if (dateA === 0) return 1;
+        if (dateB === 0) return -1;
         if (dateA !== dateB) return dateB - dateA;
         return (b.orderIdx || 0) - (a.orderIdx || 0);
       });
