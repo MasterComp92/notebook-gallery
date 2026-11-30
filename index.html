@@ -1949,6 +1949,7 @@
       const idxCondition = findHeaderIndex(cleanHeaders, [h => /^стан\b/i.test(h)], 16);
       const idxPhotos = findHeaderIndex(cleanHeaders, [h => /фото|зображен|посилан|url/i.test(h)], -1);
       const idxPurpose = findHeaderIndex(cleanHeaders, [h => /призначен|категор|^тип\b|для чого/i.test(h)], -1);
+      const idxDate = findHeaderIndex(cleanHeaders, [h => /дата\s*додаван|^дата\b|date/i.test(h)], -1);
 
       const result = [];
       let idxCounter = 0;
@@ -1968,6 +1969,7 @@
         idxCounter++;
         const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
+        const addedDateMs = idxDate >= 0 ? parseAddedDateMs(val(idxDate)) : 0;
         const detail = {
           screen: val(idxScreen),
           cpu: val(idxCpu),
@@ -2001,6 +2003,7 @@
           status: rowStatus,
           price: numPrice,
           orderIdx: idxCounter,
+          addedDateMs,
           detail,
           photos: filterOutPaperBlank(manualPhotos)
         }));
@@ -2010,11 +2013,12 @@
     function parseAddedDateMs(rawDate) {
       const s = String(rawDate || "").trim();
       if (!s) return 0;
-      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
       if (dmy) {
         const day = Number(dmy[1]);
         const month = Number(dmy[2]) - 1;
-        const year = Number(dmy[3]);
+        let year = Number(dmy[3]);
+        if (year < 100) year += 2000;
         const hour = Number(dmy[4] || 0);
         const min = Number(dmy[5] || 0);
         const ms = new Date(year, month, day, hour, min).getTime();
