@@ -1994,6 +1994,9 @@
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
 
+        const rawPhotosText = val(idxPhotos);
+        if (!/^https?:\/\//i.test(rawPhotosText)) continue;
+        
         const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
 
         result.push(enrichItemWithXml({
