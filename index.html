@@ -1832,12 +1832,10 @@
 
    async function loadXmlData() {
       const ts = Date.now();
-      const targetUrl = `${REMOTE_XML_URL}?t=${ts}`;
+      const targetUrl = `https://meganotik-xml.remont-pc1151.workers.dev/?t=${ts}`;
       const sources = [
         targetUrl,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-        `https://thingproxy.freeboard.io/fetch/${encodeURIComponent(targetUrl)}`,
+        `${REMOTE_XML_URL}?t=${ts}`,
         `./Laptops_Allbat.xml?t=${ts}`,
         `./Laptops.xml?t=${ts}`
       ];
@@ -1845,7 +1843,7 @@
       for (const src of sources) {
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 6000);
+          const timer = setTimeout(() => controller.abort(), 7000);
           const res = await fetch(src, { signal: controller.signal });
           clearTimeout(timer);
           if (!res.ok) continue;
