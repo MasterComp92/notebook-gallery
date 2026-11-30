@@ -1958,6 +1958,7 @@
 
       const result = [];
       let idxCounter = 0;
+      let skipOtherSupplierBlock = false;
 
       for (let rIdx = 0; rIdx < rows.length; rIdx++) {
         if (rIdx === headerRowIdx) continue;
@@ -1965,7 +1966,13 @@
         if (!Array.isArray(allVals)) continue;
 
         const rowJoined = allVals.join(" ").replace(/\s+/g, " ").toLowerCase();
-        if (rowJoined.includes("інший постачальник")) break;
+        if (rowJoined.includes("інший постачальник")) {
+          if (rIdx > 20) {
+            skipOtherSupplierBlock = true;
+          }
+          continue;
+        }
+        if (skipOtherSupplierBlock) continue;
 
         if (allVals.length < 5) continue;
 
@@ -1976,6 +1983,7 @@
 
         if (!code || !title) continue;
         if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва|інформація)$/i.test(title)) continue;
+        if (/^ds\d+/i.test(code)) continue;
 
         idxCounter++;
         const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
