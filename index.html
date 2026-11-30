@@ -192,10 +192,8 @@
       margin: 18px auto 0;
       padding: 0 20px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
-      align-items: center;
-      justify-content: space-between;
     }
     .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
@@ -235,7 +233,41 @@
       display: block;
     }
 
-    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls-row {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    @media (max-width: 900px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+    }
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .controls-center input[type="search"] {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+    }
+    .filter-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
     .filter-toggle-btn {
       background: var(--purple);
       color: #fff;
@@ -800,28 +832,35 @@
         <span>Ігрові</span>
       </button>
     </div>
-    <div class="filter-right">
-      <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
-      <input id="searchInput" type="search" placeholder="Пошук за моделлю або кодом..." />
-      <select id="brandFilter" aria-label="Бренд">
-        <option value="all">Усі бренди</option>
-        <option value="Dell">Dell</option>
-        <option value="HP">HP</option>
-        <option value="Lenovo">Lenovo</option>
-        <option value="Apple">Apple</option>
-        <option value="MSI">MSI</option>
-        <option value="Asus">Asus</option>
-        <option value="Acer">Acer</option>
-      </select>
-      <div class="sort-wrap" id="sortWrap">
-        <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
-          <span id="sortLabel">Сортувати</span>
-          <span>▾</span>
-        </button>
-        <div class="sort-menu" id="sortMenu">
-          <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
-          <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
-          <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+
+    <div class="controls-row">
+      <div class="controls-left">
+        <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
+      </div>
+      <div class="controls-center">
+        <input id="searchInput" type="search" placeholder="пошук за моделлю або кодом товару" aria-label="Пошук за моделлю або кодом товару" />
+      </div>
+      <div class="filter-right">
+        <select id="brandFilter" aria-label="Бренд">
+          <option value="all">Усі бренди</option>
+          <option value="Dell">Dell</option>
+          <option value="HP">HP</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="MacBook">MacBook</option>
+          <option value="MSI">MSI</option>
+          <option value="Asus">Asus</option>
+          <option value="Acer">Acer</option>
+        </select>
+        <div class="sort-wrap" id="sortWrap">
+          <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
+            <span id="sortLabel">Сортувати</span>
+            <span>▾</span>
+          </button>
+          <div class="sort-menu" id="sortMenu">
+            <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
+            <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
+            <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1220,21 +1259,18 @@
         }
       }
 
-      // Зберігаємо порядок, як у рядку (інтегрована першою, дискретна другою), якщо ранги різні
       const originalOrder = [...unique];
       unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
 
       const dedicatedGpus = unique.filter(g => gpuVendorRank(g.name) > 0);
       if (vramParts.length && dedicatedGpus.length) {
         if (vramParts.length === unique.length) {
-          // Якщо в клітинці об'єму вказано по значенню на кожну карту (наприклад "2 GB, 16 GB" для Intel + RTX A5000)
           originalOrder.forEach((gpu, idx) => {
             if (gpuVendorRank(gpu.name) > 0 && vramParts[idx]) {
               gpu.vram = vramParts[idx];
             }
           });
         } else if (dedicatedGpus.length === 1 && vramParts.length > 1) {
-          // Якщо дискретна карта одна, а значень у клітинці кілька (наприклад вписали об'єм вбудованої + дискретної) — беремо останнє/більше
           const sortedNums = [...vramParts].sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0));
           dedicatedGpus[0].vram = sortedNums[0];
         } else {
@@ -1260,7 +1296,7 @@
       if (t.includes("dell")) return "Dell";
       if (t.includes("hp") || t.includes("hewlett")) return "HP";
       if (t.includes("lenovo") || t.includes("thinkpad") || t.includes("ideapad") || t.includes("legion")) return "Lenovo";
-      if (t.includes("apple") || t.includes("macbook")) return "Apple";
+      if (t.includes("apple") || t.includes("macbook")) return "MacBook";
       if (t.includes("msi")) return "MSI";
       if (t.includes("asus") || t.includes("rog") || t.includes("tuf") || t.includes("zenbook")) return "Asus";
       if (t.includes("acer") || t.includes("nitro") || t.includes("predator")) return "Acer";
@@ -1438,7 +1474,7 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title, formatPurposesList(item.purposes), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.brand, formatPurposesList(item.purposes), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
