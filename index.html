@@ -1432,14 +1432,14 @@
       return "В наявності";
     }
 
-    function buildPhotoCandidates(code) {
+   function buildPhotoCandidates(code) {
       const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
       if (!clean) return [];
       const urls = [];
       for (let i = 1; i <= 5; i++) {
-        urls.push(`https://meganotik.com.ua/image/cache/catalog/${clean}/${i}-800x600.jpg`);
         urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.jpg`);
-        urls.push(`https://meganotik.com.ua/image/catalog/notebook/${clean}/${i}.webp`);
+        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.webp`);
+        urls.push(`https://meganotik.com/image/cache/catalog/notebook/${clean}/${i}-800x600.jpg`);
       }
       return urls;
     }
@@ -1827,11 +1827,14 @@
       });
     }
 
-    async function loadXmlData() {
+   async function loadXmlData() {
+      const ts = Date.now();
+      const targetUrl = `${REMOTE_XML_URL}?t=${ts}`;
       const sources = [
-        `${REMOTE_XML_URL}?t=${Date.now()}`,
-        `./Laptops_Allbat.xml?t=${Date.now()}`,
-        `./Laptops.xml?t=${Date.now()}`
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        targetUrl,
+        `./Laptops_Allbat.xml?t=${ts}`
       ];
 
       for (const src of sources) {
