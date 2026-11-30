@@ -1617,6 +1617,10 @@
       });
 
       list.sort((a, b) => {
+        const aSold = a.status === "sold" ? 1 : 0;
+        const bSold = b.status === "sold" ? 1 : 0;
+        if (aSold !== bSold) return aSold - bSold;
+
         if (currentSort === "asc") {
           const pDiff = priorityScore(a) - priorityScore(b);
           if (pDiff !== 0) return pDiff;
@@ -1959,8 +1963,10 @@
         if (rIdx === headerRowIdx) continue;
         const allVals = rows[rIdx];
         if (!Array.isArray(allVals) || allVals.length < 5) continue;
-        const rowJoined = allVals.join(" ").toLowerCase();
+
+        const rowJoined = allVals.join(" ").replace(/\s+/g, " ").toLowerCase();
         if (rowJoined.includes("інший постачальник")) break;
+
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
         const code = val(idxCode);
         const priceRaw = val(idxPrice);
@@ -1995,10 +2001,9 @@
           .split(/[\s,]+/)
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
-        
+
         const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
 
-        if (numPrice <= 0 && !manualPhotos.length) continue;
         result.push(enrichItemWithXml({
           code,
           title,
@@ -2014,6 +2019,7 @@
       }
       return result;
     }
+
     function parseAddedDateMs(rawDate) {
       const s = String(rawDate || "").trim();
       if (!s) return 0;
