@@ -1993,12 +1993,10 @@
           .split(/[\s,]+/)
           .map(s => s.trim())
           .filter(s => /^https?:\/\//i.test(s));
-
-        const rawPhotosText = val(idxPhotos);
-        if (!/^https?:\/\//i.test(rawPhotosText)) continue;
         
         const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
 
+        if (numPrice <= 0 && !manualPhotos.length) continue;
         result.push(enrichItemWithXml({
           code,
           title,
