@@ -1959,6 +1959,8 @@
         if (rIdx === headerRowIdx) continue;
         const allVals = rows[rIdx];
         if (!Array.isArray(allVals) || allVals.length < 5) continue;
+        const rowJoined = allVals.join(" ").toLowerCase();
+        if (rowJoined.includes("інший постачальник")) break;
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
         const code = val(idxCode);
         const priceRaw = val(idxPrice);
