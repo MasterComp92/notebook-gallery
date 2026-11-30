@@ -1829,12 +1829,10 @@
 
    async function loadXmlData() {
       const ts = Date.now();
-      const targetUrl = `${REMOTE_XML_URL}?t=${ts}`;
       const sources = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-        targetUrl,
-        `./Laptops_Allbat.xml?t=${ts}`
+        `${REMOTE_XML_URL}?t=${ts}`,
+        `./Laptops_Allbat.xml?t=${ts}`,
+        `./Laptops.xml?t=${ts}`
       ];
 
       for (const src of sources) {
