@@ -1805,15 +1805,18 @@
       const doc = new DOMParser().parseFromString(xmlText, "text/xml");
       doc.querySelectorAll("offer").forEach(offer => {
         const urlText = offer.querySelector("url")?.textContent || "";
+        const fullText = offer.textContent || "";
         const skuMatch = urlText.match(/[?#&]sku=([^&#]+)/i);
-        const artMatch = (offer.textContent || "").match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
-          || (offer.textContent || "").match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+        const artMatch = fullText.match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
+          || fullText.match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+        const codeInTextMatch = fullText.match(/\b(U\d{3,6}|SH\d{2,6}|N\d{3,6}|L\d{3,6})\b/i);
 
         const rawCode =
           skuMatch?.[1] ||
           artMatch?.[1] ||
           offer.querySelector("vendorCode")?.textContent ||
           offer.getAttribute("id") ||
+          codeInTextMatch?.[1] ||
           "";
 
         const code = decodeURIComponent(rawCode).trim().toUpperCase();
