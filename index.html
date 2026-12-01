@@ -247,14 +247,34 @@
       align-items: center;
       margin-top: 2px;
     }
-    @media (max-width: 900px) {
+   @media (max-width: 900px) {
   .controls-row {
     grid-template-columns: 1fr;
     align-items: stretch;
-    position: sticky;
-    top: 56px;
-    z-index: 40;
-    background: var(--bg);
+  }
+
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header,
+  .controls-row,
+  .categories-bar,
+  .toolbar {
+    flex-shrink: 0;
+  }
+
+  #catalog,
+  .catalog-grid,
+  .products-grid,
+  .grid,
+  main {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
     .controls-left {
