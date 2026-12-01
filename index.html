@@ -247,19 +247,118 @@
       align-items: center;
       margin-top: 2px;
     }
-  @media (max-width: 900px) {
-  .controls-row {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-  }
-
   header {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 999 !important;
-    opacity: 1 !important;
-  }
-}
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 10px 12px;
+      }
+
+      .filters-bar {
+        position: sticky;
+        top: var(--header-h, 118px);
+        z-index: 25;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .purpose-tabs {
+        gap: 6px;
+      }
+
+      .tab-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+        gap: 5px;
+      }
+
+      .controls-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      .filter-right {
+        justify-content: space-between;
+      }
+
+      .filter-right select,
+      .sort-wrap,
+      .sort-btn {
+        flex: 1;
+      }
+
+      .count-info {
+        padding: 0 12px;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      .grid {
+        padding: 0 10px;
+        margin-top: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        border-radius: 10px;
+      }
+
+      .tag-purpose {
+        top: 6px;
+        left: 6px;
+        font-size: 9.5px;
+        padding: 2px 6px;
+        max-width: calc(100% - 65px);
+      }
+
+      .tag-status {
+        top: 6px;
+        right: 6px;
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
+      .tag-code {
+        bottom: 6px;
+        right: 6px;
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
+      .card-body {
+        padding: 9px;
+        gap: 6px;
+      }
+
+      .card-title {
+        font-size: 13.5px;
+      }
+
+      .specs-list {
+        font-size: 11px;
+        gap: 3px;
+      }
+
+      .spec-line {
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .spec-label {
+        min-width: 0;
+        font-size: 10.5px;
+      }
+
+      .price {
+        font-size: 15px;
+      }
+
+      .card-actions .btn-details {
+        font-size: 12px;
+        padding: 7px 8px;
+      }
     .controls-left {
       display: flex;
       align-items: center;
@@ -1144,6 +1243,13 @@
       const isDark = document.documentElement.dataset.theme === "dark";
       themeToggle.textContent = isDark ? "Тема: Темна" : "Тема: Світла";
     }
+    function updateStickyOffset() {
+      const h = document.querySelector("header")?.offsetHeight || 118;
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    }
+    
+    updateStickyOffset();
+    window.addEventListener("resize", updateStickyOffset);
 
     function filterOutPaperBlank(urls) {
       if (!Array.isArray(urls)) return [];
