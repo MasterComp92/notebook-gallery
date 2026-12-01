@@ -248,11 +248,15 @@
       margin-top: 2px;
     }
     @media (max-width: 900px) {
-      .controls-row {
-        grid-template-columns: 1fr;
-        align-items: stretch;
-      }
-    }
+  .controls-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    position: sticky;
+    top: 56px;
+    z-index: 40;
+    background: var(--bg);
+  }
+}
     .controls-left {
       display: flex;
       align-items: center;
