@@ -2209,6 +2209,7 @@
         if (allVals.length < 5) continue;
 
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
+        const rawDateVal = idxDate >= 0 ? val(idxDate) : [...allVals].reverse().map(v => String(v || "").trim()).find(Boolean) || "";
         const code = val(idxCode);
         const priceRaw = val(idxPrice);
         const title = val(idxTitle);
@@ -2220,7 +2221,7 @@
         idxCounter++;
         const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
-        const addedDateMs = idxDate >= 0 ? parseAddedDateMs(val(idxDate)) : 0;
+        const addedDateMs = parseAddedDateMs(rawDateVal);
         const detail = {
           screen: val(idxScreen),
           cpu: val(idxCpu),
