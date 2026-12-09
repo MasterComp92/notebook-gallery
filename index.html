@@ -1652,13 +1652,19 @@
       return "available";
     }
 
-    function statusBadgeHtml(status, inline = false, item = null) {
+   function statusBadgeHtml(status, inline = false, item = null) {
       const styleAttr = inline ? ` style="position:static;"` : "";
       if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
       if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
-      const hasPhoto = item && Array.isArray(item.photos) && item.photos.length > 0;
-      const hasPrice = item && Number(item.price || 0) > 0;
-      if (hasPhoto && hasPrice) {
+      const hasPrice = Boolean(
+        item && (
+          Number(item.price) > 0 ||
+          Number(item.priceUah) > 0 ||
+          String(item.priceText || item.price || "").trim().length > 0 &&
+          !/уточнюйте/i.test(String(item.priceText || item.price || ""))
+        )
+      );
+      if (hasPrice) {
         return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
       }
       return "";
