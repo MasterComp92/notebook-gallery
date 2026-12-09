@@ -2483,15 +2483,21 @@ function renderSimilarModels(currentItem) {
       if (el) openModal(el.dataset.code);
     });
 
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    function closeModal() {
+      modal.classList.remove("open");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `${window.location.origin}${window.location.pathname}`);
+      }
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", e => {
       if (!modal.classList.contains("open")) return;
-      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "Escape") closeModal();
       if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
       if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
     });
-
     searchInput.addEventListener("input", render);
     brandFilter.addEventListener("change", render);
 
