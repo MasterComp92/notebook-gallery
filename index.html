@@ -2033,44 +2033,29 @@ function renderSimilarModels(currentItem) {
       const container = document.getElementById("modalSimilar");
       if (!container) return;
 
-      const getPurposes = (item) => (
-        Array.isArray(item.purposes) && item.purposes.length
-          ? item.purposes
-          : detectPurposes(item.title, item.detail || {}, item.price)
-      );
-
-      const getClassType = (item) => {
-        const d = item.detail || {};
-        const title = (item.title || "").toLowerCase();
-        const gpu = `${d.gpuDisc || ""} ${d.gpuInt || ""}`.toLowerCase();
-        const full = `${title} ${gpu}`;
-
-        // 1. Справжні робочі станції (серії та проф. відеокарти)
-        const isWorkstationModel = /\b(precision|zbook|thinkpad\s*p\d+|ws\d+|studiobook|mobile\s*workstation)\b/.test(title);
-        const isProGpu = /\b(quadro|rtx\s*a\d+|rtx\s*\d+\s*ada|t\d{3,4}\b|p\d{3,4}\b|radeon\s*pro)\b/.test(gpu);
-        if (isWorkstationModel || isProGpu) return "workstation";
-
-        // 2. Ігрові лінійки та ігрові GeForce GTX/RTX
-        const isGamingModel = /\b(rog|strix|zephyrus|tuf|legion|loq|ideapad\s*gaming|predator|nitro|omen|victus|pavilion\s*gaming|dell\s*g\d+|g15|g16|g7|g5|g3|alienware|katana|sword|cyborg|pulse|crosshair|raider|stealth|thin\s*15|gf\d+|gl\d+|gp\d+|ge\d+|razer|aspire\s*7)\b/.test(title);
-        const isGeForceGaming = /\b(gtx\s*\d+|rtx\s*(20|30|40|50)\d{2})\b/.test(gpu);
-        if (isGamingModel || isGeForceGaming) return "gaming";
-
-        return "general";
+      const getClassFromSheet = (item) => {
+        const p = Array.isArray(item.purposes) ? item.purposes.map(v => String(v).toLowerCase()) : [];
+        const isGaming = p.some(v => v === "gaming" || v.includes("ігор") || v.includes("ігров"));
+        const isWorkstation = p.some(v => v === "workstation" || v.includes("робоч"));
+        if (isGaming && !isWorkstation) return "gaming";
+        if (isWorkstation && !isGaming) return "workstation";
+        if (isGaming && isWorkstation) return "both";
+        return "other";
       };
 
-      const curClass = getClassType(currentItem);
-      const curPurposes = getPurposes(currentItem);
+      const curClass = getClassFromSheet(currentItem);
+      const curPurposes = Array.isArray(currentItem.purposes) ? currentItem.purposes : [];
 
       const candidates = activeItems
         .filter(x => x.code !== currentItem.code && x.status !== "sold")
         .map(x => {
-          const xClass = getClassType(x);
+          const xClass = getClassFromSheet(x);
           if (xClass !== curClass) return null;
 
-          const xPurposes = getPurposes(x);
+          const xPurposes = Array.isArray(x.purposes) ? x.purposes : [];
           const sharedPurposes = curPurposes.filter(p => xPurposes.includes(p)).length;
 
-          if (curClass === "general") {
+          if (curClass === "other") {
             if (currentItem.price > 0 && x.price > 0) {
               const diffRatio = Math.abs(x.price - currentItem.price) / currentItem.price;
               if (diffRatio > 0.35) return null;
