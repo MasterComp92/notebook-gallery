@@ -616,6 +616,7 @@
       letter-spacing: 0.3px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
+    .tag-status.available { background: #16a34a; }
     .tag-status.reserved { background: #0284c7; }
     .tag-status.sold { background: #dc2626; }
     .tag-code {
@@ -1655,7 +1656,7 @@
       const styleAttr = inline ? ` style="position:static;"` : "";
       if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
       if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
-      return "";
+      return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
     }
 
     function statusLabelText(status) {
