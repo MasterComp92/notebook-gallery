@@ -53,7 +53,7 @@
       --border: #322d4a;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-- { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -1368,7 +1368,7 @@
       const h = document.querySelector("header")?.offsetHeight || 118;
       document.documentElement.style.setProperty("--header-h", `${h}px`);
     }
-    
+
     updateStickyOffset();
     window.addEventListener("resize", updateStickyOffset);
 
@@ -1390,6 +1390,30 @@
       const norm = cpu.toLowerCase().replace(/\s+/g, " ");
       const coresText = (rawCores && String(rawCores).trim()) || CPU_CORES_MAP[norm] || Object.entries(CPU_CORES_MAP).find(([k]) => norm.includes(k))?.[1] || "";
       return coresText ? `${cpu} (${coresText})` : cpu;
+    }
+
+    function appendResolutionLabel(text) {
+      if (!text) return text;
+      if (/\b(full\s*hd|fhd|2k|qhd|wqhd|4k|uhd|hd)\b/i.test(text)) return text;
+
+      const match = text.match(/(\d{3,4})\s*[*x×]\s*(\d{3,4})/i);
+      if (!match) return text;
+
+      const w = Number(match[1]);
+      const h = Number(match[2]);
+      let label = "";
+
+      if (w >= 3800 || h >= 2160) {
+        label = "4K";
+      } else if (w >= 2500 || h >= 1440) {
+        label = "2K";
+      } else if (w >= 1900 || h >= 1080) {
+        label = "Full HD";
+      } else if (w >= 1280 || h >= 720) {
+        label = "HD";
+      }
+
+      return label ? `${text} (${label})` : text;
     }
 
     function formatScreenFull(d) {
@@ -1421,7 +1445,7 @@
       const diag = diagMatch ? `${diagMatch[1].replace(".", ",")}"` : rawScreen.replace(/\s+/g, " ").trim();
 
       const cleanRes = rawRes ? rawRes.replace(/[x×]/gi, "*").replace(/\s+/g, "") : "";
-      const text = [diag, cleanRes].filter(Boolean).join(" ").trim();
+      const text = appendResolutionLabel([diag, cleanRes].filter(Boolean).join(" ").trim());
 
       const rawHz = String(d.hz || hzFromScreen[0] || "").replace(/[()]/g, "").trim();
       const hz = rawHz ? rawHz.replace(/\s*гц\b/i, "Hz") : "";
@@ -1653,7 +1677,7 @@
       return "available";
     }
 
-   function statusBadgeHtml(status, inline = false, item = null) {
+    function statusBadgeHtml(status, inline = false, item = null) {
       const styleAttr = inline ? ` style="position:static;"` : "";
       if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
       if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
@@ -1669,7 +1693,7 @@
       return "В наявності";
     }
 
-   function buildPhotoCandidates(code) {
+    function buildPhotoCandidates(code) {
       const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
       if (!clean) return [];
       const urls = [];
@@ -1952,7 +1976,7 @@
       const scr = formatScreenFull(d);
       const screenDisplay = [
         scr.text,
-        scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : "",
+        scr.hz ? ` <span class="hz-pill">${scr.hz}</span>` : "",
         scr.touchLabel ? `<div><b>${scr.touchLabel}</b></div>` : ""
       ].filter(Boolean).join(" ") || "Уточнюйте";
 
@@ -1963,20 +1987,20 @@
 
       const batteryBase = d.battery || "";
       const wearVal = d.wear ? `(рівень зносу ${d.wear.replace(/[()]/g, "").replace(/рівень зносу/i, "").trim()})` : "";
-      
+
       const batteryDisplay = [batteryBase, wearVal].filter(Boolean).join(" ") || "Перевірена (гарантія 30 днів)";
-      
+
       const shareUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(item.code)}`;
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", shareUrl);
       }
-      
+
       const extraRows = [];
       if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
       if (d.backlight) extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "Хороший"}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Гарантія:</span><span class="detail-val">30 днів</span></div>`);
-      
+
       modalDetails.innerHTML = `
         <div class="detail-card">
           <div class="detail-card-title">Основна інформація</div>
@@ -2029,7 +2053,7 @@
       renderSimilarModels(item);
     }
 
-function renderSimilarModels(currentItem) {
+    function renderSimilarModels(currentItem) {
       const container = document.getElementById("modalSimilar");
       if (!container) return;
 
@@ -2113,7 +2137,7 @@ function renderSimilarModels(currentItem) {
         });
       });
     }
-    
+
     function extractSpecsFromOffer(offer) {
       const descHtml = offer.querySelector("description")?.textContent || "";
       const liMap = new Map();
@@ -2178,7 +2202,7 @@ function renderSimilarModels(currentItem) {
       });
     }
 
-   async function loadXmlData() {
+    async function loadXmlData() {
       const ts = Date.now();
       const targetUrl = `https://meganotik-xml.remont-pc1151.workers.dev/?t=${ts}`;
       const sources = [
@@ -2393,22 +2417,22 @@ function renderSimilarModels(currentItem) {
     }
 
     function parseAddedDateMs(rawDate) {
-  const s = String(rawDate || "").trim();
-  if (!s) return 0;
-  const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?/);
-  if (dmy) {
-    const day = Number(dmy[1]);
-    const month = Number(dmy[2]) - 1;
-    let year = dmy[3] ? Number(dmy[3]) : new Date().getFullYear();
-    if (year < 100) year += 2000;
-    const hour = Number(dmy[4] || 0);
-    const min = Number(dmy[5] || 0);
-    const ms = new Date(year, month, day, hour, min).getTime();
-    return Number.isNaN(ms) ? 0 : ms;
-  }
-  const parsed = Date.parse(s);
-  return Number.isNaN(parsed) ? 0 : parsed;
-}
+      const s = String(rawDate || "").trim();
+      if (!s) return 0;
+      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (dmy) {
+        const day = Number(dmy[1]);
+        const month = Number(dmy[2]) - 1;
+        let year = dmy[3] ? Number(dmy[3]) : new Date().getFullYear();
+        if (year < 100) year += 2000;
+        const hour = Number(dmy[4] || 0);
+        const min = Number(dmy[5] || 0);
+        const ms = new Date(year, month, day, hour, min).getTime();
+        return Number.isNaN(ms) ? 0 : ms;
+      }
+      const parsed = Date.parse(s);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
 
     async function loadFromGoogleSheet() {
       try {
@@ -2543,10 +2567,10 @@ function renderSimilarModels(currentItem) {
         activeItems = activeItems.map(enrichItemWithXml);
         render();
         const urlCode = new URLSearchParams(window.location.search).get("code");
-      if (urlCode) {
-        const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
-        if (target) openModal(target.code);
-      }
+        if (urlCode) {
+          const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
+          if (target) openModal(target.code);
+        }
       }
     })();
   </script>
