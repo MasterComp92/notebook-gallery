@@ -1276,6 +1276,7 @@
           <div class="thumbs-row" id="modalThumbs"></div>
         </div>
         <div class="detail-sections" id="modalDetails"></div>
+        <div id="modalSimilar" style="margin-top:14px;"></div>
       </div>
     </div>
   </div>
@@ -2025,8 +2026,75 @@
       }
 
       modal.classList.add("open");
+      renderSimilarModels(item);
     }
 
+function renderSimilarModels(currentItem) {
+      const container = document.getElementById("modalSimilar");
+      if (!container) return;
+
+      const curPurposes = Array.isArray(currentItem.purposes) && currentItem.purposes.length
+        ? currentItem.purposes
+        : detectPurposes(currentItem.title, currentItem.detail || {}, currentItem.price);
+
+      const candidates = activeItems
+        .filter(x => x.code !== currentItem.code && x.status !== "sold")
+        .map(x => {
+          let score = 0;
+          const xPurposes = Array.isArray(x.purposes) && x.purposes.length
+            ? x.purposes
+            : detectPurposes(x.title, x.detail || {}, x.price);
+          const sharedPurposes = curPurposes.filter(p => xPurposes.includes(p)).length;
+          score += sharedPurposes * 3;
+          if (currentItem.brand && x.brand === currentItem.brand) score += 2;
+          if (currentItem.price > 0 && x.price > 0) {
+            const diffRatio = Math.abs(x.price - currentItem.price) / currentItem.price;
+            if (diffRatio <= 0.25) score += 2;
+            else if (diffRatio <= 0.5) score += 1;
+          }
+          if (Array.isArray(x.photos) && x.photos.length > 0) score += 1;
+          return { item: x, score };
+        })
+        .sort((a, b) => b.score - a.score || (b.item.orderIdx || 0) - (a.item.orderIdx || 0))
+        .slice(0, 3)
+        .map(entry => entry.item);
+
+      if (!candidates.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const cardsHtml = candidates.map(sim => {
+        const thumb = sim.photos && sim.photos[0]
+          ? `<img src="${sim.photos[0]}" alt="${sim.title.replace(/"/g, "&quot;")}" style="width:100%;height:72px;object-fit:cover;border-radius:7px;display:block;margin-bottom:6px;" loading="lazy" />`
+          : `<div style="width:100%;height:72px;border-radius:7px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);margin-bottom:6px;">Без фото</div>`;
+        const priceLabel = sim.price ? `${sim.price.toLocaleString("uk-UA")} грн` : "Ціну уточнюйте";
+        return `
+          <div data-similar-code="${sim.code}" style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+            <div>
+              ${thumb}
+              <div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${sim.title.replace(/"/g, "&quot;")}">${sim.title}</div>
+              <div style="font-size:11px;color:var(--muted);">${sim.code}</div>
+            </div>
+            <div style="font-size:13px;font-weight:800;color:var(--purple);margin-top:6px;">${priceLabel}</div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="detail-card">
+          <div class="detail-card-title">Схожі моделі</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">${cardsHtml}</div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-similar-code]").forEach(el => {
+        el.addEventListener("click", () => {
+          openModal(el.getAttribute("data-similar-code"));
+        });
+      });
+    }
+    
     function extractSpecsFromOffer(offer) {
       const descHtml = offer.querySelector("description")?.textContent || "";
       const liMap = new Map();
