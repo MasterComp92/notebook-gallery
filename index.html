@@ -2033,6 +2033,18 @@ function renderSimilarModels(currentItem) {
       const container = document.getElementById("modalSimilar");
       if (!container) return;
 
+      const detectClassType = (item) => {
+        const text = `${item.title || ""} ${JSON.stringify(item.detail || {})} ${(item.purposes || []).join(" ")}`.toLowerCase();
+        const isWorkstation = /робоч\w*\s*станц\w*|workstation|precision|zbook|thinkpad\s*p|rtx\s*a\d+|quadro/i.test(text);
+        const isGaming = /ігров\w*|gaming|rog|tuf|legion|predator|nitro|omen|victus|geforce\s*rtx|gtx/i.test(text);
+        if (isWorkstation && !isGaming) return "workstation";
+        if (isGaming && !isWorkstation) return "gaming";
+        if (isWorkstation) return "workstation";
+        if (isGaming) return "gaming";
+        return "general";
+      };
+
+      const curClass = detectClassType(currentItem);
       const curPurposes = Array.isArray(currentItem.purposes) && currentItem.purposes.length
         ? currentItem.purposes
         : detectPurposes(currentItem.title, currentItem.detail || {}, currentItem.price);
@@ -2040,23 +2052,40 @@ function renderSimilarModels(currentItem) {
       const candidates = activeItems
         .filter(x => x.code !== currentItem.code && x.status !== "sold")
         .map(x => {
+          const xClass = detectClassType(x);
           let score = 0;
+
+          if (curClass === "gaming" || curClass === "workstation") {
+            if (xClass === curClass) score += 12;
+            else if (xClass === "general") score -= 2;
+            else score -= 15;
+          }
+
           const xPurposes = Array.isArray(x.purposes) && x.purposes.length
             ? x.purposes
             : detectPurposes(x.title, x.detail || {}, x.price);
           const sharedPurposes = curPurposes.filter(p => xPurposes.includes(p)).length;
           score += sharedPurposes * 3;
+
           if (currentItem.brand && x.brand === currentItem.brand) score += 2;
+
           if (currentItem.price > 0 && x.price > 0) {
             const diffRatio = Math.abs(x.price - currentItem.price) / currentItem.price;
             if (diffRatio <= 0.25) score += 2;
             else if (diffRatio <= 0.5) score += 1;
           }
+
           if (Array.isArray(x.photos) && x.photos.length > 0) score += 1;
-          return { item: x, score };
+          return { item: x, score, xClass };
+        })
+        .filter(entry => {
+          if (curClass === "gaming" || curClass === "workstation") {
+            return entry.score > 0;
+          }
+          return true;
         })
         .sort((a, b) => b.score - a.score || (b.item.orderIdx || 0) - (a.item.orderIdx || 0))
-        .slice(0, 3)
+        .slice(0, 6)
         .map(entry => entry.item);
 
       if (!candidates.length) {
