@@ -1656,10 +1656,9 @@
       const styleAttr = inline ? ` style="position:static;"` : "";
       if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
       if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
-      const rawText = JSON.stringify(item || "").toLowerCase();
-      const noPrice = rawText.includes("уточнюйте") || rawText.includes("ціну уточ");
-      const noPhoto = !item || !Array.isArray(item.photos) || item.photos.length === 0;
-      if (noPrice && noPhoto) return "";
+      const hasPrice = item && Number(item.price) > 0;
+      const hasPhoto = item && Array.isArray(item.photos) && item.photos.length > 0;
+      if (!hasPrice && !hasPhoto) return "";
       return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
     }
 
@@ -1894,7 +1893,7 @@
           <div class="thumb" data-code="${item.code}">
             ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
             <span class="tag-purpose" title="${purposesText.replace(/"/g, "&quot;")}">${purposesText}</span>
-            ${statusBadgeHtml(status)}
+            ${statusBadgeHtml(status, false, item)}
             <span class="tag-code">${item.code}</span>
           </div>
           <div class="card-body">
@@ -1927,7 +1926,7 @@
       if (!item) return;
 
       const status = item.status || "available";
-      modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(status, true)}`;
+      modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(status, true, item)}`;
       modalPhotos = [...item.photos];
       modalPhotoIndex = 0;
 
