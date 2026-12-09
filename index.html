@@ -1962,8 +1962,14 @@
 
       const batteryBase = d.battery || "";
       const wearVal = d.wear ? `(рівень зносу ${d.wear.replace(/[()]/g, "").replace(/рівень зносу/i, "").trim()})` : "";
+      
       const batteryDisplay = [batteryBase, wearVal].filter(Boolean).join(" ") || "Перевірена (гарантія 30 днів)";
-
+      
+      const shareUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(item.code)}`;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", shareUrl);
+      }
+      
       const extraRows = [];
       if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
       if (d.backlight) extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight}</span></div>`);
@@ -1979,6 +1985,13 @@
             <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes)}</span></div>
             <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
             <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
+            <div class="detail-row">
+              <span class="detail-key">Пряме посилання:</span>
+              <span class="detail-val" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <a href="${shareUrl}" target="_blank" rel="noopener" style="color:var(--purple);word-break:break-all;">${shareUrl}</a>
+                <button type="button" class="btn" id="copyShareLinkBtn" style="padding:4px 9px;font-size:12px;">Копіювати</button>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -1999,6 +2012,17 @@
           <div class="detail-table">${extraRows.join("")}</div>
         </div>
       `;
+
+      const copyBtn = document.getElementById("copyShareLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyBtn.textContent = "Скопійовано";
+            setTimeout(() => { copyBtn.textContent = "Копіювати"; }, 1500);
+          } catch (_) {}
+        });
+      }
 
       modal.classList.add("open");
     }
@@ -2425,6 +2449,11 @@
       if (xmlDataMap.size > 0) {
         activeItems = activeItems.map(enrichItemWithXml);
         render();
+        const urlCode = new URLSearchParams(window.location.search).get("code");
+      if (urlCode) {
+        const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
+        if (target) openModal(target.code);
+      }
       }
     })();
   </script>
