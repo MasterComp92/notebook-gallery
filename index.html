@@ -1964,7 +1964,8 @@
       if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
       if (d.backlight) extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "Хороший"}</span></div>`);
-
+      extraRows.push(`<div class="detail-row"><span class="detail-key">Гарантія:</span><span class="detail-val">30 днів</span></div>`);
+      
       modalDetails.innerHTML = `
         <div class="detail-card">
           <div class="detail-card-title">Основна інформація</div>
