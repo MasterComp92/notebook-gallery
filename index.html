@@ -2199,7 +2199,7 @@
       const idxCondition = findHeaderIndex(cleanHeaders, [h => /^стан\b/i.test(h)], 16);
       const idxPhotos = findHeaderIndex(cleanHeaders, [h => /фото|зображен|посилан|url/i.test(h)], -1);
       const idxPurpose = findHeaderIndex(cleanHeaders, [h => /призначен|категор|^тип\b|для чого/i.test(h)], -1);
-      const idxDate = findHeaderIndex(cleanHeaders, [h => /дата\s*додаван|^дата\b|date/i.test(h)], -1);
+      const idxDate = findHeaderIndex(cleanHeaders, [h => /дата\s*додаван|^дата\b|date/i.test(h)], 19);
 
       const result = [];
       let idxCounter = 0;
@@ -2277,22 +2277,22 @@
     }
 
     function parseAddedDateMs(rawDate) {
-      const s = String(rawDate || "").trim();
-      if (!s) return 0;
-      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (dmy) {
-        const day = Number(dmy[1]);
-        const month = Number(dmy[2]) - 1;
-        let year = Number(dmy[3]);
-        if (year < 100) year += 2000;
-        const hour = Number(dmy[4] || 0);
-        const min = Number(dmy[5] || 0);
-        const ms = new Date(year, month, day, hour, min).getTime();
-        return Number.isNaN(ms) ? 0 : ms;
-      }
-      const parsed = Date.parse(s);
-      return Number.isNaN(parsed) ? 0 : parsed;
-    }
+  const s = String(rawDate || "").trim();
+  if (!s) return 0;
+  const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?/);
+  if (dmy) {
+    const day = Number(dmy[1]);
+    const month = Number(dmy[2]) - 1;
+    let year = dmy[3] ? Number(dmy[3]) : new Date().getFullYear();
+    if (year < 100) year += 2000;
+    const hour = Number(dmy[4] || 0);
+    const min = Number(dmy[5] || 0);
+    const ms = new Date(year, month, day, hour, min).getTime();
+    return Number.isNaN(ms) ? 0 : ms;
+  }
+  const parsed = Date.parse(s);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
 
     async function loadFromGoogleSheet() {
       try {
