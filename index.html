@@ -675,6 +675,18 @@
       margin-left: 5px;
       vertical-align: middle;
     }
+    .gpu-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .gpu-type-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
     .price-row {
       margin-top: auto;
       padding-top: 8px;
@@ -1474,16 +1486,24 @@
         .replace(/\\n|\r?\n/g, " | ")
         .replace(/\bn(?=(?:nvidia|amd|intel)\b)/gi, " | ")
         .replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce")
-        .replace(/\bIntel®?\s*/gi, "Intel ")
         .replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
       return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
     }
 
-    function parseGpuWithVram(rawGpu) {
+    function parseGpuWithVram(rawGpu, forceType = "") {
       let str = String(rawGpu || "").trim();
       if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
 
-      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce").replace(/\bIntel®?\s*/gi, "Intel ");
+      let explicitType = forceType;
+      if (/^інтегрована\s*:/i.test(str)) {
+        explicitType = "integrated";
+        str = str.replace(/^інтегрована\s*:\s*/i, "").trim();
+      } else if (/^дискретна\s*:/i.test(str)) {
+        explicitType = "dedicated";
+        str = str.replace(/^дискретна\s*:\s*/i, "").trim();
+      }
+
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
 
       const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
       let vram = "";
@@ -1493,7 +1513,7 @@
         str = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
       }
 
-      return { name: str, vram };
+      return { name: str, vram, explicitType };
     }
 
     function gpuVendorRank(name) {
@@ -1504,10 +1524,9 @@
     }
 
     function splitGpuList(d) {
-      const rawCandidates = [d.gpuInt, d.gpuDisc]
-        .flatMap(splitCombinedGpuString)
-        .map(parseGpuWithVram)
-        .filter(Boolean);
+      const intCandidates = splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s, ""));
+      const discCandidates = splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"));
+      const rawCandidates = [...intCandidates, ...discCandidates].filter(Boolean);
 
       const vramParts = [...String(d.vram || "").matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)]
         .map(m => m[1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " "));
@@ -1519,19 +1538,25 @@
         const idx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
         if (idx === -1) {
           unique.push(current);
-        } else if (!unique[idx].vram && current.vram) {
-          unique[idx].vram = current.vram;
+        } else {
+          if (!unique[idx].vram && current.vram) unique[idx].vram = current.vram;
+          if (!unique[idx].explicitType && current.explicitType) unique[idx].explicitType = current.explicitType;
         }
       }
 
-      const originalOrder = [...unique];
-      unique.sort((a, b) => gpuVendorRank(a.name) - gpuVendorRank(b.name));
+      unique.forEach(gpu => {
+        const isDedicated = gpu.explicitType === "dedicated" || gpuVendorRank(gpu.name) > 0;
+        gpu.type = isDedicated ? "dedicated" : "integrated";
+      });
 
-      const dedicatedGpus = unique.filter(g => gpuVendorRank(g.name) > 0);
+      const originalOrder = [...unique];
+      unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
+
+      const dedicatedGpus = unique.filter(g => g.type === "dedicated");
       if (vramParts.length && dedicatedGpus.length) {
         if (vramParts.length === unique.length) {
           originalOrder.forEach((gpu, idx) => {
-            if (gpuVendorRank(gpu.name) > 0 && vramParts[idx]) {
+            if (gpu.type === "dedicated" && vramParts[idx]) {
               gpu.vram = vramParts[idx];
             }
           });
@@ -1547,13 +1572,15 @@
         }
       }
 
-      unique.forEach(gpu => {
-        if (gpuVendorRank(gpu.name) === 0) {
-          gpu.vram = "";
-        }
-      });
-
       return unique;
+    }
+
+    function formatGpuLinesHtml(gpus) {
+      return gpus.map(g => {
+        const typeLabel = g.type === "dedicated" ? "Дискретна:" : "Інтегрована:";
+        const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
+        return `<div class="gpu-line"><span class="gpu-type-tag">${typeLabel}</span><span>${g.name}</span>${vramBadge}</div>`;
+      }).join("");
     }
 
     function detectBrand(title) {
@@ -1844,8 +1871,7 @@
       }
       const gpus = splitGpuList(d);
       if (gpus.length) {
-        const lines = gpus.map(g => `<div>${g.name}${g.vram ? `<span class="vram-pill">${g.vram}</span>` : ""}</div>`);
-        rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${lines.join("")}</div></div>`);
+        rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
       }
       return rows.join("");
     }
@@ -1982,7 +2008,7 @@
 
       const gpus = splitGpuList(d);
       const gpuDisplay = gpus.length
-        ? `<div class="gpu-stack">${gpus.map(g => `<div>${g.name}${g.vram ? `<span class="vram-pill">${g.vram}</span>` : ""}</div>`).join("")}</div>`
+        ? `<div class="gpu-stack">${formatGpuLinesHtml(gpus)}</div>`
         : "Інтегрована";
 
       const batteryBase = d.battery || "";
