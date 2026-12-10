@@ -2454,4 +2454,318 @@
       const idxCpu = findHeaderIndex(cleanHeaders, [h => /^процесор\b|^cpu\b/i.test(h)], 6);
       const idxCores = findHeaderIndex(cleanHeaders, [h => /ядр|поток/i.test(h)], 7);
       const idxStorage = findHeaderIndex(cleanHeaders, [h => /ssd|hdd|накопичувач|диск|вінчестер/i.test(h)], 8);
-      const idxRam = findHeaderIndex(cleanHeaders, [h => /^ram\b|^озп\b|оперативн/
+      const idxRam = findHeaderIndex(cleanHeaders, [h => /^ram\b|^озп\b|оперативн/i.test(h)], 9);
+      const idxGpu = findHeaderIndex(cleanHeaders, [h => /відеокарт|^відео\b|^gpu\b/i.test(h)], 10);
+      const idxVram = findHeaderIndex(cleanHeaders, [h => /^об'єм\b|відеопам|vram/i.test(h)], 11);
+      const idxExtra1 = findHeaderIndex(cleanHeaders, [h => /роз'єм|додатков/i.test(h)], 12);
+      const idxExtra2 = cleanHeaders[13] && /роз'єм|приміт|опис|коментар/i.test(cleanHeaders[13]) ? 13 : -1;
+      const idxBattery = findHeaderIndex(cleanHeaders, [h => /батаре|акб/i.test(h)], 14);
+      const idxBacklight = findHeaderIndex(cleanHeaders, [h => /підсвіт/i.test(h)], 15);
+      const idxCondition = findHeaderIndex(cleanHeaders, [h => /^стан\b/i.test(h)], 16);
+      const idxPhotos = findHeaderIndex(cleanHeaders, [h => /фото|зображен|посилан|url/i.test(h)], -1);
+      const idxPurpose = findHeaderIndex(cleanHeaders, [h => /призначен|категор|^тип\b|для чого/i.test(h)], -1);
+      const idxDate = findHeaderIndex(cleanHeaders, [h => /дата\s*додаван|^дата\b|date/i.test(h)], 19);
+
+      const result = [];
+      let idxCounter = 0;
+      let skipOtherSupplierBlock = false;
+
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        if (rIdx === headerRowIdx) continue;
+        const allVals = rows[rIdx];
+        if (!Array.isArray(allVals)) continue;
+
+        const rowJoined = allVals.join(" ").replace(/\s+/g, " ").toLowerCase();
+        if (rowJoined.includes("інший постачальник")) {
+          if (rIdx > 20) {
+            skipOtherSupplierBlock = true;
+          }
+          continue;
+        }
+        if (skipOtherSupplierBlock) continue;
+
+        if (allVals.length < 5) continue;
+
+        const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
+        const rawDateVal = idxDate >= 0 ? val(idxDate) : [...allVals].reverse().map(v => String(v || "").trim()).find(Boolean) || "";
+        const code = val(idxCode);
+        const priceRaw = val(idxPrice);
+        const title = val(idxTitle);
+
+        if (!code || !title) continue;
+        if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва|інформація)$/i.test(title)) continue;
+        if (/^ds\d+/i.test(code)) continue;
+
+        idxCounter++;
+        const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+        const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
+        const addedDateMs = parseAddedDateMs(rawDateVal);
+        const detail = {
+          screen: val(idxScreen),
+          cpu: val(idxCpu),
+          cores: val(idxCores),
+          storage: val(idxStorage),
+          ram: val(idxRam),
+          gpuInt: val(idxGpu),
+          vram: val(idxVram),
+          extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
+          battery: val(idxBattery),
+          backlight: val(idxBacklight),
+          condition: val(idxCondition),
+          wear: wearMatch ? wearMatch[1] : "",
+          purposeRaw: val(idxPurpose),
+          gamingFlag: val(idxGaming),
+          stationFlag: val(idxStation)
+        };
+
+        const manualPhotos = val(idxPhotos)
+          .split(/[\s,]+/)
+          .map(s => s.trim())
+          .filter(s => /^https?:\/\//i.test(s));
+
+        const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
+
+        result.push(enrichItemWithXml({
+          code,
+          title,
+          brand: detectBrand(title),
+          purposes: detectPurposes(title, detail, numPrice),
+          status: rowStatus,
+          price: numPrice,
+          orderIdx: idxCounter,
+          addedDateMs,
+          detail,
+          photos: filterOutPaperBlank(manualPhotos)
+        }));
+      }
+      return result;
+    }
+
+    function parseAddedDateMs(rawDate) {
+      const s = String(rawDate || "").trim();
+      if (!s) return 0;
+      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (dmy) {
+        const day = Number(dmy[1]);
+        const month = Number(dmy[2]) - 1;
+        let year = dmy[3] ? Number(dmy[3]) : new Date().getFullYear();
+        if (year < 100) year += 2000;
+        const hour = Number(dmy[4] || 0);
+        const min = Number(dmy[5] || 0);
+        const ms = new Date(year, month, day, hour, min).getTime();
+        return Number.isNaN(ms) ? 0 : ms;
+      }
+      const parsed = Date.parse(s);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    async function loadFromGoogleSheet() {
+      try {
+        const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = parseGoogleSheetCsv(text);
+        if (parsed.length) {
+          activeItems = parsed;
+          render();
+        }
+      } catch (err) {
+        console.error("Помилка завантаження CSV:", err);
+      }
+    }
+
+    sortToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = sortMenu.classList.toggle("open");
+      sortToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    sortMenu.addEventListener("click", e => {
+      const btn = e.target.closest(".sort-option");
+      if (!btn) return;
+      currentSort = btn.dataset.sort;
+      sortLabel.textContent = btn.textContent.trim();
+      sortMenu.querySelectorAll(".sort-option").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      sortMenu.classList.remove("open");
+      sortToggle.setAttribute("aria-expanded", "false");
+      render();
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+
+    function updateLightbox() {
+      if (!modalPhotos.length || !lbImg) return;
+      lbImg.classList.remove("zoomed");
+      lbImg.src = modalPhotos[modalPhotoIndex];
+      if (lbCounter) lbCounter.textContent = `${modalPhotoIndex + 1} / ${modalPhotos.length}`;
+      const showNav = modalPhotos.length > 1 ? "flex" : "none";
+      const prevBtn = document.getElementById("lbPrev");
+      const nextBtn = document.getElementById("lbNext");
+      if (prevBtn) prevBtn.style.display = showNav;
+      if (nextBtn) nextBtn.style.display = showNav;
+    }
+
+    function openLightbox() {
+      if (!modalPhotos.length || !lightbox) return;
+      updateLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      if (lbImg) lbImg.classList.remove("zoomed");
+    }
+
+    function stepLightbox(delta) {
+      if (!modalPhotos.length) return;
+      setModalPhoto(modalPhotoIndex + delta);
+      updateLightbox();
+    }
+
+    document.getElementById("galPrev")?.addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
+    document.getElementById("galNext")?.addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
+    modalImg?.addEventListener("click", openLightbox);
+
+    document.getElementById("modalPrevLaptop")?.addEventListener("click", e => {
+      e.stopPropagation();
+      stepModalLaptop(-1);
+    });
+    document.getElementById("modalNextLaptop")?.addEventListener("click", e => {
+      e.stopPropagation();
+      stepModalLaptop(1);
+    });
+
+    document.getElementById("lbClose")?.addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev")?.addEventListener("click", e => { e.stopPropagation(); stepLightbox(-1); });
+    document.getElementById("lbNext")?.addEventListener("click", e => { e.stopPropagation(); stepLightbox(1); });
+    lbImg?.addEventListener("click", e => { e.stopPropagation(); lbImg.classList.toggle("zoomed"); });
+    lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+    let lbTouchStartX = 0;
+    lightbox?.addEventListener("touchstart", e => {
+      lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox?.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
+    closeFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", e => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    });
+
+    applyDrawerBtn.addEventListener("click", () => {
+      render();
+      drawerBackdrop.classList.remove("open");
+    });
+
+    resetDrawerBtn.addEventListener("click", () => {
+      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => {
+        sel.value = "all";
+      });
+      render();
+    });
+
+    contactsToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = contactsMenu.classList.toggle("open");
+      contactsToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen && window.innerWidth <= 768) {
+        const rect = contactsToggle.getBoundingClientRect();
+        contactsMenu.style.top = `${Math.round(rect.bottom + 8)}px`;
+      } else {
+        contactsMenu.style.top = "";
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!document.getElementById("contactsDropdown").contains(e.target)) {
+        contactsMenu.classList.remove("open");
+        contactsToggle.setAttribute("aria-expanded", "false");
+      }
+      if (!document.getElementById("sortWrap").contains(e.target)) {
+        sortMenu.classList.remove("open");
+        sortToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("purposeTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPurpose = btn.dataset.purpose;
+      render();
+    });
+
+    grid.addEventListener("click", e => {
+      const el = e.target.closest("[data-code]");
+      if (el) openModal(el.dataset.code);
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `${window.location.origin}${window.location.pathname}`);
+      }
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => {
+      if (lightbox?.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); stepModalLaptop(-1); return; }
+      if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); stepModalLaptop(1); return; }
+      if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
+      if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
+    });
+    searchInput.addEventListener("input", render);
+    brandFilter.addEventListener("change", render);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("mastercomp_theme", next);
+      } catch (_) {}
+      syncThemeLabel();
+    });
+
+    syncThemeLabel();
+
+    (async () => {
+      render();
+      try {
+        await loadXmlData();
+      } catch (e) {
+        console.error("Помилка завантаження catalog.json:", e);
+      }
+      await loadFromGoogleSheet();
+      if (xmlDataMap.size > 0) {
+        activeItems = activeItems.map(enrichItemWithXml);
+        render();
+        const urlCode = new URLSearchParams(window.location.search).get("code");
+        if (urlCode) {
+          const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
+          if (target) openModal(target.code);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
