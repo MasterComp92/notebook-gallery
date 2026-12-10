@@ -348,12 +348,6 @@
   border-color: var(--purple);
   background: var(--purple-soft);
 }
-
-select,
-select option {
-  background-color: var(--surface-2, #1b1829);
-  color: var(--text, #f5f3ff);
-}
     
 .filter-toggle-btn {
   background: linear-gradient(135deg, var(--purple) 0%, var(--purple-2) 100%);
@@ -1080,7 +1074,18 @@ select option {
 select option,
 input[type="search"],
 input[type="number"] {
-  color-scheme: light dark;
+  :root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] select,
+:root[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #111827;
 }
   </style>
 </head>
