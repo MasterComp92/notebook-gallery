@@ -1117,6 +1117,102 @@ input[type="number"] {
   border-color: #a855f7 !important;
   box-shadow: 0 4px 12px rgba(139, 92, 246, 0.22);
 }
+  .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 15, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 20px;
+      user-select: none;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+    .lightbox-img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(24, 24, 35, 0.85);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 125;
+    }
+    .lb-close:hover { background: var(--purple); border-color: var(--purple); }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(24, 24, 35, 0.85);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 125;
+    }
+    .lb-nav:hover { background: var(--purple); border-color: var(--purple); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 24, 35, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 125;
+    }
+    .lb-nav:hover { background: var(--purple); border-color: var(--purple); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 24, 35, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 125;
+    }
   </style>
 </head>
 <body>
@@ -1448,6 +1544,14 @@ input[type="number"] {
     </div>
   </div>
 
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lbClose" class="lb-close" type="button" aria-label="Закрити перегляд">✕</button>
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Попереднє фото">‹</button>
+    <img id="lbImg" class="lightbox-img" alt="" title="Натисніть, щоб наблизити" />
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Наступне фото">›</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+  
   <script>
     const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
     const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
@@ -2648,10 +2752,56 @@ input[type="number"] {
       render();
     });
 
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+
+    function updateLightbox() {
+      if (!modalPhotos.length) return;
+      lbImg.classList.remove("zoomed");
+      lbImg.src = modalPhotos[modalPhotoIndex];
+      lbCounter.textContent = `${modalPhotoIndex + 1} / ${modalPhotos.length}`;
+      const showNav = modalPhotos.length > 1 ? "flex" : "none";
+      document.getElementById("lbPrev").style.display = showNav;
+      document.getElementById("lbNext").style.display = showNav;
+    }
+
+    function openLightbox() {
+      if (!modalPhotos.length) return;
+      updateLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lbImg.classList.remove("zoomed");
+    }
+
+    function stepLightbox(delta) {
+      setModalPhoto(modalPhotoIndex + delta);
+      updateLightbox();
+    }
+
     document.getElementById("galPrev").addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
     document.getElementById("galNext").addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
-    modalImg.addEventListener("click", () => modalImg.classList.toggle("zoomed"));
+    modalImg.addEventListener("click", openLightbox);
 
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", e => { e.stopPropagation(); stepLightbox(-1); });
+    document.getElementById("lbNext").addEventListener("click", e => { e.stopPropagation(); stepLightbox(1); });
+    lbImg.addEventListener("click", e => { e.stopPropagation(); lbImg.classList.toggle("zoomed"); });
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+    let lbTouchStartX = 0;
+    lightbox.addEventListener("touchstart", e => {
+      lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
     openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
     closeFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     drawerBackdrop.addEventListener("click", e => {
@@ -2717,6 +2867,12 @@ input[type="number"] {
     document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", e => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
       if (!modal.classList.contains("open")) return;
       if (e.key === "Escape") closeModal();
       if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
