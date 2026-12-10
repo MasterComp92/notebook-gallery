@@ -263,7 +263,7 @@
       <button id="resetCodeBtn" type="button" class="btn" hidden>Показати всі</button>
     </section>
 
-    <div id="statusBar" class="status-bar">Завантаження каталогу з XML...</div>
+    <div id="statusBar" class="status-bar">Завантаження каталогу...</div>
     <div id="galleryContainer" class="gallery-grid"></div>
   </main>
 
@@ -276,13 +276,7 @@
   </div>
 
   <script>
-    const XML_URL = 'https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml';
-
-    const PROXY_STRATEGIES = [
-      (url) => url,
-      (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`
-    ];
+    const CATALOG_URL = './catalog.json';
 
     const statusBar = document.getElementById('statusBar');
     const galleryContainer = document.getElementById('galleryContainer');
@@ -299,84 +293,10 @@
     const lightboxCounter = document.getElementById('lightboxCounter');
 
     let allLaptops = [];
+    let catalogUpdatedAt = '';
     let activeCodeFilter = '';
     let currentLightboxPhotos = [];
     let currentLightboxIndex = 0;
-
-    function sanitizeUrl(raw) {
-      if (!raw) return null;
-      const cleaned = String(raw).trim().replace(/\s+/g, '');
-      if (!cleaned) return null;
-      try {
-        const parsed = new URL(cleaned, XML_URL);
-        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-          return parsed.href;
-        }
-        return null;
-      } catch {
-        return null;
-      }
-    }
-
-    async function fetchXmlFeed(url = XML_URL) {
-      let lastError = null;
-      const cacheBustedUrl = `${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`;
-
-      for (const buildUrl of PROXY_STRATEGIES) {
-        try {
-          const target = buildUrl(cacheBustedUrl);
-          const response = await fetch(target, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const text = await response.text();
-          if (text && (text.includes('<offer') || text.includes('<?xml'))) {
-            return text;
-          }
-          throw new Error('Отримано некоректний XML');
-        } catch (err) {
-          lastError = err;
-        }
-      }
-
-      throw lastError || new Error('Не вдалося завантажити XML-фід');
-    }
-
-    function parseOffersFromXml(xmlText) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(xmlText, 'application/xml');
-
-      if (doc.querySelector('parsererror')) {
-        throw new Error('Помилка розбору XML-документа');
-      }
-
-      return Array.from(doc.querySelectorAll('offer')).map((offer, idx) => {
-        const code = (offer.querySelector('vendorCode')?.textContent || '').trim() || `CODE_${idx + 1}`;
-        const title = (offer.querySelector('name')?.textContent || '').trim() || code;
-        const vendor = (offer.querySelector('vendor')?.textContent || '').trim();
-        const priceRaw = (offer.querySelector('price')?.textContent || '').trim();
-        const price = Number(priceRaw.replace(/[^\d.]/g, '')) || 0;
-        const currency = (offer.querySelector('currencyId')?.textContent || 'UAH').trim();
-
-        const seenUrls = new Set();
-        const photos = [];
-        offer.querySelectorAll('picture').forEach((picNode) => {
-          const clean = sanitizeUrl(picNode.textContent);
-          if (clean && !seenUrls.has(clean)) {
-            seenUrls.add(clean);
-            photos.push(clean);
-          }
-        });
-
-        return {
-          offerId: offer.getAttribute('id') || String(idx + 1),
-          code,
-          title,
-          vendor,
-          price,
-          currency,
-          photos
-        };
-      });
-    }
 
     function openLightbox(photos, startIndex) {
       if (!Array.isArray(photos) || photos.length === 0) return;
@@ -412,8 +332,8 @@
         <h2 class="card-title">${laptop.title}</h2>
         <div class="card-meta">
           <span>Код: <b>${laptop.code}</b></span>
-          <span>Фото в XML: <b>${laptop.photos.length}</b></span>
-          ${laptop.price ? `<span><b>${laptop.price.toLocaleString('uk-UA')} ${laptop.currency}</b></span>` : ''}
+          <span>Фото: <b>${laptop.photos.length}</b></span>
+          ${laptop.price ? `<span><b>${Number(laptop.price).toLocaleString('uk-UA')} ${laptop.currency || 'UAH'}</b></span>` : ''}
         </div>
       `;
       card.appendChild(header);
@@ -421,8 +341,8 @@
       const thumbsGrid = document.createElement('div');
       thumbsGrid.className = 'thumbs-grid';
 
-      if (laptop.photos.length === 0) {
-        thumbsGrid.innerHTML = '<p>У XML для цієї позиції фото відсутні.</p>';
+      if (!Array.isArray(laptop.photos) || laptop.photos.length === 0) {
+        thumbsGrid.innerHTML = '<p>Для цієї позиції фото відсутні.</p>';
       } else {
         laptop.photos.forEach((photoUrl, index) => {
           const thumbBtn = document.createElement('button');
@@ -472,7 +392,7 @@
           item.title.toLowerCase().includes(query);
         const matchesBrand =
           !brand ||
-          item.vendor.toLowerCase().includes(brand) ||
+          (item.vendor || '').toLowerCase().includes(brand) ||
           item.title.toLowerCase().includes(brand);
 
         return matchesCodeParam && matchesQuery && matchesBrand;
@@ -485,8 +405,11 @@
         return;
       }
 
-      const totalPhotos = filtered.reduce((sum, item) => sum + item.photos.length, 0);
-      statusBar.textContent = `Показано позицій: ${filtered.length} | Усього фото у вибірці: ${totalPhotos}`;
+      const totalPhotos = filtered.reduce((sum, item) => sum + (item.photos?.length || 0), 0);
+      const syncInfo = catalogUpdatedAt
+        ? ` | Оновлено: ${new Date(catalogUpdatedAt).toLocaleString('uk-UA')}`
+        : '';
+      statusBar.textContent = `Показано позицій: ${filtered.length} | Усього фото: ${totalPhotos}${syncInfo}`;
 
       const isSingleView = Boolean(codeFilter) && filtered.length === 1;
       filtered.forEach((laptop) => {
@@ -543,12 +466,15 @@
       });
 
       try {
-        const xmlText = await fetchXmlFeed(XML_URL);
-        allLaptops = parseOffersFromXml(xmlText);
+        const res = await fetch(`${CATALOG_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allLaptops = Array.isArray(data.items) ? data.items : [];
+        catalogUpdatedAt = data.updatedAt || '';
         applyFiltersAndRender();
       } catch (error) {
         console.error(error);
-        statusBar.textContent = `Помилка завантаження каталогу: ${error.message}`;
+        statusBar.textContent = `Помилка завантаження catalog.json: ${error.message}`;
       }
     }
 
