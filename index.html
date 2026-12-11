@@ -2205,25 +2205,22 @@
     function buildUsageGuideHtml(item) {
       const d = item.detail || {};
       const gpus = splitGpuList(d);
-      const discGpu = gpus.find(g => g.type === "dedicated") || gpus[gpus.length - 1] || null;
       const gpuText = gpus.map(g => `${g.name} ${g.vram || ""}`).join(" ").toLowerCase();
       const cpuText = String(d.cpu || "").toLowerCase();
       const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
 
-      const isGaming = purposes.includes("Ігрові") || /\b(rtx\s*[2-5]\d{3}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
-      const isWorkstation = purposes.includes("Робочі станції") || /\b(quadro|rtx\s*a\d{3,4}|t\d{3,4}\s+max-q|precision|zbook)\b/i.test(`${item.title} ${gpuText}`);
+      const isWorkstation =
+        purposes.includes("Робочі станції") ||
+        /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+|quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(`${item.title} ${gpuText}`);
 
-      if (isWorkstation && !isGaming) {
-        const hasStrongGpu = Boolean(discGpu && /\b(quadro\s*[rt]?\d{4}|rtx\s*a[1-5]\d{3}|rtx\s*[2-5]\d{3})\b/i.test(`${discGpu.name} ${discGpu.vram || ""}`));
+      if (isWorkstation) {
         const bullets = [
-          hasStrongGpu
-            ? "Потягне програми для 3D-моделювання, рендерингу, графіки та монтажу відео (Blender, 3ds Max, Maya, AutoCAD, SolidWorks, Premiere Pro, After Effects, Photoshop, Illustrator)."
-            : "Підійде для інженерних креслень, 2D/3D-графіки, аналітики, офісних програм і роботи з графікою (AutoCAD, Компас/креслення, Photoshop, Illustrator, Figma, Excel).",
-          "Створена для тривалих робочих навантажень, проєктів і багатозадачності зі стабільним охолодженням."
+          "Створений насамперед для роботи з графікою, 3D-програм, рендерингу, інженерного проєктування та монтажу відео (Blender, 3ds Max, Maya, AutoCAD, SolidWorks, Premiere Pro, After Effects, Photoshop, Illustrator).",
+          "Розрахований на тривалі робочі навантаження, складні проєкти та багатозадачність зі стабільним охолодженням."
         ];
         if (ramNum >= 16) {
-          bullets.push(`Об'єм ОЗП (${d.ram}) дозволяє комфортно працювати з великими сценами, файлами та кількома програмами одночасно.`);
+          bullets.push(`Запас ОЗП (${d.ram}) дозволяє комфортно працювати з великими сценами, кресленнями та кількома важкими програмами одночасно.`);
         }
         return `
           <div class="usage-box">
@@ -2232,10 +2229,14 @@
               <span class="usage-subnote">Робоча станція</span>
             </div>
             <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
-            <div class="usage-bonus">А також чудово підійде для ігор.</div>
+            <div class="usage-bonus">А також підійде для ігор.</div>
           </div>
         `;
       }
+
+      const isGaming =
+        purposes.includes("Ігрові") ||
+        /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
 
       if (isGaming) {
         let tier = "mid";
