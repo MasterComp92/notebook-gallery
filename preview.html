@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasterComp — Прев'ю каталогу ноутбуків</title>
+  <link rel="icon" type="image/png" href="./favicon.png?v=2">
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MasterComp — Галерея ноутбуків" />
+  <meta property="og:description" content="Якісні ноутбуки з Європи та США. Навчання, офіс, бізнес, робочі станції та ігрові моделі." />
+  <meta property="og:image" content="https://mastercomp92.github.io/notebook-gallery/banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MasterComp — Галерея ноутбуків" />
+  <meta name="twitter:description" content="Якісні ноутбуки з Європи та США. Навчання, офіс, бізнес, робочі станції та ігрові моделі." />
+  <meta name="twitter:image" content="https://mastercomp92.github.io/notebook-gallery/banner.jpg" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("mastercomp_preview_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #3b82f6;
+      --accent-dark: #1d4ed8;
+      --cyan: #0284c7;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: #dce4f2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0f141e;
+      --surface: #171f2e;
+      --surface-2: #1f293d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --accent-dark: #1d4ed8;
+      --cyan: #0ea5e9;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --border: #28354d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 58%, var(--cyan) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 20px;
+      box-shadow: var(--shadow);
+      color: #fff;
+    }
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 7px;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn, select, input[type="search"] {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    header .btn {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #fff;
+    }
+    header .btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #fff;
+    }
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-primary {
+      background: #ffffff !important;
+      color: var(--accent-dark) !important;
+      border-color: #ffffff !important;
+    }
+    .btn-primary:hover {
+      background: #eff6ff !important;
+      border-color: #eff6ff !important;
+    }
+
+    .contacts-dropdown { position: relative; }
+    .contacts-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 270px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 30px rgba(10, 15, 28, 0.36);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 40;
+    }
+    .contacts-menu.open { display: flex; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .contact-item:hover { background: var(--accent-soft); }
+    .messenger-icons { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .icon-badge {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-badge svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .filters-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 15;
+      max-width: 1320px;
+      margin: 14px auto 0;
+      padding: 16px 20px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--surface) 48%);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .purpose-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
+    }
+
+    .tab-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tab-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: auto minmax(240px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .controls-row .btn,
+    .controls-row select,
+    .controls-row input[type="search"],
+    .controls-row .sort-btn,
+    .controls-row .stock-toggle-btn {
+      height: 42px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .controls-center input[type="search"] {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 16px;
+    }
+    .controls-center input[type="search"]::placeholder {
+      opacity: 0.65;
+    }
+    .controls-center input[type="search"]:focus,
+    .filter-right select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .filter-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .filter-right select {
+      padding-right: 28px !important;
+    }
+    .filter-right select,
+    .sort-btn,
+    .stock-toggle-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 14px;
+    }
+    .filter-right select:hover,
+    .sort-btn:hover,
+    .stock-toggle-btn:hover {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .stock-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .stock-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+      flex-shrink: 0;
+    }
+    .stock-toggle-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+      color: #fff;
+      border-color: transparent !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
+    }
+    .stock-toggle-btn.active .stock-dot {
+      background: #86efac;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    }
+
+    .filter-toggle-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #fff;
+      border-color: transparent;
+      padding: 0 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .filter-toggle-btn:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+
+    .sort-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sort-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 215px;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 45;
+    }
+    .sort-menu.open { display: flex; }
+    .sort-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .sort-option:hover { background: var(--accent-soft); }
+    .sort-option.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :root[data-theme="light"] select,
+    :root[data-theme="light"] select option {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    :root[data-theme="dark"] select,
+    :root[data-theme="dark"] select option {
+      background-color: #171f2e;
+      color: #f1f5f9;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 22, 0.6);
+      display: none;
+      justify-content: flex-end;
+      z-index: 55;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .filter-drawer {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.28);
+    }
+    .drawer-header {
+      padding: 14px 16px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-2);
+    }
+    .drawer-list {
+      padding: 10px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-acc {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .filter-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .filter-acc summary::-webkit-details-marker { display: none; }
+    .filter-acc-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .filter-acc-body select { width: 100%; background: var(--surface); }
+    .drawer-footer {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+    .drawer-footer .btn { flex: 1; justify-content: center; }
+    .drawer-apply {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .drawer-apply:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+
+    .count-info {
+      max-width: 1320px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      max-width: 1320px;
+      margin: 14px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card.is-sold { opacity: 0.78; }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(10, 15, 28, 0.56) 0%, rgba(10, 15, 28, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+    }
+    .tag-purpose {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(29, 78, 216, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: calc(100% - 138px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .tag-status {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .tag-status.available { background: #16a34a; }
+    .tag-status.reserved { background: #0284c7; }
+    .tag-status.sold { background: #dc2626; }
+    .tag-code {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .spec-line { display: flex; gap: 6px; align-items: flex-start; }
+    .spec-label { color: var(--text); font-weight: 600; min-width: 68px; flex-shrink: 0; }
+    .spec-val { color: var(--muted); word-break: break-word; }
+    .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
+    .hz-pill {
+      display: inline-block;
+      white-space: nowrap;
+      background: #0d9488;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .vram-pill {
+      display: inline-block;
+      white-space: nowrap;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 5px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .gpu-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .gpu-type-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .price-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price { font-size: 19px; font-weight: 800; color: var(--accent-2); }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .card-actions .btn-details {
+      flex: 1;
+      justify-content: center;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card-actions .btn-details:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 22, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      max-width: 1060px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-switch {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 68px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 65;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+    .modal.open .modal-switch { display: flex; }
+    .modal-switch:hover {
+      background: var(--accent);
+      border-color: var(--accent-2);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .modal-switch-prev { left: 14px; }
+    .modal-switch-next { right: 14px; }
+
+    @media (max-width: 1180px) {
+      .modal-switch {
+        top: auto;
+        bottom: 14px;
+        transform: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 22px;
+      }
+      .modal-switch:hover { transform: scale(1.05); }
+      .modal-switch-prev { left: 18px; }
+      .modal-switch-next { right: 18px; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-head-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .modal-content { grid-template-columns: 1fr; }
+    }
+    .gallery-stage {
+      position: relative;
+      background: var(--surface-2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+    }
+    .modal-img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .gal-prev { left: 10px; }
+    .gal-next { right: 10px; }
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .thumbs-row img {
+      width: 68px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 7px;
+      cursor: pointer;
+      opacity: 0.65;
+      border: 2px solid transparent;
+    }
+    .thumbs-row img.active { opacity: 1; border-color: var(--accent); }
+
+    .usage-box {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .usage-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .usage-subnote {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .usage-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .usage-bonus {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .usage-fps {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fps-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .fps-chip b { color: var(--accent-2); }
+
+    .detail-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .detail-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .detail-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .detail-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-key { color: var(--muted); font-weight: 600; }
+    .detail-val { color: var(--text); font-weight: 600; }
+    .detail-price { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 22, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 12px;
+      user-select: none;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 98vw;
+      max-height: 96vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+    .lightbox-img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 125;
+    }
+    .lb-close:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 125;
+    }
+    .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 125;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 10px 12px;
+      }
+      .contacts-dropdown { position: static; }
+      .contacts-menu {
+        position: fixed;
+        left: 50%;
+        right: auto;
+        top: 112px;
+        transform: translateX(-50%);
+        width: calc(100vw - 24px);
+        max-width: 340px;
+        min-width: 0;
+        z-index: 200;
+      }
+      .filters-bar {
+        position: sticky;
+        top: var(--header-h, 118px);
+        z-index: 25;
+        margin: 8px 10px 0;
+        padding: 10px 12px;
+        border-radius: 12px;
+        gap: 8px;
+      }
+      .purpose-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 8px;
+        gap: 6px;
+      }
+      .purpose-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+        gap: 5px;
+      }
+      .controls-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        align-items: stretch;
+      }
+      .filter-right {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .filter-right .stock-toggle-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+      .filter-right select,
+      .sort-wrap,
+      .sort-btn { width: 100%; }
+      .count-info {
+        padding: 0 12px;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      .grid {
+        padding: 0 10px;
+        margin-top: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .card { border-radius: 10px; min-width: 0; }
+      .thumb::before { height: 40px; }
+      .tag-purpose {
+        top: 6px;
+        left: 6px;
+        font-size: 9px;
+        padding: 2px 7px;
+        max-width: calc(100% - 92px);
+      }
+      .tag-status {
+        top: 6px;
+        right: 6px;
+        font-size: 9px;
+        padding: 2px 7px;
+      }
+      .tag-code {
+        bottom: 6px;
+        right: 6px;
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+      .card-body { padding: 9px; gap: 6px; }
+      .card-title { font-size: 13px; }
+      .specs-list { font-size: 11px; gap: 3px; }
+      .spec-line { flex-direction: column; gap: 1px; }
+      .spec-label { min-width: 0; font-size: 10.5px; }
+      .price { font-size: 14.5px; }
+      .card-actions .btn-details { font-size: 12px; padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 19h20" />
+          </svg>
+        </span>
+        <span class="brand-title">MasterComp</span>
+        <span class="brand-badge">Якісні ноутбуки з Європи та США</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
+        <div class="contacts-dropdown" id="contactsDropdown">
+          <button id="contactsToggle" class="btn" type="button" aria-expanded="false">Контакти ▾</button>
+          <div class="contacts-menu" id="contactsMenu">
+            <a class="contact-item" href="tel:+380993601614">
+              <span>(099) 360 16 14</span>
+              <span class="messenger-icons">
+                <span class="icon-badge" title="Telegram" aria-label="Telegram">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="#29A9EB"/>
+                    <path fill="#FFFFFF" d="M34.6 14.3c.3-.1.6.1.5.5l-3.4 16.1c-.1.5-.7.7-1.1.4l-4.7-3.5-2.3 2.2c-.2.2-.6.1-.7-.2l-1.5-5-4.5-1.4c-.4-.1-.4-.7 0-.9l18-6.6z"/>
+                    <path fill="#B5E0FA" d="M22 25.1l11.9-10.4-9.5 11.9z"/>
+                    <path fill="#8EC8F2" d="M23.5 28.8l3.6-2.2-2.4-1.8z"/>
+                  </svg>
+                </span>
+                <span class="icon-badge" title="Viber" aria-label="Viber">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#8F5DB7" d="M24 5C12.4 5 4 12.6 4 22.8c0 5.4 2.7 10.2 7.1 13.4l-.9 5.8c-.1.6.6 1 1.1.6l6.4-3.7c1.4.4 2.9.6 4.3.6 11.6 0 20-7.6 20-17.8S35.6 5 24 5z"/>
+                    <path fill="#FFFFFF" d="M33.2 28.4c-.5-.3-2.9-1.4-3.4-1.6-.4-.2-.8-.2-1.1.3-.3.5-1.2 1.5-1.5 1.8-.3.3-.6.3-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.3-.3.4-.5.5-.9.1-.3.1-.6-.1-.9-.1-.3-1.1-2.6-1.5-3.6-.4-.9-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.3.6-.5.5-1.8 1.7-1.8 4.2 0 2.5 1.8 4.9 2.1 5.2.3.4 3.5 5.4 8.6 7.5 1.2.5 2.1.8 2.9 1 1.2.4 2.3.3 3.2.2 1-.1 2.9-1.2 3.3-2.3.4-1.1.4-2.1.3-2.3-.1-.2-.5-.4-1-.6z"/>
+                    <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M26.5 14.5c4.2.3 7.2 3.3 7.5 7.5M26.5 18c2.2.2 3.8 1.8 4 4M26.5 21.3c.7.1 1.2.6 1.3 1.3"/>
+                  </svg>
+                </span>
+              </span>
+            </a>
+            <a class="contact-item" href="tel:+380936157573">
+              <span>(093) 615 75 73</span>
+            </a>
+          </div>
+        </div>
+        <button id="themeToggle" class="btn" type="button">Тема: Темна</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters-bar">
+    <div class="purpose-tabs" id="purposeTabs">
+      <button class="tab-btn active" data-purpose="all" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span>Усі</span>
+      </button>
+      <button class="tab-btn" data-purpose="Бюджетний" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </span>
+        <span>Бюджетні</span>
+      </button>
+      <button class="tab-btn" data-purpose="Навчання" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+            <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+          </svg>
+        </span>
+        <span>Навчання</span>
+      </button>
+      <button class="tab-btn" data-purpose="Офіс" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <path d="M8 20h8"/>
+            <path d="M12 16v4"/>
+          </svg>
+        </span>
+        <span>Офіс</span>
+      </button>
+      <button class="tab-btn" data-purpose="Бізнес" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="13" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </span>
+        <span>Бізнес</span>
+      </button>
+      <button class="tab-btn" data-purpose="Робочі станції" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+          </svg>
+        </span>
+        <span>Робочі станції</span>
+      </button>
+      <button class="tab-btn" data-purpose="Ігрові" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12"/>
+            <line x1="8" y1="10" x2="8" y2="14"/>
+            <line x1="15" y1="13" x2="15.01" y2="13"/>
+            <line x1="18" y1="11" x2="18.01" y2="11"/>
+            <rect x="2" y="6" width="20" height="12" rx="6"/>
+          </svg>
+        </span>
+        <span>Ігрові</span>
+      </button>
+    </div>
+
+    <div class="controls-row">
+      <div class="controls-left">
+        <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
+      </div>
+      <div class="controls-center">
+        <input id="searchInput" type="search" placeholder="пошук за моделлю або кодом товару" aria-label="Пошук за моделлю або кодом товару" />
+      </div>
+      <div class="filter-right">
+        <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
+          <span class="stock-dot" aria-hidden="true"></span>
+          <span>Тільки в наявності</span>
+        </button>
+        <select id="brandFilter" aria-label="Бренд">
+          <option value="all">Усі бренди</option>
+          <option value="Acer">Acer</option>
+          <option value="Asus">Asus</option>
+          <option value="Dell">Dell</option>
+          <option value="HP">HP</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="MacBook">MacBook</option>
+          <option value="MSI">MSI</option>
+        </select>
+        <div class="sort-wrap" id="sortWrap">
+          <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
+            <span id="sortLabel">Сортувати</span>
+            <span>▾</span>
+          </button>
+          <div class="sort-menu" id="sortMenu">
+            <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
+            <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
+            <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="filtersDrawerBackdrop">
+    <aside class="filter-drawer" id="filterDrawer" aria-label="Фільтри">
+      <div class="drawer-header">
+        <span>Фільтри</span>
+        <button id="closeFiltersDrawer" class="btn" type="button">✕</button>
+      </div>
+      <div class="drawer-list">
+        <details class="filter-acc">
+          <summary><span>Процесор Intel</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fIntelCpu">
+              <option value="all">Усі</option>
+              <option value="celeron">Celeron</option>
+              <option value="pentium">Pentium</option>
+              <option value="i3">Core i3</option>
+              <option value="i5">Core i5</option>
+              <option value="i7">Core i7</option>
+              <option value="i9">Core i9</option>
+              <option value="ultra 5">Core Ultra 5</option>
+              <option value="ultra 7">Core Ultra 7</option>
+              <option value="ultra 9">Core Ultra 9</option>
+              <option value="ultra x7">Core Ultra X7</option>
+              <option value="ultra x9">Core Ultra X9</option>
+              <option value="xeon">Xeon</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Процесор AMD</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fAmdCpu">
+              <option value="all">Усі</option>
+              <option value="ryzen 3">Ryzen 3</option>
+              <option value="ryzen 5">Ryzen 5</option>
+              <option value="ryzen 7">Ryzen 7</option>
+              <option value="ryzen 9">Ryzen 9</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Відеокарта</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fGpu">
+              <option value="all">Усі</option>
+              <option value="інтегрована">Інтегрована</option>
+              <option value="quadro">NVIDIA Quadro / RTX A</option>
+              <option value="gtx">NVIDIA GTX</option>
+              <option value="rtx">NVIDIA GeForce RTX</option>
+              <option value="radeon">AMD Radeon</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Об'єм відеопам'яті</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fVram">
+              <option value="all">Усі</option>
+              <option value="2">2 ГБ</option>
+              <option value="4">4 ГБ</option>
+              <option value="6">6 ГБ</option>
+              <option value="8">8 ГБ</option>
+              <option value="16">16 ГБ</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Оперативна пам'ять</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fRam">
+              <option value="all">Усі</option>
+              <option value="8">8 ГБ</option>
+              <option value="16">16 ГБ</option>
+              <option value="32">32 ГБ</option>
+              <option value="64">64 ГБ</option>
+              <option value="128">128 ГБ</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Накопичувач</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fStorage">
+              <option value="all">Усі</option>
+              <option value="128">128 ГБ SSD</option>
+              <option value="240">240–256 ГБ SSD</option>
+              <option value="480">480 ГБ SSD</option>
+              <option value="512">512 ГБ SSD</option>
+              <option value="1 tb">1 ТБ SSD</option>
+              <option value="2 tb">2 ТБ SSD</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Діагональ екрану</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fScreen">
+              <option value="all">Усі</option>
+              <option value="12.5">12.5"</option>
+              <option value="13.3">13.3"</option>
+              <option value="14">14"</option>
+              <option value="15.6">15.6"</option>
+              <option value="17.3">17.3"</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Розширення екрану</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fRes">
+              <option value="all">Усі</option>
+              <option value="hd">HD / HD+</option>
+              <option value="1920">Full HD (1920x1080)</option>
+              <option value="2560">2K / QHD</option>
+              <option value="3840">4K / UHD</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Частота оновлення</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fHz">
+              <option value="all">Усі</option>
+              <option value="60">60 Гц</option>
+              <option value="120">120 Гц</option>
+              <option value="144">144 Гц</option>
+              <option value="165">165 Гц</option>
+              <option value="240">240 Гц</option>
+              <option value="360">360 Гц</option>
+            </select>
+          </div>
+        </details>
+
+        <details class="filter-acc">
+          <summary><span>Сенсорний екран</span><span>▾</span></summary>
+          <div class="filter-acc-body">
+            <select id="fTouch">
+              <option value="all">Усі</option>
+              <option value="yes">Так (сенсорний)</option>
+              <option value="no">Ні (звичайний)</option>
+            </select>
+          </div>
+        </details>
+      </div>
+      <div class="drawer-footer">
+        <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
+        <button id="applyDrawerBtn" class="btn drawer-apply" type="button">Показати</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="count-info" id="countInfo"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="modal" id="modal">
+    <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button" aria-label="Попередній ноутбук" title="Попередній ноутбук">‹</button>
+    <button id="modalNextLaptop" class="modal-switch modal-switch-next" type="button" aria-label="Наступний ноутбук" title="Наступний ноутбук">›</button>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-head-title" id="modalTitle"></div>
+        <button id="closeModal" class="btn" type="button">Закрити</button>
+      </div>
+      <div class="modal-content">
+        <div>
+          <div class="gallery-stage">
+            <button id="galPrev" class="gal-nav gal-prev" type="button" aria-label="Попереднє фото">‹</button>
+            <img id="modalImg" class="modal-img" alt="" title="Натисніть, щоб відкрити на весь екран" />
+            <button id="galNext" class="gal-nav gal-next" type="button" aria-label="Наступне фото">›</button>
+          </div>
+          <div class="thumbs-row" id="modalThumbs"></div>
+          <div id="modalUsageBox"></div>
+        </div>
+        <div class="detail-sections" id="modalDetails"></div>
+      </div>
+      <div id="modalSimilar" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lbClose" class="lb-close" type="button" aria-label="Закрити перегляд">✕</button>
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Попереднє фото">‹</button>
+    <img id="lbImg" class="lightbox-img" alt="" title="Натисніть, щоб наблизити" />
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Наступне фото">›</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <script>
+    const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
+    const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
+
+    const CPU_CORES_MAP = {
+      "i9-10885h": "8 ядер / 16 потоків",
+      "i9-12950hx": "16 ядер / 24 потоки",
+      "i9-8950hk": "6 ядер / 12 потоків",
+      "i7-1185g7": "4 ядра / 8 потоків",
+      "i7-11800h": "8 ядер / 16 потоків",
+      "i7-10610u": "4 ядра / 8 потоків",
+      "i7-8665u": "4 ядра / 8 потоків",
+      "i7-8650u": "4 ядра / 8 потоків",
+      "i7-7820hq": "4 ядра / 8 потоків",
+      "i5-1145g7": "4 ядра / 8 потоків",
+      "i5-1135g7": "4 ядра / 8 потоків",
+      "i5-1035g1": "4 ядра / 8 потоків",
+      "i5-8365u": "4 ядра / 8 потоків",
+      "i5-8350u": "4 ядра / 8 потоків",
+      "i5-8265u": "4 ядра / 8 потоків",
+      "i5-7300u": "2 ядра / 4 потоки",
+      "i5-6300u": "2 ядра / 4 потоки",
+      "i5-6200u": "2 ядра / 4 потоки",
+      "i5-5300u": "2 ядра / 4 потоки",
+      "i5-4300m": "2 ядра / 4 потоки",
+      "ryzen 5 5600h": "6 ядер / 12 потоків",
+      "ryzen 7 5800h": "8 ядер / 16 потоків",
+      "ryzen 5 4600h": "6 ядер / 12 потоків"
+    };
+
+    const FALLBACK_LAPTOPS = [
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: {}, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: {}, photos: [] }
+    ];
+
+    let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
+    const xmlDataMap = new Map();
+    const probedCodes = new Set();
+    let selectedPurpose = "all";
+    let onlyInStock = false;
+    let currentSort = "newest";
+    let modalPhotos = [];
+    let modalPhotoIndex = 0;
+    let currentModalCode = "";
+
+    const grid = document.getElementById("grid");
+    const countInfo = document.getElementById("countInfo");
+    const searchInput = document.getElementById("searchInput");
+    const inStockToggle = document.getElementById("inStockToggle");
+    const brandFilter = document.getElementById("brandFilter");
+    const sortToggle = document.getElementById("sortToggle");
+    const sortMenu = document.getElementById("sortMenu");
+    const sortLabel = document.getElementById("sortLabel");
+    const themeToggle = document.getElementById("themeToggle");
+    const contactsToggle = document.getElementById("contactsToggle");
+    const contactsMenu = document.getElementById("contactsMenu");
+    const drawerBackdrop = document.getElementById("filtersDrawerBackdrop");
+    const openFiltersDrawer = document.getElementById("openFiltersDrawer");
+    const closeFiltersDrawer = document.getElementById("closeFiltersDrawer");
+    const applyDrawerBtn = document.getElementById("applyDrawerBtn");
+    const resetDrawerBtn = document.getElementById("resetDrawerBtn");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDetails = document.getElementById("modalDetails");
+
+    const fIntelCpu = document.getElementById("fIntelCpu");
+    const fAmdCpu = document.getElementById("fAmdCpu");
+    const fGpu = document.getElementById("fGpu");
+    const fVram = document.getElementById("fVram");
+    const fRam = document.getElementById("fRam");
+    const fStorage = document.getElementById("fStorage");
+    const fScreen = document.getElementById("fScreen");
+    const fRes = document.getElementById("fRes");
+    const fHz = document.getElementById("fHz");
+    const fTouch = document.getElementById("fTouch");
+
+    function syncThemeLabel() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = isDark ? "Тема: Темна" : "Тема: Світла";
+    }
+    function updateStickyOffset() {
+      const h = document.querySelector("header")?.offsetHeight || 118;
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    }
+
+    updateStickyOffset();
+    window.addEventListener("resize", updateStickyOffset);
+
+    function filterOutPaperBlank(urls) {
+      if (!Array.isArray(urls)) return [];
+      return [...new Set(urls.map(u => String(u || "").trim()).filter(Boolean))]
+        .filter(u => !/(blank|sheet|spec|passport|list|анкета|бланк)/i.test(u));
+    }
+
+    function formatCpuFull(rawCpu, rawCores) {
+      if (!rawCpu) return "";
+      let cpu = String(rawCpu).trim();
+      cpu = cpu.replace(/\bIntel\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
+      cpu = cpu.replace(/\bIntel\s+Core\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
+      cpu = cpu.replace(/\bIntel\s+i([3579])\s+/i, "Intel Core i$1-");
+      if (/\(\d+\s*яд/i.test(cpu)) return cpu;
+
+      const norm = cpu.toLowerCase().replace(/\s+/g, " ");
+      const coresText = (rawCores && String(rawCores).trim()) || CPU_CORES_MAP[norm] || Object.entries(CPU_CORES_MAP).find(([k]) => norm.includes(k))?.[1] || "";
+      return coresText ? `${cpu} (${coresText})` : cpu;
+    }
+
+    function appendResolutionLabel(text) {
+      if (!text) return text;
+      if (/\b(full\s*hd|fhd|2k|qhd|wqhd|4k|uhd|hd)\b/i.test(text)) return text;
+
+      const match = text.match(/(\d{3,4})\s*[*x×]\s*(\d{3,4})/i);
+      if (!match) return text;
+
+      const w = Number(match[1]);
+      const h = Number(match[2]);
+      let label = "";
+
+      if (w >= 3800 || h >= 2160) label = "4K";
+      else if (w >= 2500 || h >= 1440) label = "2K";
+      else if (w >= 1900 || h >= 1080) label = "Full HD";
+      else if (w >= 1280 || h >= 720) label = "HD";
+
+      return label ? `${text} (${label})` : text;
+    }
+
+    function formatScreenFull(d) {
+      let rawScreen = String(d.screen || "").trim();
+      let rawRes = String(d.res || "").trim();
+      const isTouch = /сенсор|touch/i.test(`${rawScreen} ${rawRes} ${d.touch || ""} ${d.extra || ""}`);
+
+      rawScreen = rawScreen
+        .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
+        .replace(/touch\s*screen/gi, "")
+        .replace(/["”](?=\s|$)/g, "")
+        .trim();
+
+      rawRes = rawRes
+        .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
+        .replace(/touch\s*screen/gi, "")
+        .trim();
+
+      const resMatches = [...rawScreen.matchAll(/(\d{3,4}\s*[*x×]\s*\d{3,4})/gi)].map(m => m[0]);
+      if (resMatches.length) {
+        if (!rawRes) rawRes = resMatches[0].replace(/\s+/g, "");
+        for (const rm of resMatches) rawScreen = rawScreen.replace(rm, " ");
+      }
+
+      const hzFromScreen = [...rawScreen.matchAll(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/gi)].map(m => `${m[1]}Hz`);
+      rawScreen = rawScreen.replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ");
+
+      const diagMatch = rawScreen.match(/(\d{2}(?:[.,]\d)?)/);
+      const diag = diagMatch ? `${diagMatch[1].replace(".", ",")}"` : rawScreen.replace(/\s+/g, " ").trim();
+
+      const cleanRes = rawRes ? rawRes.replace(/[x×]/gi, "*").replace(/\s+/g, "") : "";
+      const text = appendResolutionLabel([diag, cleanRes].filter(Boolean).join(" ").trim());
+
+      const rawHz = String(d.hz || hzFromScreen[0] || "").replace(/[()]/g, "").trim();
+      const hz = rawHz ? rawHz.replace(/\s*гц\b/i, "Hz") : "";
+
+      return { text, hz, touchLabel: isTouch ? "Touch Screen (сенсорний)" : "" };
+    }
+
+    function normalizeGpuKey(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1")
+        .replace(/\b(nvidia|amd|intel|geforce|radeon|quadro|graphics|uhd|iris|xe|laptop|gpu|max-q)\b/g, " ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    function splitCombinedGpuString(rawGpu) {
+      let s = String(rawGpu || "").trim();
+      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return [];
+      s = s
+        .replace(/\\n|\r?\n/g, " | ")
+        .replace(/\bn(?=(?:nvidia|amd|intel)\b)/gi, " | ")
+        .replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce")
+        .replace(/\s+(?=(?:NVIDIA|AMD|Intel)\b)/gi, " | ");
+      return s.split(/\s*[,;/|]\s*|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
+    }
+
+    function parseGpuWithVram(rawGpu, forceType = "") {
+      let str = String(rawGpu || "").trim();
+      if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
+
+      let explicitType = forceType;
+      if (/^інтегрована\s*:/i.test(str)) {
+        explicitType = "integrated";
+        str = str.replace(/^інтегрована\s*:\s*/i, "").trim();
+      } else if (/^дискретна\s*:/i.test(str)) {
+        explicitType = "dedicated";
+        str = str.replace(/^дискретна\s*:\s*/i, "").trim();
+      }
+
+      str = str.replace(/\bNvidia\s+GeForce/gi, "NVIDIA GeForce");
+
+      const memMatches = [...str.matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)];
+      let vram = "";
+      if (memMatches.length) {
+        const lastMem = memMatches[memMatches.length - 1][1];
+        vram = lastMem.toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " ");
+        str = str.replace(/\b\d+\s*(?:GB|ГБ)\b/gi, " ").replace(/\s+/g, " ").trim();
+      }
+
+      return { name: str, vram, explicitType };
+    }
+
+    function gpuVendorRank(name) {
+      const s = String(name || "").toLowerCase();
+      if (/\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(s)) return 2;
+      if (/\b(amd|radeon|vega)\b/i.test(s) && !/\bgraphics\b/i.test(s)) return 1;
+      return 0;
+    }
+
+    function splitGpuList(d) {
+      const intCandidates = splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s, ""));
+      const discCandidates = splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"));
+      const rawCandidates = [...intCandidates, ...discCandidates].filter(Boolean);
+
+      const vramParts = [...String(d.vram || "").matchAll(/\b(\d+\s*(?:GB|ГБ))\b/gi)]
+        .map(m => m[1].toUpperCase().replace("ГБ", "GB").replace(/\s+/g, " "));
+
+      const unique = [];
+      for (const item of rawCandidates) {
+        const current = { ...item };
+        const key = normalizeGpuKey(current.name) || current.name.toLowerCase();
+        const idx = unique.findIndex(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
+        if (idx === -1) {
+          unique.push(current);
+        } else {
+          if (!unique[idx].vram && current.vram) unique[idx].vram = current.vram;
+          if (!unique[idx].explicitType && current.explicitType) unique[idx].explicitType = current.explicitType;
+        }
+      }
+
+      unique.forEach(gpu => {
+        const isDedicated = gpu.explicitType === "dedicated" || gpuVendorRank(gpu.name) > 0;
+        gpu.type = isDedicated ? "dedicated" : "integrated";
+      });
+
+      const originalOrder = [...unique];
+      unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
+
+      const dedicatedGpus = unique.filter(g => g.type === "dedicated");
+      if (vramParts.length && dedicatedGpus.length) {
+        if (vramParts.length === unique.length) {
+          originalOrder.forEach((gpu, idx) => {
+            if (gpu.type === "dedicated" && vramParts[idx]) gpu.vram = vramParts[idx];
+          });
+        } else if (dedicatedGpus.length === 1 && vramParts.length > 1) {
+          const sortedNums = [...vramParts].sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0));
+          dedicatedGpus[0].vram = sortedNums[0];
+        } else {
+          dedicatedGpus.forEach((gpu, i) => {
+            if (vramParts[i]) gpu.vram = vramParts[i];
+          });
+        }
+      }
+
+      return unique;
+    }
+
+    function formatGpuLinesHtml(gpus) {
+      return gpus.map(g => {
+        const typeLabel = g.type === "dedicated" ? "Дискретна:" : "Інтегрована:";
+        const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
+        return `<div class="gpu-line"><span class="gpu-type-tag">${typeLabel}</span><span>${g.name}</span>${vramBadge}</div>`;
+      }).join("");
+    }
+
+    function detectBrand(title) {
+      const t = String(title || "").toLowerCase();
+      if (t.includes("dell")) return "Dell";
+      if (t.includes("hp") || t.includes("hewlett")) return "HP";
+      if (t.includes("lenovo") || t.includes("thinkpad") || t.includes("ideapad") || t.includes("legion")) return "Lenovo";
+      if (t.includes("apple") || t.includes("macbook")) return "MacBook";
+      if (t.includes("msi")) return "MSI";
+      if (t.includes("asus") || t.includes("rog") || t.includes("tuf") || t.includes("zenbook")) return "Asus";
+      if (t.includes("acer") || t.includes("nitro") || t.includes("predator")) return "Acer";
+      return "Інший";
+    }
+
+    function isPositiveFlag(val) {
+      return /^(так|yes|true|1|\+|бронь|продано|ігровий|ігрові|станція|станції|робоча станція|робочі станції)$/i.test(String(val || "").trim());
+    }
+
+    function parseSheetPurposes(d) {
+      const combined = [
+        d.purposeRaw,
+        d.gamingFlag ? `ігрові: ${d.gamingFlag}` : "",
+        d.stationFlag ? `станції: ${d.stationFlag}` : ""
+      ].filter(Boolean).join(" ").trim();
+
+      if (!combined) return null;
+
+      const lower = combined.toLowerCase();
+      const result = [];
+
+      const wantsGaming = isPositiveFlag(d.gamingFlag) || /(ігров[аіій]|игров[аіій]|gaming)/i.test(lower);
+      const wantsWorkstation = isPositiveFlag(d.stationFlag) || /(станц[іії]|станция|станций|workstation)/i.test(lower);
+      const wantsBudget = /(бюджетн[ийі]|budget)/i.test(lower);
+      const wantsOffice = /(офіс|офис|office)/i.test(lower);
+      const wantsStudy = /(навчан|учеб|study|student)/i.test(lower);
+      const wantsBusiness = /(бізнес|бизнес|business)/i.test(lower);
+
+      if (wantsBudget) result.push("Бюджетний");
+      if (wantsStudy) result.push("Навчання");
+      if (wantsOffice) result.push("Офіс");
+      if (wantsBusiness) result.push("Бізнес");
+      if (wantsWorkstation) {
+        if (!result.includes("Бізнес")) result.push("Бізнес");
+        result.push("Робочі станції");
+      }
+      if (wantsGaming) result.push("Ігрові");
+
+      if (!result.length && d.purposeRaw) {
+        String(d.purposeRaw)
+          .split(/[,;/|]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(part => result.push(part));
+      }
+
+      return result.length ? [...new Set(result)] : null;
+    }
+
+    function applyBudgetTag(purposes, price) {
+      const list = Array.isArray(purposes) ? [...purposes] : [];
+      const numPrice = Number(price) || 0;
+      if (numPrice > 0 && numPrice <= 10000) {
+        if (!list.includes("Бюджетний")) list.unshift("Бюджетний");
+      }
+      return [...new Set(list)];
+    }
+
+    function detectPurposes(title, detail, price) {
+      const d = detail || {};
+      const manual = parseSheetPurposes(d);
+      if (manual && manual.length) return applyBudgetTag(manual, price);
+
+      const gpus = splitGpuList(d);
+      const gpuText = gpus.map(g => g.name).join(" ").toLowerCase();
+      const titleText = String(title || "").toLowerCase();
+      const cpuText = String(d.cpu || "").toLowerCase();
+
+      const hasDedicatedGpu = gpus.some(g => gpuVendorRank(g.name) > 0) ||
+        Boolean(d.gpuDisc && !/^(відсутня|ні|немає|no|-|—)$/i.test(String(d.gpuDisc).trim()));
+
+      const isGamingLine = /(\bgl\s*\d{2}\b|\bge\s*\d{2}\b|\bbgp\s*\d{2}\b|\bbgs\s*\d{2}\b|\bgf\s*\d{2}\b|\bleopard\b|\bkatana\b|\bcrosshair\b|\bstealth\b|\braider\b|\bvector\b|\btitan\b|\bcyborg\b|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloqing?\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b)/i.test(`${titleText} ${gpuText}`);
+      if (isGamingLine) return applyBudgetTag(["Ігрові"], price);
+
+      const isWorkstationLine = hasDedicatedGpu && (
+        /(\bdell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+w|thinkpad\s+p\d+|thinkpad\s+w\d+|thinkpad\s+t15g|thinkpad\s+t15p|thinkpad\s+p1\b)/i.test(titleText) ||
+        /(nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(gpuText)
+      );
+      if (isWorkstationLine) return applyBudgetTag(["Бізнес", "Робочі станції"], price);
+
+      if (!hasDedicatedGpu) {
+        const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
+        const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro|rugged|precision|zbook)/i.test(`${titleText} ${cpuText}`);
+        const isStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
+        const base = (isBusinessLine || isStrongCpu || ramNum >= 8 || Number(price) <= 18000)
+          ? ["Навчання", "Офіс", "Бізнес"]
+          : ["Навчання", "Офіс"];
+        return applyBudgetTag(base, price);
+      }
+
+      return applyBudgetTag(["Бізнес", "Офіс"], price);
+    }
+
+    function formatPurposesList(purposes, price = 0) {
+      const baseList = Array.isArray(purposes) && purposes.length ? purposes : ["Навчання", "Офіс", "Бізнес"];
+      return applyBudgetTag(baseList, price).join(", ");
+    }
+
+    function detectStatusFromSheetRow(headers, allVals) {
+      const cleanHeaders = (headers || []).map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+      const soldIdx = cleanHeaders.findIndex(h => h === "продано" || h.includes("продано"));
+      const reservedIdx = cleanHeaders.findIndex(h => h === "бронь" || h.includes("бронь"));
+
+      if (soldIdx !== -1 || reservedIdx !== -1) {
+        if (soldIdx !== -1 && isPositiveFlag(allVals[soldIdx])) return "sold";
+        if (reservedIdx !== -1 && isPositiveFlag(allVals[reservedIdx])) return "reserved";
+        return "available";
+      }
+
+      if (isPositiveFlag(allVals[18])) return "sold";
+      if (isPositiveFlag(allVals[17])) return "reserved";
+      return "available";
+    }
+
+    function isActuallyInStock(item) {
+      if (!item) return false;
+      const status = item.status || "available";
+      if (status !== "available") return false;
+      const hasPrice = Number(item.price) > 0;
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      return hasPrice || hasPhoto;
+    }
+
+    function statusBadgeHtml(status, inline = false, item = null) {
+      const styleAttr = inline ? ` style="position:static;"` : "";
+      if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
+      if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
+      if (!isActuallyInStock(item)) return "";
+      return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
+    }
+
+    function statusLabelText(status) {
+      if (status === "reserved") return "Бронь";
+      if (status === "sold") return "Продано";
+      return "В наявності";
+    }
+
+    function buildPhotoCandidates(code) {
+      const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      if (!clean) return [];
+      const urls = [];
+      for (let i = 1; i <= 8; i++) {
+        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.jpg`);
+        urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.webp`);
+        urls.push(`https://meganotik.com/image/cache/catalog/notebook/${clean}/${i}-800x600.jpg`);
+      }
+      return urls;
+    }
+
+    function checkImageUrl(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function autoResolvePhotos(item) {
+      const key = String(item.code || "").trim().toUpperCase();
+      if (!key || item.photos.length) return;
+      const xmlEntry = xmlDataMap.get(key);
+      if (xmlEntry?.photos?.length) {
+        item.photos = filterOutPaperBlank(xmlEntry.photos);
+        render();
+        return;
+      }
+      if (probedCodes.has(key)) return;
+      probedCodes.add(key);
+
+      const candidates = buildPhotoCandidates(key);
+      const found = [];
+      for (const url of candidates) {
+        const ok = await checkImageUrl(url);
+        if (ok) found.push(ok);
+        if (found.length >= 8) break;
+      }
+      if (found.length) {
+        item.photos = filterOutPaperBlank(found);
+        render();
+      }
+    }
+
+    function buildSpecText(item) {
+      const d = item.detail || {};
+      return [
+        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+      ].filter(Boolean).join(" ").toLowerCase();
+    }
+
+    function matchesExtraFilters(item) {
+      const d = item.detail || {};
+      const text = buildSpecText(item);
+      const cpuText = `${item.title || ""} ${d.cpu || ""}`.toLowerCase();
+
+      if (fIntelCpu.value !== "all") {
+        if (fIntelCpu.value.startsWith("ultra ")) {
+          const modelPart = fIntelCpu.value.replace("ultra ", "");
+          if (!new RegExp(`ultra\\s+${modelPart}(?:\\b|\\d)`, "i").test(cpuText)) return false;
+        } else if (!new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\d])`, "i").test(cpuText)) {
+          return false;
+        }
+      }
+
+      if (fAmdCpu.value !== "all" && !cpuText.includes(fAmdCpu.value)) return false;
+
+      if (fGpu.value !== "all") {
+        if (fGpu.value === "інтегрована") {
+          if (/(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
+        } else if (fGpu.value === "quadro") {
+          if (!/(quadro|rtx a\d+)/i.test(text)) return false;
+        } else if (fGpu.value === "rtx") {
+          if (!/geforce rtx|rtx \d{4}/i.test(text)) return false;
+        } else if (!text.includes(fGpu.value)) {
+          return false;
+        }
+      }
+
+      if (fVram.value !== "all") {
+        const gpus = splitGpuList(d);
+        const vramRaw = [d.vram, ...gpus.map(g => g.vram)].filter(Boolean).join(" ");
+        const vramNums = [...vramRaw.matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]);
+        if (!vramNums.includes(fVram.value)) return false;
+      }
+
+      if (fRam.value !== "all") {
+        const ramStr = String(d.ram || "");
+        if (!new RegExp(`\\b${fRam.value}\\s*(?:гб|gb)\\b`, "i").test(ramStr)) return false;
+      }
+
+      if (fStorage.value !== "all") {
+        const storageStr = String(d.storage || "").toLowerCase();
+        if (fStorage.value === "240") {
+          if (!/(240|256)\s*(гб|gb)/i.test(storageStr)) return false;
+        } else if (fStorage.value === "1 tb") {
+          if (!/(1\s*(tb|тб)|1000\s*(gb|гб)|1024\s*(gb|гб))/i.test(storageStr)) return false;
+        } else if (fStorage.value === "2 tb") {
+          if (!/(2\s*(tb|тб)|2000\s*(gb|гб)|2048\s*(gb|гб))/i.test(storageStr)) return false;
+        } else if (!new RegExp(`\\b${fStorage.value}\\s*(?:гб|gb)\\b`, "i").test(storageStr)) {
+          return false;
+        }
+      }
+
+      if (fScreen.value !== "all") {
+        const scrComma = fScreen.value.replace(".", ",");
+        if (!text.includes(`${fScreen.value}"`) && !text.includes(`${scrComma}"`) && !text.includes(fScreen.value)) return false;
+      }
+
+      if (fRes.value !== "all") {
+        if (fRes.value === "hd") {
+          if (!/\b(1366|1600|hd\+?)\b/i.test(text)) return false;
+        } else if (!text.includes(fRes.value)) {
+          return false;
+        }
+      }
+
+      if (fHz.value !== "all" && !text.includes(`${fHz.value} гц`) && !text.includes(`${fHz.value}hz`)) return false;
+
+      if (fTouch.value !== "all") {
+        const isTouch = /сенсор|touch/i.test(text);
+        if (fTouch.value === "yes" && !isTouch) return false;
+        if (fTouch.value === "no" && isTouch) return false;
+      }
+
+      return true;
+    }
+
+    function renderCardSpecs(item) {
+      const d = item.detail || {};
+      const rows = [];
+      const purposesText = formatPurposesList(item.purposes, item.price);
+      rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${purposesText}</span></div>`);
+      const cpuFull = formatCpuFull(d.cpu, d.cores);
+      if (cpuFull) rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
+      const scr = formatScreenFull(d);
+      if (scr.text || scr.touchLabel) {
+        rows.push(`<div class="spec-line"><span class="spec-label">Екран:</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}${scr.touchLabel ? ` • <b>${scr.touchLabel}</b>` : ""}</span></div>`);
+      }
+      if (d.ram) rows.push(`<div class="spec-line"><span class="spec-label">ОЗП:</span><span class="spec-val">${d.ram}</span></div>`);
+      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
+      const gpus = splitGpuList(d);
+      if (gpus.length) {
+        rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
+      }
+      return rows.join("");
+    }
+
+    function priorityScore(item) {
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      const hasPrice = Number(item.price) > 0;
+      if (hasPhoto && hasPrice) return 0;
+      if (hasPhoto || hasPrice) return 1;
+      return 2;
+    }
+
+    function getFilteredSortedList() {
+      const q = searchInput.value.trim().toLowerCase();
+      const brand = brandFilter.value;
+
+      const list = activeItems.filter(item => {
+        if (onlyInStock && !isActuallyInStock(item)) return false;
+        const basePurposes = Array.isArray(item.purposes) && item.purposes.length
+          ? item.purposes
+          : detectPurposes(item.title, item.detail || {}, item.price);
+        const itemPurposes = applyBudgetTag(basePurposes, item.price);
+        if (selectedPurpose === "Бюджетний") {
+          const numPrice = Number(item.price) || 0;
+          if (!(numPrice > 0 && numPrice <= 10000) && !itemPurposes.includes("Бюджетний")) return false;
+        } else if (selectedPurpose !== "all" && !itemPurposes.includes(selectedPurpose)) {
+          return false;
+        }
+        if (brand !== "all" && item.brand !== brand) return false;
+        if (!matchesExtraFilters(item)) return false;
+        return (
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          buildSpecText(item).includes(q)
+        );
+      });
+
+      list.sort((a, b) => {
+        const aSold = a.status === "sold" ? 1 : 0;
+        const bSold = b.status === "sold" ? 1 : 0;
+        if (aSold !== bSold) return aSold - bSold;
+
+        if (currentSort === "asc") {
+          const pDiff = priorityScore(a) - priorityScore(b);
+          if (pDiff !== 0) return pDiff;
+          return (a.price || 0) - (b.price || 0);
+        }
+        if (currentSort === "desc") {
+          const pDiff = priorityScore(a) - priorityScore(b);
+          if (pDiff !== 0) return pDiff;
+          return (b.price || 0) - (a.price || 0);
+        }
+
+        const dateA = Number(a.addedDateMs) || 0;
+        const dateB = Number(b.addedDateMs) || 0;
+        if (dateA === 0 && dateB === 0) return (b.orderIdx || 0) - (a.orderIdx || 0);
+        if (dateA === 0) return 1;
+        if (dateB === 0) return -1;
+        if (dateA !== dateB) return dateB - dateA;
+        return (b.orderIdx || 0) - (a.orderIdx || 0);
+      });
+
+      return list;
+    }
+
+    function render() {
+      const list = getFilteredSortedList();
+
+      countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
+      grid.innerHTML = "";
+
+      for (const item of list) {
+        if (!item.photos.length) autoResolvePhotos(item);
+
+        const status = item.status || "available";
+        const purposesText = formatPurposesList(item.purposes, item.price);
+        const card = document.createElement("div");
+        card.className = `card${status === "sold" ? " is-sold" : ""}`;
+        const firstPhoto = item.photos[0] || "";
+
+        card.innerHTML = `
+          <div class="thumb" data-code="${item.code}">
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
+            <span class="tag-purpose" title="${purposesText.replace(/"/g, "&quot;")}">${purposesText}</span>
+            ${statusBadgeHtml(status, false, item)}
+            <span class="tag-code">${item.code}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="specs-list">${renderCardSpecs(item)}</div>
+            <div class="price-row">
+              <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function buildUsageGuideHtml(item) {
+      const d = item.detail || {};
+      const gpus = splitGpuList(d);
+      const gpuText = gpus.map(g => `${g.name} ${g.vram || ""}`).join(" ").toLowerCase();
+      const cpuText = String(d.cpu || "").toLowerCase();
+      const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
+      const purposes = Array.isArray(item.purposes) ? item.purposes : [];
+
+      const isWorkstation =
+        purposes.includes("Робочі станції") ||
+        /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+|quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(`${item.title} ${gpuText}`);
+
+      if (isWorkstation) {
+        const bullets = [
+          "Створений насамперед для роботи з графікою, 3D-програм, рендерингу, інженерного проєктування та монтажу відео (Blender, 3ds Max, Maya, AutoCAD, SolidWorks, Premiere Pro, After Effects, Photoshop, Illustrator).",
+          "Розрахований на тривалі робочі навантаження, складні проєкти та багатозадачність зі стабільним охолодженням."
+        ];
+        if (ramNum >= 16) {
+          bullets.push(`Запас ОЗП (${d.ram}) дозволяє комфортно працювати з великими сценами, кресленнями та кількома важкими програмами одночасно.`);
+        }
+        return `
+          <div class="usage-box">
+            <div class="usage-title">
+              <span>Для яких задач та програм підійде</span>
+              <span class="usage-subnote">Робоча станція</span>
+            </div>
+            <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <div class="usage-bonus">А також підійде для ігор.</div>
+          </div>
+        `;
+      }
+
+      const isGaming =
+        purposes.includes("Ігрові") ||
+        /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
+
+      if (isGaming) {
+        let tier = "mid";
+        let fpsList = [
+          { game: "CS2", fps: "~140–190 FPS" },
+          { game: "GTA V (High)", fps: "~90–115 FPS" },
+          { game: "The Witcher 3 (High)", fps: "~75–90 FPS" },
+          { game: "Cyberpunk 2077 (Med/DLSS)", fps: "~55–65 FPS" }
+        ];
+        let bullets = [
+          "Створений насамперед для ігор та роботи з графікою — впевнено тягне онлайн-шутери й популярні проєкти у Full HD (1920×1080).",
+          "Добре підійде для монтажу відео, обробки фото та графічних задач (Premiere Pro, CapCut, Photoshop, DaVinci Resolve)."
+        ];
+
+        if (/\b(rtx\s*40[789]0|rtx\s*50[789]0|rtx\s*3080|rx\s*6800|rx\s*7900)\b/i.test(gpuText)) {
+          tier = "high";
+          bullets = [
+            "Топовий ігровий рівень для важких новинок на високих/ультра налаштуваннях у Full HD та 2K, а також для активної роботи з графікою.",
+            "Легко справляється з відеомонтажем у високій роздільній здатності, 3D-графікою, рендерингом і стрімінгом."
+          ];
+          fpsList = [
+            { game: "CS2", fps: "~220–320+ FPS" },
+            { game: "Warzone / шутери", fps: "~130–180 FPS" },
+            { game: "Cyberpunk 2077 (High/DLSS)", fps: "~85–115 FPS" },
+            { game: "GTA V (Ultra)", fps: "~130–160 FPS" }
+          ];
+        } else if (/\b(rtx\s*4050|rtx\s*4060|rtx\s*3060|rtx\s*3070|rx\s*6600|rx\s*6700)\b/i.test(gpuText)) {
+          tier = "upper-mid";
+          bullets = [
+            "Чудово підходить для ігор на високих налаштуваннях у Full HD (зокрема з DLSS / FSR) та роботи з графікою і відео.",
+            "Впевнено тягне монтаж роликів, дизайн, 2D/3D-задачі та стабільну багатозадачність."
+          ];
+          fpsList = [
+            { game: "CS2", fps: "~170–240 FPS" },
+            { game: "GTA V (Very High)", fps: "~105–135 FPS" },
+            { game: "Cyberpunk 2077 (High/DLSS)", fps: "~65–85 FPS" },
+            { game: "Fortnite / Apex", fps: "~120–170 FPS" }
+          ];
+        } else if (/\b(gtx\s*1650|gtx\s*1050|gtx\s*1060|rtx\s*2050|rtx\s*3050|rx\s*5500|mx\d{3})\b/i.test(gpuText)) {
+          tier = "entry";
+          bullets = [
+            "Хороший варіант для ігор та базової роботи з графікою — тягне кіберспорт і популярні ігри у Full HD.",
+            "Підійде для обробки фото, легкого монтажу відео, навчання та щоденних задач."
+          ];
+          fpsList = [
+            { game: "CS2", fps: "~95–145 FPS" },
+            { game: "GTA V (Medium/High)", fps: "~75–95 FPS" },
+            { game: "Dota 2 / LoL", fps: "~110–160 FPS" },
+            { game: "Cyberpunk 2077 (Low/FSR)", fps: "~40–55 FPS" }
+          ];
+        }
+
+        if (ramNum > 0 && ramNum < 16 && tier !== "entry") {
+          bullets.push("За потреби додавання ОЗП до 16–32 ГБ ще додає плавності в іграх та графічних програмах.");
+        }
+
+        const chipsHtml = fpsList.map(f => `<span class="fps-chip"><b>${f.game}:</b> ${f.fps}</span>`).join("");
+        return `
+          <div class="usage-box">
+            <div class="usage-title">
+              <span>Для ігор та роботи з графікою</span>
+              <span class="usage-subnote">Орієнтир у Full HD</span>
+            </div>
+            <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <div class="usage-fps">${chipsHtml}</div>
+          </div>
+        `;
+      }
+
+      const isStrongOffice = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
+      const bullets = isStrongOffice
+        ? [
+            "Швидко справляється з десятками вкладок у браузері, великими таблицями, CRM, Zoom/Meet та офісними програмами.",
+            "Підійде для навчання, віддаленої роботи, бізнес-задач, роботи з фото та легкого монтажу."
+          ]
+        : [
+            "Зручний для навчання, онлайн-уроків, браузера, YouTube, пошти та роботи з документами і таблицями.",
+            "Легкий і практичний варіант для щоденних справ удома, в офісі чи в дорозі."
+          ];
+
+      if (ramNum >= 16) {
+        bullets.push("16 ГБ і більше ОЗП дозволяють комфортно тримати відкритими багато програм одночасно.");
+      }
+
+      return `
+        <div class="usage-box">
+          <div class="usage-title">
+            <span>Для яких задач підійде</span>
+            <span class="usage-subnote">Щоденне використання</span>
+          </div>
+          <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    function setModalPhoto(index) {
+      if (!modalPhotos.length) return;
+      modalPhotoIndex = (index + modalPhotos.length) % modalPhotos.length;
+      modalImg.classList.remove("zoomed");
+      modalImg.src = modalPhotos[modalPhotoIndex];
+      modalThumbs.querySelectorAll("img").forEach((el, idx) => {
+        el.classList.toggle("active", idx === modalPhotoIndex);
+      });
+    }
+
+    function openModal(code) {
+      const item = activeItems.find(x => x.code === code);
+      if (!item) return;
+      currentModalCode = item.code;
+
+      const status = item.status || "available";
+      modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(status, true, item)}`;
+      modalPhotos = [...item.photos];
+      modalPhotoIndex = 0;
+
+      if (modalPhotos.length) {
+        modalImg.style.display = "block";
+        modalThumbs.innerHTML = "";
+        modalPhotos.forEach((src, i) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.addEventListener("click", () => setModalPhoto(i));
+          modalThumbs.appendChild(img);
+        });
+        setModalPhoto(0);
+      } else {
+        modalImg.removeAttribute("src");
+        modalImg.style.display = "none";
+        modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото для цієї позиції ще не додані — звертайтесь у MasterComp.</span>";
+      }
+
+      const usageContainer = document.getElementById("modalUsageBox");
+      if (usageContainer) usageContainer.innerHTML = buildUsageGuideHtml(item);
+
+      const d = item.detail || {};
+      const cpuFull = formatCpuFull(d.cpu, d.cores) || "Уточнюйте";
+      const scr = formatScreenFull(d);
+      const screenDisplay = [
+        scr.text,
+        scr.hz ? ` <span class="hz-pill">${scr.hz}</span>` : "",
+        scr.touchLabel ? `<div><b>${scr.touchLabel}</b></div>` : ""
+      ].filter(Boolean).join(" ") || "Уточнюйте";
+
+      const gpus = splitGpuList(d);
+      const gpuDisplay = gpus.length
+        ? `<div class="gpu-stack">${formatGpuLinesHtml(gpus)}</div>`
+        : "Інтегрована";
+
+      const batteryBase = d.battery || "";
+      const wearVal = d.wear ? `(рівень зносу ${d.wear.replace(/[()]/g, "").replace(/рівень зносу/i, "").trim()})` : "";
+      const batteryDisplay = [batteryBase, wearVal].filter(Boolean).join(" ") || "Перевірена (гарантія 30 днів)";
+
+      const shareUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(item.code)}`;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", shareUrl);
+      }
+
+      const extraRows = [];
+      if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
+      if (d.backlight) extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight}</span></div>`);
+      extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "Хороший"}</span></div>`);
+      extraRows.push(`<div class="detail-row"><span class="detail-key">Гарантія:</span><span class="detail-val">30 днів</span></div>`);
+
+      modalDetails.innerHTML = `
+        <div class="detail-card">
+          <div class="detail-card-title">Основна інформація</div>
+          <div class="detail-table">
+            <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
+            <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
+            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes, item.price)}</span></div>
+            <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
+            <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
+            <div class="detail-row">
+              <span class="detail-key">Пряме посилання:</span>
+              <span class="detail-val" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <a href="${shareUrl}" target="_blank" rel="noopener" style="color:var(--accent-2);word-break:break-all;">${shareUrl}</a>
+                <button type="button" class="btn" id="copyShareLinkBtn" style="padding:4px 9px;font-size:12px;">Копіювати</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">Технічні характеристики</div>
+          <div class="detail-table">
+            <div class="detail-row"><span class="detail-key">Процесор:</span><span class="detail-val">${cpuFull}</span></div>
+            <div class="detail-row"><span class="detail-key">Екран:</span><span class="detail-val">${screenDisplay}</span></div>
+            <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${d.ram || "Уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">Накопичувач:</span><span class="detail-val">${d.storage || "Уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">Відеокарта:</span><span class="detail-val">${gpuDisplay}</span></div>
+            <div class="detail-row"><span class="detail-key">Батарея:</span><span class="detail-val">${batteryDisplay}</span></div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-title">Додатково</div>
+          <div class="detail-table">${extraRows.join("")}</div>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById("copyShareLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyBtn.textContent = "Скопійовано";
+            setTimeout(() => { copyBtn.textContent = "Копіювати"; }, 1500);
+          } catch (_) {}
+        });
+      }
+
+      modal.classList.add("open");
+      renderSimilarModels(item);
+    }
+
+    function stepModalLaptop(delta) {
+      const list = getFilteredSortedList();
+      const pool = list.length ? list : activeItems;
+      if (!pool.length) return;
+      const curIdx = pool.findIndex(x => x.code === currentModalCode);
+      const baseIdx = curIdx === -1 ? 0 : curIdx;
+      const nextIdx = (baseIdx + delta + pool.length) % pool.length;
+      openModal(pool[nextIdx].code);
+    }
+
+    function renderSimilarModels(currentItem) {
+      const container = document.getElementById("modalSimilar");
+      if (!container) return;
+
+      const getClassFromSheet = (item) => {
+        const p = Array.isArray(item.purposes) ? item.purposes.map(v => String(v).toLowerCase()) : [];
+        const isGaming = p.some(v => v === "gaming" || v.includes("ігор") || v.includes("ігров"));
+        const isWorkstation = p.some(v => v === "workstation" || v.includes("робоч"));
+        if (isGaming && !isWorkstation) return "gaming";
+        if (isWorkstation && !isGaming) return "workstation";
+        if (isGaming && isWorkstation) return "both";
+        return "other";
+      };
+
+      const curClass = getClassFromSheet(currentItem);
+      const curPurposes = Array.isArray(currentItem.purposes) ? currentItem.purposes : [];
+
+      const candidates = activeItems
+        .filter(x => x.code !== currentItem.code && x.status !== "sold")
+        .map(x => {
+          const xClass = getClassFromSheet(x);
+          if (xClass !== curClass) return null;
+
+          const xPurposes = Array.isArray(x.purposes) ? x.purposes : [];
+          const sharedPurposes = curPurposes.filter(p => xPurposes.includes(p)).length;
+
+          if (curClass === "other") {
+            if (currentItem.price > 0 && x.price > 0) {
+              const diffRatio = Math.abs(x.price - currentItem.price) / currentItem.price;
+              if (diffRatio > 0.35) return null;
+            }
+          }
+
+          let score = sharedPurposes * 3;
+          if (currentItem.brand && x.brand === currentItem.brand) score += 2;
+          if (currentItem.price > 0 && x.price > 0) {
+            const diffRatio = Math.abs(x.price - currentItem.price) / currentItem.price;
+            if (diffRatio <= 0.2) score += 4;
+            else if (diffRatio <= 0.35) score += 2;
+          }
+          if (Array.isArray(x.photos) && x.photos.length > 0) score += 1;
+
+          return { item: x, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score || (b.item.orderIdx || 0) - (a.item.orderIdx || 0))
+        .slice(0, 6)
+        .map(entry => entry.item);
+
+      if (!candidates.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const cardsHtml = candidates.map(sim => {
+        const thumb = sim.photos && sim.photos[0]
+          ? `<img src="${sim.photos[0]}" alt="${sim.title.replace(/"/g, "&quot;")}" style="width:100%;height:72px;object-fit:cover;border-radius:7px;display:block;margin-bottom:6px;" loading="lazy" />`
+          : `<div style="width:100%;height:72px;border-radius:7px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);margin-bottom:6px;">Без фото</div>`;
+        const priceLabel = sim.price ? `${sim.price.toLocaleString("uk-UA")} грн` : "Ціну уточнюйте";
+        return `
+          <div data-similar-code="${sim.code}" style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+            <div>
+              ${thumb}
+              <div style="font-size:12.5px;font-weight:700;line-height:1.25;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${sim.title.replace(/"/g, "&quot;")}">${sim.title}</div>
+              <div style="font-size:11px;color:var(--muted);">${sim.code}</div>
+            </div>
+            <div style="font-size:13px;font-weight:800;color:var(--accent-2);margin-top:6px;">${priceLabel}</div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="detail-card">
+          <div class="detail-card-title">Схожі моделі</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">${cardsHtml}</div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-similar-code]").forEach(el => {
+        el.addEventListener("click", () => {
+          openModal(el.getAttribute("data-similar-code"));
+        });
+      });
+    }
+
+    function extractSpecsFromOffer(offer) {
+      const descHtml = offer.querySelector("description")?.textContent || "";
+      const liMap = new Map();
+
+      if (descHtml) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = descHtml;
+        tmp.querySelectorAll("li").forEach(li => {
+          const strong = li.querySelector("strong");
+          if (!strong) return;
+          const label = strong.textContent.replace(/:/g, "").trim().toLowerCase();
+          const fullText = li.textContent.trim();
+          const val = fullText.replace(strong.textContent, "").replace(/^:\s*/, "").trim();
+          if (label && val) liMap.set(label, val);
+        });
+      }
+
+      const cpu = liMap.get("процесор") || liMap.get("модель процесора") || "";
+      const screen = liMap.get("екран") || "";
+      const res = liMap.get("розширення") || "";
+      const hz = liMap.get("частота оновлення") || "";
+      const touch = liMap.get("сенсорний екран") || liMap.get("сенсорний") || "";
+      const ram = liMap.get("озп") || "";
+      const storage = liMap.get("вінчестер") || liMap.get("об'єм ssd") || "";
+      const gpuInt = liMap.get("відеокарта інтегрована") || "";
+      const gpuDisc = liMap.get("відеокарта дискретна") || "";
+      const battery = liMap.get("батарея") || liMap.get("акб") || "";
+      const wear = liMap.get("рівень зносу") || liMap.get("знос") || "";
+      const backlight = liMap.get("підсвітка клавіатури") || "";
+      const extra = liMap.get("додаткові характеристики") || "";
+      const condition = liMap.get("специфікації") || liMap.get("стан") || "";
+
+      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
+    }
+
+    function parseXmlOffers(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      doc.querySelectorAll("offer").forEach(offer => {
+        const urlText = offer.querySelector("url")?.textContent || "";
+        const fullText = offer.textContent || "";
+        const skuMatch = urlText.match(/[?#&]sku=([^&#]+)/i);
+        const artMatch = fullText.match(/Артикул:\s*<\/strong>\s*([A-Za-z0-9_-]+)/i)
+          || fullText.match(/Артикул:\s*([A-Za-z0-9_-]+)/i);
+        const codeInTextMatch = fullText.match(/\b(U\d{3,6}|SH\d{2,6}|N\d{3,6}|L\d{3,6})\b/i);
+
+        const rawCode =
+          skuMatch?.[1] ||
+          artMatch?.[1] ||
+          offer.querySelector("vendorCode")?.textContent ||
+          offer.getAttribute("id") ||
+          codeInTextMatch?.[1] ||
+          "";
+
+        const code = decodeURIComponent(rawCode).trim().toUpperCase();
+        const rawPhotos = Array.from(offer.querySelectorAll("picture"))
+          .map(p => (p.textContent || "").trim())
+          .filter(Boolean);
+        const photos = filterOutPaperBlank(rawPhotos);
+        const detail = extractSpecsFromOffer(offer);
+
+        if (code) xmlDataMap.set(code, { photos, detail });
+      });
+    }
+
+    async function loadXmlData() {
+      const ts = Date.now();
+      const targetUrl = `https://meganotik-xml.remont-pc1151.workers.dev/?t=${ts}`;
+      const sources = [
+        targetUrl,
+        `${REMOTE_XML_URL}?t=${ts}`,
+        `./Laptops_Allbat.xml?t=${ts}`,
+        `./Laptops.xml?t=${ts}`
+      ];
+
+      for (const src of sources) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7000);
+          const res = await fetch(src, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const xmlText = await res.text();
+          if (xmlText && xmlText.includes("<offer")) {
+            parseXmlOffers(xmlText);
+            if (xmlDataMap.size > 0) return;
+          }
+        } catch (_) {}
+      }
+    }
+
+    function enrichItemWithXml(item) {
+      const upperCode = String(item.code || "").trim().toUpperCase();
+      const entry = xmlDataMap.get(upperCode);
+      if (!entry) return item;
+
+      const sheetHasGpuInfo = Boolean(
+        String(item.detail?.gpuInt || "").trim() ||
+        String(item.detail?.gpuDisc || "").trim() ||
+        String(item.detail?.vram || "").trim()
+      );
+
+      const mergedDetail = {
+        ...item.detail,
+        cpu: item.detail?.cpu || entry.detail.cpu || "",
+        cores: item.detail?.cores || "",
+        screen: item.detail?.screen || entry.detail.screen || "",
+        res: item.detail?.res || entry.detail.res || "",
+        hz: item.detail?.hz || entry.detail.hz || "",
+        touch: item.detail?.touch || entry.detail.touch || "",
+        ram: item.detail?.ram || entry.detail.ram || "",
+        storage: item.detail?.storage || entry.detail.storage || "",
+        gpuInt: item.detail?.gpuInt || (!sheetHasGpuInfo ? entry.detail.gpuInt || "" : ""),
+        gpuDisc: item.detail?.gpuDisc || (!sheetHasGpuInfo ? entry.detail.gpuDisc || "" : ""),
+        vram: item.detail?.vram || "",
+        battery: item.detail?.battery || entry.detail.battery || "",
+        wear: item.detail?.wear || entry.detail.wear || "",
+        backlight: item.detail?.backlight || entry.detail.backlight || "",
+        extra: item.detail?.extra || entry.detail.extra || "",
+        condition: item.detail?.condition || entry.detail.condition || ""
+      };
+      return {
+        ...item,
+        detail: mergedDetail,
+        purposes: detectPurposes(item.title, mergedDetail, item.price),
+        photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
+      };
+    }
+
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
+          if (ch === "\r") i++;
+          row.push(cell.trim());
+          rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function findHeaderIndex(cleanHeaders, predicates, fallbackIdx) {
+      for (const pred of predicates) {
+        const idx = cleanHeaders.findIndex(pred);
+        if (idx !== -1) return idx;
+      }
+      return fallbackIdx;
+    }
+
+    function parseGoogleSheetCsv(csvText) {
+      const rows = parseCsvRows(csvText);
+      const headerRowIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
+      const headerRow = headerRowIdx !== -1 ? rows[headerRowIdx] : (rows[0] || []);
+      const cleanHeaders = headerRow.map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+
+      const idxCode = findHeaderIndex(cleanHeaders, [h => /код\s*товару|артикул|sku/i.test(h)], 0);
+      const idxPrice = findHeaderIndex(cleanHeaders, [h => /^ціна\b|вартість/i.test(h)], 1);
+      const idxGaming = findHeaderIndex(cleanHeaders, [h => /ігров|игров|gaming/i.test(h)], 2);
+      const idxStation = findHeaderIndex(cleanHeaders, [h => /станц|workstation/i.test(h)], 3);
+      const idxTitle = findHeaderIndex(cleanHeaders, [h => /модель|марка|назва|найменування/i.test(h)], 4);
+      const idxScreen = findHeaderIndex(cleanHeaders, [h => /^екран\b|діагональ/i.test(h)], 5);
+      const idxCpu = findHeaderIndex(cleanHeaders, [h => /^процесор\b|^cpu\b/i.test(h)], 6);
+      const idxCores = findHeaderIndex(cleanHeaders, [h => /ядр|поток/i.test(h)], 7);
+      const idxStorage = findHeaderIndex(cleanHeaders, [h => /ssd|hdd|накопичувач|диск|вінчестер/i.test(h)], 8);
+      const idxRam = findHeaderIndex(cleanHeaders, [h => /^ram\b|^озп\b|оперативн/i.test(h)], 9);
+      const idxGpu = findHeaderIndex(cleanHeaders, [h => /відеокарт|^відео\b|^gpu\b/i.test(h)], 10);
+      const idxVram = findHeaderIndex(cleanHeaders, [h => /^об'єм\b|відеопам|vram/i.test(h)], 11);
+      const idxExtra1 = findHeaderIndex(cleanHeaders, [h => /роз'єм|додатков/i.test(h)], 12);
+      const idxExtra2 = cleanHeaders[13] && /роз'єм|приміт|опис|коментар/i.test(cleanHeaders[13]) ? 13 : -1;
+      const idxBattery = findHeaderIndex(cleanHeaders, [h => /батаре|акб/i.test(h)], 14);
+      const idxBacklight = findHeaderIndex(cleanHeaders, [h => /підсвіт/i.test(h)], 15);
+      const idxCondition = findHeaderIndex(cleanHeaders, [h => /^стан\b/i.test(h)], 16);
+      const idxPhotos = findHeaderIndex(cleanHeaders, [h => /фото|зображен|посилан|url/i.test(h)], -1);
+      const idxPurpose = findHeaderIndex(cleanHeaders, [h => /призначен|категор|^тип\b|для чого/i.test(h)], -1);
+      const idxDate = findHeaderIndex(cleanHeaders, [h => /дата\s*додаван|^дата\b|date/i.test(h)], 19);
+
+      const result = [];
+      let idxCounter = 0;
+      let skipOtherSupplierBlock = false;
+
+      for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+        if (rIdx === headerRowIdx) continue;
+        const allVals = rows[rIdx];
+        if (!Array.isArray(allVals)) continue;
+
+        const rowJoined = allVals.join(" ").replace(/\s+/g, " ").toLowerCase();
+        if (rowJoined.includes("інший постачальник")) {
+          if (rIdx > 20) skipOtherSupplierBlock = true;
+          continue;
+        }
+        if (skipOtherSupplierBlock) continue;
+        if (allVals.length < 5) continue;
+
+        const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
+        const rawDateVal = idxDate >= 0 ? val(idxDate) : [...allVals].reverse().map(v => String(v || "").trim()).find(Boolean) || "";
+        const code = val(idxCode);
+        const priceRaw = val(idxPrice);
+        const title = val(idxTitle);
+
+        if (!code || !title) continue;
+        if (/^(код|sku|артикул)$/i.test(code) || /^(марка|модель|назва|інформація)$/i.test(title)) continue;
+        if (/^ds\d+/i.test(code)) continue;
+
+        idxCounter++;
+        const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+        const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
+        const addedDateMs = parseAddedDateMs(rawDateVal);
+        const detail = {
+          screen: val(idxScreen),
+          cpu: val(idxCpu),
+          cores: val(idxCores),
+          storage: val(idxStorage),
+          ram: val(idxRam),
+          gpuInt: val(idxGpu),
+          vram: val(idxVram),
+          extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
+          battery: val(idxBattery),
+          backlight: val(idxBacklight),
+          condition: val(idxCondition),
+          wear: wearMatch ? wearMatch[1] : "",
+          purposeRaw: val(idxPurpose),
+          gamingFlag: val(idxGaming),
+          stationFlag: val(idxStation)
+        };
+
+        const manualPhotos = val(idxPhotos)
+          .split(/[\s,]+/)
+          .map(s => s.trim())
+          .filter(s => /^https?:\/\//i.test(s));
+
+        const rowStatus = detectStatusFromSheetRow(headerRow, allVals);
+
+        result.push(enrichItemWithXml({
+          code,
+          title,
+          brand: detectBrand(title),
+          purposes: detectPurposes(title, detail, numPrice),
+          status: rowStatus,
+          price: numPrice,
+          orderIdx: idxCounter,
+          addedDateMs,
+          detail,
+          photos: filterOutPaperBlank(manualPhotos)
+        }));
+      }
+      return result;
+    }
+
+    function parseAddedDateMs(rawDate) {
+      const s = String(rawDate || "").trim();
+      if (!s) return 0;
+      const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (dmy) {
+        const day = Number(dmy[1]);
+        const month = Number(dmy[2]) - 1;
+        let year = dmy[3] ? Number(dmy[3]) : new Date().getFullYear();
+        if (year < 100) year += 2000;
+        const hour = Number(dmy[4] || 0);
+        const min = Number(dmy[5] || 0);
+        const ms = new Date(year, month, day, hour, min).getTime();
+        return Number.isNaN(ms) ? 0 : ms;
+      }
+      const parsed = Date.parse(s);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    async function loadFromGoogleSheet() {
+      try {
+        const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = parseGoogleSheetCsv(text);
+        if (parsed.length) {
+          activeItems = parsed;
+          render();
+        }
+      } catch (err) {
+        console.error("Помилка завантаження CSV:", err);
+      }
+    }
+
+    inStockToggle.addEventListener("click", () => {
+      onlyInStock = !onlyInStock;
+      inStockToggle.classList.toggle("active", onlyInStock);
+      inStockToggle.setAttribute("aria-pressed", String(onlyInStock));
+      render();
+    });
+
+    sortToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = sortMenu.classList.toggle("open");
+      sortToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    sortMenu.addEventListener("click", e => {
+      const btn = e.target.closest(".sort-option");
+      if (!btn) return;
+      currentSort = btn.dataset.sort;
+      sortLabel.textContent = btn.textContent.trim();
+      sortMenu.querySelectorAll(".sort-option").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      sortMenu.classList.remove("open");
+      sortToggle.setAttribute("aria-expanded", "false");
+      render();
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+
+    function updateLightbox() {
+      if (!modalPhotos.length || !lbImg) return;
+      lbImg.classList.remove("zoomed");
+      lbImg.src = modalPhotos[modalPhotoIndex];
+      if (lbCounter) lbCounter.textContent = `${modalPhotoIndex + 1} / ${modalPhotos.length}`;
+      const showNav = modalPhotos.length > 1 ? "flex" : "none";
+      const prevBtn = document.getElementById("lbPrev");
+      const nextBtn = document.getElementById("lbNext");
+      if (prevBtn) prevBtn.style.display = showNav;
+      if (nextBtn) nextBtn.style.display = showNav;
+    }
+
+    function openLightbox() {
+      if (!modalPhotos.length || !lightbox) return;
+      updateLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      if (lbImg) lbImg.classList.remove("zoomed");
+    }
+
+    function stepLightbox(delta) {
+      if (!modalPhotos.length) return;
+      setModalPhoto(modalPhotoIndex + delta);
+      updateLightbox();
+    }
+
+    document.getElementById("galPrev")?.addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
+    document.getElementById("galNext")?.addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
+    modalImg?.addEventListener("click", openLightbox);
+
+    document.getElementById("modalPrevLaptop")?.addEventListener("click", e => {
+      e.stopPropagation();
+      stepModalLaptop(-1);
+    });
+    document.getElementById("modalNextLaptop")?.addEventListener("click", e => {
+      e.stopPropagation();
+      stepModalLaptop(1);
+    });
+
+    document.getElementById("lbClose")?.addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev")?.addEventListener("click", e => { e.stopPropagation(); stepLightbox(-1); });
+    document.getElementById("lbNext")?.addEventListener("click", e => { e.stopPropagation(); stepLightbox(1); });
+    lbImg?.addEventListener("click", e => { e.stopPropagation(); lbImg.classList.toggle("zoomed"); });
+    lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+    let lbTouchStartX = 0;
+    lightbox?.addEventListener("touchstart", e => {
+      lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox?.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    openFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.add("open"));
+    closeFiltersDrawer.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", e => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    });
+
+    applyDrawerBtn.addEventListener("click", () => {
+      render();
+      drawerBackdrop.classList.remove("open");
+    });
+
+    resetDrawerBtn.addEventListener("click", () => {
+      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => {
+        sel.value = "all";
+      });
+      render();
+    });
+
+    contactsToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = contactsMenu.classList.toggle("open");
+      contactsToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen && window.innerWidth <= 768) {
+        const rect = contactsToggle.getBoundingClientRect();
+        contactsMenu.style.top = `${Math.round(rect.bottom + 8)}px`;
+      } else {
+        contactsMenu.style.top = "";
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!document.getElementById("contactsDropdown").contains(e.target)) {
+        contactsMenu.classList.remove("open");
+        contactsToggle.setAttribute("aria-expanded", "false");
+      }
+      if (!document.getElementById("sortWrap").contains(e.target)) {
+        sortMenu.classList.remove("open");
+        sortToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("purposeTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPurpose = btn.dataset.purpose;
+      render();
+    });
+
+    grid.addEventListener("click", e => {
+      const el = e.target.closest("[data-code]");
+      if (el) openModal(el.dataset.code);
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `${window.location.origin}${window.location.pathname}`);
+      }
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => {
+      if (lightbox?.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); stepModalLaptop(-1); return; }
+      if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); stepModalLaptop(1); return; }
+      if (e.key === "ArrowLeft") setModalPhoto(modalPhotoIndex - 1);
+      if (e.key === "ArrowRight") setModalPhoto(modalPhotoIndex + 1);
+    });
+    searchInput.addEventListener("input", render);
+    brandFilter.addEventListener("change", render);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("mastercomp_preview_theme", next);
+      } catch (_) {}
+      syncThemeLabel();
+    });
+
+    syncThemeLabel();
+
+    (async () => {
+      render();
+      try {
+        await loadXmlData();
+      } catch (e) {
+        console.error("Помилка завантаження XML:", e);
+      }
+      await loadFromGoogleSheet();
+      if (xmlDataMap.size > 0) {
+        activeItems = activeItems.map(enrichItemWithXml);
+        render();
+        const urlCode = new URLSearchParams(window.location.search).get("code");
+        if (urlCode) {
+          const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
+          if (target) openModal(target.code);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
