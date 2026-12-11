@@ -110,39 +110,50 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
       font-size: 20px;
       color: #fff;
-      text-shadow: 0 0 16px rgba(125, 211, 252, 0.28);
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 62%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.65)) drop-shadow(0 2px 4px rgba(2, 6, 23, 0.85));
     }
     .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: rgba(59, 130, 246, 0.24);
-      border: 1px solid rgba(125, 211, 252, 0.5);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.28), inset 0 0 8px rgba(59, 130, 246, 0.24);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.38), rgba(14, 165, 233, 0.24));
+      border: 1.5px solid rgba(125, 211, 252, 0.75);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), inset 0 0 10px rgba(186, 230, 253, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #bae6fd;
+      color: #e0f2fe;
     }
     .brand-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       display: block;
+      filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.85));
     }
     .brand-badge {
-      background: rgba(30, 58, 138, 0.45);
-      border: 1px solid rgba(125, 211, 252, 0.36);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.16);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
       color: #f1f5f9;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 7px;
+      padding: 5px 12px;
+      border-radius: 8px;
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn, select, input[type="search"] {
@@ -154,15 +165,16 @@
       font-size: 14px;
     }
     header .btn {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(147, 197, 253, 0.34);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      border-color: rgba(147, 197, 253, 0.38);
       color: #f8fafc;
       transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     header .btn:hover {
-      background: rgba(59, 130, 246, 0.28);
+      background: rgba(59, 130, 246, 0.32);
       border-color: #bae6fd;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.36);
     }
     .btn {
       cursor: pointer;
@@ -179,13 +191,13 @@
     .btn-primary {
       background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
       color: #ffffff !important;
-      border-color: rgba(186, 230, 253, 0.7) !important;
-      box-shadow: 0 0 16px rgba(14, 165, 233, 0.38);
+      border-color: rgba(186, 230, 253, 0.78) !important;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
     }
     .btn-primary:hover {
       background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 100%) !important;
       border-color: #ffffff !important;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.52);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.62);
     }
 
     .contacts-dropdown { position: relative; }
