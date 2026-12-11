@@ -27,6 +27,7 @@
     })();
   </script>
   <style>
+  <style>
     :root {
       --bg: #f4f7fb;
       --surface: #ffffff;
@@ -40,9 +41,8 @@
       --accent-soft: rgba(37, 99, 235, 0.1);
       --border: #dce4f2;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --header-bg: #111b2e;
-      --header-grid: rgba(96, 165, 250, 0.08);
-      --header-stripe: rgba(56, 189, 248, 0.28);
+      --header-bg: #121d33;
+      --header-grid: rgba(147, 197, 253, 0.06);
     }
     [data-theme="dark"] {
       --bg: #0f141e;
@@ -57,9 +57,8 @@
       --accent-soft: rgba(59, 130, 246, 0.16);
       --border: #28354d;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-      --header-bg: #0c121d;
-      --header-grid: rgba(59, 130, 246, 0.09);
-      --header-stripe: rgba(14, 165, 233, 0.34);
+      --header-bg: #0b111c;
+      --header-grid: rgba(96, 165, 250, 0.065);
     }
     * { box-sizing: border-box; }
     body {
@@ -75,26 +74,15 @@
       z-index: 20;
       background-color: var(--header-bg);
       background-image:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0px,
-          transparent 26px,
-          var(--header-stripe) 26px,
-          var(--header-stripe) 28px,
-          transparent 28px,
-          transparent 34px,
-          rgba(96, 165, 250, 0.14) 34px,
-          rgba(96, 165, 250, 0.14) 35px
-        ),
-        linear-gradient(90deg, rgba(29, 78, 216, 0.42) 0%, rgba(15, 23, 42, 0.85) 45%, rgba(2, 132, 199, 0.28) 100%),
+        radial-gradient(circle at 18% 50%, rgba(59, 130, 246, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.16), transparent 45%),
         linear-gradient(to right, var(--header-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--header-grid) 1px, transparent 1px);
-      background-size: auto, 100% 100%, 20px 20px, 20px 20px;
-      border-bottom: 1px solid rgba(96, 165, 250, 0.28);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.24);
       padding: 12px 20px;
       box-shadow: var(--shadow);
       color: #fff;
-      overflow: hidden;
     }
     header::after {
       content: "";
@@ -102,14 +90,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        #38bdf8 0%,
-        #3b82f6 38%,
-        #60a5fa 68%,
-        #0ea5e9 100%
-      );
+      height: 2px;
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 55%, #0ea5e9 100%);
       pointer-events: none;
     }
     .header-top {
@@ -136,13 +118,13 @@
       width: 28px;
       height: 28px;
       border-radius: 7px;
-      background: rgba(59, 130, 246, 0.22);
-      border: 1px solid rgba(125, 211, 252, 0.4);
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #7dd3fc;
+      color: #93c5fd;
     }
     .brand-icon svg {
       width: 17px;
@@ -150,26 +132,13 @@
       display: block;
     }
     .brand-badge {
-      position: relative;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(147, 197, 253, 0.24);
       color: #e2e8f0;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 12px 4px 18px;
+      padding: 4px 11px;
       border-radius: 7px;
-      letter-spacing: 0.2px;
-    }
-    .brand-badge::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 3px;
-      height: 14px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #38bdf8, #3b82f6);
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn, select, input[type="search"] {
@@ -182,12 +151,12 @@
     }
     header .btn {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(148, 163, 184, 0.34);
+      border-color: rgba(148, 163, 184, 0.3);
       color: #f8fafc;
     }
     header .btn:hover {
       background: rgba(59, 130, 246, 0.24);
-      border-color: #7dd3fc;
+      border-color: #93c5fd;
     }
     .btn {
       cursor: pointer;
