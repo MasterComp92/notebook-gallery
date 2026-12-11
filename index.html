@@ -1923,13 +1923,20 @@
       return "available";
     }
 
+    function isActuallyInStock(item) {
+      if (!item) return false;
+      const status = item.status || "available";
+      if (status !== "available") return false;
+      const hasPrice = Number(item.price) > 0;
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      return hasPrice || hasPhoto;
+    }
+
     function statusBadgeHtml(status, inline = false, item = null) {
       const styleAttr = inline ? ` style="position:static;"` : "";
       if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
       if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
-      const hasPrice = item && Number(item.price) > 0;
-      const hasPhoto = item && Array.isArray(item.photos) && item.photos.length > 0;
-      if (!hasPrice && !hasPhoto) return "";
+      if (!isActuallyInStock(item)) return "";
       return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
     }
 
@@ -2108,7 +2115,7 @@
       const brand = brandFilter.value;
 
       const list = activeItems.filter(item => {
-        if (onlyInStock && (item.status || "available") !== "available") return false;
+        if (onlyInStock && !isActuallyInStock(item)) return false;
         const itemPurposes = Array.isArray(item.purposes) && item.purposes.length
           ? item.purposes
           : detectPurposes(item.title, item.detail || {}, item.price);
