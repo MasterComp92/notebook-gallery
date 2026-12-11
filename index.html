@@ -1234,6 +1234,15 @@
         </span>
         <span>Усі</span>
       </button>
+      <button class="tab-btn" data-purpose="Бюджетний" type="button">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </span>
+        <span>Бюджетні</span>
+      </button>
       <button class="tab-btn" data-purpose="Навчання" type="button">
         <span class="tab-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1548,12 +1557,12 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: {}, photos: [] },
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: {}, photos: [] }
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: {}, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: {}, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: {}, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: {}, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: {}, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1845,10 +1854,12 @@
         isPositiveFlag(d.stationFlag) ||
         /(станц[іії]|станция|станций|workstation)/i.test(lower);
 
+      const wantsBudget = /(бюджетн[ийі]|budget)/i.test(lower);
       const wantsOffice = /(офіс|офис|office)/i.test(lower);
       const wantsStudy = /(навчан|учеб|study|student)/i.test(lower);
       const wantsBusiness = /(бізнес|бизнес|business)/i.test(lower);
 
+      if (wantsBudget) result.push("Бюджетний");
       if (wantsStudy) result.push("Навчання");
       if (wantsOffice) result.push("Офіс");
       if (wantsBusiness) result.push("Бізнес");
@@ -1869,11 +1880,22 @@
       return result.length ? [...new Set(result)] : null;
     }
 
+    function applyBudgetTag(purposes, price) {
+      const list = Array.isArray(purposes) ? [...purposes] : [];
+      const numPrice = Number(price) || 0;
+      if (numPrice > 0 && numPrice <= 10000) {
+        if (!list.includes("Бюджетний")) {
+          list.unshift("Бюджетний");
+        }
+      }
+      return [...new Set(list)];
+    }
+
     function detectPurposes(title, detail, price) {
       const d = detail || {};
       const manual = parseSheetPurposes(d);
       if (manual && manual.length) {
-        return manual;
+        return applyBudgetTag(manual, price);
       }
 
       const gpus = splitGpuList(d);
@@ -1886,7 +1908,7 @@
 
       const isGamingLine = /(\bgl\s*\d{2}\b|\bge\s*\d{2}\b|\bbgp\s*\d{2}\b|\bbgs\s*\d{2}\b|\bgf\s*\d{2}\b|\bleopard\b|\bkatana\b|\bcrosshair\b|\bstealth\b|\braider\b|\bvector\b|\btitan\b|\bcyborg\b|\brog\b|\bstrix\b|\bzephyrus\b|\btuf\b|\blegion\b|\bloqing?\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b)/i.test(`${titleText} ${gpuText}`);
       if (isGamingLine) {
-        return ["Ігрові"];
+        return applyBudgetTag(["Ігрові"], price);
       }
 
       const isWorkstationLine = hasDedicatedGpu && (
@@ -1894,23 +1916,25 @@
         /(nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(gpuText)
       );
       if (isWorkstationLine) {
-        return ["Бізнес", "Робочі станції"];
+        return applyBudgetTag(["Бізнес", "Робочі станції"], price);
       }
 
       if (!hasDedicatedGpu) {
         const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
         const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro|rugged|precision|zbook)/i.test(`${titleText} ${cpuText}`);
         const isStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
-        return (isBusinessLine || isStrongCpu || ramNum >= 8 || Number(price) <= 18000)
+        const base = (isBusinessLine || isStrongCpu || ramNum >= 8 || Number(price) <= 18000)
           ? ["Навчання", "Офіс", "Бізнес"]
           : ["Навчання", "Офіс"];
+        return applyBudgetTag(base, price);
       }
 
-      return ["Бізнес", "Офіс"];
+      return applyBudgetTag(["Бізнес", "Офіс"], price);
     }
 
-    function formatPurposesList(purposes) {
-      const list = Array.isArray(purposes) && purposes.length ? purposes : ["Навчання", "Офіс", "Бізнес"];
+    function formatPurposesList(purposes, price = 0) {
+      const baseList = Array.isArray(purposes) && purposes.length ? purposes : ["Навчання", "Офіс", "Бізнес"];
+      const list = applyBudgetTag(baseList, price);
       return list.join(", ");
     }
 
@@ -2002,7 +2026,7 @@
     function buildSpecText(item) {
       const d = item.detail || {};
       return [
-        item.title, item.brand, formatPurposesList(item.purposes), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -2086,7 +2110,7 @@
     function renderCardSpecs(item) {
       const d = item.detail || {};
       const rows = [];
-      const purposesText = formatPurposesList(item.purposes);
+      const purposesText = formatPurposesList(item.purposes, item.price);
       rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${purposesText}</span></div>`);
       const cpuFull = formatCpuFull(d.cpu, d.cores);
       if (cpuFull) {
@@ -2123,10 +2147,16 @@
 
       const list = activeItems.filter(item => {
         if (onlyInStock && !isActuallyInStock(item)) return false;
-        const itemPurposes = Array.isArray(item.purposes) && item.purposes.length
+        const basePurposes = Array.isArray(item.purposes) && item.purposes.length
           ? item.purposes
           : detectPurposes(item.title, item.detail || {}, item.price);
-        if (selectedPurpose !== "all" && !itemPurposes.includes(selectedPurpose)) return false;
+        const itemPurposes = applyBudgetTag(basePurposes, item.price);
+        if (selectedPurpose === "Бюджетний") {
+          const numPrice = Number(item.price) || 0;
+          if (!(numPrice > 0 && numPrice <= 10000) && !itemPurposes.includes("Бюджетний")) return false;
+        } else if (selectedPurpose !== "all" && !itemPurposes.includes(selectedPurpose)) {
+          return false;
+        }
         if (brand !== "all" && item.brand !== brand) return false;
         if (!matchesExtraFilters(item)) return false;
         return (
@@ -2175,7 +2205,7 @@
         if (!item.photos.length) autoResolvePhotos(item);
 
         const status = item.status || "available";
-        const purposesText = formatPurposesList(item.purposes);
+        const purposesText = formatPurposesList(item.purposes, item.price);
         const card = document.createElement("div");
         card.className = `card${status === "sold" ? " is-sold" : ""}`;
         const firstPhoto = item.photos[0] || "";
@@ -2409,7 +2439,7 @@
           <div class="detail-table">
             <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
             <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
-            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes)}</span></div>
+            <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes, item.price)}</span></div>
             <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
             <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
             <div class="detail-row">
