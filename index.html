@@ -877,6 +877,14 @@
       line-height: 1.42;
       color: var(--text);
     }
+    .usage-bonus {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
     .usage-fps {
       margin-top: 10px;
       padding-top: 8px;
@@ -1605,9 +1613,8 @@
 
     function filterOutPaperBlank(urls) {
       if (!Array.isArray(urls)) return [];
-      const clean = urls.filter(u => !/(blank|sheet|spec|passport|list|анкета|бланк)/i.test(u));
-      if (clean.length > 1) return clean.slice(0, clean.length - 1);
-      return clean;
+      return [...new Set(urls.map(u => String(u || "").trim()).filter(Boolean))]
+        .filter(u => !/(blank|sheet|spec|passport|list|анкета|бланк)/i.test(u));
     }
 
     function formatCpuFull(rawCpu, rawCores) {
@@ -1950,7 +1957,7 @@
       const clean = String(code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
       if (!clean) return [];
       const urls = [];
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 8; i++) {
         urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.jpg`);
         urls.push(`https://meganotik.com/image/catalog/notebook/${clean}/${i}.webp`);
         urls.push(`https://meganotik.com/image/cache/catalog/notebook/${clean}/${i}-800x600.jpg`);
@@ -1984,7 +1991,7 @@
       for (const url of candidates) {
         const ok = await checkImageUrl(url);
         if (ok) found.push(ok);
-        if (found.length >= 5) break;
+        if (found.length >= 8) break;
       }
       if (found.length) {
         item.photos = filterOutPaperBlank(found);
@@ -2207,6 +2214,29 @@
       const isGaming = purposes.includes("Ігрові") || /\b(rtx\s*[2-5]\d{3}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
       const isWorkstation = purposes.includes("Робочі станції") || /\b(quadro|rtx\s*a\d{3,4}|t\d{3,4}\s+max-q|precision|zbook)\b/i.test(`${item.title} ${gpuText}`);
 
+      if (isWorkstation && !isGaming) {
+        const hasStrongGpu = Boolean(discGpu && /\b(quadro\s*[rt]?\d{4}|rtx\s*a[1-5]\d{3}|rtx\s*[2-5]\d{3})\b/i.test(`${discGpu.name} ${discGpu.vram || ""}`));
+        const bullets = [
+          hasStrongGpu
+            ? "Потягне програми для 3D-моделювання, рендерингу, графіки та монтажу відео (Blender, 3ds Max, Maya, AutoCAD, SolidWorks, Premiere Pro, After Effects, Photoshop, Illustrator)."
+            : "Підійде для інженерних креслень, 2D/3D-графіки, аналітики, офісних програм і роботи з графікою (AutoCAD, Компас/креслення, Photoshop, Illustrator, Figma, Excel).",
+          "Створена для тривалих робочих навантажень, проєктів і багатозадачності зі стабільним охолодженням."
+        ];
+        if (ramNum >= 16) {
+          bullets.push(`Об'єм ОЗП (${d.ram}) дозволяє комфортно працювати з великими сценами, файлами та кількома програмами одночасно.`);
+        }
+        return `
+          <div class="usage-box">
+            <div class="usage-title">
+              <span>Для яких задач та програм підійде</span>
+              <span class="usage-subnote">Робоча станція</span>
+            </div>
+            <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <div class="usage-bonus">А також чудово підійде для ігор.</div>
+          </div>
+        `;
+      }
+
       if (isGaming) {
         let tier = "mid";
         let fpsList = [
@@ -2216,15 +2246,15 @@
           { game: "Cyberpunk 2077 (Med/DLSS)", fps: "~55–65 FPS" }
         ];
         let bullets = [
-          "Впевнено тягне онлайн-шутери й популярні ігри у Full HD (1920×1080) з плавним фреймрейтом.",
-          "Підійде не лише для ігор, а й для монтажу відео, роботи з графікою та повсякденних задач."
+          "Створений насамперед для ігор та роботи з графікою — впевнено тягне онлайн-шутери й популярні проєкти у Full HD (1920×1080).",
+          "Добре підійде для монтажу відео, обробки фото та графічних задач (Premiere Pro, CapCut, Photoshop, DaVinci Resolve)."
         ];
 
         if (/\b(rtx\s*40[789]0|rtx\s*50[789]0|rtx\s*3080|rx\s*6800|rx\s*7900)\b/i.test(gpuText)) {
           tier = "high";
           bullets = [
-            "Топовий ігровий рівень для важких новинок на високих/ультра налаштуваннях у Full HD та 2K.",
-            "Легко справляється з 3D-сценами, стрімінгом і відеомонтажем у високій роздільній здатності."
+            "Топовий ігровий рівень для важких новинок на високих/ультра налаштуваннях у Full HD та 2K, а також для активної роботи з графікою.",
+            "Легко справляється з відеомонтажем у високій роздільній здатності, 3D-графікою, рендерингом і стрімінгом."
           ];
           fpsList = [
             { game: "CS2", fps: "~220–320+ FPS" },
@@ -2235,8 +2265,8 @@
         } else if (/\b(rtx\s*4050|rtx\s*4060|rtx\s*3060|rtx\s*3070|rx\s*6600|rx\s*6700)\b/i.test(gpuText)) {
           tier = "upper-mid";
           bullets = [
-            "Комфортно запускає сучасні ігри на високих налаштуваннях у Full HD, зокрема з DLSS / FSR.",
-            "Добре підходить для кіберспорту, монтажу роликів та стабільної роботи в багатозадачності."
+            "Чудово підходить для ігор на високих налаштуваннях у Full HD (зокрема з DLSS / FSR) та роботи з графікою і відео.",
+            "Впевнено тягне монтаж роликів, дизайн, 2D/3D-задачі та стабільну багатозадачність."
           ];
           fpsList = [
             { game: "CS2", fps: "~170–240 FPS" },
@@ -2247,8 +2277,8 @@
         } else if (/\b(gtx\s*1650|gtx\s*1050|gtx\s*1060|rtx\s*2050|rtx\s*3050|rx\s*5500|mx\d{3})\b/i.test(gpuText)) {
           tier = "entry";
           bullets = [
-            "Хороший варіант для кіберспортивних ігор та популярних проєктів на низьких/середніх налаштуваннях у Full HD.",
-            "Також зручний для навчання, роботи з текстом/таблицями та легкого редагування фото."
+            "Хороший варіант для ігор та базової роботи з графікою — тягне кіберспорт і популярні ігри у Full HD.",
+            "Підійде для обробки фото, легкого монтажу відео, навчання та щоденних задач."
           ];
           fpsList = [
             { game: "CS2", fps: "~95–145 FPS" },
@@ -2259,40 +2289,18 @@
         }
 
         if (ramNum > 0 && ramNum < 16 && tier !== "entry") {
-          bullets.push("За потреби додавання ОЗП до 16–32 ГБ ще додає стабільності в іграх і важких програмах.");
+          bullets.push("За потреби додавання ОЗП до 16–32 ГБ ще додає плавності в іграх та графічних програмах.");
         }
 
         const chipsHtml = fpsList.map(f => `<span class="fps-chip"><b>${f.game}:</b> ${f.fps}</span>`).join("");
         return `
           <div class="usage-box">
             <div class="usage-title">
-              <span>Для яких задач та ігор підійде</span>
+              <span>Для ігор та роботи з графікою</span>
               <span class="usage-subnote">Орієнтир у Full HD</span>
             </div>
             <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
             <div class="usage-fps">${chipsHtml}</div>
-          </div>
-        `;
-      }
-
-      if (isWorkstation) {
-        const hasStrongGpu = Boolean(discGpu && /\b(quadro\s*[rt]?\d{4}|rtx\s*a[1-5]\d{3}|rtx\s*[2-5]\d{3})\b/i.test(`${discGpu.name} ${discGpu.vram || ""}`));
-        const bullets = [
-          hasStrongGpu
-            ? "Підійде для креслення, 3D-моделювання, рендерингу та роботи з важкими проєктами і графікою."
-            : "Добре підійде для інженерних креслень, 2D/3D-графіки, аналітики та стабільної професійної роботи.",
-          "Надійний корпус і охолодження розраховані на тривалі навантаження без просідань."
-        ];
-        if (ramNum >= 16) {
-          bullets.push(`Об'єму ОЗП (${d.ram}) вистачає для великих файлів, таблиць і паралельної роботи в кількох програмах.`);
-        }
-        return `
-          <div class="usage-box">
-            <div class="usage-title">
-              <span>Для яких задач підійде</span>
-              <span class="usage-subnote">Робоча станція</span>
-            </div>
-            <ul class="usage-list">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
           </div>
         `;
       }
