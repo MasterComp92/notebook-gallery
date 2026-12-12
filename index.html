@@ -1921,6 +1921,15 @@
       return result.length ? [...new Set(result)] : null;
     }
 
+    function applyBudgetTag(purposes, price) {
+      const list = Array.isArray(purposes) ? [...purposes] : [];
+      const numPrice = Number(price) || 0;
+      if (numPrice > 0 && numPrice <= 10000) {
+        if (!list.includes("Бюджетний")) list.unshift("Бюджетний");
+      }
+      return [...new Set(list)];
+    }
+
     function detectPurposes(title, detail, price) {
       const d = detail || {};
       const manual = parseSheetPurposes(d);
