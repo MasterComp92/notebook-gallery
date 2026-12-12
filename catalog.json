@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T03:58:23.246Z",
-  "totalItems": 104,
-  "totalPhotos": 641,
+  "updatedAt": "2026-12-12T19:28:52.079Z",
+  "totalItems": 89,
+  "totalPhotos": 546,
   "items": [
     {
       "offerId": "99999982",
@@ -67,23 +67,6 @@
       ]
     },
     {
-      "offerId": "99999750",
-      "code": "U3642",
-      "title": "Ноутбук Lenovo ThinkPad T470 | 14\" | Intel I5 - 6200U | 300GB SSD | 8GB",
-      "vendor": "Lenovo",
-      "price": 7500,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_122900008.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_122930443.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_123003519.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_123124159.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_123156476.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_123235866.jpg",
-        "https://meganotik.com/image/catalog/notebook/U3642%20Lenovo%20ThinkPad%20T470/PXL_20260604_123235876.jpg"
-      ]
-    },
-    {
       "offerId": "99999748",
       "code": "U3901",
       "title": "Ноутбук Apple MacBook Air A1466 | 13,3\" | Intel I5 - 5250U | 256GB SSD | 8GB",
@@ -98,24 +81,6 @@
         "https://meganotik.com/image/catalog/notebook/U3901%20Apple%20MacBook%20Air%20A1466/PXL_20260115_175647532.jpg",
         "https://meganotik.com/image/catalog/notebook/U3901%20Apple%20MacBook%20Air%20A1466/PXL_20260115_175726613.jpg",
         "https://meganotik.com/image/catalog/notebook/U3901%20Apple%20MacBook%20Air%20A1466/PXL_20260115_175726619.jpg"
-      ]
-    },
-    {
-      "offerId": "99999515",
-      "code": "U4051",
-      "title": "Ноутбук Dell Latitude E5570 | 15,6\" | Intel I5 - 6300U | 240GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 8000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173146302.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173215032.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173235802.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173325396.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173411450.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173457358.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173607012.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4051%20Dell%20Latitude%20E5570/PXL_20261124_173607017.jpg"
       ]
     },
     {
@@ -166,21 +131,6 @@
       ]
     },
     {
-      "offerId": "99999474",
-      "code": "U4499",
-      "title": "Ноутбук Dell Latitude 5580 | 15,6\" | Intel I5 - 7200U | 128GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 8500,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4499%20Dell%20Latitude%205580/PXL_20261203_172714188.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4499%20Dell%20Latitude%205580/PXL_20261203_172747267.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4499%20Dell%20Latitude%205580/PXL_20261203_172821477.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4499%20Dell%20Latitude%205580/PXL_20261203_172900108.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4499%20Dell%20Latitude%205580/PXL_20261203_172943308.jpg"
-      ]
-    },
-    {
       "offerId": "99999473",
       "code": "U4049",
       "title": "Ноутбук Dell Latitude E5570 | 15,6\" | Intel I3 - 6100U | 128GB SSD | 8GB",
@@ -224,21 +174,6 @@
         "https://meganotik.com/image/catalog/notebook/U4498%20Dell%20Latitude%205580/PXL_20261207_092354493.jpg",
         "https://meganotik.com/image/catalog/notebook/U4498%20Dell%20Latitude%205580/PXL_20261207_092436892.jpg",
         "https://meganotik.com/image/catalog/notebook/U4498%20Dell%20Latitude%205580/PXL_20261207_092538632.jpg"
-      ]
-    },
-    {
-      "offerId": "99999466",
-      "code": "U4500",
-      "title": "Ноутбук Dell Latitude 5580 | 15,6\" | Intel I5 - 7200U | 128GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 8500,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4500%20Dell%20Latitude%205580/PXL_20261207_094005464.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4500%20Dell%20Latitude%205580/PXL_20261207_094034014.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4500%20Dell%20Latitude%205580/PXL_20261207_094114410.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4500%20Dell%20Latitude%205580/PXL_20261207_094247030.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4500%20Dell%20Latitude%205580/PXL_20261207_094344832.jpg"
       ]
     },
     {
@@ -289,22 +224,6 @@
         "https://meganotik.com/image/catalog/notebook/U4212%20HP%20ProBook%20640%20G5/PXL_20260624_115546503.jpg",
         "https://meganotik.com/image/catalog/notebook/U4212%20HP%20ProBook%20640%20G5/PXL_20260624_115624239.jpg",
         "https://meganotik.com/image/catalog/notebook/U4212%20HP%20ProBook%20640%20G5/PXL_20260624_115649700.jpg"
-      ]
-    },
-    {
-      "offerId": "99999612",
-      "code": "U4524",
-      "title": "Ноутбук Dell Latitude 7400 | 14\" | Intel I5 - 8265U | 256GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 10500,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150159344.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150303698.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150335978.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150419190.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150458302.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4524%20Dell%20Latitude%20%207400/PXL_20260928_150559807.jpg"
       ]
     },
     {
@@ -518,23 +437,6 @@
       ]
     },
     {
-      "offerId": "99999547",
-      "code": "U4439",
-      "title": "Ноутбук Dell Latitude 7400 2 in 1 | 14\" | Intel I7 - 8665U | 256GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 14000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_162550746.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_163159610.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_163225691.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_163330767.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_163434484.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_163525897.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4439%20Dell%20Latitude%20%207400%202%20in%201/PXL_20261113_164236856.jpg"
-      ]
-    },
-    {
       "offerId": "99999713",
       "code": "U4390",
       "title": "Захищений ноутбук Dell Latitude Rugged 5414 | 14\" | Intel I5 - 6300U | 240GB SSD | 8GB",
@@ -698,21 +600,6 @@
       ]
     },
     {
-      "offerId": "99999594",
-      "code": "U4399",
-      "title": "Ноутбук Dell Latitude 3420 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 15000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4399%20Dell%20Latitude%203420/PXL_20261103_170259024.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4399%20Dell%20Latitude%203420/PXL_20261103_170357977.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4399%20Dell%20Latitude%203420/PXL_20261103_170450531.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4399%20Dell%20Latitude%203420/PXL_20261103_170558432.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4399%20Dell%20Latitude%203420/PXL_20261103_170700119.jpg"
-      ]
-    },
-    {
       "offerId": "99999513",
       "code": "U4523",
       "title": "Ноутбук Dell Vostro 3400 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 16GB",
@@ -791,22 +678,6 @@
         "https://meganotik.com/image/catalog/notebook/U4668%20Lenovo%20ThinkPad%20x1%20Carbon%206th/PXL_20261112_165239841.jpg",
         "https://meganotik.com/image/catalog/notebook/U4668%20Lenovo%20ThinkPad%20x1%20Carbon%206th/PXL_20261112_165330382.jpg",
         "https://meganotik.com/image/catalog/notebook/U4668%20Lenovo%20ThinkPad%20x1%20Carbon%206th/PXL_20261112_165500738.jpg"
-      ]
-    },
-    {
-      "offerId": "99999545",
-      "code": "U4661",
-      "title": "Ноутбук HP Pavilion 15t-cs200 | Nvidia Geforce MX250 2 GB | 15,6\" | Intel I7 - 8565U | 256GB SSD | 16GB",
-      "vendor": "HP",
-      "price": 16000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_172813276.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_172858335.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_172933217.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_173050127.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_173145193.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4661%20HP%20Pavilion%2015t-cs200/PXL_20261113_173244393.jpg"
       ]
     },
     {
@@ -889,38 +760,6 @@
         "https://meganotik.com/image/catalog/notebook/U4698%20HP%20EliteBook%20850%20G5/PXL_20261125_155609804.jpg",
         "https://meganotik.com/image/catalog/notebook/U4698%20HP%20EliteBook%20850%20G5/PXL_20261125_155637693.jpg",
         "https://meganotik.com/image/catalog/notebook/U4698%20HP%20EliteBook%20850%20G5/PXL_20261125_155741600.jpg"
-      ]
-    },
-    {
-      "offerId": "99999483",
-      "code": "Sh879",
-      "title": "Мобільна робоча станція Lenovo ThinkPad P51 | Nvidia Quadro M1200 4 GB | 15,6\" | Intel I7 - 7820HQ | 512GB SSD | 16GB",
-      "vendor": "Lenovo",
-      "price": 17000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_100645655.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_100728047.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_100803304.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_100923658.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_101040882.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh879%20Lenovo%20ThinkPad%20P51/PXL_20261130_101437035.jpg"
-      ]
-    },
-    {
-      "offerId": "99999688",
-      "code": "U4224",
-      "title": "Мобільна робоча станція HP zBook 15 G5 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I7 - 8850H | 256GB SSD | 16GB",
-      "vendor": "HP",
-      "price": 18000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094511638.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094549864.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094611849.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094659461.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094730086.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094806314.jpg"
       ]
     },
     {
@@ -1104,22 +943,6 @@
       ]
     },
     {
-      "offerId": "99999502",
-      "code": "U4682",
-      "title": "Мобільна робоча станція Dell Precision 5530 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I9 - 8950HK | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_104459066.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_104532689.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_104620856.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_104735123.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_104915543.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4682%20Dell%20Precision%205530/PXL_20261126_105255184.jpg"
-      ]
-    },
-    {
       "offerId": "99999501",
       "code": "U4690",
       "title": "Ноутбук Lenovo ThinkPad X1 Carbon Gen9 | 14\" | Intel I7 - 1185 G7 | 512GB SSD | 16GB",
@@ -1217,22 +1040,6 @@
       ]
     },
     {
-      "offerId": "99999462",
-      "code": "Sh896",
-      "title": "Мобільна робоча станція Dell Precision 5540 | Nvidia Quadro T1000 4 GB | 15,6\" | Intel I7 - 9850H | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 25000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_115544296.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_115631348.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_115734531.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_115829509.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_115916062.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh896%20Dell%20Precision%205540/PXL_20261207_120010310.jpg"
-      ]
-    },
-    {
       "offerId": "99999627",
       "code": "U4394",
       "title": "Ноутбук Dell Latitude 5530 | 15,6\" | Intel I7 - 1255U | 512GB SSD | 16GB",
@@ -1310,40 +1117,6 @@
         "https://meganotik.com/image/catalog/notebook/U4696%20Lenovo%20ThinkPad%20P1%20Gen3/PXL_20261128_152829125.jpg",
         "https://meganotik.com/image/catalog/notebook/U4696%20Lenovo%20ThinkPad%20P1%20Gen3/PXL_20261128_152924607.jpg",
         "https://meganotik.com/image/catalog/notebook/U4696%20Lenovo%20ThinkPad%20P1%20Gen3/PXL_20261128_153833553.jpg"
-      ]
-    },
-    {
-      "offerId": "99999523",
-      "code": "Sh882",
-      "title": "Ігровий ноутбук Lenovo Legion 5 15IMH05H | Nvidia GeForce RTX 2060 6 GB | 15,6\" | Intel I7 - 10750H | 1TB HDD + 256GB SSD | 16GB",
-      "vendor": "Lenovo",
-      "price": 30000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171349038.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171419473.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171454326.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171545705.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171629940.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171723806.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171749159.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh882%20Lenovo%20Legion%205%2015IMH05H/PXL_20261123_171754051.jpg"
-      ]
-    },
-    {
-      "offerId": "99999482",
-      "code": "Sh864",
-      "title": "Мобільна робоча станція HP zBook 15 G6 | Nvidia Quadro RTX 3000 6 GB | 15,6\" | Intel I9 - 9880H | 512GB SSD | 32GB",
-      "vendor": "HP",
-      "price": 30000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_092849298.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_092931619.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_093031817.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_093110620.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_093201095.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh864%20HP%20zBook%2015%20G6/PXL_20261130_093255707.jpg"
       ]
     },
     {
@@ -1440,24 +1213,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh867%20Dell%20G5%205590/PXL_20261207_123301998.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh867%20Dell%20G5%205590/PXL_20261207_123355267.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh867%20Dell%20G5%205590/PXL_20261207_124000953.jpg"
-      ]
-    },
-    {
-      "offerId": "99999556",
-      "code": "Sh830",
-      "title": "Ігровий ноутбук MSI GL65 Leopard 10SFSK | Nvidia GeForce RTX 2070 Super 8 GB | 15,6\" | Intel I7 - 10750H | 512GB SSD | 16GB",
-      "vendor": "MSI",
-      "price": 34000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150445350.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150543274.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150657235.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150855206.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150935500.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150936662.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_150937404.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh830%20MSI%20GL65%20Leopard%2010SFSK/PXL_20261007_151121512.jpg"
       ]
     },
     {
