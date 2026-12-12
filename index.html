@@ -59,7 +59,7 @@
       --header-bg: #132340;
       --header-pcb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='110' viewBox='0 0 360 110' fill='none'%3E%3Cg stroke='%2338bdf8' stroke-opacity='0.3' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24 H58 L78 44 H145'/%3E%3Cpath d='M18 76 H66 L84 58 H128'/%3E%3Cpath d='M168 18 H212 L228 34 H296'/%3E%3Cpath d='M190 82 H242 L262 62 H360'/%3E%3Cpath d='M285 20 L306 41 H360'/%3E%3C/g%3E%3Cg stroke='%2393c5fd' stroke-opacity='0.25' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 0 V14 L52 30'/%3E%3Cpath d='M115 110 V88 L136 67'/%3E%3Cpath d='M224 110 V92 L205 73'/%3E%3Cpath d='M324 0 V18 L340 34'/%3E%3C/g%3E%3Cg fill='%23bae6fd' fill-opacity='0.46'%3E%3Ccircle cx='145' cy='44' r='2.3'/%3E%3Ccircle cx='128' cy='58' r='2'/%3E%3Ccircle cx='296' cy='34' r='2.3'/%3E%3Ccircle cx='18' cy='76' r='2'/%3E%3Ccircle cx='52' cy='30' r='1.8'/%3E%3Ccircle cx='340' cy='34' r='2'/%3E%3C/g%3E%3Cg stroke='%237dd3fc' stroke-opacity='0.48' stroke-width='1.25'%3E%3Ccircle cx='78' cy='44' r='3.6' fill='%23132340'/%3E%3Ccircle cx='262' cy='62' r='3.6' fill='%23132340'/%3E%3C/g%3E%3C/svg%3E");
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; }}
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -198,6 +198,67 @@
       background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 100%) !important;
       border-color: #ffffff !important;
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.62);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .card-actions .btn-details {
+      width: 100%;
+      justify-content: center;
+      font-size: 13.5px;
+      padding: 9px 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-color: rgba(186, 230, 253, 0.55);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card-actions .btn-details:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 100%);
+      border-color: #e0f2fe;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.42);
+    }
+    .card-actions .btn-copy {
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 9px 11px;
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.58);
+      color: #6ee7b7;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card-actions .btn-copy:hover {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: #6ee7b7;
+      color: #ecfdf5;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.28);
+    }
+    .card-actions .btn-copy.copied {
+      background: #10b981;
+      border-color: #a7f3d0;
+      color: #052e16;
+    }
+    :root[data-theme="light"] .card-actions .btn-copy {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #047857;
+    }
+    :root[data-theme="light"] .card-actions .btn-copy:hover {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #064e3b;
+    }
+    :root[data-theme="light"] .card-actions .btn-copy.copied {
+      background: #059669;
+      border-color: #047857;
+      color: #ffffff;
     }
 
     .contacts-dropdown { position: relative; }
@@ -2253,6 +2314,7 @@
             </div>
             <div class="card-actions">
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
+              <button class="btn btn-copy" type="button" data-copy-code="${item.code}" title="Скопіювати посилання на ноутбук">Копіювати</button>
             </div>
           </div>
         `;
@@ -3048,7 +3110,37 @@
       render();
     });
 
-    grid.addEventListener("click", e => {
+   grid.addEventListener("click", async e => {
+      const copyBtn = e.target.closest("[data-copy-code]");
+      if (copyBtn) {
+        e.stopPropagation();
+        const code = copyBtn.dataset.copyCode;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(code)}`;
+        const showCopied = () => {
+          copyBtn.textContent = "Скопійовано";
+          copyBtn.classList.add("copied");
+          setTimeout(() => {
+            copyBtn.textContent = "Копіювати";
+            copyBtn.classList.remove("copied");
+          }, 1500);
+        };
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showCopied();
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = shareUrl;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showCopied();
+        }
+        return;
+      }
+
       const el = e.target.closest("[data-code]");
       if (el) openModal(el.dataset.code);
     });
