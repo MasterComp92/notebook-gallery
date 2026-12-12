@@ -1321,7 +1321,7 @@
         </span>
         <span>Навчання</span>
       </button>
-      <button class="tab-btn" data-purpose="Офіс" type="button">
+      <button class="tab-btn" data-purpose="Офісні" type="button">
         <span class="tab-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="12" rx="2"/>
@@ -1329,17 +1329,7 @@
             <path d="M12 16v4"/>
           </svg>
         </span>
-        <span>Офіс</span>
-      </button>
-      <button class="tab-btn" data-purpose="Бізнес" type="button">
-        <span class="tab-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="13" rx="2"/>
-            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-            <path d="M2 12h20"/>
-          </svg>
-        </span>
-        <span>Бізнес</span>
+        <span>Офісні</span>
       </button>
       <button class="tab-btn" data-purpose="Робочі станції" type="button">
         <span class="tab-icon" aria-hidden="true">
@@ -1905,16 +1895,14 @@
       const wantsGaming = isPositiveFlag(d.gamingFlag) || /(ігров[аіій]|игров[аіій]|gaming)/i.test(lower);
       const wantsWorkstation = isPositiveFlag(d.stationFlag) || /(станц[іії]|станция|станций|workstation)/i.test(lower);
       const wantsBudget = /(бюджетн[ийі]|budget)/i.test(lower);
-      const wantsOffice = /(офіс|офис|office)/i.test(lower);
+      const wantsOffice = /(офіс|офис|бізнес|бизнес|office|business)/i.test(lower);
       const wantsStudy = /(навчан|учеб|study|student)/i.test(lower);
-      const wantsBusiness = /(бізнес|бизнес|business)/i.test(lower);
 
       if (wantsBudget) result.push("Бюджетний");
       if (wantsStudy) result.push("Навчання");
-      if (wantsOffice) result.push("Офіс");
-      if (wantsBusiness) result.push("Бізнес");
+      if (wantsOffice) result.push("Офісні");
       if (wantsWorkstation) {
-        if (!result.includes("Бізнес")) result.push("Бізнес");
+        if (!result.includes("Офісні")) result.push("Офісні");
         result.push("Робочі станції");
       }
       if (wantsGaming) result.push("Ігрові");
@@ -1924,20 +1912,14 @@
           .split(/[,;/|]+/)
           .map(s => s.trim())
           .filter(Boolean)
-          .forEach(part => result.push(part));
+          .forEach(part => {
+            if (/^бізнес$/i.test(part)) result.push("Офісні");
+            else result.push(part);
+          });
       }
 
       return result.length ? [...new Set(result)] : null;
-    }
-
-    function applyBudgetTag(purposes, price) {
-      const list = Array.isArray(purposes) ? [...purposes] : [];
-      const numPrice = Number(price) || 0;
-      if (numPrice > 0 && numPrice <= 10000) {
-        if (!list.includes("Бюджетний")) list.unshift("Бюджетний");
-      }
-      return [...new Set(list)];
-    }
+    }Д
 
     function detectPurposes(title, detail, price) {
       const d = detail || {};
@@ -1959,23 +1941,25 @@
         /(\bdell\s+precision|precision\s+\d{3,4}|hp\s+zbook|zbook\s+w|thinkpad\s+p\d+|thinkpad\s+w\d+|thinkpad\s+t15g|thinkpad\s+t15p|thinkpad\s+p1\b)/i.test(titleText) ||
         /(nvidia\s+quadro|\bquadro\b|\brtx\s*a\d{3,4}\b)/i.test(gpuText)
       );
-      if (isWorkstationLine) return applyBudgetTag(["Бізнес", "Робочі станції"], price);
+      if (isWorkstationLine) return applyBudgetTag(["Офісні", "Робочі станції"], price);
 
       if (!hasDedicatedGpu) {
         const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
         const isBusinessLine = /(latitude|thinkpad|elitebook|probook|macbook|zenbook|vostro|rugged|precision|zbook)/i.test(`${titleText} ${cpuText}`);
         const isStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[7-9]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-8]\d{3})/i.test(cpuText);
         const base = (isBusinessLine || isStrongCpu || ramNum >= 8 || Number(price) <= 18000)
-          ? ["Навчання", "Офіс", "Бізнес"]
-          : ["Навчання", "Офіс"];
+          ? ["Навчання", "Офісні"]
+          : ["Навчання", "Офісні"];
         return applyBudgetTag(base, price);
       }
 
-      return applyBudgetTag(["Бізнес", "Офіс"], price);
+      return applyBudgetTag(["Офісні"], price);
     }
 
     function formatPurposesList(purposes, price = 0) {
-      const baseList = Array.isArray(purposes) && purposes.length ? purposes : ["Навчання", "Офіс", "Бізнес"];
+      const baseList = Array.isArray(purposes) && purposes.length
+        ? purposes.map(p => (/^бізнес$/i.test(String(p).trim()) ? "Офісні" : p))
+        : ["Навчання", "Офісні"];
       return applyBudgetTag(baseList, price).join(", ");
     }
 
