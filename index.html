@@ -1732,12 +1732,15 @@
 
     const CPU_CORES_MAP = {
       "i9-10885h": "8 ядер / 16 потоків",
-      "i9-12950hx": "16 ядер / 24 потоки",
+      "i9-12950hx": "16 ядер / 24 потоків",
+      "i9-11950h": "8 ядер / 16 потоків",
       "i9-8950hk": "6 ядер / 12 потоків",
       "i7-12700h": "14 ядер / 20 потоків",
       "i7-1185g7": "4 ядра / 8 потоків",
       "i7-11800h": "8 ядер / 16 потоків",
       "i7-10610u": "4 ядра / 8 потоків",
+      "i7-9750h": "6 ядер / 12 потоків",
+      "i7-9850h": "6 ядер / 12 потоків",
       "i7-8665u": "4 ядра / 8 потоків",
       "i7-8650u": "4 ядра / 8 потоків",
       "i7-7820hq": "4 ядра / 8 потоків",
@@ -1748,6 +1751,7 @@
       "i5-8365u": "4 ядра / 8 потоків",
       "i5-8350u": "4 ядра / 8 потоків",
       "i5-8265u": "4 ядра / 8 потоків",
+      "i5-8250u": "4 ядра / 8 потоків",
       "i5-7300u": "2 ядра / 4 потоки",
       "i5-6300u": "2 ядра / 4 потоки",
       "i5-6200u": "2 ядра / 4 потоки",
@@ -1840,7 +1844,7 @@
     }
 
     function extractCpuFromTitle(title) {
-      const m = String(title || "").match(/\b((?:core\s+ultra\s+[x579]\s*\d{2,3}[a-z]*)|(?:i[3579][-\s]\d{4,5}[a-z]*)|(?:ryzen\s*[3579]\s*\d{4}[a-z]*)|(?:xeon\s+[a-z0-9-]+))\b/i);
+      const m = String(title || "").match(/\b((?:core\s+ultra\s+[x579]\s*\d{2,3}[a-z]*)|(?:i[3579][-\s]\d{4,5}\s*[a-z]*)|(?:ryzen\s*[3579]\s*\d{4}\s*[a-z]*)|(?:xeon\s+[a-z0-9-]+))\b/i);
       return m ? m[1].trim() : "";
     }
 
@@ -1862,21 +1866,7 @@
       const t = String(title || "").toLowerCase();
       const c = `${cpu || ""} ${title || ""}`.toLowerCase();
 
-      // 1. Точні моделі ноутбуків
-      if (/\b(latitude\s*(?:7320|7420|7520|5320|5420|5520|3420|3520)|precision\s*(?:3560|3561|5560|7560|7760)|elitebook\s*(?:830|835|840|845|850|855|640|650|1040)\s*g8\b|zbook\s*(?:firefly|power|fury|studio)\s*g8\b|thinkpad\s*(?:t14|t14s|t15|p14s|p15s|p15|p17|p1|x1\s*carbon)\s*gen\s*(?:2|9)\b)/i.test(t)) {
-        return "DDR4";
-      }
-      if (/\b(latitude\s*(?:5440|5450|5540|5550|7340|7350|7440|7450|7640|7650|9330|9430|9440|9450)|precision\s*(?:3480|3490|3570|3571|3580|3581|3590|3591|5470|5480|5490|5680|5690|7670|7680|7770|7780)|elitebook\s*(?:830|835|840|845|850|855|860|865|640|645|650|655|1040)\s*g(?:9|10|11)\b|zbook\s*(?:firefly|power|fury|studio)\s*g(?:9|10|11)\b|thinkpad\s*(?:t14|t14s|t16|p14s|p16s|p16|p1|x1\s*carbon)\s*gen\s*(?:[3-6]|1[0-2])\b|macbook\s*(?:air|pro)\s*(?:m[234]|1[3456]\b.*202[2-6]))\b/i.test(t)) {
-        return "DDR5";
-      }
-      if (/\b(latitude\s*e?\d{2}[2345]0\b|latitude\s*e5[45]50\b|latitude\s*e7[24]50\b|precision\s*(?:m2800|m4600|m4700|m4800|m6600|m6700|m6800)|elitebook\s*(?:820|840|850|725|745|755)\s*g[12]\b|probook\s*(?:430|440|450|640|650)\s*g[12]\b|zbook\s*(?:14|15|17)\s*g[12]\b|thinkpad\s*(?:t4[2345]0[sp]?|t5[2345]0|x2[2345]0|w5[2345]0|l4[345]0)|macbook\s*(?:air|pro)\s*(?:201[2-7]))\b/i.test(t)) {
-        return "DDR3";
-      }
-      if (/\b(latitude\s*(?:e?5[245]70|e?7[24]70|3[45][89]0|5[245][89]0|7[234][89]0|5[345][0123]0|7[345][0123]0)|precision\s*(?:35[1-6]\d|55[1-6]\d|75[1-6]\d|77[1-6]\d)|elitebook\s*(?:820|830|840|850|735|745|755|1040)\s*g[3-8]\b|probook\s*(?:430|440|450|640|650)\s*g[3-8]\b|zbook\s*(?:14u|15u|15|17|firefly|power|fury|studio)\s*g[3-8]\b|thinkpad\s*(?:t4[6789]0[sp]?|t5[6789]0|t14\s*gen\s*[12]|t15\s*gen\s*[12]|x2[678]0|x390|x1\s*carbon\s*gen\s*[5-9]|p5[0-3]|p7[0-3]|p15|p17))\b/i.test(t)) {
-        return "DDR4";
-      }
-
-      // 2. Визначення за процесором (ловить i5-1135G7, i7-1185G7, i5 1135G7, 11th Gen тощо)
+      // 1. Визначення за процесором (найвищий пріоритет: ловить i7-1185G7, i7-1185 G7, i9-11950H тощо)
       if (/\bcore\s*ultra\b/i.test(c) || /\bapple\s*m[234]\b/i.test(c)) {
         return "DDR5";
       }
@@ -1884,7 +1874,7 @@
         return "DDR4";
       }
 
-      const intelMatch = c.match(/\bi[3579][-\s]?(\d{4,5})([a-z]*)/i);
+      const intelMatch = c.match(/\bi[3579][-\s]?(\d{4,5})\s*([a-z]*)/i);
       if (intelMatch) {
         const digits = intelMatch[1];
         const suffix = (intelMatch[2] || "").toLowerCase();
@@ -1912,7 +1902,7 @@
       if (/\b(11th\s*gen|iris\s*xe)\b/i.test(c)) return "DDR4";
       if (/\b(1[2-5]th\s*gen)\b/i.test(c)) return "DDR5";
 
-      const amdMatch = c.match(/\bryzen\s*[3579]\s*(?:pro\s*)?(\d{4})([a-z]*)/i);
+      const amdMatch = c.match(/\bryzen\s*[3579]\s*(?:pro\s*)?(\d{4})\s*([a-z]*)/i);
       if (amdMatch) {
         const series = Number(amdMatch[1][0]);
         const thirdDigit = Number(amdMatch[1][2]);
@@ -1920,6 +1910,20 @@
         if (series === 7) return thirdDigit >= 3 ? "DDR5" : "DDR4";
         if (series === 6) return "DDR5";
         if (series >= 2 && series <= 5) return "DDR4";
+      }
+
+      // 2. Запасне визначення за точними моделями ноутбуків (якщо процесор не вказано)
+      if (/\b(thinkpad\s*p1\s*gen\s*4|latitude\s*(?:7320|7420|7520|5320|5420|5520|3420|3520)|precision\s*(?:3560|3561|5560|7560|7760)|elitebook\s*(?:830|835|840|845|850|855|640|650|1040)\s*g8\b|zbook\s*(?:firefly|power|fury|studio)\s*g8\b)\b/i.test(t)) {
+        return "DDR4";
+      }
+      if (/\b(latitude\s*(?:5440|5450|5540|5550|7340|7350|7440|7450|7640|7650|9330|9430|9440|9450)|precision\s*(?:3480|3490|3570|3571|3580|3581|3590|3591|5470|5480|5490|5680|5690|7670|7680|7770|7780)|elitebook\s*(?:830|835|840|845|850|855|860|865|640|645|650|655|1040)\s*g(?:9|10|11)\b|zbook\s*(?:firefly|power|fury|studio)\s*g(?:9|10|11)\b|thinkpad\s*(?:t14|t14s|t16|p14s|p16s|p16|x1\s*carbon)\s*gen\s*(?:[3-6]|1[0-2])\b|thinkpad\s*p1\s*gen\s*[5-7]\b)\b/i.test(t)) {
+        return "DDR5";
+      }
+      if (/\b(latitude\s*e?\d{2}[2345]0\b|latitude\s*e5[45]50\b|latitude\s*e7[24]50\b|precision\s*(?:m2800|m4600|m4700|m4800|m6600|m6700|m6800)|elitebook\s*(?:820|840|850|725|745|755)\s*g[12]\b|probook\s*(?:430|440|450|640|650)\s*g[12]\b|zbook\s*(?:14|15|17)\s*g[12]\b|thinkpad\s*(?:t4[2345]0[sp]?|t5[2345]0|x2[2345]0|w5[2345]0|l4[345]0))\b/i.test(t)) {
+        return "DDR3";
+      }
+      if (/\b(latitude\s*(?:e?5[245]70|e?7[24]70|3[45][89]0|5[245][89]0|7[234][89]0|5[345][0123]0|7[345][0123]0)|precision\s*(?:35[1-6]\d|55[1-6]\d|75[1-6]\d|77[1-6]\d)|elitebook\s*(?:820|830|840|850|735|745|755|1040)\s*g[3-8]\b|probook\s*(?:430|440|450|640|650)\s*g[3-8]\b|zbook\s*(?:14u|15u|15|17|firefly|power|fury|studio)\s*g[3-8]\b|thinkpad\s*(?:t4[6789]0[sp]?|t5[6789]0|t14\s*gen\s*[12]|t15\s*gen\s*[12]|x2[678]0|x390|x1\s*carbon\s*gen\s*[5-9]|p5[0-3]|p7[0-3]|p15|p17))\b/i.test(t)) {
+        return "DDR4";
       }
 
       return "";
@@ -1936,13 +1940,8 @@
         extractRamCapacity(extraText) ||
         extractRamCapacity(title);
 
-      // Спочатку визначаємо стандарт за реальним залізом (процесор + модель),
-      // щоб помилкове "DDR3" з таблиці/XML не перебивало 6–11 покоління
       const hardwareType = detectHardwareRamType(title, cpu);
       const explicitType = normalizeDdrStandard(`${combinedSource} ${extraText}`);
-
-      // Якщо залізо визначилось — беремо його; якщо ні — беремо явний DDR3/DDR4/DDR5;
-      // якщо і його нема, але є об'єм (наприклад "16 ГБ") — ставимо DDR4 за замовчуванням
       const finalType = hardwareType || explicitType || (capacity ? "DDR4" : "");
 
       if (capacity && finalType) return `${capacity} ${finalType}`;
@@ -1961,7 +1960,7 @@
       cpu = cpu.replace(/\bIntel\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
       cpu = cpu.replace(/\bIntel\s+Core\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
       cpu = cpu.replace(/\bIntel\s+i([3579])\s+/i, "Intel Core i$1-");
-      if (/^i([3579]-\d{4,5}[a-z]*)$/i.test(cpu)) {
+      if (/^i([3579]-\d{4,5}\s*[a-z]*)$/i.test(cpu)) {
         cpu = `Intel Core ${cpu.replace(/^i/i, "i")}`;
       }
       if (/\(\d+\s*яд/i.test(cpu)) return cpu;
@@ -1996,15 +1995,20 @@
       let rawRes = String(d.res || "").trim();
       const isTouch = /сенсор|touch/i.test(`${rawScreen} ${rawRes} ${d.touch || ""} ${d.extra || ""}`);
 
+      const hzFromScreen = [...rawScreen.matchAll(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/gi)].map(m => `${m[1]}Hz`);
+      const hzFromRes = [...rawRes.matchAll(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/gi)].map(m => `${m[1]}Hz`);
+
       rawScreen = rawScreen
         .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
         .replace(/touch\s*screen/gi, "")
+        .replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ")
         .replace(/["”](?=\s|$)/g, "")
         .trim();
 
       rawRes = rawRes
         .replace(/\s*\(?\s*touch\s*screen\s*(\(сенсорний\))?\s*\)?/gi, "")
         .replace(/touch\s*screen/gi, "")
+        .replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ")
         .trim();
 
       const resMatches = [...rawScreen.matchAll(/(\d{3,4}\s*[*x×]\s*\d{3,4})/gi)].map(m => m[0]);
@@ -2013,16 +2017,13 @@
         for (const rm of resMatches) rawScreen = rawScreen.replace(rm, " ");
       }
 
-      const hzFromScreen = [...rawScreen.matchAll(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/gi)].map(m => `${m[1]}Hz`);
-      rawScreen = rawScreen.replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ");
-
       const diagMatch = rawScreen.match(/(\d{2}(?:[.,]\d)?)/);
       const diag = diagMatch ? `${diagMatch[1].replace(".", ",")}"` : rawScreen.replace(/\s+/g, " ").trim();
 
       const cleanRes = rawRes ? rawRes.replace(/[x×]/gi, "*").replace(/\s+/g, "") : "";
       const text = appendResolutionLabel([diag, cleanRes].filter(Boolean).join(" ").trim());
 
-      const rawHz = String(d.hz || hzFromScreen[0] || "").replace(/[()]/g, "").trim();
+      const rawHz = String(d.hz || hzFromScreen[0] || hzFromRes[0] || "").replace(/[()]/g, "").trim();
       const hz = rawHz ? rawHz.replace(/\s*гц\b/i, "Hz") : "";
 
       return { text, hz, touchLabel: isTouch ? "Touch Screen (сенсорний)" : "" };
@@ -2939,13 +2940,14 @@
       const storage = liMap.get("вінчестер") || liMap.get("об'єм ssd") || "";
       const gpuInt = liMap.get("відеокарта інтегрована") || "";
       const gpuDisc = liMap.get("відеокарта дискретна") || "";
+      const vram = liMap.get("об'єм відеопам'яті") || liMap.get("відеопам'ять") || "";
       const battery = liMap.get("батарея") || liMap.get("акб") || "";
       const wear = liMap.get("рівень зносу") || liMap.get("знос") || "";
       const backlight = liMap.get("підсвітка клавіатури") || "";
       const extra = liMap.get("додаткові характеристики") || "";
       const condition = liMap.get("специфікації") || liMap.get("стан") || "";
 
-      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, battery, wear, backlight, extra, condition };
+      return { cpu, screen, res, hz, touch, ram, storage, gpuInt, gpuDisc, vram, battery, wear, backlight, extra, condition };
     }
 
     function parseXmlOffers(xmlText) {
@@ -3010,8 +3012,7 @@
 
       const sheetHasGpuInfo = Boolean(
         String(item.detail?.gpuInt || "").trim() ||
-        String(item.detail?.gpuDisc || "").trim() ||
-        String(item.detail?.vram || "").trim()
+        String(item.detail?.gpuDisc || "").trim()
       );
 
       const sheetCpu = looksLikeStorageOrCores(item.detail?.cpu) ? "" : String(item.detail?.cpu || "").trim();
@@ -3038,7 +3039,7 @@
         storage: item.detail?.storage || baseEntry.detail.storage || "",
         gpuInt: item.detail?.gpuInt || (!sheetHasGpuInfo ? baseEntry.detail.gpuInt || "" : ""),
         gpuDisc: item.detail?.gpuDisc || (!sheetHasGpuInfo ? baseEntry.detail.gpuDisc || "" : ""),
-        vram: item.detail?.vram || "",
+        vram: item.detail?.vram || baseEntry.detail.vram || "",
         battery: item.detail?.battery || baseEntry.detail.battery || "",
         wear: item.detail?.wear || baseEntry.detail.wear || "",
         backlight: item.detail?.backlight || baseEntry.detail.backlight || "",
@@ -3113,7 +3114,8 @@
       const idxCores = findHeaderIndex(cleanHeaders, [h => /ядр|поток/i.test(h)], 7);
       const idxStorage = findHeaderIndex(cleanHeaders, [h => /ssd|hdd|накопичувач|диск|вінчестер/i.test(h)], 8);
       const idxRam = findHeaderIndex(cleanHeaders, [
-        h => /\bозп\b|\bram\b|оператив|пам'?ят/i.test(h) && !/відео|ssd|hdd|диск|накопичувач/i.test(h)
+        h => /\bозп\b|\bram\b|оператив|ddr/i.test(h) && !/відео|ssd|hdd|диск|накопичувач/i.test(h),
+        h => /пам'?ят/i.test(h) && !/відео|ssd|hdd|диск|накопичувач/i.test(h)
       ], 9);
       const idxGpu = findHeaderIndex(cleanHeaders, [h => /відеокарт|^відео\b|^gpu\b/i.test(h)], 10);
       const idxVram = findHeaderIndex(cleanHeaders, [h => /^об'єм\b|відеопам|vram/i.test(h)], 11);
@@ -3176,15 +3178,17 @@
         }
 
         let rawRam = val(idxRam);
-        const ramCellCandidate = allVals.find((cell, cIdx) =>
-          cIdx !== idxStorage &&
-          cIdx !== idxVram &&
-          cIdx !== idxPrice &&
-          /^(?:(?:lp)?ddr[345]x?\s*)?\d{1,3}\s*(?:гб|gb)?(?:\s*(?:lp)?ddr[345]x?)?$/i.test(String(cell || "").trim()) &&
-          !/^(?:128|240|256|480|512|1000|1024|2000|2048)$/i.test(String(cell || "").trim())
-        );
-        if (!extractRamCapacity(rawRam) && ramCellCandidate) {
-          rawRam = [rawRam, String(ramCellCandidate).trim()].filter(Boolean).join(" ");
+        // Шукаємо об'єм ОЗП у рядку (наприклад "16 ГБ", "32", "16GB DDR4"), ігноруючи накопичувач, VRAM, ціну та екран
+        const excludedCols = new Set([idxCode, idxPrice, idxTitle, idxScreen, idxCpu, idxCores, idxStorage, idxGpu, idxVram, idxBattery, idxDate]);
+        for (let cIdx = 0; cIdx < allVals.length; cIdx++) {
+          if (excludedCols.has(cIdx)) continue;
+          const cellStr = String(allVals[cIdx] || "").trim();
+          if (!cellStr) continue;
+          if (extractRamCapacity(cellStr)) {
+            if (!extractRamCapacity(rawRam)) {
+              rawRam = [rawRam, cellStr].filter(Boolean).join(" ");
+            }
+          }
         }
 
         const extraJoined = [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / ");
