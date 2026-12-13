@@ -200,6 +200,58 @@
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.62);
     }
 
+    .theme-switch {
+      position: relative;
+      width: 58px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+    .theme-switch:hover {
+      border-color: #bae6fd;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
+    }
+    .theme-switch-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #94a3b8;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .theme-switch-thumb svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+    .theme-switch .icon-sun { display: none; }
+    .theme-switch .icon-moon { display: block; }
+    :root[data-theme="light"] .theme-switch {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(251, 191, 36, 0.85);
+    }
+    :root[data-theme="light"] .theme-switch-thumb {
+      transform: translateX(26px);
+      background: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+    }
+    :root[data-theme="light"] .theme-switch .icon-sun { display: block; }
+    :root[data-theme="light"] .theme-switch .icon-moon { display: none; }
+
     .card-actions {
       display: flex;
       gap: 8px;
@@ -1357,7 +1409,17 @@
             </a>
           </div>
         </div>
-        <button id="themeToggle" class="btn" type="button">Тема: Темна</button>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-label="Перемкнути тему" title="Перемкнути тему">
+          <span class="theme-switch-thumb" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
   </header>
@@ -1744,7 +1806,9 @@
 
     function syncThemeLabel() {
       const isDark = document.documentElement.dataset.theme === "dark";
-      themeToggle.textContent = isDark ? "Тема: Темна" : "Тема: Світла";
+      themeToggle.setAttribute("aria-checked", String(!isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
+      themeToggle.setAttribute("title", isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
     }
     function updateStickyOffset() {
       const h = document.querySelector("header")?.offsetHeight || 118;
@@ -2248,14 +2312,14 @@
       const d = item.detail || {};
       const rows = [];
 
-      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title);
-      if (cpuFull) {
-        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
-      }
-
       const scr = formatScreenFull(d);
       if (scr.text || scr.touchLabel) {
         rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.screen}</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}${scr.touchLabel ? ` • <b>${scr.touchLabel}</b>` : ""}</span></div>`);
+      }
+
+      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title);
+      if (cpuFull) {
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
       }
 
       if (d.ram) {
