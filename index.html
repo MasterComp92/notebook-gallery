@@ -795,18 +795,36 @@
       flex: 1;
     }
     .card-title { font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: 0.15px; color: var(--text); }
-    .specs-list {
+   .specs-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 12.5px;
-      color: var(--muted);
+      gap: 7px;
+      font-size: 13px;
+    }
+    .spec-label { color: var(--text); font-weight: 600; min-width: 68px; flex-shrink: 0; }
+    .spec-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
       line-height: 1.35;
     }
-    .spec-line { display: flex; gap: 6px; align-items: flex-start; }
-    .spec-label { color: var(--text); font-weight: 600; min-width: 68px; flex-shrink: 0; }
-    .spec-val { color: var(--muted); word-break: break-word; flex: 1; min-width: 0; }
-    .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
+    .spec-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spec-val {
+      flex: 1;
+      min-width: 0;
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-word;
+    }
     .hz-pill {
       display: inline-block;
       white-space: nowrap;
@@ -842,10 +860,19 @@
       line-height: 1.35;
       width: 100%;
     }
+    .gpu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
     .gpu-type-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
       white-space: nowrap;
     }
     .price-row {
@@ -1923,7 +1950,7 @@
 
     function formatGpuLinesHtml(gpus) {
       return gpus.map(g => {
-        const typeLabel = g.type === "dedicated" ? "Дискретна:" : "Інтегрована:";
+        const typeLabel = g.type === "dedicated" ? "ДИСКР:" : "ІНТ:";
         const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
         return `<div class="gpu-line"><span class="gpu-type-tag">${typeLabel}</span><span>${g.name}</span>${vramBadge}</div>`;
       }).join("");
@@ -2206,23 +2233,41 @@
       return true;
     }
 
+    const SPEC_ICONS = {
+      cpu: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
+      screen: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+      ram: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="10" rx="2"/><path d="M6 16v3M10 16v3M14 16v3M18 16v3M7 10v2M12 10v2M17 10v2"/></svg>`,
+      storage: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M8 6h8"/></svg>`,
+      gpu: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="18" height="11" rx="2"/><circle cx="8" cy="11.5" r="2.2"/><circle cx="14.5" cy="11.5" r="2.2"/><path d="M20 9h2v5h-2M6 17v2M16 17v2"/></svg>`
+    };
+
     function renderCardSpecs(item) {
       const d = item.detail || {};
       const rows = [];
-      const purposesText = formatPurposesList(item.purposes, item.price);
-      rows.push(`<div class="spec-line"><span class="spec-label">Для чого:</span><span class="spec-val">${purposesText}</span></div>`);
+
       const cpuFull = formatCpuFull(d.cpu, d.cores);
-      if (cpuFull) rows.push(`<div class="spec-line"><span class="spec-label">CPU:</span><span class="spec-val">${cpuFull}</span></div>`);
+      if (cpuFull) {
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
+      }
+
       const scr = formatScreenFull(d);
       if (scr.text || scr.touchLabel) {
-        rows.push(`<div class="spec-line"><span class="spec-label">Екран:</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}${scr.touchLabel ? ` • <b>${scr.touchLabel}</b>` : ""}</span></div>`);
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.screen}</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}${scr.touchLabel ? ` • <b>${scr.touchLabel}</b>` : ""}</span></div>`);
       }
-      if (d.ram) rows.push(`<div class="spec-line"><span class="spec-label">ОЗП:</span><span class="spec-val">${d.ram}</span></div>`);
-      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-label">Диск:</span><span class="spec-val">${d.storage}</span></div>`);
+
+      if (d.ram) {
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.ram}</span><span class="spec-val">${d.ram}</span></div>`);
+      }
+
+      if (d.storage) {
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.storage}</span><span class="spec-val">${d.storage}</span></div>`);
+      }
+
       const gpus = splitGpuList(d);
       if (gpus.length) {
-        rows.push(`<div class="spec-line"><span class="spec-label">Відео:</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.gpu}</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
       }
+
       return rows.join("");
     }
 
