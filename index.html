@@ -805,7 +805,7 @@
     }
     .spec-line { display: flex; gap: 6px; align-items: flex-start; }
     .spec-label { color: var(--text); font-weight: 600; min-width: 68px; flex-shrink: 0; }
-    .spec-val { color: var(--muted); word-break: break-word; }
+    .spec-val { color: var(--muted); word-break: break-word; flex: 1; min-width: 0; }
     .gpu-stack { display: flex; flex-direction: column; gap: 2px; }
     .hz-pill {
       display: inline-block;
@@ -840,6 +840,7 @@
       align-items: baseline;
       gap: 4px;
       line-height: 1.35;
+      width: 100%;
     }
     .gpu-type-tag {
       font-size: 11px;
