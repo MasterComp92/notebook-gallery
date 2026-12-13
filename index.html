@@ -2246,7 +2246,7 @@
       const rows = [];
 
       const cpuFull = formatCpuFull(d.cpu, d.cores);
-      if (cpuFull) {
+      if (cpuFull && !/^(ssd|hdd|nvme)\b/i.test(cpuFull)) {
         rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
       }
 
@@ -2946,12 +2946,18 @@
         const numPrice = Number(priceRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
         const addedDateMs = parseAddedDateMs(rawDateVal);
+        let rawCpu = val(idxCpu);
+        let rawStorage = val(idxStorage);
+        if (/^(ssd|hdd|nvme|m\.2)\b/i.test(rawCpu) && !rawStorage) {
+          rawStorage = rawCpu;
+          rawCpu = "";
+        }
+
         const detail = {
           screen: val(idxScreen),
-          cpu: val(idxCpu),
+          cpu: rawCpu,
           cores: val(idxCores),
-          storage: val(idxStorage),
-          ram: val(idxRam),
+          storage: rawStorage,
           gpuInt: val(idxGpu),
           vram: val(idxVram),
           extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
