@@ -1494,7 +1494,7 @@
         <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
       </div>
       <div class="controls-center">
-        <input id="searchInput" type="search" placeholder="пошук за моделлю, кодом, DDR3/DDR4/DDR5..." aria-label="Пошук за моделлю або кодом товару" />
+        <input id="searchInput" type="search" placeholder="пошук за моделлю, кодом, DDR3/DDR4/DDR5/LPDDR4x..." aria-label="Пошук за моделлю або кодом товару" />
       </div>
       <div class="filter-right">
         <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
@@ -1609,7 +1609,7 @@
             <select id="fRamType" aria-label="Тип ОЗП">
               <option value="all">Тип пам'яті: Усі</option>
               <option value="ddr3">DDR3</option>
-              <option value="ddr4">DDR4</option>
+              <option value="ddr4">DDR4 / LPDDR4x</option>
               <option value="ddr5">DDR5</option>
             </select>
           </div>
@@ -1759,12 +1759,12 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 ГБ DDR4" }, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 ГБ DDR4" }, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: { ram: "8 ГБ DDR4" }, photos: [] }
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 ГБ DDR4" }, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 ГБ DDR4" }, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 4, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6700, orderIdx: 5, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 8000, orderIdx: 6, detail: { ram: "8 ГБ DDR4" }, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1844,31 +1844,44 @@
       return m ? m[1].trim() : "";
     }
 
-    function detectRamType(title, cpu, existingRam = "", extraText = "") {
-      const combinedAll = `${existingRam} ${extraText} ${title} ${cpu}`;
-      const explicitMatch = combinedAll.match(/\b(lp)?ddr([345])x?\b/i);
-      if (explicitMatch) {
-        return `DDR${explicitMatch[2]}`;
+    function isIncompatibleRamType(title, cpu, ramType) {
+      const type = String(ramType || "").toUpperCase();
+      if (!type) return false;
+      const t = `${title || ""} ${cpu || ""}`.toLowerCase();
+
+      if (type === "DDR3") {
+        if (/\b(i[3579]-1[1-9]\d{3}|core\s*ultra|iris\s*xe)\b/i.test(t)) return true;
+        if (/\b(latitude\s*(?:7420|7430|7440|7450|5420|5430|5440|5450|3420|3430|3440)|precision\s*(?:3560|3570|3580|5560|5570))\b/i.test(t)) return true;
       }
 
+      if (type === "DDR5") {
+        if (/\b(latitude\s*(?:e?7450|e?7470|7480|7490|7400|7410|7420|5480|5490|5400|5410|5420)|i[3579]-[4-9]\d{3}|i[3579]-10\d{3}|i[3579]-11\d{3})\b/i.test(t)) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    function detectRamType(title, cpu, existingRam = "", extraText = "") {
       const t = String(title || "").toLowerCase();
       const c = `${cpu || ""} ${title || ""}`.toLowerCase();
 
-      // 1. Модель ноутбука (точні серії та покоління шасі)
-      // DDR5 моделі
+      // 1. Точні моделі ноутбуків (найвищий пріоритет)
+      if (/\b(latitude\s*7420|latitude\s*7320|latitude\s*7520|latitude\s*5420|latitude\s*5520|latitude\s*3420|latitude\s*3520)\b/i.test(t)) {
+        return "LPDDR4x";
+      }
       if (/\b(latitude\s*(?:5440|5450|5540|5550|7340|7350|7440|7450|7640|7650|9330|9430|9440|9450)|precision\s*(?:3480|3490|3570|3571|3580|3581|3590|3591|5470|5480|5490|5680|5690|7670|7680|7770|7780)|elitebook\s*(?:830|835|840|845|850|855|860|865|640|645|650|655|1040)\s*g(?:9|10|11)|zbook\s*(?:firefly|power|fury|studio)\s*g(?:9|10|11)|thinkpad\s*(?:t14|t14s|t16|p14s|p16s|p16|p1|x1\s*carbon)\s*gen\s*[3-6]|macbook\s*(?:air|pro)\s*(?:m[234]|1[3456]\b.*202[2-6]))\b/i.test(t)) {
         return "DDR5";
       }
-      // DDR3 моделі
       if (/\b(latitude\s*e?\d{2}[2345]0\b|latitude\s*e5[45]50\b|latitude\s*e7[24]50\b|precision\s*(?:m2800|m4600|m4700|m4800|m6600|m6700|m6800)|elitebook\s*(?:820|840|850|725|745|755)\s*g[12]\b|probook\s*(?:430|440|450|640|650)\s*g[12]\b|zbook\s*(?:14|15|17)\s*g[12]\b|thinkpad\s*(?:t4[2345]0[sp]?|t5[2345]0|x2[2345]0|w5[2345]0|l4[345]0)|macbook\s*(?:air|pro)\s*(?:201[2-7]))\b/i.test(t)) {
         return "DDR3";
       }
-      // DDR4 моделі (перехідні 6–7 покоління, де виробник уже перейшов на DDR4)
       if (/\b(latitude\s*(?:e?5[245]70|e?7[24]70|3[45][89]0|5[245][89]0|7[234][89]0|5[345][0123]0|7[345][0123]0)|precision\s*(?:35[1-6]\d|55[1-6]\d|75[1-6]\d|77[1-6]\d)|elitebook\s*(?:820|830|840|850|735|745|755|1040)\s*g[3-8]\b|probook\s*(?:430|440|450|640|650)\s*g[3-8]\b|zbook\s*(?:14u|15u|15|17|firefly|power|fury|studio)\s*g[3-8]\b|thinkpad\s*(?:t4[6789]0[sp]?|t5[6789]0|t14\s*gen\s*[12]|t15\s*gen\s*[12]|x2[678]0|x390|x1\s*carbon\s*gen\s*[5-9]|p5[0-3]|p7[0-3]|p15|p17))\b/i.test(t)) {
         return "DDR4";
       }
 
-      // 2. Визначення за процесором (Intel / AMD / Apple)
+      // 2. Визначення за процесором / графікою
       if (/\bcore\s*ultra\b/i.test(c) || /\bapple\s*m[234]\b/i.test(c)) {
         return "DDR5";
       }
@@ -1882,14 +1895,15 @@
         const suffix = (intelMatch[2] || "").toLowerCase();
         const gen = digits.length === 5 ? Number(digits.slice(0, 2)) : Number(digits.slice(0, 1));
         if (gen >= 12) {
-          // Частина бюджетних/корпоративних 12–13 gen (напр. Latitude 5430 / ThinkPad T14 Gen 3 Intel) буває на DDR4 або DDR5
           if (/\b(latitude\s*(?:3430|3530|5430|5530)|probook\s*4[45]0\s*g9|thinkpad\s*(?:l14|l15|e14|e15)\s*gen\s*[34])\b/i.test(t)) {
             return "DDR4";
           }
           return "DDR5";
         }
+        if (gen === 11) {
+          return /\b(iris\s*xe|g7|g4)\b/i.test(`${c} ${extraText}`) ? "LPDDR4x" : "DDR4";
+        }
         if (gen >= 6) {
-          // Частина тонких моделей 6–7 gen (напр. ThinkPad X1 Carbon Gen 4/5, Latitude E7270 ранні) могла мати LPDDR3, якщо є suffix U і серія X1 Gen 4
           if (gen === 6 && /\b(x1\s*carbon\s*gen\s*4|xps\s*13\s*9350)\b/i.test(t) && suffix.includes("u")) {
             return "DDR3";
           }
@@ -1904,20 +1918,19 @@
       if (amdMatch) {
         const series = Number(amdMatch[1][0]);
         const thirdDigit = Number(amdMatch[1][2]);
-        // Ryzen 7020 / 7030 / 7035 / 7040 / 8040 / AI 300
         if (series >= 8) return "DDR5";
-        if (series === 7) {
-          if (thirdDigit >= 3) return "DDR5"; // 7535U, 7735HS, 7840HS тощо
-          return "DDR4"; // 7330U, 7530U, 7730U — архітектура Barcelo-R на DDR4
-        }
+        if (series === 7) return thirdDigit >= 3 ? "DDR5" : "DDR4";
         if (series === 6) return "DDR5";
         if (series >= 2 && series <= 5) return "DDR4";
       }
 
-      if (/\bxeon\b/i.test(c)) {
-        const xeonNum = Number((c.match(/\bxeon\s*(?:e-?|w-?)?(\d{4})/i) || [])[1] || 0);
-        if (xeonNum >= 2100 || xeonNum >= 1000 && xeonNum < 2000) return "DDR4";
-        if (xeonNum >= 1500 && xeonNum < 1600) return "DDR4"; // E3-1505M v5/v6
+      // 3. Якщо в тексті вже явно написано тип — перевіряємо, чи не суперечить він моделі/процу
+      const explicitMatch = `${existingRam} ${extraText}`.match(/\b(lp)?ddr([345])x?\b/i);
+      if (explicitMatch) {
+        const candidateType = `${explicitMatch[1] ? "LPDDR" : "DDR"}${explicitMatch[2]}${/x$/i.test(explicitMatch[0]) ? "x" : ""}`;
+        if (!isIncompatibleRamType(title, cpu, candidateType)) {
+          return candidateType;
+        }
       }
 
       return "";
@@ -1927,9 +1940,17 @@
       const base = String(rawRam || "").trim();
       const detectedType = detectRamType(title, cpu, base, extraText);
       if (!base) return "";
-      if (/\b(lp)?ddr[345]x?\b/i.test(base)) {
+
+      const hasType = /\b(lp)?ddr[345]x?\b/i.test(base);
+      if (hasType) {
+        const currentMatch = base.match(/\b(lp)?ddr([345])x?\b/i);
+        const currentType = currentMatch ? `${currentMatch[1] ? "LPDDR" : "DDR"}${currentMatch[2]}${/x$/i.test(currentMatch[0]) ? "x" : ""}` : "";
+        if (detectedType && isIncompatibleRamType(title, cpu, currentType)) {
+          return base.replace(/\b(lp)?ddr[345]x?\b/gi, detectedType);
+        }
         return base.replace(/\b(lp)?ddr([345])x?\b/gi, (_, lp, num) => `${lp ? "LPDDR" : "DDR"}${num}`);
       }
+
       return detectedType ? `${base} ${detectedType}` : base;
     }
 
@@ -2368,7 +2389,11 @@
       }
 
       if (fRamType.value !== "all") {
-        if (!new RegExp(`\\b(?:lp)?${fRamType.value}x?\\b`, "i").test(ramStr)) return false;
+        if (fRamType.value === "ddr4") {
+          if (!/\b(?:lp)?ddr4x?\b/i.test(ramStr)) return false;
+        } else if (!new RegExp(`\\b(?:lp)?${fRamType.value}x?\\b`, "i").test(ramStr)) {
+          return false;
+        }
       }
 
       if (fStorage.value !== "all") {
