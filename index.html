@@ -1763,12 +1763,12 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 ГБ DDR4" }, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 ГБ DDR4" }, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 4, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6700, orderIdx: 5, detail: { ram: "8 ГБ DDR3" }, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 8000, orderIdx: 6, detail: { ram: "8 ГБ DDR4" }, photos: [] }
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 GB" }, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 GB" }, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 GB" }, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 4, detail: { ram: "8 GB" }, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6700, orderIdx: 5, detail: { ram: "8 GB" }, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 8000, orderIdx: 6, detail: { ram: "8 GB" }, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1848,107 +1848,24 @@
       return m ? m[1].trim() : "";
     }
 
-    function normalizeDdrStandard(rawType) {
-      const m = String(rawType || "").match(/\b(?:lp)?ddr([345])x?\b/i);
-      return m ? `DDR${m[1]}` : "";
-    }
-
-    function extractRamCapacity(rawText) {
-      const s = String(rawText || "");
-      const mUnit = s.match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\s*(?:гб|gb)\b/i);
-      if (mUnit) return `${mUnit[1]} ГБ`;
-      const mBare = s.trim().match(/^(4|6|8|12|16|20|24|32|36|40|48|64|96|128)$/);
-      if (mBare) return `${mBare[1]} ГБ`;
+    function extractRamGbOnly(rawText) {
+      const s = String(rawText || "").trim();
+      if (!s) return "";
+      // Якщо у тексті є значення разом з GB або ГБ (але не TB/ТБ)
+      const mUnit = s.match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\s*(?:gb|гб)\b/i);
+      if (mUnit) return `${mUnit[1]} GB`;
+      // Якщо просто число у комірці (наприклад "16" або "32")
+      const mBare = s.match(/^(4|6|8|12|16|20|24|32|36|40|48|64|96|128)$/);
+      if (mBare) return `${mBare[1]} GB`;
       return "";
     }
 
-    function detectHardwareRamType(title, cpu) {
-      const t = String(title || "").toLowerCase();
-      const c = `${cpu || ""} ${title || ""}`.toLowerCase();
-
-      // 1. Визначення за процесором (найвищий пріоритет: ловить i7-1185G7, i7-1185 G7, i9-11950H тощо)
-      if (/\bcore\s*ultra\b/i.test(c) || /\bapple\s*m[234]\b/i.test(c)) {
-        return "DDR5";
-      }
-      if (/\bapple\s*m1\b/i.test(c)) {
-        return "DDR4";
-      }
-
-      const intelMatch = c.match(/\bi[3579][-\s]?(\d{4,5})\s*([a-z]*)/i);
-      if (intelMatch) {
-        const digits = intelMatch[1];
-        const suffix = (intelMatch[2] || "").toLowerCase();
-        const gen = digits.length === 5 ? Number(digits.slice(0, 2)) : Number(digits.slice(0, 1));
-        if (gen >= 12) {
-          if (/\b(latitude\s*(?:3430|3530|5430|5530)|probook\s*4[45]0\s*g9|thinkpad\s*(?:l14|l15|e14|e15)\s*gen\s*[34])\b/i.test(t)) {
-            return "DDR4";
-          }
-          return "DDR5";
-        }
-        if (gen === 11) {
-          return "DDR4";
-        }
-        if (gen >= 6) {
-          if (gen === 6 && /\b(x1\s*carbon\s*gen\s*4|xps\s*13\s*9350)\b/i.test(t) && suffix.includes("u")) {
-            return "DDR3";
-          }
-          return "DDR4";
-        }
-        if (gen >= 2 && gen <= 5) {
-          return "DDR3";
-        }
-      }
-
-      if (/\b(11th\s*gen|iris\s*xe)\b/i.test(c)) return "DDR4";
-      if (/\b(1[2-5]th\s*gen)\b/i.test(c)) return "DDR5";
-
-      const amdMatch = c.match(/\bryzen\s*[3579]\s*(?:pro\s*)?(\d{4})\s*([a-z]*)/i);
-      if (amdMatch) {
-        const series = Number(amdMatch[1][0]);
-        const thirdDigit = Number(amdMatch[1][2]);
-        if (series >= 8) return "DDR5";
-        if (series === 7) return thirdDigit >= 3 ? "DDR5" : "DDR4";
-        if (series === 6) return "DDR5";
-        if (series >= 2 && series <= 5) return "DDR4";
-      }
-
-      // 2. Запасне визначення за точними моделями ноутбуків (якщо процесор не вказано)
-      if (/\b(thinkpad\s*p1\s*gen\s*4|latitude\s*(?:7320|7420|7520|5320|5420|5520|3420|3520)|precision\s*(?:3560|3561|5560|7560|7760)|elitebook\s*(?:830|835|840|845|850|855|640|650|1040)\s*g8\b|zbook\s*(?:firefly|power|fury|studio)\s*g8\b)\b/i.test(t)) {
-        return "DDR4";
-      }
-      if (/\b(latitude\s*(?:5440|5450|5540|5550|7340|7350|7440|7450|7640|7650|9330|9430|9440|9450)|precision\s*(?:3480|3490|3570|3571|3580|3581|3590|3591|5470|5480|5490|5680|5690|7670|7680|7770|7780)|elitebook\s*(?:830|835|840|845|850|855|860|865|640|645|650|655|1040)\s*g(?:9|10|11)\b|zbook\s*(?:firefly|power|fury|studio)\s*g(?:9|10|11)\b|thinkpad\s*(?:t14|t14s|t16|p14s|p16s|p16|x1\s*carbon)\s*gen\s*(?:[3-6]|1[0-2])\b|thinkpad\s*p1\s*gen\s*[5-7]\b)\b/i.test(t)) {
-        return "DDR5";
-      }
-      if (/\b(latitude\s*e?\d{2}[2345]0\b|latitude\s*e5[45]50\b|latitude\s*e7[24]50\b|precision\s*(?:m2800|m4600|m4700|m4800|m6600|m6700|m6800)|elitebook\s*(?:820|840|850|725|745|755)\s*g[12]\b|probook\s*(?:430|440|450|640|650)\s*g[12]\b|zbook\s*(?:14|15|17)\s*g[12]\b|thinkpad\s*(?:t4[2345]0[sp]?|t5[2345]0|x2[2345]0|w5[2345]0|l4[345]0))\b/i.test(t)) {
-        return "DDR3";
-      }
-      if (/\b(latitude\s*(?:e?5[245]70|e?7[24]70|3[45][89]0|5[245][89]0|7[234][89]0|5[345][0123]0|7[345][0123]0)|precision\s*(?:35[1-6]\d|55[1-6]\d|75[1-6]\d|77[1-6]\d)|elitebook\s*(?:820|830|840|850|735|745|755|1040)\s*g[3-8]\b|probook\s*(?:430|440|450|640|650)\s*g[3-8]\b|zbook\s*(?:14u|15u|15|17|firefly|power|fury|studio)\s*g[3-8]\b|thinkpad\s*(?:t4[6789]0[sp]?|t5[6789]0|t14\s*gen\s*[12]|t15\s*gen\s*[12]|x2[678]0|x390|x1\s*carbon\s*gen\s*[5-9]|p5[0-3]|p7[0-3]|p15|p17))\b/i.test(t)) {
-        return "DDR4";
-      }
-
-      return "";
-    }
-
-    function formatRamWithType(rawRam, title, cpu, extraText = "", fallbackRam = "") {
-      const base = String(rawRam || "").trim();
-      const fallback = String(fallbackRam || "").trim();
-      const combinedSource = [base, fallback].filter(Boolean).join(" ");
-
-      const capacity =
-        extractRamCapacity(base) ||
-        extractRamCapacity(fallback) ||
-        extractRamCapacity(extraText) ||
-        extractRamCapacity(title);
-
-      const hardwareType = detectHardwareRamType(title, cpu);
-      const explicitType = normalizeDdrStandard(`${combinedSource} ${extraText}`);
-      const finalType = hardwareType || explicitType || (capacity ? "DDR4" : "");
-
-      if (capacity && finalType) return `${capacity} ${finalType}`;
-      if (capacity) return capacity;
-      if (finalType) return finalType;
-
-      return base.replace(/\b(?:lp)?ddr([345])x?\b/gi, (_, num) => `DDR${num}`);
+    function formatRamDisplay(rawRam, xmlRam = "") {
+      const gb = extractRamGbOnly(rawRam) || extractRamGbOnly(xmlRam);
+      if (gb) return gb;
+      const cleaned = String(rawRam || xmlRam || "").trim();
+      if (!cleaned || /^(?:lp)?ddr[345]x?$/i.test(cleaned)) return "";
+      return cleaned.replace(/\b(?:lp)?ddr([345])x?\b/gi, "").replace(/\s+/g, " ").trim();
     }
 
     function formatCpuFull(rawCpu, rawCores, fallbackTitle = "") {
@@ -2334,8 +2251,7 @@
 
     function getResolvedRamText(item) {
       const d = item.detail || {};
-      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title);
-      return formatRamWithType(d.ram, item.title, cpuFull, d.extra, d.xmlRam);
+      return formatRamDisplay(d.ram, d.xmlRam);
     }
 
     function buildSpecText(item) {
@@ -2388,7 +2304,7 @@
       }
 
       if (fRamType.value !== "all") {
-        if (!new RegExp(`\\b${fRamType.value}\\b`, "i").test(ramStr)) return false;
+        if (!new RegExp(`\\b${fRamType.value}\\b`, "i").test(`${item.detail?.ram || ""} ${item.detail?.xmlRam || ""}`)) return false;
       }
 
       if (fStorage.value !== "all") {
@@ -2656,7 +2572,7 @@
         }
 
         if (ramNum > 0 && ramNum < 16 && tier !== "entry") {
-          bullets.push("За потреби додавання ОЗП до 16–32 ГБ ще додає плавності в іграх та графічних програмах.");
+          bullets.push("За потреби додавання ОЗП до 16–32 GB ще додає плавності в іграх та графічних програмах.");
         }
 
         const chipsHtml = fpsList.map(f => `<span class="fps-chip"><b>${f.game}:</b> ${f.fps}</span>`).join("");
@@ -2684,7 +2600,7 @@
           ];
 
       if (ramNum >= 16) {
-        bullets.push("16 ГБ і більше ОЗП дозволяють комфортно тримати відкритими багато програм одночасно.");
+        bullets.push(`${ramFull} ОЗП дозволяє комфортно тримати відкритими багато програм одночасно.`);
       }
 
       return `
@@ -3021,10 +2937,8 @@
       const resolvedCpu = sheetCpu || xmlCpu || titleCpu || "";
 
       const sheetCores = looksLikeStorageOrCores(item.detail?.cores) ? "" : String(item.detail?.cores || "").trim();
-      const sheetRam = item.detail?.ram || "";
       const xmlRam = baseEntry.detail.ram || "";
-      const resolvedExtra = item.detail?.extra || baseEntry.detail.extra || "";
-      const resolvedRam = formatRamWithType(sheetRam, item.title, resolvedCpu, resolvedExtra, xmlRam);
+      const resolvedRam = formatRamDisplay(item.detail?.ram, xmlRam);
 
       const mergedDetail = {
         ...item.detail,
@@ -3043,7 +2957,7 @@
         battery: item.detail?.battery || baseEntry.detail.battery || "",
         wear: item.detail?.wear || baseEntry.detail.wear || "",
         backlight: item.detail?.backlight || baseEntry.detail.backlight || "",
-        extra: resolvedExtra,
+        extra: item.detail?.extra || baseEntry.detail.extra || "",
         condition: item.detail?.condition || baseEntry.detail.condition || ""
       };
       return {
@@ -3178,21 +3092,18 @@
         }
 
         let rawRam = val(idxRam);
-        // Шукаємо об'єм ОЗП у рядку (наприклад "16 ГБ", "32", "16GB DDR4"), ігноруючи накопичувач, VRAM, ціну та екран
-        const excludedCols = new Set([idxCode, idxPrice, idxTitle, idxScreen, idxCpu, idxCores, idxStorage, idxGpu, idxVram, idxBattery, idxDate]);
-        for (let cIdx = 0; cIdx < allVals.length; cIdx++) {
-          if (excludedCols.has(cIdx)) continue;
-          const cellStr = String(allVals[cIdx] || "").trim();
-          if (!cellStr) continue;
-          if (extractRamCapacity(cellStr)) {
-            if (!extractRamCapacity(rawRam)) {
-              rawRam = [rawRam, cellStr].filter(Boolean).join(" ");
+        if (!extractRamGbOnly(rawRam)) {
+          const excludedCols = new Set([idxCode, idxPrice, idxTitle, idxScreen, idxCpu, idxCores, idxStorage, idxGpu, idxVram, idxBattery, idxDate]);
+          for (let cIdx = 0; cIdx < allVals.length; cIdx++) {
+            if (excludedCols.has(cIdx)) continue;
+            const gbFound = extractRamGbOnly(allVals[cIdx]);
+            if (gbFound) {
+              rawRam = gbFound;
+              break;
             }
           }
         }
-
-        const extraJoined = [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / ");
-        rawRam = formatRamWithType(rawRam, title, rawCpu, extraJoined);
+        rawRam = formatRamDisplay(rawRam);
 
         const detail = {
           screen: val(idxScreen),
@@ -3202,7 +3113,7 @@
           ram: rawRam,
           gpuInt: val(idxGpu),
           vram: val(idxVram),
-          extra: extraJoined,
+          extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
           battery: val(idxBattery),
           backlight: val(idxBacklight),
           condition: val(idxCondition),
