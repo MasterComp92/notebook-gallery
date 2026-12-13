@@ -1666,12 +1666,14 @@
       "i9-10885h": "8 ядер / 16 потоків",
       "i9-12950hx": "16 ядер / 24 потоки",
       "i9-8950hk": "6 ядер / 12 потоків",
+      "i7-12700h": "14 ядер / 20 потоків",
       "i7-1185g7": "4 ядра / 8 потоків",
       "i7-11800h": "8 ядер / 16 потоків",
       "i7-10610u": "4 ядра / 8 потоків",
       "i7-8665u": "4 ядра / 8 потоків",
       "i7-8650u": "4 ядра / 8 потоків",
       "i7-7820hq": "4 ядра / 8 потоків",
+      "i5-12500h": "12 ядер / 16 потоків",
       "i5-1145g7": "4 ядра / 8 потоків",
       "i5-1135g7": "4 ядра / 8 потоків",
       "i5-1035g1": "4 ядра / 8 потоків",
@@ -1758,16 +1760,36 @@
         .filter(u => !/(blank|sheet|spec|passport|list|анкета|бланк)/i.test(u));
     }
 
-    function formatCpuFull(rawCpu, rawCores) {
-      if (!rawCpu) return "";
-      let cpu = String(rawCpu).trim();
+    function looksLikeStorageOrCores(val) {
+      const s = String(val || "").trim();
+      if (!s) return false;
+      if (/^(ssd|hdd|nvme|m\.2|\d+\s*(?:gb|гб|tb|тб))/i.test(s)) return true;
+      if (/^\d+\s*яд/i.test(s)) return true;
+      return false;
+    }
+
+    function extractCpuFromTitle(title) {
+      const m = String(title || "").match(/\b((?:core\s+ultra\s+[x579]\s*\d{2,3}[a-z]*)|(?:i[3579]-\d{4,5}[a-z]*)|(?:ryzen\s*[3579]\s*\d{4}[a-z]*)|(?:xeon\s+[a-z0-9-]+))\b/i);
+      return m ? m[1].trim() : "";
+    }
+
+    function formatCpuFull(rawCpu, rawCores, fallbackTitle = "") {
+      let cpu = String(rawCpu || "").trim();
+      if (looksLikeStorageOrCores(cpu)) cpu = "";
+      if (!cpu && fallbackTitle) cpu = extractCpuFromTitle(fallbackTitle);
+      if (!cpu) return "";
+
       cpu = cpu.replace(/\bIntel\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
       cpu = cpu.replace(/\bIntel\s+Core\s+I([3579])\s*-\s*/i, "Intel Core i$1-");
       cpu = cpu.replace(/\bIntel\s+i([3579])\s+/i, "Intel Core i$1-");
+      if (/^i([3579]-\d{4,5}[a-z]*)$/i.test(cpu)) {
+        cpu = `Intel Core ${cpu.replace(/^i/i, "i")}`;
+      }
       if (/\(\d+\s*яд/i.test(cpu)) return cpu;
 
       const norm = cpu.toLowerCase().replace(/\s+/g, " ");
-      const coresText = (rawCores && String(rawCores).trim()) || CPU_CORES_MAP[norm] || Object.entries(CPU_CORES_MAP).find(([k]) => norm.includes(k))?.[1] || "";
+      const cleanCores = rawCores && !looksLikeStorageOrCores(rawCores) ? String(rawCores).trim() : "";
+      const coresText = cleanCores || CPU_CORES_MAP[norm] || Object.entries(CPU_CORES_MAP).find(([k]) => norm.includes(k))?.[1] || "";
       return coresText ? `${cpu} (${coresText})` : cpu;
     }
 
@@ -2140,7 +2162,7 @@
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
-      const cpuText = `${item.title || ""} ${d.cpu || ""}`.toLowerCase();
+      const cpuText = `${item.title || ""} ${looksLikeStorageOrCores(d.cpu) ? "" : (d.cpu || "")}`.toLowerCase();
 
       if (fIntelCpu.value !== "all") {
         if (fIntelCpu.value.startsWith("ultra ")) {
@@ -2226,7 +2248,7 @@
       const d = item.detail || {};
       const rows = [];
 
-      const cpuFull = formatCpuFull(d.cpu, d.cores);
+      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title);
       if (cpuFull) {
         rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
       }
@@ -2356,7 +2378,7 @@
       const d = item.detail || {};
       const gpus = splitGpuList(d);
       const gpuText = gpus.map(g => `${g.name} ${g.vram || ""}`).join(" ").toLowerCase();
-      const cpuText = String(d.cpu || "").toLowerCase();
+      const cpuText = String(formatCpuFull(d.cpu, d.cores, item.title) || "").toLowerCase();
       const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
 
@@ -2522,7 +2544,7 @@
       if (usageContainer) usageContainer.innerHTML = buildUsageGuideHtml(item);
 
       const d = item.detail || {};
-      const cpuFull = formatCpuFull(d.cpu, d.cores) || "Уточнюйте";
+      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title) || "Уточнюйте";
       const scr = formatScreenFull(d);
       const screenDisplay = [
         scr.text,
@@ -2798,10 +2820,17 @@
         String(item.detail?.vram || "").trim()
       );
 
+      const sheetCpu = looksLikeStorageOrCores(item.detail?.cpu) ? "" : String(item.detail?.cpu || "").trim();
+      const xmlCpu = looksLikeStorageOrCores(entry.detail?.cpu) ? "" : String(entry.detail?.cpu || "").trim();
+      const titleCpu = extractCpuFromTitle(item.title);
+      const resolvedCpu = sheetCpu || xmlCpu || titleCpu || "";
+
+      const sheetCores = looksLikeStorageOrCores(item.detail?.cores) ? "" : String(item.detail?.cores || "").trim();
+
       const mergedDetail = {
         ...item.detail,
-        cpu: item.detail?.cpu || entry.detail.cpu || "",
-        cores: item.detail?.cores || "",
+        cpu: resolvedCpu,
+        cores: sheetCores,
         screen: item.detail?.screen || entry.detail.screen || "",
         res: item.detail?.res || entry.detail.res || "",
         hz: item.detail?.hz || entry.detail.hz || "",
@@ -2929,20 +2958,26 @@
         const addedDateMs = parseAddedDateMs(rawDateVal);
 
         let rawCpu = val(idxCpu);
+        let rawCores = val(idxCores);
         let rawStorage = val(idxStorage);
-        if (/^(ssd|hdd|nvme|m\.2)\b/i.test(rawCpu) && !rawStorage) {
-          rawStorage = rawCpu;
+
+        if (looksLikeStorageOrCores(rawCpu)) {
+          if (!rawStorage && /(ssd|hdd|nvme|m\.2|\d+\s*(?:gb|гб|tb|тб))/i.test(rawCpu)) {
+            rawStorage = rawCpu;
+          }
           rawCpu = "";
         }
+        if (looksLikeStorageOrCores(rawCores)) {
+          rawCores = "";
+        }
         if (!rawCpu) {
-          const cpuFromTitle = title.match(/\b((?:i[3579]-\d{4,5}[a-z]*)|(?:ryzen\s*[3579]\s*\d{4}[a-z]*)|(?:xeon\s+[a-z0-9-]+))\b/i);
-          if (cpuFromTitle) rawCpu = cpuFromTitle[1];
+          rawCpu = extractCpuFromTitle(title);
         }
 
         const detail = {
           screen: val(idxScreen),
           cpu: rawCpu,
-          cores: val(idxCores),
+          cores: rawCores,
           storage: rawStorage,
           gpuInt: val(idxGpu),
           vram: val(idxVram),
