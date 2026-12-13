@@ -1494,7 +1494,7 @@
         <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
       </div>
       <div class="controls-center">
-        <input id="searchInput" type="search" placeholder="пошук за моделлю або кодом товару" aria-label="Пошук за моделлю або кодом товару" />
+        <input id="searchInput" type="search" placeholder="пошук за моделлю, кодом, DDR3/DDR4/DDR5..." aria-label="Пошук за моделлю або кодом товару" />
       </div>
       <div class="filter-right">
         <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
@@ -1605,6 +1605,12 @@
               <option value="32">32 ГБ</option>
               <option value="64">64 ГБ</option>
               <option value="128">128 ГБ</option>
+            </select>
+            <select id="fRamType" aria-label="Тип ОЗП">
+              <option value="all">Тип пам'яті: Усі</option>
+              <option value="ddr3">DDR3</option>
+              <option value="ddr4">DDR4</option>
+              <option value="ddr5">DDR5</option>
             </select>
           </div>
         </details>
@@ -1753,12 +1759,12 @@
     };
 
     const FALLBACK_LAPTOPS = [
-      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: {}, photos: [] },
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: {}, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: {}, photos: [] },
-      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: {}, photos: [] },
-      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: {}, photos: [] },
-      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: {}, photos: [] }
+      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 ГБ DDR4" }, photos: [] },
+      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 ГБ DDR4" }, photos: [] },
+      { code: "U1995", title: "HP Probook 640 G1", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "available", price: 7000, orderIdx: 4, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U1457", title: "HP Pavilion x360 13-a010nr", brand: "HP", purposes: ["Бюджетний", "Навчання", "Офіс"], status: "reserved", price: 6700, orderIdx: 5, detail: { ram: "8 ГБ DDR3" }, photos: [] },
+      { code: "U3642", title: "Lenovo ThinkPad T470", brand: "Lenovo", purposes: ["Бюджетний", "Навчання", "Офіс", "Бізнес"], status: "reserved", price: 8000, orderIdx: 6, detail: { ram: "8 ГБ DDR4" }, photos: [] }
     ];
 
     let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
@@ -1798,6 +1804,7 @@
     const fGpu = document.getElementById("fGpu");
     const fVram = document.getElementById("fVram");
     const fRam = document.getElementById("fRam");
+    const fRamType = document.getElementById("fRamType");
     const fStorage = document.getElementById("fStorage");
     const fScreen = document.getElementById("fScreen");
     const fRes = document.getElementById("fRes");
@@ -1835,6 +1842,95 @@
     function extractCpuFromTitle(title) {
       const m = String(title || "").match(/\b((?:core\s+ultra\s+[x579]\s*\d{2,3}[a-z]*)|(?:i[3579]-\d{4,5}[a-z]*)|(?:ryzen\s*[3579]\s*\d{4}[a-z]*)|(?:xeon\s+[a-z0-9-]+))\b/i);
       return m ? m[1].trim() : "";
+    }
+
+    function detectRamType(title, cpu, existingRam = "", extraText = "") {
+      const combinedAll = `${existingRam} ${extraText} ${title} ${cpu}`;
+      const explicitMatch = combinedAll.match(/\b(lp)?ddr([345])x?\b/i);
+      if (explicitMatch) {
+        return `DDR${explicitMatch[2]}`;
+      }
+
+      const t = String(title || "").toLowerCase();
+      const c = `${cpu || ""} ${title || ""}`.toLowerCase();
+
+      // 1. Модель ноутбука (точні серії та покоління шасі)
+      // DDR5 моделі
+      if (/\b(latitude\s*(?:5440|5450|5540|5550|7340|7350|7440|7450|7640|7650|9330|9430|9440|9450)|precision\s*(?:3480|3490|3570|3571|3580|3581|3590|3591|5470|5480|5490|5680|5690|7670|7680|7770|7780)|elitebook\s*(?:830|835|840|845|850|855|860|865|640|645|650|655|1040)\s*g(?:9|10|11)|zbook\s*(?:firefly|power|fury|studio)\s*g(?:9|10|11)|thinkpad\s*(?:t14|t14s|t16|p14s|p16s|p16|p1|x1\s*carbon)\s*gen\s*[3-6]|macbook\s*(?:air|pro)\s*(?:m[234]|1[3456]\b.*202[2-6]))\b/i.test(t)) {
+        return "DDR5";
+      }
+      // DDR3 моделі
+      if (/\b(latitude\s*e?\d{2}[2345]0\b|latitude\s*e5[45]50\b|latitude\s*e7[24]50\b|precision\s*(?:m2800|m4600|m4700|m4800|m6600|m6700|m6800)|elitebook\s*(?:820|840|850|725|745|755)\s*g[12]\b|probook\s*(?:430|440|450|640|650)\s*g[12]\b|zbook\s*(?:14|15|17)\s*g[12]\b|thinkpad\s*(?:t4[2345]0[sp]?|t5[2345]0|x2[2345]0|w5[2345]0|l4[345]0)|macbook\s*(?:air|pro)\s*(?:201[2-7]))\b/i.test(t)) {
+        return "DDR3";
+      }
+      // DDR4 моделі (перехідні 6–7 покоління, де виробник уже перейшов на DDR4)
+      if (/\b(latitude\s*(?:e?5[245]70|e?7[24]70|3[45][89]0|5[245][89]0|7[234][89]0|5[345][0123]0|7[345][0123]0)|precision\s*(?:35[1-6]\d|55[1-6]\d|75[1-6]\d|77[1-6]\d)|elitebook\s*(?:820|830|840|850|735|745|755|1040)\s*g[3-8]\b|probook\s*(?:430|440|450|640|650)\s*g[3-8]\b|zbook\s*(?:14u|15u|15|17|firefly|power|fury|studio)\s*g[3-8]\b|thinkpad\s*(?:t4[6789]0[sp]?|t5[6789]0|t14\s*gen\s*[12]|t15\s*gen\s*[12]|x2[678]0|x390|x1\s*carbon\s*gen\s*[5-9]|p5[0-3]|p7[0-3]|p15|p17))\b/i.test(t)) {
+        return "DDR4";
+      }
+
+      // 2. Визначення за процесором (Intel / AMD / Apple)
+      if (/\bcore\s*ultra\b/i.test(c) || /\bapple\s*m[234]\b/i.test(c)) {
+        return "DDR5";
+      }
+      if (/\bapple\s*m1\b/i.test(c)) {
+        return "DDR4";
+      }
+
+      const intelMatch = c.match(/\bi[3579]-(\d{4,5})([a-z]*)/i);
+      if (intelMatch) {
+        const digits = intelMatch[1];
+        const suffix = (intelMatch[2] || "").toLowerCase();
+        const gen = digits.length === 5 ? Number(digits.slice(0, 2)) : Number(digits.slice(0, 1));
+        if (gen >= 12) {
+          // Частина бюджетних/корпоративних 12–13 gen (напр. Latitude 5430 / ThinkPad T14 Gen 3 Intel) буває на DDR4 або DDR5
+          if (/\b(latitude\s*(?:3430|3530|5430|5530)|probook\s*4[45]0\s*g9|thinkpad\s*(?:l14|l15|e14|e15)\s*gen\s*[34])\b/i.test(t)) {
+            return "DDR4";
+          }
+          return "DDR5";
+        }
+        if (gen >= 6) {
+          // Частина тонких моделей 6–7 gen (напр. ThinkPad X1 Carbon Gen 4/5, Latitude E7270 ранні) могла мати LPDDR3, якщо є suffix U і серія X1 Gen 4
+          if (gen === 6 && /\b(x1\s*carbon\s*gen\s*4|xps\s*13\s*9350)\b/i.test(t) && suffix.includes("u")) {
+            return "DDR3";
+          }
+          return "DDR4";
+        }
+        if (gen >= 2 && gen <= 5) {
+          return "DDR3";
+        }
+      }
+
+      const amdMatch = c.match(/\bryzen\s*[3579]\s*(?:pro\s*)?(\d{4})([a-z]*)/i);
+      if (amdMatch) {
+        const series = Number(amdMatch[1][0]);
+        const thirdDigit = Number(amdMatch[1][2]);
+        // Ryzen 7020 / 7030 / 7035 / 7040 / 8040 / AI 300
+        if (series >= 8) return "DDR5";
+        if (series === 7) {
+          if (thirdDigit >= 3) return "DDR5"; // 7535U, 7735HS, 7840HS тощо
+          return "DDR4"; // 7330U, 7530U, 7730U — архітектура Barcelo-R на DDR4
+        }
+        if (series === 6) return "DDR5";
+        if (series >= 2 && series <= 5) return "DDR4";
+      }
+
+      if (/\bxeon\b/i.test(c)) {
+        const xeonNum = Number((c.match(/\bxeon\s*(?:e-?|w-?)?(\d{4})/i) || [])[1] || 0);
+        if (xeonNum >= 2100 || xeonNum >= 1000 && xeonNum < 2000) return "DDR4";
+        if (xeonNum >= 1500 && xeonNum < 1600) return "DDR4"; // E3-1505M v5/v6
+      }
+
+      return "";
+    }
+
+    function formatRamWithType(rawRam, title, cpu, extraText = "") {
+      const base = String(rawRam || "").trim();
+      const detectedType = detectRamType(title, cpu, base, extraText);
+      if (!base) return "";
+      if (/\b(lp)?ddr[345]x?\b/i.test(base)) {
+        return base.replace(/\b(lp)?ddr([345])x?\b/gi, (_, lp, num) => `${lp ? "LPDDR" : "DDR"}${num}`);
+      }
+      return detectedType ? `${base} ${detectedType}` : base;
     }
 
     function formatCpuFull(rawCpu, rawCores, fallbackTitle = "") {
@@ -2216,10 +2312,17 @@
       }
     }
 
+    function getResolvedRamText(item) {
+      const d = item.detail || {};
+      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title);
+      return formatRamWithType(d.ram, item.title, cpuFull, d.extra);
+    }
+
     function buildSpecText(item) {
       const d = item.detail || {};
+      const ramFull = getResolvedRamText(item);
       return [
-        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, d.ram, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, ramFull, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -2258,9 +2361,14 @@
         if (!vramNums.includes(fVram.value)) return false;
       }
 
+      const ramStr = getResolvedRamText(item);
+
       if (fRam.value !== "all") {
-        const ramStr = String(d.ram || "");
         if (!new RegExp(`\\b${fRam.value}\\s*(?:гб|gb)\\b`, "i").test(ramStr)) return false;
+      }
+
+      if (fRamType.value !== "all") {
+        if (!new RegExp(`\\b(?:lp)?${fRamType.value}x?\\b`, "i").test(ramStr)) return false;
       }
 
       if (fStorage.value !== "all") {
@@ -2322,8 +2430,9 @@
         rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpuFull}</span></div>`);
       }
 
-      if (d.ram) {
-        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.ram}</span><span class="spec-val">${d.ram}</span></div>`);
+      const ramFull = getResolvedRamText(item);
+      if (ramFull) {
+        rows.push(`<div class="spec-line"><span class="spec-icon" aria-hidden="true">${SPEC_ICONS.ram}</span><span class="spec-val">${ramFull}</span></div>`);
       }
 
       if (d.storage) {
@@ -2444,6 +2553,7 @@
       const gpuText = gpus.map(g => `${g.name} ${g.vram || ""}`).join(" ").toLowerCase();
       const cpuText = String(formatCpuFull(d.cpu, d.cores, item.title) || "").toLowerCase();
       const ramNum = parseInt(String(d.ram || "").match(/\d+/)?.[0] || "0", 10);
+      const ramFull = getResolvedRamText(item);
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
 
       const isWorkstation =
@@ -2456,7 +2566,7 @@
           "Розрахований на тривалі робочі навантаження, складні проєкти та багатозадачність зі стабільним охолодженням."
         ];
         if (ramNum >= 16) {
-          bullets.push(`Запас ОЗП (${d.ram}) дозволяє комфортно працювати з великими сценами, кресленнями та кількома важкими програмами одночасно.`);
+          bullets.push(`Запас ОЗП (${ramFull}) дозволяє комфортно працювати з великими сценами, кресленнями та кількома важкими програмами одночасно.`);
         }
         return `
           <div class="usage-box">
@@ -2609,6 +2719,7 @@
 
       const d = item.detail || {};
       const cpuFull = formatCpuFull(d.cpu, d.cores, item.title) || "Уточнюйте";
+      const ramFull = getResolvedRamText(item) || "Уточнюйте";
       const scr = formatScreenFull(d);
       const screenDisplay = [
         scr.text,
@@ -2660,7 +2771,7 @@
           <div class="detail-table">
             <div class="detail-row"><span class="detail-key">Процесор:</span><span class="detail-val">${cpuFull}</span></div>
             <div class="detail-row"><span class="detail-key">Екран:</span><span class="detail-val">${screenDisplay}</span></div>
-            <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${d.ram || "Уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${ramFull}</span></div>
             <div class="detail-row"><span class="detail-key">Накопичувач:</span><span class="detail-val">${d.storage || "Уточнюйте"}</span></div>
             <div class="detail-row"><span class="detail-key">Відеокарта:</span><span class="detail-val">${gpuDisplay}</span></div>
             <div class="detail-row"><span class="detail-key">Батарея:</span><span class="detail-val">${batteryDisplay}</span></div>
@@ -2876,7 +2987,7 @@
     function enrichItemWithXml(item) {
       const upperCode = String(item.code || "").trim().toUpperCase();
       const entry = xmlDataMap.get(upperCode);
-      if (!entry) return item;
+      const baseEntry = entry || { photos: [], detail: {} };
 
       const sheetHasGpuInfo = Boolean(
         String(item.detail?.gpuInt || "").trim() ||
@@ -2885,36 +2996,39 @@
       );
 
       const sheetCpu = looksLikeStorageOrCores(item.detail?.cpu) ? "" : String(item.detail?.cpu || "").trim();
-      const xmlCpu = looksLikeStorageOrCores(entry.detail?.cpu) ? "" : String(entry.detail?.cpu || "").trim();
+      const xmlCpu = looksLikeStorageOrCores(baseEntry.detail?.cpu) ? "" : String(baseEntry.detail?.cpu || "").trim();
       const titleCpu = extractCpuFromTitle(item.title);
       const resolvedCpu = sheetCpu || xmlCpu || titleCpu || "";
 
       const sheetCores = looksLikeStorageOrCores(item.detail?.cores) ? "" : String(item.detail?.cores || "").trim();
+      const rawRam = item.detail?.ram || baseEntry.detail.ram || "";
+      const resolvedExtra = item.detail?.extra || baseEntry.detail.extra || "";
+      const resolvedRam = formatRamWithType(rawRam, item.title, resolvedCpu, resolvedExtra);
 
       const mergedDetail = {
         ...item.detail,
         cpu: resolvedCpu,
         cores: sheetCores,
-        screen: item.detail?.screen || entry.detail.screen || "",
-        res: item.detail?.res || entry.detail.res || "",
-        hz: item.detail?.hz || entry.detail.hz || "",
-        touch: item.detail?.touch || entry.detail.touch || "",
-        ram: item.detail?.ram || entry.detail.ram || "",
-        storage: item.detail?.storage || entry.detail.storage || "",
-        gpuInt: item.detail?.gpuInt || (!sheetHasGpuInfo ? entry.detail.gpuInt || "" : ""),
-        gpuDisc: item.detail?.gpuDisc || (!sheetHasGpuInfo ? entry.detail.gpuDisc || "" : ""),
+        screen: item.detail?.screen || baseEntry.detail.screen || "",
+        res: item.detail?.res || baseEntry.detail.res || "",
+        hz: item.detail?.hz || baseEntry.detail.hz || "",
+        touch: item.detail?.touch || baseEntry.detail.touch || "",
+        ram: resolvedRam,
+        storage: item.detail?.storage || baseEntry.detail.storage || "",
+        gpuInt: item.detail?.gpuInt || (!sheetHasGpuInfo ? baseEntry.detail.gpuInt || "" : ""),
+        gpuDisc: item.detail?.gpuDisc || (!sheetHasGpuInfo ? baseEntry.detail.gpuDisc || "" : ""),
         vram: item.detail?.vram || "",
-        battery: item.detail?.battery || entry.detail.battery || "",
-        wear: item.detail?.wear || entry.detail.wear || "",
-        backlight: item.detail?.backlight || entry.detail.backlight || "",
-        extra: item.detail?.extra || entry.detail.extra || "",
-        condition: item.detail?.condition || entry.detail.condition || ""
+        battery: item.detail?.battery || baseEntry.detail.battery || "",
+        wear: item.detail?.wear || baseEntry.detail.wear || "",
+        backlight: item.detail?.backlight || baseEntry.detail.backlight || "",
+        extra: resolvedExtra,
+        condition: item.detail?.condition || baseEntry.detail.condition || ""
       };
       return {
         ...item,
         detail: mergedDetail,
         purposes: detectPurposes(item.title, mergedDetail, item.price),
-        photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(entry.photos || [])]
+        photos: item.photos.length ? filterOutPaperBlank(item.photos) : [...(baseEntry.photos || [])]
       };
     }
 
@@ -3043,7 +3157,7 @@
         let rawRam = val(idxRam);
         if (!rawRam) {
           const ramCandidate = allVals.find(cell =>
-            /^(?:ddr[345]\s*)?\d{1,3}\s*(?:гб|gb)?(?:\s*ddr[345])?$/i.test(String(cell || "").trim()) &&
+            /^(?:(?:lp)?ddr[345]\s*)?\d{1,3}\s*(?:гб|gb)?(?:\s*(?:lp)?ddr[345])?$/i.test(String(cell || "").trim()) &&
             !/^(?:128|240|256|480|512|1000|1024|2000|2048)$/i.test(String(cell || "").trim())
           );
           if (ramCandidate) rawRam = String(ramCandidate).trim();
@@ -3051,6 +3165,9 @@
         if (/^\d{1,3}$/.test(rawRam)) {
           rawRam = `${rawRam} ГБ`;
         }
+
+        const extraJoined = [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / ");
+        rawRam = formatRamWithType(rawRam, title, rawCpu, extraJoined);
 
         const detail = {
           screen: val(idxScreen),
@@ -3060,7 +3177,7 @@
           ram: rawRam,
           gpuInt: val(idxGpu),
           vram: val(idxVram),
-          extra: [val(idxExtra1), val(idxExtra2)].filter(Boolean).join(" / "),
+          extra: extraJoined,
           battery: val(idxBattery),
           backlight: val(idxBacklight),
           condition: val(idxCondition),
@@ -3227,7 +3344,7 @@
     });
 
     resetDrawerBtn.addEventListener("click", () => {
-      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => {
+      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => {
         sel.value = "all";
       });
       render();
