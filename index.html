@@ -904,15 +904,15 @@
       const hasGamingGpu = /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
       const hasWorkstationGpu = /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
 
-      for (const task of selectedTasks) {
-        if (task === "study" && !(ramNum >= 8 || hasMidPlusCpu || isFullHdPlus)) return false;
-        if (task === "office" && !hasMidPlusCpu && ramNum < 8) return false;
-        if (task === "portable" && !(diagNum > 0 && diagNum <= 14.2)) return false;
-        if (task === "photo" && (ramNum < 8 || (!isFullHdPlus && !hasStrongCpu && !hasDedicatedGpu))) return false;
-        if (task === "video" && !(hasStrongCpu || hasDedicatedGpu || ramNum >= 16)) return false;
-        if (task === "cad3d" && !(hasWorkstationGpu || (hasDedicatedGpu && ramNum >= 16) || (hasGamingGpu && hasStrongCpu))) return false;
-        if (task === "gaming" && !hasGamingGpu && !hasDedicatedGpu) return false;
-      }
+     for (const task of selectedTasks) {
+    if (task === "study" && !(ramNum >= 4 || hasMidPlusCpu || isFullHdPlus || diagNum > 0)) return false;
+    if (task === "office" && !(ramNum >= 8 || hasMidPlusCpu)) return false;
+    if (task === "portable" && !(diagNum > 0 && diagNum <= 14.2)) return false;
+    if (task === "photo" && !(ramNum >= 8 && (isFullHdPlus || hasMidPlusCpu || hasDedicatedGpu))) return false;
+    if (task === "video" && !(ramNum >= 8 && (hasStrongCpu || hasDedicatedGpu || ramNum >= 16))) return false;
+    if (task === "cad3d" && !(hasWorkstationGpu || (hasDedicatedGpu && ramNum >= 8) || (hasGamingGpu && hasStrongCpu))) return false;
+    if (task === "gaming" && !(hasGamingGpu || hasDedicatedGpu || /\b(gtx|rtx|rx\s*[5-7]\d{3}|arc)\b/i.test(gpuText))) return false;
+  }
       return true;
     }
 
