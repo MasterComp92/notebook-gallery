@@ -336,7 +336,10 @@
       .price { font-size: 14.5px; }
       .card-actions .btn-details { font-size: 12px; padding: 7px 8px; }
       .card-actions .btn-copy { font-size: 11.5px; padding: 7px 8px; }
-    }
+      }
+    .tasks-menu-footer { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 2px; }
+.tasks-menu-footer .btn { flex: 1; height: 36px; justify-content: center; font-size: 13px; padding: 0 10px; }
+.tasks-apply-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important; color: #fff !important; border-color: rgba(186, 230, 253, 0.65) !important; }
   </style>
 </head>
 <body>
@@ -448,6 +451,10 @@
                 </span>
               </label>
             </div>
+            <div class="tasks-menu-footer">
+      <button id="tasksResetFooterBtn" class="btn" type="button">Скинути</button>
+      <button id="tasksApplyBtn" class="btn tasks-apply-btn" type="button">Застосувати</button>
+    </div>
           </div>
         </div>
       </div>
@@ -898,6 +905,7 @@
       const hasWorkstationGpu = /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
 
       for (const task of selectedTasks) {
+        if (task === "study" && !(ramNum >= 8 || hasMidPlusCpu || isFullHdPlus)) return false;
         if (task === "office" && !hasMidPlusCpu && ramNum < 8) return false;
         if (task === "portable" && !(diagNum > 0 && diagNum <= 14.2)) return false;
         if (task === "photo" && (ramNum < 8 || (!isFullHdPlus && !hasStrongCpu && !hasDedicatedGpu))) return false;
@@ -1299,17 +1307,32 @@
     }
 
     tasksToggle.addEventListener("click", e => { e.stopPropagation(); tasksMenu.classList.toggle("open"); });
-    tasksList.addEventListener("change", e => {
-      const cb = e.target.closest('input[type="checkbox"]');
-      if (!cb) return;
-      if (cb.checked) selectedTasks.add(cb.value); else selectedTasks.delete(cb.value);
-      syncTasksButtonState(); render();
-    });
-    tasksClearBtn.addEventListener("click", e => {
-      e.stopPropagation(); selectedTasks.clear();
-      tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-      syncTasksButtonState(); render();
-    });
+tasksList.addEventListener("change", e => {
+  const cb = e.target.closest('input[type="checkbox"]');
+  if (!cb) return;
+  if (cb.checked) selectedTasks.add(cb.value); else selectedTasks.delete(cb.value);
+  syncTasksButtonState();
+  render();
+});
+tasksClearBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  selectedTasks.clear();
+  tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+  syncTasksButtonState();
+  render();
+});
+document.getElementById("tasksResetFooterBtn")?.addEventListener("click", e => {
+  e.stopPropagation();
+  selectedTasks.clear();
+  tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+  syncTasksButtonState();
+  render();
+});
+document.getElementById("tasksApplyBtn")?.addEventListener("click", e => {
+  e.stopPropagation();
+  render();
+  tasksMenu.classList.remove("open");
+});
 
     inStockToggle.addEventListener("click", () => { onlyInStock = !onlyInStock; inStockToggle.classList.toggle("active", onlyInStock); render(); });
     sortToggle.addEventListener("click", e => { e.stopPropagation(); sortMenu.classList.toggle("open"); });
