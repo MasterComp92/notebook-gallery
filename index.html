@@ -124,9 +124,10 @@
     .messenger-icons { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-badge { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .icon-badge svg { width: 28px; height: 28px; display: block; }
+    .filters-bar::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 78px; background: var(--bg); z-index: -1; pointer-events: none; }
     .filters-bar {
       position: sticky; top: 64px; z-index: 15; max-width: 1320px; margin: 14px auto 0; padding: 16px 20px;
-      background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, var(--surface) 48%);
+      background: var(--surface);
       border: 1.5px solid rgba(56,189,248,0.24); border-radius: 16px; box-shadow: var(--shadow), 0 0 20px rgba(14,165,233,0.08);
       backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 14px;
     }
