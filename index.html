@@ -423,24 +423,10 @@
                 </span>
               </label>
               <label class="task-option">
-                <input type="checkbox" value="photo" />
+                <input type="checkbox" value="study" />
                 <span class="task-option-text">
-                  <span class="task-option-name">Фото та дизайн</span>
-                  <span class="task-option-desc">Комфортна робота з фотографіями та макетами у Photoshop, Figma й Illustrator</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="video" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Монтаж відео</span>
-                  <span class="task-option-desc">Редагування та рендеринг відео у Premiere Pro, DaVinci Resolve та CapCut</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="cad3d" />
-                <span class="task-option-text">
-                  <span class="task-option-name">3D-графіка та інженерія</span>
-                  <span class="task-option-desc">Проєктування, креслення та 3D-задачі в AutoCAD, Blender, 3ds Max і SolidWorks</span>
+                  <span class="task-option-name">Навчання, браузер та фільми</span>
+                  <span class="task-option-desc">Уроки, Zoom/Meet, документи, інтернет та перегляд відео без переплати</span>
                 </span>
               </label>
               <label class="task-option">
@@ -950,30 +936,31 @@
 
       const isGamingOnly = (purposes.includes("Ігрові") || hasGamingGpu) && !isWorkstation;
       const isWorkstationOrPhoto = isWorkstation;
-      
+
       for (const task of selectedTasks) {
-      if (task === "study") {
-        if (isHeavyGaming || isWorkstation) return false;
-        if (price > 0 && price > 10500) return false;
+        if (task === "study") {
+          if (isHeavyGaming || isWorkstation) return false;
+          if (price > 0 && price > 10500) return false;
+        }
+        if (task === "office") {
+          if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
+        }
+        if (task === "portable") {
+          const rawDiag = String(scr.text || d.screen || "").trim();
+          const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
+          const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
+          if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
+        }
+        if (task === "photo_video_3d") {
+          if (!isWorkstationOrPhoto) return false;
+        }
+        if (task === "gaming") {
+          if (!isGamingOnly) return false;
+        }
       }
-      if (task === "office") {
-        if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
-      }
-      if (task === "portable") {
-        const rawDiag = String(scr.text || d.screen || "").trim();
-        const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
-        const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
-        if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
-      }
-      if (task === "photo_video_3d") {
-        if (!isWorkstationOrPhoto) return false;
-      }
-      if (task === "gaming") {
-        if (!isGamingOnly) return false;
-      }
+      return true;
     }
-    return true;
-  }
+
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
