@@ -719,7 +719,12 @@
       border-color: rgba(56, 189, 248, 0.55);
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.42), 0 0 18px rgba(56, 189, 248, 0.16);
     }
-    .card.is-sold { opacity: 0.78; }
+    .card.is-unavailable {
+      opacity: 0.85;
+    }
+    .card.is-unavailable .thumb img {
+      filter: grayscale(100%) contrast(0.95);
+    }
     .thumb {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -821,8 +826,11 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
     .tag-status.available { background: #16a34a; }
-    .tag-status.reserved { background: #0284c7; }
-    .tag-status.sold { background: #dc2626; }
+    .tag-status.unavailable {
+      background: #64748b;
+      color: #f8fafc;
+      border: 1px solid rgba(226, 232, 240, 0.45);
+    }
     .tag-code {
       position: absolute;
       bottom: 10px;
@@ -934,7 +942,25 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .price { font-size: 19px; font-weight: 800; color: var(--accent-2); }
+    .price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-2);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .price-strike {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      color: var(--muted);
+    }
+    .price-unavail-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
 
     .modal {
       position: fixed;
@@ -1851,10 +1877,8 @@
     function extractRamGbOnly(rawText) {
       const s = String(rawText || "").trim();
       if (!s) return "";
-      // Якщо у тексті є значення разом з GB або ГБ (але не TB/ТБ)
       const mUnit = s.match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\s*(?:gb|гб)\b/i);
       if (mUnit) return `${mUnit[1]} GB`;
-      // Якщо просто число у комірці (наприклад "16" або "32")
       const mBare = s.match(/^(4|6|8|12|16|20|24|32|36|40|48|64|96|128)$/);
       if (mBare) return `${mBare[1]} GB`;
       return "";
@@ -2180,6 +2204,10 @@
       return "available";
     }
 
+    function isUnavailableStatus(status) {
+      return status === "reserved" || status === "sold";
+    }
+
     function isActuallyInStock(item) {
       if (!item) return false;
       const status = item.status || "available";
@@ -2191,16 +2219,23 @@
 
     function statusBadgeHtml(status, inline = false, item = null) {
       const styleAttr = inline ? ` style="position:static;"` : "";
-      if (status === "reserved") return `<span class="tag-status reserved"${styleAttr}>Бронь</span>`;
-      if (status === "sold") return `<span class="tag-status sold"${styleAttr}>Продано</span>`;
+      if (isUnavailableStatus(status)) return `<span class="tag-status unavailable"${styleAttr}>Недоступний</span>`;
       if (!isActuallyInStock(item)) return "";
       return `<span class="tag-status available"${styleAttr}>В наявності</span>`;
     }
 
     function statusLabelText(status) {
-      if (status === "reserved") return "Бронь";
-      if (status === "sold") return "Продано";
+      if (isUnavailableStatus(status)) return "Недоступний";
       return "В наявності";
+    }
+
+    function formatPriceHtml(price, status) {
+      if (!price) return "Ціну уточнюйте";
+      const formatted = `${price.toLocaleString("uk-UA")} грн`;
+      if (isUnavailableStatus(status)) {
+        return `<span class="price-strike">${formatted}</span> <span class="price-unavail-note">(Недоступний)</span>`;
+      }
+      return formatted;
     }
 
     function buildPhotoCandidates(code) {
@@ -2455,9 +2490,10 @@
         if (!item.photos.length) autoResolvePhotos(item);
 
         const status = item.status || "available";
+        const unavailable = isUnavailableStatus(status);
         const purposesText = formatPurposesList(item.purposes, item.price);
         const card = document.createElement("div");
-        card.className = `card${status === "sold" ? " is-sold" : ""}`;
+        card.className = `card${unavailable ? " is-unavailable" : ""}`;
         const firstPhoto = item.photos[0] || "";
 
         card.innerHTML = `
@@ -2471,7 +2507,7 @@
             <div class="card-title">${item.title}</div>
             <div class="specs-list">${renderCardSpecs(item)}</div>
             <div class="price-row">
-              <span class="price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span>
+              <span class="price">${formatPriceHtml(item.price, status)}</span>
             </div>
             <div class="card-actions">
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
@@ -2630,12 +2666,14 @@
       currentModalCode = item.code;
 
       const status = item.status || "available";
+      const unavailable = isUnavailableStatus(status);
       modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(status, true, item)}`;
       modalPhotos = [...item.photos];
       modalPhotoIndex = 0;
 
       if (modalPhotos.length) {
         modalImg.style.display = "block";
+        modalImg.style.filter = unavailable ? "grayscale(100%) contrast(0.95)" : "";
         modalThumbs.innerHTML = "";
         modalPhotos.forEach((src, i) => {
           const img = document.createElement("img");
@@ -2691,7 +2729,7 @@
             <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
             <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes, item.price)}</span></div>
             <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
-            <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${item.price ? item.price.toLocaleString("uk-UA") + " грн" : "Ціну уточнюйте"}</span></div>
+            <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, status)}</span></div>
             <div class="detail-row">
               <span class="detail-key">Пряме посилання:</span>
               <span class="detail-val" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
@@ -2763,7 +2801,7 @@
       const curPurposes = Array.isArray(currentItem.purposes) ? currentItem.purposes : [];
 
       const candidates = activeItems
-        .filter(x => x.code !== currentItem.code && x.status !== "sold")
+        .filter(x => x.code !== currentItem.code && !isUnavailableStatus(x.status))
         .map(x => {
           const xClass = getClassFromSheet(x);
           if (xClass !== curClass) return null;
