@@ -137,8 +137,6 @@
     }
     .tab-btn:hover { border-color: rgba(56,189,248,0.55); background: var(--accent-soft); transform: translateY(-1px); }
     .tab-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
-    .tab-icon { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .tab-icon svg { width: 16px; height: 16px; display: block; }
     .controls-row { display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; gap: 12px; align-items: center; margin-top: 2px; }
     .controls-row .btn, .controls-row select, .controls-row input[type="search"], .controls-row .sort-btn, .controls-row .stock-toggle-btn {
       height: 42px; border-radius: 10px; font-size: 14px; border: 1.5px solid var(--border); transition: all 0.15s ease;
@@ -290,9 +288,6 @@
     .usage-subnote { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .usage-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.42; color: var(--text); }
     .usage-bonus { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; font-weight: 600; color: var(--text); }
-    .usage-fps { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
-    .fps-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: 12px; color: var(--text); }
-    .fps-chip b { color: var(--accent-2); }
     .detail-sections { display: flex; flex-direction: column; gap: 14px; }
     .detail-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
     .detail-card-title { font-size: 15px; font-weight: 800; color: var(--accent-2); margin-bottom: 10px; }
@@ -780,7 +775,10 @@
     }
 
     function isPositiveFlag(val) {
-      return /^(так|yes|true|1|\+|бронь|продано|ігровий|ігрові|станція|станції|робоча станція|робочі станції)$/i.test(String(val || "").trim());
+      const s = String(val || "").trim();
+      if (!s) return false;
+      if (/^(ні|no|false|0|-|—)$/i.test(s)) return false;
+      return /^(так|yes|true|1|\+|бронь|продано|ігровий|ігрові|станція|станції|робоча станція|робочі станції)$/i.test(s);
     }
 
     function applyBudgetTag(purposes, price) {
@@ -818,8 +816,8 @@
 
     function detectStatusFromSheetRow(headers, allVals) {
       const clean = (headers || []).map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
-      const soldIdx = clean.findIndex(h => h.includes("продано"));
-      const resIdx = clean.findIndex(h => h.includes("бронь"));
+      const soldIdx = findHeaderIndex(clean, [h => h.includes("продано")], 16);
+      const resIdx = findHeaderIndex(clean, [h => h.includes("бронь")], 15);
       if (soldIdx !== -1 && isPositiveFlag(allVals[soldIdx])) return "sold";
       if (resIdx !== -1 && isPositiveFlag(allVals[resIdx])) return "reserved";
       return "available";
@@ -1239,31 +1237,31 @@
       const headerRowIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
       const headerRow = headerRowIdx !== -1 ? rows[headerRowIdx] : (rows[0] || []);
       const clean = headerRow.map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
+
       const idxCode = findHeaderIndex(clean, [h => /код\s*товару|артикул|sku/i.test(h)], 0);
-      const idxPrice = findHeaderIndex(clean, [h => /^ціна\b|вартість/i.test(h)], 1);
-      const idxGaming = findHeaderIndex(clean, [h => /ігров|gaming/i.test(h)], 2);
-      const idxStation = findHeaderIndex(clean, [h => /станц|workstation/i.test(h)], 3);
-      const idxTitle = findHeaderIndex(clean, [h => /модель|марка|назва/i.test(h)], 4);
-      const idxScreen = findHeaderIndex(clean, [h => /^екран\b|діагональ/i.test(h)], 5);
-      const idxCpu = findHeaderIndex(clean, [h => /^процесор\b|^cpu\b/i.test(h)], 6);
-      const idxCores = findHeaderIndex(clean, [h => /ядр|поток/i.test(h)], 7);
-      const idxStorage = findHeaderIndex(clean, [h => /ssd|hdd|накопичувач|диск/i.test(h)], 8);
-      const idxRam = findHeaderIndex(clean, [h => /\bозп\b|\bram\b|оператив|ddr/i.test(h) && !/відео|ssd|hdd/i.test(h)], 9);
-      const idxGpu = findHeaderIndex(clean, [h => /відеокарт|^відео\b|^gpu\b/i.test(h)], 10);
-      const idxVram = findHeaderIndex(clean, [h => /^об'єм\b|відеопам|vram/i.test(h)], 11);
-      const idxExtra1 = findHeaderIndex(clean, [h => /роз'єм|додатков/i.test(h)], 12);
-      const idxBattery = findHeaderIndex(clean, [h => /батаре|акб/i.test(h)], 14);
-      const idxBacklight = findHeaderIndex(clean, [h => /підсвіт/i.test(h)], 15);
-      const idxCondition = findHeaderIndex(clean, [h => /^стан\b/i.test(h)], 16);
-      const idxDate = findHeaderIndex(clean, [h => /дата\s*додаван|^дата\b|date/i.test(h)], 19);
+      const idxPrice = findHeaderIndex(clean, [h => /^ціна|вартість/i.test(h)], 1);
+      const idxTitle = findHeaderIndex(clean, [h => /марка|модель|назва/i.test(h)], 2);
+      const idxScreen = findHeaderIndex(clean, [h => /^діагональ|^екран/i.test(h)], 3);
+      const idxCpu = findHeaderIndex(clean, [h => /^процесор|^cpu/i.test(h)], 4);
+      const idxCores = findHeaderIndex(clean, [h => /ядр|поток/i.test(h)], 5);
+      const idxStorage = findHeaderIndex(clean, [h => /ssd|hdd|накопичувач|диск/i.test(h)], 6);
+      const idxRam = findHeaderIndex(clean, [h => /\bram\b|\bозп\b|оператив|ddr/i.test(h) && !/відео|ssd|hdd/i.test(h)], 7);
+      const idxGpu = findHeaderIndex(clean, [h => /відеокарт|^відео|^gpu/i.test(h)], 8);
+      const idxVram = findHeaderIndex(clean, [h => /^об'єм|відеопам|vram/i.test(h)], 9);
+      const idxExtra1 = findHeaderIndex(clean, [h => /роз'єм|додатков/i.test(h)], 10);
+      const idxBattery = findHeaderIndex(clean, [h => /батаре|акб/i.test(h)], 12);
+      const idxBacklight = findHeaderIndex(clean, [h => /підсвіт/i.test(h)], 13);
+      const idxCondition = findHeaderIndex(clean, [h => /^стан/i.test(h)], 14);
+      const idxGaming = findHeaderIndex(clean, [h => /ігров|gaming/i.test(h)], 17);
+      const idxStation = findHeaderIndex(clean, [h => /робоча\s*станц|станц|workstation/i.test(h)], 18);
+      const idxDate = findHeaderIndex(clean, [h => /^дата|date/i.test(h)], 19);
 
       const result = [];
       let idxCounter = 0;
       for (let rIdx = 0; rIdx < rows.length; rIdx++) {
-        if (rIdx === headerRowIdx) continue;
+        if (rIdx <= headerRowIdx) continue;
         const allVals = rows[rIdx];
         if (!Array.isArray(allVals) || allVals.length < 5) continue;
-        if (allVals.join(" ").toLowerCase().includes("інший постачальник") && rIdx > 20) break;
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
         const code = val(idxCode), title = val(idxTitle);
         if (!code || !title || /^(код|sku|артикул)$/i.test(code) || /^ds\d+/i.test(code)) continue;
