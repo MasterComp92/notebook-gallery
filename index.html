@@ -402,10 +402,10 @@
             </div>
             <div class="tasks-list" id="tasksList">
               <label class="task-option">
-                <input type="checkbox" value="study" />
+                <input type="checkbox" value="photo_video_3d" />
                 <span class="task-option-text">
-                  <span class="task-option-name">Навчання, браузер та фільми</span>
-                  <span class="task-option-desc">Онлайн-уроки, браузер, YouTube, документи та щоденні справи</span>
+                  <span class="task-option-name">Фото, дизайн, відеомонтаж та 3D</span>
+                  <span class="task-option-desc">Графічні станції для Photoshop, Figma, Premiere Pro, DaVinci Resolve, AutoCAD, Blender та 3D</span>
                 </span>
               </label>
               <label class="task-option">
@@ -952,20 +952,20 @@
       const isWorkstationOrPhoto = isWorkstation;
       
       for (const task of selectedTasks) {
-        if (task === "study") {
-          if (isHeavyGaming || isWorkstation) return false;
-          if (price > 0 && price > 10500) return false;
-        }
-        if (task === "office") {
-          if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
-        }
-        if (task === "portable") {
+      if (task === "study") {
+        if (isHeavyGaming || isWorkstation) return false;
+        if (price > 0 && price > 10500) return false;
+      }
+      if (task === "office") {
+        if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
+      }
+      if (task === "portable") {
         const rawDiag = String(scr.text || d.screen || "").trim();
         const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
         const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
         if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
       }
-      if (task === "photo" || task === "video" || task === "cad3d") {
+      if (task === "photo_video_3d") {
         if (!isWorkstationOrPhoto) return false;
       }
       if (task === "gaming") {
@@ -973,7 +973,7 @@
       }
     }
     return true;
-      }
+  }
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
