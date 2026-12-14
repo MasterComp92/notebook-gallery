@@ -894,8 +894,7 @@
       const gpuText = [
         ...gpus.map(g => `${g.name} ${g.vram || ""}`),
         d.gpuInt || "",
-        d.gpuDisc || "",
-        d.vram || ""
+        d.gpuDisc || ""
       ].join(" ").toLowerCase();
       const cpuText = `${item.title || ""} ${formatCpuFull(d.cpu, d.cores, item.title) || ""} ${d.cpu || ""}`.toLowerCase();
       const ramNum = parseInt(String(getResolvedRamText(item) || d.ram || "").match(/\d+/)?.[0] || "0", 10);
@@ -903,22 +902,24 @@
       const diagNum = parseFloat(String(scr.text || d.screen || "").match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(",", ".") || "0");
       const resText = `${scr.text || ""} ${d.res || ""} ${d.screen || ""}`.toLowerCase();
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
+      const price = Number(item.price) || 0;
 
       const isFullHdPlus = /(1920|2560|2880|3072|3200|3840|full\s*hd|fhd|2k|qhd|wqhd|4k|uhd)/i.test(resText);
       const hasDedicatedGpu = gpus.some(g => g.type === "dedicated" || gpuVendorRank(g.name) > 0) || /\b(nvidia|geforce|rtx|gtx|quadro|radeon\s*rx|rx\s*\d{3,4}|arc)\b/i.test(gpuText);
       const hasStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-9]\d{3})/i.test(cpuText);
       const hasMidPlusCpu = /(i5|i7|i9|ultra|ryzen\s*[579]|xeon)/i.test(cpuText);
-      const hasAnyCpu = /(celeron|pentium|i[3579]|ultra|ryzen|xeon|m[1-4])/i.test(cpuText);
       const hasGamingGpu = /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
       const hasWorkstationGpu = /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
 
       for (const task of selectedTasks) {
         if (task === "study") {
-          const ok = purposes.includes("Навчання") || purposes.includes("Бюджетний") || purposes.includes("Офісні") || ramNum >= 4 || hasAnyCpu || isFullHdPlus;
-          if (!ok) return false;
+          const isHeavyPro = purposes.includes("Ігрові") || purposes.includes("Робочі станції") || hasGamingGpu || hasWorkstationGpu || (price > 22000);
+          const isSimpleStudy = purposes.includes("Бюджетний") || purposes.includes("Навчання") || (!hasDedicatedGpu && (price === 0 || price <= 22000));
+          if (isHeavyPro || !isSimpleStudy) return false;
         }
         if (task === "office") {
-          const ok = purposes.includes("Офісні") || purposes.includes("Робочі станції") || hasMidPlusCpu || ramNum >= 8;
+          const isHeavyGaming = purposes.includes("Ігрові") || hasGamingGpu;
+          const ok = purposes.includes("Офісні") || purposes.includes("Бюджетний") || (!isHeavyGaming && (hasMidPlusCpu || ramNum >= 8));
           if (!ok) return false;
         }
         if (task === "portable") {
@@ -938,7 +939,7 @@
           if (!ok) return false;
         }
         if (task === "gaming") {
-          const ok = purposes.includes("Ігрові") || hasGamingGpu || hasDedicatedGpu;
+          const ok = purposes.includes("Ігрові") || hasGamingGpu || (hasDedicatedGpu && !hasWorkstationGpu);
           if (!ok) return false;
         }
       }
