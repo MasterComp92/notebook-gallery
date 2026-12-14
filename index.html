@@ -781,6 +781,7 @@
 
       return unique;
     }
+
     function formatGpuLinesHtml(gpus) {
       return gpus.map(g => {
         const showVram = g.type === "dedicated" && Boolean(g.vram);
@@ -906,32 +907,6 @@
       return [item.title, item.brand, formatPurposesList(item.purposes, item.price), d.cpu, d.screen, d.res, d.hz, getResolvedRamText(item), d.storage, d.gpuInt, d.gpuDisc, d.extra].filter(Boolean).join(" ").toLowerCase();
     }
 
-    function getCpuCoresCount(item, cpuFullText = "") {
-      const d = item.detail || {};
-      const raw = `${d.cores || ""} ${cpuFullText || ""} ${d.cpu || ""} ${item.title || ""}`.toLowerCase();
-      const explicitCores = raw.match(/\b(1[6-9]|2[0-4]|32|64|[4-9])\s*яд/i);
-      if (explicitCores) return parseInt(explicitCores[1], 10);
-
-      const normCpu = String(d.cpu || extractCpuFromTitle(item.title) || "").toLowerCase().replace(/\s+/g, " ").trim();
-      if (normCpu && CPU_CORES_MAP[normCpu]) {
-        const m = CPU_CORES_MAP[normCpu].match(/\b(\d+)\s*яд/i);
-        if (m) return parseInt(m[1], 10);
-      }
-      for (const [k, v] of Object.entries(CPU_CORES_MAP)) {
-        if (normCpu.includes(k)) {
-          const m = v.match(/\b(\d+)\s*яд/i);
-          if (m) return parseInt(m[1], 10);
-        }
-      }
-
-      if (/\b(i9|ryzen\s*9|ultra\s*9|xeon)\b/i.test(raw)) return 8;
-      if (/\b(i7|ryzen\s*7|ultra\s*7)\b/i.test(raw)) return 6;
-      if (/\bryzen\s*5\s*[3-9]\d{3}\b/i.test(raw) || /\bi5-(?:1[0-4]\d{3}|[89]\d{3})\b/i.test(raw)) return 4;
-      if (/\bi5-(?:[67]\d{3})\b/i.test(raw)) return 2;
-      if (/\b(celeron|pentium)\b/i.test(raw)) return 2;
-      return 0;
-    }
-
     function matchesSelectedTasks(item) {
       if (!selectedTasks.size) return true;
       const d = item.detail || {};
@@ -942,7 +917,6 @@
         d.gpuDisc || ""
       ].join(" ").toLowerCase();
 
-      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title) || "";
       const ramText = `${getResolvedRamText(item) || ""} ${d.ram || ""} ${d.xmlRam || ""}`;
       const ramNum = parseInt(String(ramText).match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\b/i)?.[1] || "0", 10);
 
@@ -953,9 +927,7 @@
       const isWorkstation = purposes.includes("Робочі станції") || /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
       const hasGamingGpu = /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
       const isHeavyGaming = purposes.includes("Ігрові") || hasGamingGpu;
-
       const isGamingOnly = (purposes.includes("Ігрові") || hasGamingGpu) && !isWorkstation;
-      const isWorkstationOrPhoto = isWorkstation;
 
       for (const task of selectedTasks) {
         if (task === "study") {
@@ -972,7 +944,7 @@
           if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
         }
         if (task === "photo_video_3d") {
-          if (!isWorkstationOrPhoto) return false;
+          if (!isWorkstation) return false;
         }
         if (task === "gaming") {
           if (!isGamingOnly) return false;
@@ -1365,7 +1337,7 @@
         const res = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`);
         if (!res.ok) return;
         const parsed = parseGoogleSheetCsv(await res.text());
-        if (parsed.length) { activeItems = parsed; render(); }
+        if (parsed.length) { activeItems = parsed; }
       } catch (err) { console.error(err); }
     }
 
@@ -1479,7 +1451,8 @@
       render();
       await loadXmlData();
       await loadFromGoogleSheet();
-      if (xmlDataMap.size > 0) { activeItems = activeItems.map(enrichItemWithXml); render(); }
+      if (xmlDataMap.size > 0) { activeItems = activeItems.map(enrichItemWithXml); }
+      render();
       const urlCode = new URLSearchParams(window.location.search).get("code");
       if (urlCode) {
         const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
