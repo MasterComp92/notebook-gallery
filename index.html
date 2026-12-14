@@ -41,7 +41,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; }
     header {
-      position: sticky; top: 0; z-index: 20; background-color: var(--header-bg);
+      position: sticky; top: 0; z-index: 30; background-color: var(--header-bg);
       background-image: radial-gradient(ellipse 52% 130% at 15% 50%, rgba(59,130,246,0.42), transparent 72%), radial-gradient(ellipse 48% 120% at 85% 25%, rgba(56,189,248,0.34), transparent 72%), var(--header-pcb);
       background-repeat: no-repeat, no-repeat, repeat-x; background-size: 100% 100%, 100% 100%, 360px 110px; background-position: 0 0, 0 0, center center;
       border-bottom: 1px solid rgba(125,211,252,0.38); padding: 12px 20px; box-shadow: 0 10px 28px rgba(15,23,42,0.28), 0 4px 18px rgba(56,189,248,0.2); color: #fff;
@@ -124,12 +124,15 @@
     .messenger-icons { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-badge { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .icon-badge svg { width: 28px; height: 28px; display: block; }
-    .filters-bar::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 120px; background: var(--bg); z-index: 14; pointer-events: none; }
+    .filters-sticky-wrap {
+      position: sticky; top: var(--header-h, 64px); z-index: 20;
+      background: var(--bg); padding: 14px 20px 8px;
+    }
     .filters-bar {
-      position: sticky; top: 64px; z-index: 15; max-width: 1320px; margin: 14px auto 0; padding: 16px 20px;
+      max-width: 1320px; margin: 0 auto; padding: 16px 20px;
       background: var(--surface);
       border: 1.5px solid rgba(56,189,248,0.24); border-radius: 16px; box-shadow: var(--shadow), 0 0 20px rgba(14,165,233,0.08);
-      backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .tab-btn {
@@ -211,10 +214,10 @@
     .drawer-footer { padding: 12px 16px; border-top: 1.5px solid var(--border); background: var(--surface); display: flex; gap: 8px; }
     .drawer-footer .btn { flex: 1; justify-content: center; }
     .drawer-apply { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); }
-    .count-info { max-width: 1320px; margin: 12px auto 0; padding: 0 20px; color: var(--muted); font-size: 14px; }
+    .count-info { max-width: 1320px; margin: 8px auto 0; padding: 0 20px; color: var(--muted); font-size: 14px; }
     .grid { max-width: 1440px; margin: 14px auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .pagination { width: 100%; max-width: 1440px; margin: 24px auto 48px; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .page-btn { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
     .page-btn:hover:not(:disabled) { border-color: rgba(56, 189, 248, 0.65); background: var(--accent-soft); transform: translateY(-1px); }
@@ -319,7 +322,8 @@
       header { padding: 10px 12px; }
       .contacts-dropdown { position: static; }
       .contacts-menu { position: fixed; left: 50%; right: auto; top: 112px; transform: translateX(-50%); width: calc(100vw - 24px); max-width: 340px; min-width: 0; z-index: 200; }
-      .filters-bar { top: var(--header-h, 118px); margin: 8px 10px 0; padding: 10px 12px; border-radius: 12px; gap: 8px; }
+      .filters-sticky-wrap { padding: 8px 10px 6px; }
+      .filters-bar { padding: 10px 12px; border-radius: 12px; gap: 8px; }
       .purpose-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; gap: 6px; }
       .purpose-tabs::-webkit-scrollbar { display: none; }
       .tab-btn { padding: 5px 10px; font-size: 12px; gap: 5px; }
@@ -331,7 +335,7 @@
       .filter-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .filter-right .stock-toggle-btn { grid-column: 1 / -1; justify-content: center; }
       .filter-right select, .sort-wrap, .sort-btn { width: 100%; }
-      .count-info { padding: 0 12px; margin-top: 10px; font-size: 13px; }
+      .count-info { padding: 0 12px; margin-top: 6px; font-size: 13px; }
       .grid { padding: 0 10px; margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .card { border-radius: 10px; min-width: 0; }
       .tag-purpose { top: 6px; left: 6px; font-size: 9px; padding: 2px 7px; max-width: calc(100% - 92px); }
@@ -363,7 +367,7 @@
       <div class="top-actions">
         <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
         <div class="contacts-dropdown" id="contactsDropdown">
-          <button id="contactsToggle" class="btn" type="button" aria-expanded="false">Контакти ▾</button>
+          <button id="contactsToggle" class="btn" type="button" aria-expanded="false">Контакти &#9662;</button>
           <div class="contacts-menu" id="contactsMenu">
             <a class="contact-item" href="tel:+380993601614">
               <span>(099) 360 16 14</span>
@@ -385,100 +389,102 @@
     </div>
   </header>
 
-  <div class="filters-bar">
-    <div class="purpose-tabs" id="purposeTabs">
-      <button class="tab-btn active" data-purpose="all" type="button"><span class="tab-ico">❖</span><span>Усі</span></button>
-<button class="tab-btn" data-purpose="Бюджетний" type="button"><span class="tab-ico">💸</span><span>Бюджетні</span></button>
-<button class="tab-btn" data-purpose="Навчання" type="button"><span class="tab-ico">&#128196;</span><span>Навчання</span></button>
-<button class="tab-btn" data-purpose="Офісні" type="button"><span class="tab-ico">💼</span><span>Офісні</span></button>
-<button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico">&#9881;</span><span>Робочі станції</span></button>
-<button class="tab-btn" data-purpose="Ігрові" type="button"><span class="tab-ico">🎮</span><span>Ігрові</span></button>
-    </div>
+  <div class="filters-sticky-wrap">
+    <div class="filters-bar">
+      <div class="purpose-tabs" id="purposeTabs">
+        <button class="tab-btn active" data-purpose="all" type="button"><span class="tab-ico">&#10070;</span><span>Усі</span></button>
+        <button class="tab-btn" data-purpose="Бюджетний" type="button"><span class="tab-ico">&#128184;</span><span>Бюджетні</span></button>
+        <button class="tab-btn" data-purpose="Навчання" type="button"><span class="tab-ico">&#128196;</span><span>Навчання</span></button>
+        <button class="tab-btn" data-purpose="Офісні" type="button"><span class="tab-ico">&#128188;</span><span>Офісні</span></button>
+        <button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico">&#9881;</span><span>Робочі станції</span></button>
+        <button class="tab-btn" data-purpose="Ігрові" type="button"><span class="tab-ico">&#127918;</span><span>Ігрові</span></button>
+      </div>
 
-    <div class="controls-row">
-      <div class="controls-left">
-        <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button"><span>🎛</span><span>Фільтри</span></button>
-        <div class="tasks-wrap" id="tasksWrap">
-          <button id="tasksToggle" class="btn tasks-btn" type="button" aria-expanded="false">
-            <span id="tasksLabel">Обрати під свої задачі</span>
-            <span>▾</span>
-          </button>
-          <div class="tasks-menu" id="tasksMenu">
-            <div class="tasks-menu-head">
-              <span class="tasks-menu-title">Оберіть потрібні задачі</span>
-              <button id="tasksClearBtn" class="tasks-clear-btn" type="button">Очистити</button>
-            </div>
-            <div class="tasks-list" id="tasksList">
-              <label class="task-option">
-                <input type="checkbox" value="study" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Навчання, браузер та фільми</span>
-                  <span class="task-option-desc">Уроки, Zoom/Meet, документи, інтернет та перегляд відео без переплати</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="office" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Офіс та великі таблиці</span>
-                  <span class="task-option-desc">Робота з документами, великими таблицями, поштою та багатьма вкладками</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="portable" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Компактний для поїздок</span>
-                  <span class="task-option-desc">Легкий і зручний формат з екраном до 14", який просто брати із собою</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="photo_video_3d" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Фото, дизайн, відеомонтаж та 3D</span>
-                  <span class="task-option-desc">Графічні станції для Photoshop, Figma, Premiere Pro, DaVinci Resolve, AutoCAD, Blender та 3D</span>
-                </span>
-              </label>
-              <label class="task-option">
-                <input type="checkbox" value="gaming" />
-                <span class="task-option-text">
-                  <span class="task-option-name">Ігри</span>
-                  <span class="task-option-desc">Впевнений запуск CS2, GTA V, популярних шутерів та сучасних ігор</span>
-                </span>
-              </label>
-            </div>
-            <div class="tasks-menu-footer">
-              <button id="tasksResetFooterBtn" class="btn" type="button">Скинути</button>
-              <button id="tasksApplyBtn" class="btn tasks-apply-btn" type="button">Застосувати</button>
+      <div class="controls-row">
+        <div class="controls-left">
+          <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button"><span>&#127899;</span><span>Фільтри</span></button>
+          <div class="tasks-wrap" id="tasksWrap">
+            <button id="tasksToggle" class="btn tasks-btn" type="button" aria-expanded="false">
+              <span id="tasksLabel">Обрати під свої задачі</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="tasks-menu" id="tasksMenu">
+              <div class="tasks-menu-head">
+                <span class="tasks-menu-title">Оберіть потрібні задачі</span>
+                <button id="tasksClearBtn" class="tasks-clear-btn" type="button">Очистити</button>
+              </div>
+              <div class="tasks-list" id="tasksList">
+                <label class="task-option">
+                  <input type="checkbox" value="study" />
+                  <span class="task-option-text">
+                    <span class="task-option-name">Навчання, браузер та фільми</span>
+                    <span class="task-option-desc">Уроки, Zoom/Meet, документи, інтернет та перегляд відео без переплати</span>
+                  </span>
+                </label>
+                <label class="task-option">
+                  <input type="checkbox" value="office" />
+                  <span class="task-option-text">
+                    <span class="task-option-name">Офіс та великі таблиці</span>
+                    <span class="task-option-desc">Робота з документами, великими таблицями, поштою та багатьма вкладками</span>
+                  </span>
+                </label>
+                <label class="task-option">
+                  <input type="checkbox" value="portable" />
+                  <span class="task-option-text">
+                    <span class="task-option-name">Компактний для поїздок</span>
+                    <span class="task-option-desc">Легкий і зручний формат з екраном до 14", який просто брати із собою</span>
+                  </span>
+                </label>
+                <label class="task-option">
+                  <input type="checkbox" value="photo_video_3d" />
+                  <span class="task-option-text">
+                    <span class="task-option-name">Фото, дизайн, відеомонтаж та 3D</span>
+                    <span class="task-option-desc">Графічні станції для Photoshop, Figma, Premiere Pro, DaVinci Resolve, AutoCAD, Blender та 3D</span>
+                  </span>
+                </label>
+                <label class="task-option">
+                  <input type="checkbox" value="gaming" />
+                  <span class="task-option-text">
+                    <span class="task-option-name">Ігри</span>
+                    <span class="task-option-desc">Впевнений запуск CS2, GTA V, популярних шутерів та сучасних ігор</span>
+                  </span>
+                </label>
+              </div>
+              <div class="tasks-menu-footer">
+                <button id="tasksResetFooterBtn" class="btn" type="button">Скинути</button>
+                <button id="tasksApplyBtn" class="btn tasks-apply-btn" type="button">Застосувати</button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="controls-center">
-        <input id="searchInput" type="search" value="" autocomplete="off" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" />
-      </div>
-      <div class="filter-right">
-        <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
-          <span class="stock-dot" aria-hidden="true"></span>
-          <span>Тільки в наявності</span>
-        </button>
-        <select id="brandFilter" aria-label="Бренд">
-          <option value="all">Усі бренди</option>
-          <option value="Acer">Acer</option>
-          <option value="Asus">Asus</option>
-          <option value="Dell">Dell</option>
-          <option value="HP">HP</option>
-          <option value="Lenovo">Lenovo</option>
-          <option value="MacBook">MacBook</option>
-          <option value="MSI">MSI</option>
-        </select>
-        <div class="sort-wrap" id="sortWrap">
-          <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
-            <span id="sortLabel">Сортувати</span>
-            <span>▾</span>
+        <div class="controls-center">
+          <input id="searchInput" type="search" value="" autocomplete="off" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" />
+        </div>
+        <div class="filter-right">
+          <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
+            <span class="stock-dot" aria-hidden="true"></span>
+            <span>Тільки в наявності</span>
           </button>
-          <div class="sort-menu" id="sortMenu">
-            <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
-            <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
-            <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+          <select id="brandFilter" aria-label="Бренд">
+            <option value="all">Усі бренди</option>
+            <option value="Acer">Acer</option>
+            <option value="Asus">Asus</option>
+            <option value="Dell">Dell</option>
+            <option value="HP">HP</option>
+            <option value="Lenovo">Lenovo</option>
+            <option value="MacBook">MacBook</option>
+            <option value="MSI">MSI</option>
+          </select>
+          <div class="sort-wrap" id="sortWrap">
+            <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
+              <span id="sortLabel">Сортувати</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="sort-menu" id="sortMenu">
+              <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
+              <button class="sort-option" data-sort="asc" type="button">Ціна: від дешевих</button>
+              <button class="sort-option" data-sort="desc" type="button">Ціна: від дорогих</button>
+            </div>
           </div>
         </div>
       </div>
@@ -489,19 +495,19 @@
     <aside class="filter-drawer" id="filterDrawer" aria-label="Фільтри">
       <div class="drawer-header">
         <span>Фільтри</span>
-        <button id="closeFiltersDrawer" class="btn" type="button">✕</button>
+        <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
       <div class="drawer-list">
-        <details class="filter-acc"><summary><span>Процесор Intel</span><span>▾</span></summary><div class="filter-acc-body"><select id="fIntelCpu"><option value="all">Усі</option><option value="celeron">Celeron</option><option value="pentium">Pentium</option><option value="i3">Core i3</option><option value="i5">Core i5</option><option value="i7">Core i7</option><option value="i9">Core i9</option><option value="ultra 5">Core Ultra 5</option><option value="ultra 7">Core Ultra 7</option><option value="ultra 9">Core Ultra 9</option><option value="xeon">Xeon</option></select></div></details>
-        <details class="filter-acc"><summary><span>Процесор AMD</span><span>▾</span></summary><div class="filter-acc-body"><select id="fAmdCpu"><option value="all">Усі</option><option value="ryzen 3">Ryzen 3</option><option value="ryzen 5">Ryzen 5</option><option value="ryzen 7">Ryzen 7</option><option value="ryzen 9">Ryzen 9</option></select></div></details>
-        <details class="filter-acc"><summary><span>Відеокарта</span><span>▾</span></summary><div class="filter-acc-body"><select id="fGpu"><option value="all">Усі</option><option value="інтегрована">Інтегрована</option><option value="quadro">NVIDIA Quadro / RTX A</option><option value="gtx">NVIDIA GTX</option><option value="rtx">NVIDIA GeForce RTX</option><option value="radeon">AMD Radeon</option></select></div></details>
-        <details class="filter-acc"><summary><span>Об'єм відеопам'яті</span><span>▾</span></summary><div class="filter-acc-body"><select id="fVram"><option value="all">Усі</option><option value="2">2 ГБ</option><option value="4">4 ГБ</option><option value="6">6 ГБ</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option></select></div></details>
-        <details class="filter-acc"><summary><span>Оперативна пам'ять</span><span>▾</span></summary><div class="filter-acc-body"><select id="fRam"><option value="all">Усі</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option><option value="32">32 ГБ</option><option value="64">64 ГБ</option><option value="128">128 ГБ</option></select><select id="fRamType"><option value="all">Тип пам'яті: Усі</option><option value="ddr3">DDR3</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select></div></details>
-        <details class="filter-acc"><summary><span>Накопичувач</span><span>▾</span></summary><div class="filter-acc-body"><select id="fStorage"><option value="all">Усі</option><option value="128">128 ГБ SSD</option><option value="240">240–256 ГБ SSD</option><option value="480">480 ГБ SSD</option><option value="512">512 ГБ SSD</option><option value="1 tb">1 ТБ SSD</option><option value="2 tb">2 ТБ SSD</option></select></div></details>
-        <details class="filter-acc"><summary><span>Діагональ екрану</span><span>▾</span></summary><div class="filter-acc-body"><select id="fScreen"><option value="all">Усі</option><option value="12.5">12.5"</option><option value="13.3">13.3"</option><option value="14">14"</option><option value="15.6">15.6"</option><option value="16">16"</option><option value="17.3">17.3"</option></select></div></details>
-        <details class="filter-acc"><summary><span>Розширення екрану</span><span>▾</span></summary><div class="filter-acc-body"><select id="fRes"><option value="all">Усі</option><option value="hd">HD / HD+</option><option value="1920">Full HD (1920x1080)</option><option value="2560">2K / QHD</option><option value="3840">4K / UHD</option></select></div></details>
-        <details class="filter-acc"><summary><span>Частота оновлення</span><span>▾</span></summary><div class="filter-acc-body"><select id="fHz"><option value="all">Усі</option><option value="60">60 Гц</option><option value="120">120 Гц</option><option value="144">144 Гц</option><option value="165">165 Гц</option><option value="240">240 Гц</option><option value="360">360 Гц</option></select></div></details>
-        <details class="filter-acc"><summary><span>Сенсорний екран</span><span>▾</span></summary><div class="filter-acc-body"><select id="fTouch"><option value="all">Усі</option><option value="yes">Так (сенсорний)</option><option value="no">Ні (звичайний)</option></select></div></details>
+        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fIntelCpu"><option value="all">Усі</option><option value="celeron">Celeron</option><option value="pentium">Pentium</option><option value="i3">Core i3</option><option value="i5">Core i5</option><option value="i7">Core i7</option><option value="i9">Core i9</option><option value="ultra 5">Core Ultra 5</option><option value="ultra 7">Core Ultra 7</option><option value="ultra 9">Core Ultra 9</option><option value="xeon">Xeon</option></select></div></details>
+        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fAmdCpu"><option value="all">Усі</option><option value="ryzen 3">Ryzen 3</option><option value="ryzen 5">Ryzen 5</option><option value="ryzen 7">Ryzen 7</option><option value="ryzen 9">Ryzen 9</option></select></div></details>
+        <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fGpu"><option value="all">Усі</option><option value="інтегрована">Інтегрована</option><option value="quadro">NVIDIA Quadro / RTX A</option><option value="gtx">NVIDIA GTX</option><option value="rtx">NVIDIA GeForce RTX</option><option value="radeon">AMD Radeon</option></select></div></details>
+        <details class="filter-acc"><summary><span>Об'єм відеопам'яті</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fVram"><option value="all">Усі</option><option value="2">2 ГБ</option><option value="4">4 ГБ</option><option value="6">6 ГБ</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option></select></div></details>
+        <details class="filter-acc"><summary><span>Оперативна пам'ять</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRam"><option value="all">Усі</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option><option value="32">32 ГБ</option><option value="64">64 ГБ</option><option value="128">128 ГБ</option></select><select id="fRamType"><option value="all">Тип пам'яті: Усі</option><option value="ddr3">DDR3</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select></div></details>
+        <details class="filter-acc"><summary><span>Накопичувач</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fStorage"><option value="all">Усі</option><option value="128">128 ГБ SSD</option><option value="240">240–256 ГБ SSD</option><option value="480">480 ГБ SSD</option><option value="512">512 ГБ SSD</option><option value="1 tb">1 ТБ SSD</option><option value="2 tb">2 ТБ SSD</option></select></div></details>
+        <details class="filter-acc"><summary><span>Діагональ екрану</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fScreen"><option value="all">Усі</option><option value="12.5">12.5"</option><option value="13.3">13.3"</option><option value="14">14"</option><option value="15.6">15.6"</option><option value="16">16"</option><option value="17.3">17.3"</option></select></div></details>
+        <details class="filter-acc"><summary><span>Розширення екрану</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRes"><option value="all">Усі</option><option value="hd">HD / HD+</option><option value="1920">Full HD (1920x1080)</option><option value="2560">2K / QHD</option><option value="3840">4K / UHD</option></select></div></details>
+        <details class="filter-acc"><summary><span>Частота оновлення</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fHz"><option value="all">Усі</option><option value="60">60 Гц</option><option value="120">120 Гц</option><option value="144">144 Гц</option><option value="165">165 Гц</option><option value="240">240 Гц</option><option value="360">360 Гц</option></select></div></details>
+        <details class="filter-acc"><summary><span>Сенсорний екран</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fTouch"><option value="all">Усі</option><option value="yes">Так (сенсорний)</option><option value="no">Ні (звичайний)</option></select></div></details>
       </div>
       <div class="drawer-footer">
         <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
@@ -515,8 +521,8 @@
   <div class="pagination" id="pagination"></div>
 
   <div class="modal" id="modal">
-    <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">‹</button>
-    <button id="modalNextLaptop" class="modal-switch modal-switch-next" type="button">›</button>
+    <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">&#8249;</button>
+    <button id="modalNextLaptop" class="modal-switch modal-switch-next" type="button">&#8250;</button>
     <div class="modal-box">
       <div class="modal-head">
         <div class="modal-head-title" id="modalTitle"></div>
@@ -525,9 +531,9 @@
       <div class="modal-content">
         <div>
           <div class="gallery-stage">
-            <button id="galPrev" class="gal-nav gal-prev" type="button">‹</button>
+            <button id="galPrev" class="gal-nav gal-prev" type="button">&#8249;</button>
             <img id="modalImg" class="modal-img" alt="" />
-            <button id="galNext" class="gal-nav gal-next" type="button">›</button>
+            <button id="galNext" class="gal-nav gal-next" type="button">&#8250;</button>
           </div>
           <div class="thumbs-row" id="modalThumbs"></div>
           <div id="modalUsageBox"></div>
@@ -539,10 +545,10 @@
   </div>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button id="lbClose" class="lb-close" type="button">✕</button>
-    <button id="lbPrev" class="lb-nav lb-prev" type="button">‹</button>
+    <button id="lbClose" class="lb-close" type="button">&#10005;</button>
+    <button id="lbPrev" class="lb-nav lb-prev" type="button">&#8249;</button>
     <img id="lbImg" class="lightbox-img" alt="" />
-    <button id="lbNext" class="lb-nav lb-next" type="button">›</button>
+    <button id="lbNext" class="lb-nav lb-next" type="button">&#8250;</button>
     <div class="lb-counter" id="lbCounter"></div>
   </div>
 
@@ -615,7 +621,7 @@
     const fTouch = document.getElementById("fTouch");
 
     function updateStickyOffset() {
-      const h = document.querySelector("header")?.offsetHeight || 118;
+      const h = document.querySelector("header")?.offsetHeight || 64;
       document.documentElement.style.setProperty("--header-h", `${h}px`);
     }
     updateStickyOffset();
@@ -1059,95 +1065,96 @@
       });
       return list;
     }
-const ITEMS_PER_PAGE = 15;
-let currentPage = 1;
-const paginationEl = document.getElementById("pagination");
 
-function renderPagination(totalPages) {
-  if (!paginationEl) return;
-  paginationEl.innerHTML = "";
-  if (totalPages <= 1) return;
+    const ITEMS_PER_PAGE = 15;
+    let currentPage = 1;
+    const paginationEl = document.getElementById("pagination");
 
-  const prevBtn = document.createElement("button");
-  prevBtn.type = "button";
-  prevBtn.className = "page-btn";
-  prevBtn.textContent = "‹";
-  prevBtn.disabled = currentPage <= 1;
-  prevBtn.addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage -= 1;
-      render();
-      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    function renderPagination(totalPages) {
+      if (!paginationEl) return;
+      paginationEl.innerHTML = "";
+      if (totalPages <= 1) return;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "‹";
+      prevBtn.disabled = currentPage <= 1;
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          render();
+          document.querySelector(".filters-sticky-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      paginationEl.appendChild(prevBtn);
+
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `page-btn${p === currentPage ? " active" : ""}`;
+        btn.textContent = String(p);
+        btn.addEventListener("click", () => {
+          currentPage = p;
+          render();
+          document.querySelector(".filters-sticky-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        paginationEl.appendChild(btn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "›";
+      nextBtn.disabled = currentPage >= totalPages;
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage += 1;
+          render();
+          document.querySelector(".filters-sticky-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      paginationEl.appendChild(nextBtn);
     }
-  });
-  paginationEl.appendChild(prevBtn);
 
-  for (let p = 1; p <= totalPages; p++) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `page-btn${p === currentPage ? " active" : ""}`;
-    btn.textContent = String(p);
-    btn.addEventListener("click", () => {
-      currentPage = p;
-      render();
-      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    paginationEl.appendChild(btn);
-  }
-
-  const nextBtn = document.createElement("button");
-  nextBtn.type = "button";
-  nextBtn.className = "page-btn";
-  nextBtn.textContent = "›";
-  nextBtn.disabled = currentPage >= totalPages;
-  nextBtn.addEventListener("click", () => {
-    if (currentPage < totalPages) {
-      currentPage += 1;
-      render();
-      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-  paginationEl.appendChild(nextBtn);
-}
-    
     function render(resetPage = false) {
-  if (resetPage) currentPage = 1;
-  const fullList = getFilteredSortedList();
-  const totalPages = Math.max(1, Math.ceil(fullList.length / ITEMS_PER_PAGE));
-  if (currentPage > totalPages) currentPage = totalPages;
+      if (resetPage) currentPage = 1;
+      const fullList = getFilteredSortedList();
+      const totalPages = Math.max(1, Math.ceil(fullList.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
 
-  const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-  const list = fullList.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const list = fullList.slice(startIdx, startIdx + ITEMS_PER_PAGE);
 
-  countInfo.textContent = `Показано ноутбуків: ${fullList.length} з ${activeItems.length} (сторінка ${currentPage} з ${totalPages})`;
-  grid.innerHTML = "";
-  for (const item of list) {
-    if (!item.photos.length) autoResolvePhotos(item);
-    const status = item.status || "available";
-    const purposesText = formatPurposesList(item.purposes, item.price);
-    const card = document.createElement("div");
-    card.className = `card${isUnavailableStatus(status) ? " is-unavailable" : ""}`;
-    const firstPhoto = item.photos[0] || "";
-    card.innerHTML = `
-      <div class="thumb" data-code="${item.code}">
-        ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
-        <span class="tag-purpose">${purposesText}</span>
-        ${statusBadgeHtml(status, false, item)}
-        <span class="tag-code">${item.code}</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">${item.title}</div>
-        <div class="specs-list">${renderCardSpecs(item)}</div>
-        <div class="price-row"><span class="price">${formatPriceHtml(item.price, status)}</span></div>
-        <div class="card-actions">
-          <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
-          <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  }
-  renderPagination(totalPages);
-}
+      countInfo.textContent = `Показано ноутбуків: ${fullList.length} з ${activeItems.length} (сторінка ${currentPage} з ${totalPages})`;
+      grid.innerHTML = "";
+      for (const item of list) {
+        if (!item.photos.length) autoResolvePhotos(item);
+        const status = item.status || "available";
+        const purposesText = formatPurposesList(item.purposes, item.price);
+        const card = document.createElement("div");
+        card.className = `card${isUnavailableStatus(status) ? " is-unavailable" : ""}`;
+        const firstPhoto = item.photos[0] || "";
+        card.innerHTML = `
+          <div class="thumb" data-code="${item.code}">
+            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
+            <span class="tag-purpose">${purposesText}</span>
+            ${statusBadgeHtml(status, false, item)}
+            <span class="tag-code">${item.code}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="specs-list">${renderCardSpecs(item)}</div>
+            <div class="price-row"><span class="price">${formatPriceHtml(item.price, status)}</span></div>
+            <div class="card-actions">
+              <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
+              <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      }
+      renderPagination(totalPages);
+    }
 
     function buildUsageGuideHtml(item) {
       const d = item.detail || {};
