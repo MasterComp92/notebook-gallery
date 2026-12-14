@@ -429,7 +429,7 @@
 
     .controls-row {
       display: grid;
-      grid-template-columns: auto minmax(240px, 1fr) auto;
+      grid-template-columns: auto minmax(220px, 1fr) auto;
       gap: 12px;
       align-items: center;
       margin-top: 2px;
@@ -451,7 +451,123 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
+
+    .tasks-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tasks-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      padding: 0 14px;
+      white-space: nowrap;
+      border-color: rgba(56, 189, 248, 0.42) !important;
+    }
+    .tasks-btn:hover {
+      border-color: rgba(56, 189, 248, 0.78) !important;
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .tasks-btn.has-selected {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: #ffffff;
+      border-color: rgba(186, 230, 253, 0.75) !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.34);
+    }
+    .tasks-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: var(--surface);
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.46), 0 0 20px rgba(56, 189, 248, 0.2);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 48;
+    }
+    .tasks-menu.open { display: flex; }
+    .tasks-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tasks-menu-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+    .tasks-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .tasks-clear-btn:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .task-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .task-option:hover {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .task-option input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #0ea5e9;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-option-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .task-option-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .task-option-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
     .controls-center {
       display: flex;
       justify-content: center;
@@ -1337,6 +1453,25 @@
         gap: 8px;
         align-items: stretch;
       }
+      .controls-left {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+      }
+      .tasks-wrap {
+        width: 100%;
+      }
+      .tasks-btn {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 0 11px;
+      }
+      .tasks-menu {
+        left: auto;
+        right: 0;
+        width: min(340px, calc(100vw - 20px));
+      }
       .filter-right {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1518,6 +1653,69 @@
     <div class="controls-row">
       <div class="controls-left">
         <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
+        <div class="tasks-wrap" id="tasksWrap">
+          <button id="tasksToggle" class="btn tasks-btn" type="button" aria-expanded="false">
+            <span id="tasksLabel">Обрати під свої задачі</span>
+            <span>▾</span>
+          </button>
+          <div class="tasks-menu" id="tasksMenu">
+            <div class="tasks-menu-head">
+              <span class="tasks-menu-title">Оберіть потрібні задачі</span>
+              <button id="tasksClearBtn" class="tasks-clear-btn" type="button">Очистити</button>
+            </div>
+            <div class="tasks-list" id="tasksList">
+              <label class="task-option">
+                <input type="checkbox" value="study" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Навчання, браузер та фільми</span>
+                  <span class="task-option-desc">Онлайн-уроки, браузер, YouTube, документи та щоденні справи</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="office" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Офіс та великі таблиці</span>
+                  <span class="task-option-desc">Робота з документами, великими таблицями, поштою та багатьма вкладками</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="portable" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Компактний для поїздок</span>
+                  <span class="task-option-desc">Легкий і зручний формат з екраном до 14", який просто брати із собою</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="photo" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Фото та дизайн</span>
+                  <span class="task-option-desc">Комфортна робота з фотографіями та макетами у Photoshop, Figma й Illustrator</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="video" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Монтаж відео</span>
+                  <span class="task-option-desc">Редагування та рендеринг відео у Premiere Pro, DaVinci Resolve та CapCut</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="cad3d" />
+                <span class="task-option-text">
+                  <span class="task-option-name">3D-графіка та інженерія</span>
+                  <span class="task-option-desc">Проєктування, креслення та 3D-задачі в AutoCAD, Blender, 3ds Max і SolidWorks</span>
+                </span>
+              </label>
+              <label class="task-option">
+                <input type="checkbox" value="gaming" />
+                <span class="task-option-text">
+                  <span class="task-option-name">Ігри</span>
+                  <span class="task-option-desc">Впевнений запуск CS2, GTA V, популярних шутерів та сучасних ігор</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="controls-center">
         <input id="searchInput" type="search" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" aria-label="Пошук за моделлю, кодом товару, CPU або відеокартою" />
@@ -1801,6 +1999,7 @@
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
+    const selectedTasks = new Set();
     let onlyInStock = false;
     let currentSort = "newest";
     let modalPhotos = [];
@@ -1812,6 +2011,12 @@
     const searchInput = document.getElementById("searchInput");
     const inStockToggle = document.getElementById("inStockToggle");
     const brandFilter = document.getElementById("brandFilter");
+    const tasksWrap = document.getElementById("tasksWrap");
+    const tasksToggle = document.getElementById("tasksToggle");
+    const tasksMenu = document.getElementById("tasksMenu");
+    const tasksLabel = document.getElementById("tasksLabel");
+    const tasksList = document.getElementById("tasksList");
+    const tasksClearBtn = document.getElementById("tasksClearBtn");
     const sortToggle = document.getElementById("sortToggle");
     const sortMenu = document.getElementById("sortMenu");
     const sortLabel = document.getElementById("sortLabel");
@@ -2297,6 +2502,44 @@
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
+    function matchesSelectedTasks(item) {
+      if (!selectedTasks.size) return true;
+      const d = item.detail || {};
+      const gpus = splitGpuList(d);
+      const gpuText = gpus.map(g => `${g.name} ${g.vram || ""}`).join(" ").toLowerCase();
+      const cpuText = `${item.title || ""} ${formatCpuFull(d.cpu, d.cores, item.title) || ""}`.toLowerCase();
+      const ramNum = parseInt(String(getResolvedRamText(item) || "").match(/\d+/)?.[0] || "0", 10);
+      const scr = formatScreenFull(d);
+      const diagNum = parseFloat(String(scr.text || "").match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(",", ".") || "0");
+      const resText = `${scr.text || ""} ${d.res || ""}`.toLowerCase();
+      const isFullHdPlus = /(1920|2560|2880|3072|3200|3840|full\s*hd|fhd|2k|qhd|wqhd|4k|uhd)/i.test(resText);
+
+      const hasDedicatedGpu = gpus.some(g => g.type === "dedicated" || gpuVendorRank(g.name) > 0);
+      const hasStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-9]\d{3})/i.test(cpuText);
+      const hasMidPlusCpu = /(i5|i7|i9|ultra|ryzen\s*[579]|xeon)/i.test(cpuText);
+      const hasGamingGpu = /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
+      const hasWorkstationGpu = /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
+
+      for (const task of selectedTasks) {
+        if (task === "study") {
+          // Базове завдання: підходить будь-який ноутбук
+        } else if (task === "office") {
+          if (!hasMidPlusCpu && ramNum < 8) return false;
+        } else if (task === "portable") {
+          if (!(diagNum > 0 && diagNum <= 14.2)) return false;
+        } else if (task === "photo") {
+          if (ramNum < 8 || (!isFullHdPlus && !hasStrongCpu && !hasDedicatedGpu)) return false;
+        } else if (task === "video") {
+          if (!(hasStrongCpu || hasDedicatedGpu || ramNum >= 16)) return false;
+        } else if (task === "cad3d") {
+          if (!(hasWorkstationGpu || (hasDedicatedGpu && ramNum >= 16) || (hasGamingGpu && hasStrongCpu))) return false;
+        } else if (task === "gaming") {
+          if (!hasGamingGpu && !hasDedicatedGpu) return false;
+        }
+      }
+      return true;
+    }
+
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
@@ -2443,6 +2686,7 @@
           return false;
         }
         if (brand !== "all" && item.brand !== brand) return false;
+        if (!matchesSelectedTasks(item)) return false;
         if (!matchesExtraFilters(item)) return false;
         return (
           !q ||
@@ -3217,6 +3461,35 @@
       }
     }
 
+    function syncTasksButtonState() {
+      const count = selectedTasks.size;
+      tasksLabel.textContent = count > 0 ? `Обрати під свої задачі (${count})` : "Обрати під свої задачі";
+      tasksToggle.classList.toggle("has-selected", count > 0);
+    }
+
+    tasksToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const isOpen = tasksMenu.classList.toggle("open");
+      tasksToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    tasksList.addEventListener("change", e => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if (!cb) return;
+      if (cb.checked) selectedTasks.add(cb.value);
+      else selectedTasks.delete(cb.value);
+      syncTasksButtonState();
+      render();
+    });
+
+    tasksClearBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      selectedTasks.clear();
+      tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      syncTasksButtonState();
+      render();
+    });
+
     inStockToggle.addEventListener("click", () => {
       onlyInStock = !onlyInStock;
       inStockToggle.classList.toggle("active", onlyInStock);
@@ -3340,6 +3613,10 @@
       if (!document.getElementById("contactsDropdown").contains(e.target)) {
         contactsMenu.classList.remove("open");
         contactsToggle.setAttribute("aria-expanded", "false");
+      }
+      if (!tasksWrap.contains(e.target)) {
+        tasksMenu.classList.remove("open");
+        tasksToggle.setAttribute("aria-expanded", "false");
       }
       if (!document.getElementById("sortWrap").contains(e.target)) {
         sortMenu.classList.remove("open");
