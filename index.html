@@ -214,6 +214,11 @@
     .grid { max-width: 1440px; margin: 14px auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } }
+    .pagination { max-width: 1440px; margin: 0 auto 48px; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .page-btn { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
+    .page-btn:hover:not(:disabled) { border-color: rgba(56, 189, 248, 0.65); background: var(--accent-soft); transform: translateY(-1px); }
+    .page-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186, 230, 253, 0.75); box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: all 0.16s ease; }
     .card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.55); box-shadow: 0 12px 28px rgba(2,6,23,0.42), 0 0 18px rgba(56,189,248,0.16); }
     .card.is-unavailable { opacity: 0.85; }
@@ -506,6 +511,7 @@
 
   <div class="count-info" id="countInfo"></div>
   <div class="grid" id="grid"></div>
+  <div class="pagination" id="pagination"></div>
 
   <div class="modal" id="modal">
     <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">‹</button>
@@ -1052,37 +1058,95 @@
       });
       return list;
     }
+const ITEMS_PER_PAGE = 15;
+let currentPage = 1;
+const paginationEl = document.getElementById("pagination");
 
-    function render() {
-      const list = getFilteredSortedList();
-      countInfo.textContent = `Показано ноутбуків: ${list.length} з ${activeItems.length}`;
-      grid.innerHTML = "";
-      for (const item of list) {
-        if (!item.photos.length) autoResolvePhotos(item);
-        const status = item.status || "available";
-        const purposesText = formatPurposesList(item.purposes, item.price);
-        const card = document.createElement("div");
-        card.className = `card${isUnavailableStatus(status) ? " is-unavailable" : ""}`;
-        const firstPhoto = item.photos[0] || "";
-        card.innerHTML = `
-          <div class="thumb" data-code="${item.code}">
-            ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
-            <span class="tag-purpose">${purposesText}</span>
-            ${statusBadgeHtml(status, false, item)}
-            <span class="tag-code">${item.code}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${item.title}</div>
-            <div class="specs-list">${renderCardSpecs(item)}</div>
-            <div class="price-row"><span class="price">${formatPriceHtml(item.price, status)}</span></div>
-            <div class="card-actions">
-              <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
-              <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
-            </div>
-          </div>`;
-        grid.appendChild(card);
-      }
+function renderPagination(totalPages) {
+  if (!paginationEl) return;
+  paginationEl.innerHTML = "";
+  if (totalPages <= 1) return;
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "page-btn";
+  prevBtn.textContent = "‹";
+  prevBtn.disabled = currentPage <= 1;
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage -= 1;
+      render();
+      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  });
+  paginationEl.appendChild(prevBtn);
+
+  for (let p = 1; p <= totalPages; p++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `page-btn${p === currentPage ? " active" : ""}`;
+    btn.textContent = String(p);
+    btn.addEventListener("click", () => {
+      currentPage = p;
+      render();
+      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    paginationEl.appendChild(btn);
+  }
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "page-btn";
+  nextBtn.textContent = "›";
+  nextBtn.disabled = currentPage >= totalPages;
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < totalPages) {
+      currentPage += 1;
+      render();
+      document.querySelector(".filters-bar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+  paginationEl.appendChild(nextBtn);
+}
+    
+    function render(resetPage = false) {
+  if (resetPage) currentPage = 1;
+  const fullList = getFilteredSortedList();
+  const totalPages = Math.max(1, Math.ceil(fullList.length / ITEMS_PER_PAGE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+  const list = fullList.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+  countInfo.textContent = `Показано ноутбуків: ${fullList.length} з ${activeItems.length} (сторінка ${currentPage} з ${totalPages})`;
+  grid.innerHTML = "";
+  for (const item of list) {
+    if (!item.photos.length) autoResolvePhotos(item);
+    const status = item.status || "available";
+    const purposesText = formatPurposesList(item.purposes, item.price);
+    const card = document.createElement("div");
+    card.className = `card${isUnavailableStatus(status) ? " is-unavailable" : ""}`;
+    const firstPhoto = item.photos[0] || "";
+    card.innerHTML = `
+      <div class="thumb" data-code="${item.code}">
+        ${firstPhoto ? `<img src="${firstPhoto}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
+        <span class="tag-purpose">${purposesText}</span>
+        ${statusBadgeHtml(status, false, item)}
+        <span class="tag-code">${item.code}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${item.title}</div>
+        <div class="specs-list">${renderCardSpecs(item)}</div>
+        <div class="price-row"><span class="price">${formatPriceHtml(item.price, status)}</span></div>
+        <div class="card-actions">
+          <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
+          <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  }
+  renderPagination(totalPages);
+}
 
     function buildUsageGuideHtml(item) {
       const d = item.detail || {};
