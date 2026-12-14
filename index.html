@@ -141,6 +141,8 @@
     }
     .tab-btn:hover { border-color: rgba(56,189,248,0.55); background: var(--accent-soft); transform: translateY(-1px); }
     .tab-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
+    .tab-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
+    .ico-cpu { display: inline-block; width: 15px; height: 15px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; }
     .controls-row { display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; gap: 12px; align-items: center; margin-top: 2px; }
     .controls-row .btn, .controls-row select, .controls-row input[type="search"], .controls-row .sort-btn, .controls-row .stock-toggle-btn {
       height: 42px; border-radius: 10px; font-size: 14px; border: 1.5px solid var(--border); transition: all 0.15s ease;
@@ -396,7 +398,7 @@
         <button class="tab-btn" data-purpose="Бюджетний" type="button"><span class="tab-ico">&#128184;</span><span>Бюджетні</span></button>
         <button class="tab-btn" data-purpose="Навчання" type="button"><span class="tab-ico">&#128196;</span><span>Навчання</span></button>
         <button class="tab-btn" data-purpose="Офісні" type="button"><span class="tab-ico">&#128188;</span><span>Офісні</span></button>
-        <button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico">&#128187;</span><span>Робочі станції</span></button>
+        <button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico ico-cpu"></span><span>Робочі станції</span></button>
         <button class="tab-btn" data-purpose="Ігрові" type="button"><span class="tab-ico">&#127918;</span><span>Ігрові</span></button>
       </div>
 
@@ -557,7 +559,7 @@
     const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
 
     const CPU_CORES_MAP = {
-      "i9-10885h": "8 ядер / 16 потоків", "i9-12950hx": "16 ядер / 24 потоків", "i9-11950h": "8 ядер / 16 потоків",
+      "i9-10885h": "8 ядер / 16 потоків", "i9-12950hx": "16 ядер / 24 потоки", "i9-11950h": "8 ядер / 16 потоків",
       "i7-12700h": "14 ядер / 20 потоків", "i7-1185g7": "4 ядра / 8 потоків", "i7-11800h": "8 ядер / 16 потоків",
       "i7-10610u": "4 ядра / 8 потоків", "i7-9750h": "6 ядер / 12 потоків", "i7-9850h": "6 ядер / 12 потоків",
       "i7-8665u": "4 ядра / 8 потоків", "i7-8650u": "4 ядра / 8 потоків", "i7-7820hq": "4 ядра / 8 потоків",
