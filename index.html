@@ -948,6 +948,9 @@
       const hasStrongCpu = coresCount >= 6 || /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-1[2-4]\d{3}|ryzen\s*5\s*[5-9]\d{3})/i.test(cpuText);
       const isHeavyGaming = purposes.includes("Ігрові") || hasGamingGpu;
 
+      const isGamingOnly = (purposes.includes("Ігрові") || hasGamingGpu) && !isWorkstation;
+      const isWorkstationOrPhoto = isWorkstation;
+      
       for (const task of selectedTasks) {
         if (task === "study") {
           if (isHeavyGaming || isWorkstation) return false;
@@ -957,31 +960,20 @@
           if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
         }
         if (task === "portable") {
-      const rawDiag = String(scr.text || d.screen || "").trim();
-      const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
-      const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
-      if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
-    }
-        if (task === "photo") {
-          const priceOk = price === 0 || price >= 11000;
-          const coresOk = coresCount >= 4;
-          const visualOk = isFullHdPlus || hasDedicatedGpu || isWorkstation || ramNum >= 8;
-          if (!(priceOk && coresOk && visualOk)) return false;
-        }
-        if (task === "video") {
-          const hasVideoCapableGpu = hasDedicatedGpu || isWorkstation;
-          if (!hasVideoCapableGpu) return false;
-        }
-        if (task === "cad3d") {
-          if (!(isWorkstation || (hasDedicatedGpu && ramNum >= 8) || (hasGamingGpu && hasStrongCpu))) return false;
-        }
-        if (task === "gaming") {
-          if (!hasGamingGpu && !purposes.includes("Ігрові")) return false;
-        }
+        const rawDiag = String(scr.text || d.screen || "").trim();
+        const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
+        const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
+        if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
       }
-      return true;
+      if (task === "photo" || task === "video" || task === "cad3d") {
+        if (!isWorkstationOrPhoto) return false;
+      }
+      if (task === "gaming") {
+        if (!isGamingOnly) return false;
+      }
     }
-
+    return true;
+      }
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
