@@ -818,12 +818,10 @@
 
     function detectStatusFromSheetRow(headers, allVals) {
       const clean = (headers || []).map(h => String(h || "").replace(/\s+/g, " ").trim().toLowerCase());
-      const soldIdx = clean.findIndex(h => h.includes("продано"));
-      const resIdx = clean.findIndex(h => h.includes("бронь"));
+      const soldIdx = clean.findIndex(h => /\bпродано\b/i.test(h));
+      const resIdx = clean.findIndex(h => /\bбронь\b/i.test(h));
       if (soldIdx !== -1 && isPositiveFlag(allVals[soldIdx])) return "sold";
       if (resIdx !== -1 && isPositiveFlag(allVals[resIdx])) return "reserved";
-      if (isPositiveFlag(allVals[18])) return "sold";
-      if (isPositiveFlag(allVals[17])) return "reserved";
       return "available";
     }
 
