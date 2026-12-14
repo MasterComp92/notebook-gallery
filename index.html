@@ -957,9 +957,11 @@
           if (isHeavyGaming || isWorkstation || ramNum < 16) return false;
         }
         if (task === "portable") {
-          const isCompact = (diagNum > 0 && diagNum <= 14.2) || /\b(11[.,]6|12[.,]0|12[.,]5|13[.,]0|13[.,]3|14[.,]0|14)\b/.test(specCombined);
-          if (!isCompact) return false;
-        }
+      const rawDiag = String(scr.text || d.screen || "").trim();
+      const m = rawDiag.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
+      const exactDiag = m ? parseFloat(m[1].replace(",", ".")) : 0;
+      if (!(exactDiag > 0 && exactDiag <= 14.2)) return false;
+    }
         if (task === "photo") {
           const priceOk = price === 0 || price >= 11000;
           const coresOk = coresCount >= 4;
