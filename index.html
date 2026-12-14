@@ -715,15 +715,23 @@
       let str = String(rawGpu || "").trim();
       if (!str || /^(відсутня|ні|no|-|—)$/i.test(str)) return null;
       let explicitType = forceType;
-      if (/^інтегрована\s*:/i.test(str)) { explicitType = "integrated"; str = str.replace(/^інтегрована\s*:\s*/i, "").trim(); }
-      else if (/^дискретна\s*:/i.test(str)) { explicitType = "dedicated"; str = str.replace(/^дискретна\s*:\s*/i, "").trim(); }
+      if (/^інтегрована\s*:/i.test(str)) {
+        explicitType = "integrated";
+        str = str.replace(/^інтегрована\s*:\s*/i, "").trim();
+      } else if (/^дискретна\s*:/i.test(str)) {
+        explicitType = "dedicated";
+        str = str.replace(/^дискретна\s*:\s*/i, "").trim();
+      }
 
-      // Беремо обсяг відеопам'яті лише якщо він явно вказаний біля цієї конкретної відеокарти
+      // Беремо VRAM лише якщо вона вказана прямо біля цієї конкретної відеокарти
       const memMatch = str.match(/[\[(]?\s*\b(1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b\s*[\])]?/i);
       let vram = "";
       if (memMatch) {
         vram = `${memMatch[1]} GB`;
-        str = str.replace(/[\[(]?\s*\b(?:1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b\s*[\])]?/gi, " ").replace(/\s+/g, " ").trim();
+        str = str
+          .replace(/[\[(]?\s*\b(?:1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b\s*[\])]?/gi, " ")
+          .replace(/\s+/g, " ")
+          .trim();
       }
       return { name: str, vram, explicitType };
     }
@@ -758,13 +766,6 @@
         gpu.type = (gpu.explicitType === "dedicated" || gpuVendorRank(gpu.name) > 0) ? "dedicated" : "integrated";
       });
       unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
-
-      // Підставляємо обсяг з поля d.vram ТІЛЬКИ якщо в рядку рівно одна дискретна карта без власного vram і в d.vram одне коректне значення
-      const dedicatedGpus = unique.filter(g => g.type === "dedicated");
-      const vramMatches = [...String(d.vram || "").matchAll(/\b(1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b/gi)].map(m => `${m[1]} GB`);
-      if (dedicatedGpus.length === 1 && !dedicatedGpus[0].vram && vramMatches.length === 1) {
-        dedicatedGpus[0].vram = vramMatches[0];
-      }
 
       return unique;
     }
@@ -927,20 +928,14 @@
       const gpuText = [
         ...gpus.map(g => `${g.name} ${g.vram || ""}`),
         d.gpuInt || "",
-        d.gpuDisc || "",
-        d.vram || ""
+        d.gpuDisc || ""
       ].join(" ").toLowerCase();
 
       const cpuFull = formatCpuFull(d.cpu, d.cores, item.title) || "";
-      const cpuText = `${item.title || ""} ${cpuFull} ${d.cpu || ""}`.toLowerCase();
-      const coresCount = getCpuCoresCount(item, cpuFull);
-
       const ramText = `${getResolvedRamText(item) || ""} ${d.ram || ""} ${d.xmlRam || ""}`;
       const ramNum = parseInt(String(ramText).match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\b/i)?.[1] || "0", 10);
 
       const scr = formatScreenFull(d);
-      const specCombined = `${scr.text || ""} ${d.screen || ""} ${d.res || ""} ${d.extra || ""} ${item.title || ""}`.toLowerCase();
-
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
       const price = Number(item.price) || 0;
 
@@ -989,7 +984,7 @@
       }
       if (fVram.value !== "all") {
         const gpus = splitGpuList(d);
-        const vramNums = [...[d.vram, ...gpus.map(g => g.vram)].filter(Boolean).join(" ").matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]);
+        const vramNums = [...gpus.map(g => g.vram).filter(Boolean).join(" ").matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]);
         if (!vramNums.includes(fVram.value)) return false;
       }
       if (fRam.value !== "all" && !new RegExp(`\\b${fRam.value}\\s*(?:гб|gb)\\b`, "i").test(getResolvedRamText(item))) return false;
