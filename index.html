@@ -723,7 +723,6 @@
         str = str.replace(/^дискретна\s*:\s*/i, "").trim();
       }
 
-      // Беремо VRAM лише якщо вона вказана прямо біля цієї конкретної відеокарти
       const memMatch = str.match(/[\[(]?\s*\b(1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b\s*[\])]?/i);
       let vram = "";
       if (memMatch) {
@@ -766,6 +765,14 @@
         gpu.type = (gpu.explicitType === "dedicated" || gpuVendorRank(gpu.name) > 0) ? "dedicated" : "integrated";
       });
       unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
+
+      const dedicatedList = unique.filter(g => g.type === "dedicated");
+      const rawVram = String(d?.vram || "").trim();
+      const vramNum = parseInt(rawVram, 10);
+
+      if (dedicatedList.length === 1 && !dedicatedList[0].vram && vramNum >= 4) {
+        dedicatedList[0].vram = `${vramNum} GB`;
+      }
 
       return unique;
     }
