@@ -1520,7 +1520,7 @@
         <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button">Фільтри</button>
       </div>
       <div class="controls-center">
-        <input id="searchInput" type="search" placeholder="пошук за моделлю, кодом, DDR3 / DDR4 / DDR5..." aria-label="Пошук за моделлю або кодом товару" />
+        <input id="searchInput" type="search" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" aria-label="Пошук за моделлю, кодом товару, CPU або відеокартою" />
       </div>
       <div class="filter-right">
         <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
@@ -2293,7 +2293,7 @@
       const d = item.detail || {};
       const ramFull = getResolvedRamText(item);
       return [
-        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, ramFull, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
+        item.title, item.brand, formatPurposesList(item.purposes, item.price), statusLabelText(item.status), d.cpu, d.cores, d.screen, d.res, d.hz, ramFull, d.xmlRam, d.storage, d.gpuInt, d.gpuDisc, d.touch, d.extra
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
