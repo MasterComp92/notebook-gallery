@@ -336,10 +336,10 @@
       .price { font-size: 14.5px; }
       .card-actions .btn-details { font-size: 12px; padding: 7px 8px; }
       .card-actions .btn-copy { font-size: 11.5px; padding: 7px 8px; }
-      }
+    }
     .tasks-menu-footer { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 2px; }
-.tasks-menu-footer .btn { flex: 1; height: 36px; justify-content: center; font-size: 13px; padding: 0 10px; }
-.tasks-apply-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important; color: #fff !important; border-color: rgba(186, 230, 253, 0.65) !important; }
+    .tasks-menu-footer .btn { flex: 1; height: 36px; justify-content: center; font-size: 13px; padding: 0 10px; }
+    .tasks-apply-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important; color: #fff !important; border-color: rgba(186, 230, 253, 0.65) !important; }
   </style>
 </head>
 <body>
@@ -452,9 +452,9 @@
               </label>
             </div>
             <div class="tasks-menu-footer">
-      <button id="tasksResetFooterBtn" class="btn" type="button">Скинути</button>
-      <button id="tasksApplyBtn" class="btn tasks-apply-btn" type="button">Застосувати</button>
-    </div>
+              <button id="tasksResetFooterBtn" class="btn" type="button">Скинути</button>
+              <button id="tasksApplyBtn" class="btn tasks-apply-btn" type="button">Застосувати</button>
+            </div>
           </div>
         </div>
       </div>
@@ -887,6 +887,32 @@
       return [item.title, item.brand, formatPurposesList(item.purposes, item.price), d.cpu, d.screen, d.res, d.hz, getResolvedRamText(item), d.storage, d.gpuInt, d.gpuDisc, d.extra].filter(Boolean).join(" ").toLowerCase();
     }
 
+    function getCpuCoresCount(item, cpuFullText = "") {
+      const d = item.detail || {};
+      const raw = `${d.cores || ""} ${cpuFullText || ""} ${d.cpu || ""} ${item.title || ""}`.toLowerCase();
+      const explicitCores = raw.match(/\b(1[6-9]|2[0-4]|32|64|[4-9])\s*яд/i);
+      if (explicitCores) return parseInt(explicitCores[1], 10);
+
+      const normCpu = String(d.cpu || extractCpuFromTitle(item.title) || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (normCpu && CPU_CORES_MAP[normCpu]) {
+        const m = CPU_CORES_MAP[normCpu].match(/\b(\d+)\s*яд/i);
+        if (m) return parseInt(m[1], 10);
+      }
+      for (const [k, v] of Object.entries(CPU_CORES_MAP)) {
+        if (normCpu.includes(k)) {
+          const m = v.match(/\b(\d+)\s*яд/i);
+          if (m) return parseInt(m[1], 10);
+        }
+      }
+
+      if (/\b(i9|ryzen\s*9|ultra\s*9|xeon)\b/i.test(raw)) return 8;
+      if (/\b(i7|ryzen\s*7|ultra\s*7)\b/i.test(raw)) return 6;
+      if (/\bryzen\s*5\s*[3-9]\d{3}\b/i.test(raw) || /\bi5-(?:1[0-4]\d{3}|[89]\d{3})\b/i.test(raw)) return 4;
+      if (/\bi5-(?:[67]\d{3})\b/i.test(raw)) return 2;
+      if (/\b(celeron|pentium)\b/i.test(raw)) return 2;
+      return 0;
+    }
+
     function matchesSelectedTasks(item) {
       if (!selectedTasks.size) return true;
       const d = item.detail || {};
@@ -894,57 +920,67 @@
       const gpuText = [
         ...gpus.map(g => `${g.name} ${g.vram || ""}`),
         d.gpuInt || "",
-        d.gpuDisc || ""
+        d.gpuDisc || "",
+        d.vram || ""
       ].join(" ").toLowerCase();
-      const cpuText = `${item.title || ""} ${formatCpuFull(d.cpu, d.cores, item.title) || ""} ${d.cpu || ""}`.toLowerCase();
-      const ramNum = parseInt(String(getResolvedRamText(item) || d.ram || "").match(/\d+/)?.[0] || "0", 10);
+
+      const cpuFull = formatCpuFull(d.cpu, d.cores, item.title) || "";
+      const cpuText = `${item.title || ""} ${cpuFull} ${d.cpu || ""}`.toLowerCase();
+      const coresCount = getCpuCoresCount(item, cpuFull);
+
+      const ramText = `${getResolvedRamText(item) || ""} ${d.ram || ""} ${d.xmlRam || ""}`;
+      const ramNum = parseInt(String(ramText).match(/\b(4|6|8|12|16|20|24|32|36|40|48|64|96|128)\b/i)?.[1] || "0", 10);
+
       const scr = formatScreenFull(d);
-      const diagNum = parseFloat(String(scr.text || d.screen || "").match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(",", ".") || "0");
-      const resText = `${scr.text || ""} ${d.res || ""} ${d.screen || ""}`.toLowerCase();
+      const specCombined = `${scr.text || ""} ${d.screen || ""} ${d.res || ""} ${d.extra || ""} ${item.title || ""}`.toLowerCase();
+      const diagMatch = specCombined.match(/\b(1[1234](?:[.,]\d)?)\s*(?:"|''|дюйм|inch)?/i);
+      const diagNum = diagMatch
+        ? parseFloat(diagMatch[1].replace(",", "."))
+        : parseFloat(String(scr.text || d.screen || "").match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(",", ".") || "0");
+
       const purposes = Array.isArray(item.purposes) ? item.purposes : [];
       const price = Number(item.price) || 0;
 
-      const isFullHdPlus = /(1920|2560|2880|3072|3200|3840|full\s*hd|fhd|2k|qhd|wqhd|4k|uhd)/i.test(resText);
+      const isFullHdPlus = /(1920|2560|2880|3072|3200|3840|full\s*hd|fhd|2k|qhd|wqhd|4k|uhd)/i.test(specCombined);
       const hasDedicatedGpu = gpus.some(g => g.type === "dedicated" || gpuVendorRank(g.name) > 0) || /\b(nvidia|geforce|rtx|gtx|quadro|radeon\s*rx|rx\s*\d{3,4}|arc)\b/i.test(gpuText);
-      const hasStrongCpu = /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-[89]\d{3}|i5-1[0-4]\d{3}|ryzen\s*5\s*[3-9]\d{3})/i.test(cpuText);
-      const hasMidPlusCpu = /(i5|i7|i9|ultra|ryzen\s*[579]|xeon)/i.test(cpuText);
+      const isWorkstation = purposes.includes("Робочі станції") || /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
       const hasGamingGpu = /\b(geforce\s*rtx|rtx\s*[2-5]\d{2}|gtx\s*1\d{3}|rx\s*[5-7]\d{3}|arc\s*a[357]\d{2})\b/i.test(gpuText);
-      const hasWorkstationGpu = /\b(quadro|rtx\s*a\d{3,4}|t1000|t2000)\b/i.test(gpuText) || /\b(precision|zbook|thinkpad\s+p\d+|thinkpad\s+w\d+)\b/i.test(String(item.title || ""));
+      const hasStrongCpu = coresCount >= 6 || /(i7|i9|ultra\s*[579x]|ryzen\s*7|ryzen\s*9|i5-1[2-4]\d{3}|ryzen\s*5\s*[5-9]\d{3})/i.test(cpuText);
+      const isHeavyGaming = purposes.includes("Ігрові") || hasGamingGpu;
 
       for (const task of selectedTasks) {
         if (task === "study") {
-          const isHeavyPro = purposes.includes("Ігрові") || purposes.includes("Робочі станції") || hasGamingGpu || hasWorkstationGpu || (price > 22000);
-          const isSimpleStudy = purposes.includes("Бюджетний") || purposes.includes("Навчання") || (!hasDedicatedGpu && (price === 0 || price <= 22000));
-          if (isHeavyPro || !isSimpleStudy) return false;
+          if (isHeavyGaming || isWorkstation) return false;
+          if (price > 0 && price > 10500) return false;
         }
         if (task === "office") {
-          const isHeavyGaming = purposes.includes("Ігрові") || hasGamingGpu;
-          const ok = purposes.includes("Офісні") || purposes.includes("Бюджетний") || (!isHeavyGaming && (hasMidPlusCpu || ramNum >= 8));
-          if (!ok) return false;
+          if (isHeavyGaming && price > 34000) return false;
+          if (price > 0 && (price < 10500 || price > 34000)) return false;
         }
         if (task === "portable") {
-          const ok = (diagNum > 0 && diagNum <= 14.2) || /\b(12[.,]5|13[.,]3|14[.,]0|14)\b/.test(resText);
-          if (!ok) return false;
+          const isCompact = (diagNum > 0 && diagNum <= 14.2) || /\b(11[.,]6|12[.,]0|12[.,]5|13[.,]0|13[.,]3|14[.,]0|14)\b/.test(specCombined);
+          if (!isCompact) return false;
         }
         if (task === "photo") {
-          const ok = purposes.includes("Робочі станції") || purposes.includes("Ігрові") || (ramNum >= 8 && (isFullHdPlus || hasMidPlusCpu || hasDedicatedGpu));
-          if (!ok) return false;
+          const priceOk = price === 0 || price >= 11000;
+          const coresOk = coresCount >= 4;
+          const visualOk = isFullHdPlus || hasDedicatedGpu || isWorkstation || ramNum >= 8;
+          if (!(priceOk && coresOk && visualOk)) return false;
         }
         if (task === "video") {
-          const ok = purposes.includes("Робочі станції") || purposes.includes("Ігрові") || hasStrongCpu || hasDedicatedGpu || ramNum >= 16;
-          if (!ok) return false;
+          const hasVideoCapableGpu = hasDedicatedGpu || isWorkstation;
+          if (!hasVideoCapableGpu) return false;
         }
         if (task === "cad3d") {
-          const ok = purposes.includes("Робочі станції") || hasWorkstationGpu || (hasDedicatedGpu && ramNum >= 8) || (hasGamingGpu && hasStrongCpu);
-          if (!ok) return false;
+          if (!(isWorkstation || (hasDedicatedGpu && ramNum >= 8) || (hasGamingGpu && hasStrongCpu))) return false;
         }
         if (task === "gaming") {
-          const ok = purposes.includes("Ігрові") || hasGamingGpu || (hasDedicatedGpu && !hasWorkstationGpu);
-          if (!ok) return false;
+          if (!hasGamingGpu && !purposes.includes("Ігрові")) return false;
         }
       }
       return true;
     }
+
     function matchesExtraFilters(item) {
       const d = item.detail || {};
       const text = buildSpecText(item);
@@ -1335,33 +1371,28 @@
       tasksToggle.classList.toggle("has-selected", count > 0);
     }
 
+    function resetAllTasks() {
+      selectedTasks.clear();
+      tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      syncTasksButtonState();
+      render();
+    }
+
     tasksToggle.addEventListener("click", e => { e.stopPropagation(); tasksMenu.classList.toggle("open"); });
-tasksList.addEventListener("change", e => {
-  const cb = e.target.closest('input[type="checkbox"]');
-  if (!cb) return;
-  if (cb.checked) selectedTasks.add(cb.value); else selectedTasks.delete(cb.value);
-  syncTasksButtonState();
-  render();
-});
-tasksClearBtn.addEventListener("click", e => {
-  e.stopPropagation();
-  selectedTasks.clear();
-  tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-  syncTasksButtonState();
-  render();
-});
-document.getElementById("tasksResetFooterBtn")?.addEventListener("click", e => {
-  e.stopPropagation();
-  selectedTasks.clear();
-  tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-  syncTasksButtonState();
-  render();
-});
-document.getElementById("tasksApplyBtn")?.addEventListener("click", e => {
-  e.stopPropagation();
-  render();
-  tasksMenu.classList.remove("open");
-});
+    tasksList.addEventListener("change", e => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if (!cb) return;
+      if (cb.checked) selectedTasks.add(cb.value); else selectedTasks.delete(cb.value);
+      syncTasksButtonState();
+      render();
+    });
+    tasksClearBtn.addEventListener("click", e => { e.stopPropagation(); resetAllTasks(); });
+    document.getElementById("tasksResetFooterBtn")?.addEventListener("click", e => { e.stopPropagation(); resetAllTasks(); });
+    document.getElementById("tasksApplyBtn")?.addEventListener("click", e => {
+      e.stopPropagation();
+      render();
+      tasksMenu.classList.remove("open");
+    });
 
     inStockToggle.addEventListener("click", () => { onlyInStock = !onlyInStock; inStockToggle.classList.toggle("active", onlyInStock); render(); });
     sortToggle.addEventListener("click", e => { e.stopPropagation(); sortMenu.classList.toggle("open"); });
