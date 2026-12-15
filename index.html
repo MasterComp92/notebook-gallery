@@ -875,10 +875,30 @@
       return isActuallyInStock(item) ? `<span class="tag-status available"${s}>В наявності</span>` : "";
     }
     function statusLabelText(status) { return isUnavailableStatus(status) ? "Недоступний" : "В наявності"; }
-    function formatPriceHtml(price, status) {
+    function isPreparingForSale(item) {
+      if (!item) return false;
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      const hasPrice = Number(item.price) > 0;
+      const rawText = [
+        item.status,
+        item.detail?.statusRaw,
+        item.detail?.condition,
+        item.detail?.extra,
+        item.rawRowText
+      ].filter(Boolean).join(" ").toLowerCase();
+
+      return /готується\s*до\s*продажу/i.test(rawText) || (!hasPhoto && !hasPrice);
+    }
+
+    function formatPriceHtml(price, status, item = null) {
+      if (isPreparingForSale(item) || (!price && !isUnavailableStatus(status))) {
+        return `<span class="price-unavail-note">Готується до продажу</span>`;
+      }
       if (!price) return "Ціну уточнюйте";
       const f = `${price.toLocaleString("uk-UA")} грн`;
-      return isUnavailableStatus(status) ? `<span class="price-strike">${f}</span> <span class="price-unavail-note">(Недоступний)</span>` : f;
+      return isUnavailableStatus(status)
+        ? `<span class="price-strike">${f}</span> <span class="price-unavail-note">(Недоступний)</span>`
+        : f;
     }
 
     function buildPhotoCandidates(code) {
@@ -1147,7 +1167,7 @@
           <div class="card-body">
             <div class="card-title">${item.title}</div>
             <div class="specs-list">${renderCardSpecs(item)}</div>
-            <div class="price-row"><span class="price">${formatPriceHtml(item.price, status)}</span></div>
+            <div class="price-row"><span class="price">${formatPriceHtml(item.price, status, item)}</span></div>
             <div class="card-actions">
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
               <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
@@ -1219,7 +1239,7 @@
           <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
           <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${formatPurposesList(item.purposes, item.price)}</span></div>
           <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusLabelText(status)}</span></div>
-          <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, status)}</span></div>
+          <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, status, item)}</span></div>
           <div class="detail-row"><span class="detail-key">Посилання:</span><span class="detail-val"><a href="${shareUrl}" target="_blank" rel="noopener" style="color:var(--accent-2);word-break:break-all;">${shareUrl}</a></span></div>
         </div></div>
         <div class="detail-card"><div class="detail-card-title">Технічні характеристики</div><div class="detail-table">
