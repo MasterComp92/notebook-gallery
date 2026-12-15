@@ -143,7 +143,7 @@
     .tab-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
     .tab-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
     .ico-cpu { display: inline-block; width: 15px; height: 15px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; }
-    .controls-row { display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; gap: 12px; align-items: center; margin-top: 2px; }
+    .controls-row { display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; gap: 12px; align-items: center; margin-top: 2px; }
     .controls-row .btn, .controls-row select, .controls-row input[type="search"], .controls-row .sort-btn, .controls-row .stock-toggle-btn {
       height: 42px; border-radius: 10px; font-size: 14px; border: 1.5px solid var(--border); transition: all 0.15s ease;
     }
@@ -182,6 +182,11 @@
     .filter-right select { padding-right: 28px !important; }
     .filter-right select, .sort-btn, .stock-toggle-btn { background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer; padding: 0 14px; }
     .filter-right select:hover, .sort-btn:hover, .stock-toggle-btn:hover { border-color: rgba(56,189,248,0.55) !important; background: var(--accent-soft); transform: translateY(-1px); }
+    .price-range-wrap { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); }
+    .price-range-input { width: 82px; height: 30px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 0 8px; outline: none; }
+    .price-range-input:focus { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+    .price-range-input::-webkit-outer-spin-button, .price-range-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .price-range-sep { color: var(--muted); font-weight: 700; font-size: 13px; user-select: none; }
     .stock-toggle-btn { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
     .stock-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,0.22); flex-shrink: 0; }
     .stock-toggle-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6) !important; box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
@@ -335,7 +340,8 @@
       .tasks-btn { width: 100%; justify-content: space-between; font-size: 13px; padding: 0 11px; }
       .tasks-menu { left: auto; right: 0; width: min(340px, calc(100vw - 20px)); }
       .filter-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .filter-right .stock-toggle-btn { grid-column: 1 / -1; justify-content: center; }
+      .filter-right .stock-toggle-btn, .price-range-wrap { grid-column: 1 / -1; justify-content: center; }
+      .price-range-input { flex: 1; width: auto; min-width: 0; }
       .filter-right select, .sort-wrap, .sort-btn { width: 100%; }
       .count-info { padding: 0 12px; margin-top: 6px; font-size: 13px; }
       .grid { padding: 0 10px; margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -463,6 +469,11 @@
           <input id="searchInput" type="search" value="" autocomplete="off" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" />
         </div>
         <div class="filter-right">
+          <div class="price-range-wrap" aria-label="Діапазон ціни">
+            <input id="minPriceInput" class="price-range-input" type="number" min="0" step="100" inputmode="numeric" placeholder="Ціна від" />
+            <span class="price-range-sep">—</span>
+            <input id="maxPriceInput" class="price-range-input" type="number" min="0" step="100" inputmode="numeric" placeholder="Ціна до" />
+          </div>
           <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
             <span class="stock-dot" aria-hidden="true"></span>
             <span>Тільки в наявності</span>
@@ -589,6 +600,8 @@
     const grid = document.getElementById("grid");
     const countInfo = document.getElementById("countInfo");
     const searchInput = document.getElementById("searchInput");
+    const minPriceInput = document.getElementById("minPriceInput");
+    const maxPriceInput = document.getElementById("maxPriceInput");
     const inStockToggle = document.getElementById("inStockToggle");
     const brandFilter = document.getElementById("brandFilter");
     const tasksWrap = document.getElementById("tasksWrap");
@@ -1075,8 +1088,15 @@
     function getFilteredSortedList() {
       const q = searchInput.value.trim().toLowerCase();
       const brand = brandFilter.value;
+      const minP = Number(minPriceInput?.value);
+      const maxP = Number(maxPriceInput?.value);
+      const hasMin = minPriceInput?.value !== "" && !Number.isNaN(minP) && minP > 0;
+      const hasMax = maxPriceInput?.value !== "" && !Number.isNaN(maxP) && maxP > 0;
       const list = activeItems.filter(item => {
         if (onlyInStock && !isActuallyInStock(item)) return false;
+        const itemPrice = Number(item.price) || 0;
+        if (hasMin && itemPrice < minP) return false;
+        if (hasMax && (itemPrice <= 0 || itemPrice > maxP)) return false;
         const itemPurposes = applyBudgetTag(item.purposes || detectPurposes(item.title, item.detail || {}, item.price), item.price);
         if (selectedPurpose === "Бюджетний") {
           if (!(Number(item.price) > 0 && Number(item.price) <= 10000) && !itemPurposes.includes("Бюджетний")) return false;
@@ -1549,6 +1569,8 @@
     document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     searchInput.addEventListener("input", render);
+    minPriceInput?.addEventListener("input", () => render(true));
+    maxPriceInput?.addEventListener("input", () => render(true));
     brandFilter.addEventListener("change", render);
 
     themeToggle.addEventListener("click", () => {
