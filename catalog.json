@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T12:29:08.991Z",
-  "totalItems": 96,
-  "totalPhotos": 587,
+  "updatedAt": "2026-12-16T06:21:02.821Z",
+  "totalItems": 97,
+  "totalPhotos": 593,
   "items": [
     {
       "offerId": "99999982",
@@ -1532,6 +1532,22 @@
         "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172004591.jpg",
         "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172125556.jpg",
         "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172221821.jpg"
+      ]
+    },
+    {
+      "offerId": "99999441",
+      "code": "Sh857",
+      "title": "Ноутбук Lenovo ThinkPad X1 Carbon Gen9 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
+      "vendor": "Lenovo",
+      "price": 17000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173322244.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173404470.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173442317.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173525444.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173559114.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173644520.jpg"
       ]
     },
     {
