@@ -130,6 +130,93 @@
     .messenger-btn:hover { border-color: rgba(56, 189, 248, 0.7); background: var(--accent-soft); transform: translateY(-1px); }
     .messenger-btn svg { width: 28px; height: 28px; display: block; }
 
+    /* ================= ВЕРХНЯ ВІТРИНА З 5 ФОТО (АВТОПРОКРУТКА) ================= */
+    .mc-showcase-wrap {
+      padding: 14px 20px 0;
+    }
+    .mc-top-showcase {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .mc-top-title {
+      text-align: center;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 11px;
+      letter-spacing: 0.2px;
+    }
+    .mc-marquee {
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+    }
+    .mc-marquee-track {
+      display: flex;
+      gap: 14px;
+      padding-right: 14px;
+      flex-shrink: 0;
+      animation: mcScroll 24s linear infinite;
+    }
+    .mc-marquee:hover .mc-marquee-track,
+    .mc-marquee:active .mc-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes mcScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .mc-showcase-item {
+      width: 215px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .mc-showcase-item:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-2px);
+    }
+    .mc-showcase-item img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ffffff;
+      display: block;
+    }
+    .mc-showcase-label {
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .mc-showcase-sub {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 2px;
+    }
+    @media (max-width: 768px) {
+      .mc-showcase-wrap { padding: 10px 10px 0; }
+      .mc-top-showcase { padding: 10px 0; border-radius: 12px; }
+      .mc-top-title { font-size: 14px; margin-bottom: 8px; }
+      .mc-showcase-item { width: 165px; padding: 6px; border-radius: 10px; }
+      .mc-showcase-item img { height: 96px; }
+      .mc-showcase-label { font-size: 12.5px; margin-top: 6px; }
+      .mc-showcase-sub { font-size: 11px; }
+    }
+    /* ========================================================================= */
+
     /* ================= ОНОВЛЕНА ПАНЕЛЬ КАТАЛОГУ (E-COMMERCE LEVEL) ================= */
     .filters-sticky-wrap {
       position: sticky; top: var(--header-h, 64px); z-index: 20;
@@ -531,146 +618,70 @@
   </header>
 
   <!-- ВЕРХНЯ ВІТРИНА З 5 ФОТО (АВТОПРОКРУТКА) -->
-<style>
-  .mc-top-showcase {
-    width: 100%;
-    max-width: 1280px;
-    margin: 14px auto;
-    padding: 12px 0;
-    background: #1c1f26;
-    border: 1px solid #2d323e;
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .mc-top-title {
-    text-align: center;
-    color: #f3f4f6;
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    letter-spacing: 0.3px;
-  }
-  .mc-marquee {
-    display: flex;
-    overflow: hidden;
-    user-select: none;
-  }
-  .mc-marquee-track {
-    display: flex;
-    gap: 14px;
-    padding-right: 14px;
-    flex-shrink: 0;
-    animation: mcScroll 24s linear infinite;
-  }
-  .mc-marquee:hover .mc-marquee-track,
-  .mc-marquee:active .mc-marquee-track {
-    animation-play-state: paused;
-  }
-  @keyframes mcScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-  .mc-showcase-item {
-    width: 215px;
-    background: #252932;
-    border: 1px solid #343a46;
-    border-radius: 12px;
-    padding: 8px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-  .mc-showcase-item img {
-    width: 100%;
-    height: 125px;
-    object-fit: cover;
-    border-radius: 8px;
-    background: #ffffff;
-    display: block;
-  }
-  .mc-showcase-label {
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 8px;
-  }
-  .mc-showcase-sub {
-    color: #9ca3af;
-    font-size: 12px;
-    margin-top: 2px;
-  }
-</style>
+  <div class="mc-showcase-wrap">
+    <div class="mc-top-showcase">
+      <div class="mc-top-title">Які ноутбуки бувають в наявності</div>
+      <div class="mc-marquee">
+        <!-- Перший набір (5 фото) -->
+        <div class="mc-marquee-track">
+          <div class="mc-showcase-item">
+            <img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер ноутбук планшет" />
+            <div class="mc-showcase-label">Трансформер 2-в-1</div>
+            <div class="mc-showcase-sub">Ноутбук та планшет</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Macbook.jpg" alt="MacBook" />
+            <div class="mc-showcase-label">MacBook</div>
+            <div class="mc-showcase-sub">Стиль та автономність</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" />
+            <div class="mc-showcase-label">Ігровий</div>
+            <div class="mc-showcase-sub">Для ігор та графіки</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Dell%20Precision.jpg" alt="Потужна станція" />
+            <div class="mc-showcase-label">Потужна станція</div>
+            <div class="mc-showcase-sub">Висока продуктивність</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Dell%20Latitude.jpg" alt="Звичайний ноутбук" />
+            <div class="mc-showcase-label">Звичайний</div>
+            <div class="mc-showcase-sub">Робота, навчання, дім</div>
+          </div>
+        </div>
 
-<div class="mc-top-showcase">
-  <div class="mc-top-title">Які ноутбуки бувають в наявності</div>
-
-  <div class="mc-marquee">
-    <!-- Перший набір (5 фото) -->
-    <div class="mc-marquee-track">
-      <div class="mc-showcase-item">
-        <img src="Laptop/Lenovo Tablet.jpg" alt="Трансформер ноутбук планшет">
-        <div class="mc-showcase-label">Трансформер 2-в-1</div>
-        <div class="mc-showcase-sub">Ноутбук та планшет</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Macbook.jpg" alt="MacBook">
-        <div class="mc-showcase-label">MacBook</div>
-        <div class="mc-showcase-sub">Стиль та автономність</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/MSI Gaming.jpg" alt="Ігровий ноутбук">
-        <div class="mc-showcase-label">Ігровий</div>
-        <div class="mc-showcase-sub">Для ігор та графіки</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Dell Precision.jpg" alt="Потужна станція">
-        <div class="mc-showcase-label">Потужна станція</div>
-        <div class="mc-showcase-sub">Висока продуктивність</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Dell Latitude.jpg" alt="Звичайний ноутбук">
-        <div class="mc-showcase-label">Звичайний</div>
-        <div class="mc-showcase-sub">Робота, навчання, дім</div>
-      </div>
-    </div>
-
-    <!-- Дубль для безшовної нескінченної прокрутки -->
-    <div class="mc-marquee-track" aria-hidden="true">
-      <div class="mc-showcase-item">
-        <img src="Laptop/Lenovo Tablet.jpg" alt="Трансформер ноутбук планшет">
-        <div class="mc-showcase-label">Трансформер 2-в-1</div>
-        <div class="mc-showcase-sub">Ноутбук та планшет</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Macbook.jpg" alt="MacBook">
-        <div class="mc-showcase-label">MacBook</div>
-        <div class="mc-showcase-sub">Стиль та автономність</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/MSI Gaming.jpg" alt="Ігровий ноутбук">
-        <div class="mc-showcase-label">Ігровий</div>
-        <div class="mc-showcase-sub">Для ігор та графіки</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Dell Precision.jpg" alt="Потужна станція">
-        <div class="mc-showcase-label">Потужна станція</div>
-        <div class="mc-showcase-sub">Висока продуктивність</div>
-      </div>
-
-      <div class="mc-showcase-item">
-        <img src="Laptop/Dell Latitude.jpg" alt="Звичайний ноутбук">
-        <div class="mc-showcase-label">Звичайний</div>
-        <div class="mc-showcase-sub">Робота, навчання, дім</div>
+        <!-- Дубль для безшовної нескінченної прокрутки -->
+        <div class="mc-marquee-track" aria-hidden="true">
+          <div class="mc-showcase-item">
+            <img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер ноутбук планшет" />
+            <div class="mc-showcase-label">Трансформер 2-в-1</div>
+            <div class="mc-showcase-sub">Ноутбук та планшет</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Macbook.jpg" alt="MacBook" />
+            <div class="mc-showcase-label">MacBook</div>
+            <div class="mc-showcase-sub">Стиль та автономність</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" />
+            <div class="mc-showcase-label">Ігровий</div>
+            <div class="mc-showcase-sub">Для ігор та графіки</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Dell%20Precision.jpg" alt="Потужна станція" />
+            <div class="mc-showcase-label">Потужна станція</div>
+            <div class="mc-showcase-sub">Висока продуктивність</div>
+          </div>
+          <div class="mc-showcase-item">
+            <img src="Laptop/Dell%20Latitude.jpg" alt="Звичайний ноутбук" />
+            <div class="mc-showcase-label">Звичайний</div>
+            <div class="mc-showcase-sub">Робота, навчання, дім</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
   <div class="filters-sticky-wrap">
     <div class="filters-bar">
