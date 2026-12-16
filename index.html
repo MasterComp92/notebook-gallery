@@ -551,6 +551,7 @@
         <details class="filter-acc"><summary><span>Розширення екрану</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRes"><option value="all">Усі</option><option value="hd">HD / HD+</option><option value="1920">Full HD (1920x1080)</option><option value="2560">2K / QHD</option><option value="3840">4K / UHD</option></select></div></details>
         <details class="filter-acc"><summary><span>Частота оновлення</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fHz"><option value="all">Усі</option><option value="60">60 Гц</option><option value="120">120 Гц</option><option value="144">144 Гц</option><option value="165">165 Гц</option><option value="240">240 Гц</option><option value="360">360 Гц</option></select></div></details>
         <details class="filter-acc"><summary><span>Сенсорний екран</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fTouch"><option value="all">Усі</option><option value="yes">Так (сенсорний)</option><option value="no">Ні (звичайний)</option></select></div></details>
+        <details class="filter-acc"><summary><span>Підсвітка клавіатури</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fBacklight"><option value="all">Усі</option><option value="yes">Так (з підсвіткою)</option><option value="no">Ні (без підсвітки)</option></select></div></details>
       </div>
       <div class="drawer-footer">
         <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
@@ -664,6 +665,7 @@
     const fRes = document.getElementById("fRes");
     const fHz = document.getElementById("fHz");
     const fTouch = document.getElementById("fTouch");
+    const fBacklight = document.getElementById("fBacklight");
 
     function updateStickyOffset() {
       const h = document.querySelector("header")?.offsetHeight || 64;
@@ -1082,6 +1084,11 @@
       if (fTouch.value !== "all") {
         const isTouch = /сенсор|touch/i.test(text);
         if ((fTouch.value === "yes" && !isTouch) || (fTouch.value === "no" && isTouch)) return false;
+      }
+      if (fBacklight.value !== "all") {
+        const blRaw = `${d.backlight || ""} ${d.extra || ""} ${item.title || ""} ${text || ""}`.toLowerCase();
+        const hasBl = Boolean(d.backlight && !/^(ні|no|немає|відсутня|-|—)$/i.test(String(d.backlight).trim())) || (/підсвітк|backlight/i.test(blRaw) && !/без\s+підсвітк|no\s+backlight/i.test(blRaw));
+        if ((fBacklight.value === "yes" && !hasBl) || (fBacklight.value === "no" && hasBl)) return false;
       }
       return true;
     }
@@ -1562,7 +1569,7 @@
     drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => {
-      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch].forEach(sel => { sel.value = "all"; });
+      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight].forEach(sel => { sel.value = "all"; });
       render();
     });
 
