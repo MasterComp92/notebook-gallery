@@ -530,6 +530,148 @@
     </div>
   </header>
 
+  <!-- ВЕРХНЯ ВІТРИНА З 5 ФОТО (АВТОПРОКРУТКА) -->
+<style>
+  .mc-top-showcase {
+    width: 100%;
+    max-width: 1280px;
+    margin: 14px auto;
+    padding: 12px 0;
+    background: #1c1f26;
+    border: 1px solid #2d323e;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .mc-top-title {
+    text-align: center;
+    color: #f3f4f6;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+  .mc-marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+  }
+  .mc-marquee-track {
+    display: flex;
+    gap: 14px;
+    padding-right: 14px;
+    flex-shrink: 0;
+    animation: mcScroll 24s linear infinite;
+  }
+  .mc-marquee:hover .mc-marquee-track,
+  .mc-marquee:active .mc-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes mcScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  .mc-showcase-item {
+    width: 215px;
+    background: #252932;
+    border: 1px solid #343a46;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .mc-showcase-item img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #ffffff;
+    display: block;
+  }
+  .mc-showcase-label {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .mc-showcase-sub {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+</style>
+
+<div class="mc-top-showcase">
+  <div class="mc-top-title">Які ноутбуки бувають в наявності</div>
+
+  <div class="mc-marquee">
+    <!-- Перший набір (5 фото) -->
+    <div class="mc-marquee-track">
+      <div class="mc-showcase-item">
+        <img src="Laptop/Lenovo Tablet.jpg" alt="Трансформер ноутбук планшет">
+        <div class="mc-showcase-label">Трансформер 2-в-1</div>
+        <div class="mc-showcase-sub">Ноутбук та планшет</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Macbook.jpg" alt="MacBook">
+        <div class="mc-showcase-label">MacBook</div>
+        <div class="mc-showcase-sub">Стиль та автономність</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/MSI Gaming.jpg" alt="Ігровий ноутбук">
+        <div class="mc-showcase-label">Ігровий</div>
+        <div class="mc-showcase-sub">Для ігор та графіки</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Dell Precision.jpg" alt="Потужна станція">
+        <div class="mc-showcase-label">Потужна станція</div>
+        <div class="mc-showcase-sub">Висока продуктивність</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Dell Latitude.jpg" alt="Звичайний ноутбук">
+        <div class="mc-showcase-label">Звичайний</div>
+        <div class="mc-showcase-sub">Робота, навчання, дім</div>
+      </div>
+    </div>
+
+    <!-- Дубль для безшовної нескінченної прокрутки -->
+    <div class="mc-marquee-track" aria-hidden="true">
+      <div class="mc-showcase-item">
+        <img src="Laptop/Lenovo Tablet.jpg" alt="Трансформер ноутбук планшет">
+        <div class="mc-showcase-label">Трансформер 2-в-1</div>
+        <div class="mc-showcase-sub">Ноутбук та планшет</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Macbook.jpg" alt="MacBook">
+        <div class="mc-showcase-label">MacBook</div>
+        <div class="mc-showcase-sub">Стиль та автономність</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/MSI Gaming.jpg" alt="Ігровий ноутбук">
+        <div class="mc-showcase-label">Ігровий</div>
+        <div class="mc-showcase-sub">Для ігор та графіки</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Dell Precision.jpg" alt="Потужна станція">
+        <div class="mc-showcase-label">Потужна станція</div>
+        <div class="mc-showcase-sub">Висока продуктивність</div>
+      </div>
+
+      <div class="mc-showcase-item">
+        <img src="Laptop/Dell Latitude.jpg" alt="Звичайний ноутбук">
+        <div class="mc-showcase-label">Звичайний</div>
+        <div class="mc-showcase-sub">Робота, навчання, дім</div>
+      </div>
+    </div>
+  </div>
+</div>
+
   <div class="filters-sticky-wrap">
     <div class="filters-bar">
       <!-- Ряд 1: Категорії-чіпи + Повноцінний пошук -->
