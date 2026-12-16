@@ -51,7 +51,7 @@
       background: linear-gradient(90deg, transparent 0%, #3b82f6 18%, #7dd3fc 50%, #0ea5e9 82%, transparent 100%);
       box-shadow: 0 0 12px rgba(125,211,252,0.75); pointer-events: none;
     }
-    .header-top { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .header-top { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; font-weight: 800; font-size: 20px; color: #fff; }
     .brand-title {
       font-size: 24px; font-weight: 900; letter-spacing: 0.7px;
@@ -68,7 +68,7 @@
     .brand-icon svg { width: 19px; height: 19px; display: block; filter: drop-shadow(0 0 5px rgba(125,211,252,0.85)); }
     .brand-badge {
       background: rgba(15,23,42,0.58); backdrop-filter: blur(6px); border: 1px solid rgba(125,211,252,0.4);
-      box-shadow: 0 0 12px rgba(56,189,248,0.18); color: #f1f5f9; font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 8px;
+      box-shadow: 0 0 12px rgba(56,189,248,0.18); color: #f1f5f9; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 8px;
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn, select, input[type="search"] { border: 1.5px solid rgba(125,211,252,0.32); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
@@ -121,41 +121,124 @@
     .contacts-menu.open { display: flex; }
     .contact-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 8px; text-decoration: none; color: var(--text); background: var(--surface-2); font-weight: 600; font-size: 14px; }
     .contact-item:hover { background: var(--accent-soft); }
-    .messenger-icons { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .icon-badge { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .icon-badge svg { width: 28px; height: 28px; display: block; }
+    .contact-section-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); padding: 4px 6px 2px; }
+    .contact-divider { height: 1px; background: var(--border); margin: 2px 0; }
+    .vf-circle { width: 24px; height: 24px; border-radius: 50%; background: #e60000; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(230, 0, 0, 0.35); }
+    .vf-circle svg { width: 14px; height: 14px; display: block; }
+    .messenger-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 2px; }
+    .messenger-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; transition: all 0.15s ease; }
+    .messenger-btn:hover { border-color: rgba(56, 189, 248, 0.7); background: var(--accent-soft); transform: translateY(-1px); }
+    .messenger-btn svg { width: 28px; height: 28px; display: block; }
+
+    /* ================= ОНОВЛЕНА ПАНЕЛЬ КАТАЛОГУ (E-COMMERCE LEVEL) ================= */
     .filters-sticky-wrap {
       position: sticky; top: var(--header-h, 64px); z-index: 20;
       background: var(--bg); padding: 14px 20px 8px;
     }
     .filters-bar {
-      max-width: 1320px; margin: 0 auto; padding: 16px 20px;
+      max-width: 1440px; margin: 0 auto; padding: 14px 18px;
       background: var(--surface);
-      border: 1.5px solid rgba(56,189,248,0.24); border-radius: 16px; box-shadow: var(--shadow), 0 0 20px rgba(14,165,233,0.08);
-      display: flex; flex-direction: column; gap: 14px;
+      border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .purpose-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+    /* Ряд 1: Категорії-чіпи зліва + Широкий пошук справа */
+    .bar-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .purpose-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .tab-btn {
-      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); padding: 8px 15px; border-radius: 999px;
-      cursor: pointer; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.15s ease;
+      height: 36px; border: 1px solid transparent; background: var(--surface-2); color: var(--muted);
+      padding: 0 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.16s ease;
     }
-    .tab-btn:hover { border-color: rgba(56,189,248,0.55); background: var(--accent-soft); transform: translateY(-1px); }
-    .tab-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
-    .tab-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
-    .ico-cpu { display: inline-block; width: 15px; height: 15px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; }
-    .controls-row { display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; gap: 12px; align-items: center; margin-top: 2px; }
-    .controls-row .btn, .controls-row select, .controls-row input[type="search"], .controls-row .sort-btn, .controls-row .stock-toggle-btn {
-      height: 42px; border-radius: 10px; font-size: 14px; border: 1.5px solid var(--border); transition: all 0.15s ease;
+    .tab-btn:hover { color: var(--text); border-color: rgba(56,189,248,0.45); background: var(--accent-soft); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #fff; border-color: rgba(186,230,253,0.5);
+      box-shadow: 0 4px 12px rgba(14,165,233,0.28);
     }
-    .controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; font-size: 14px; }
+    .ico-cpu { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+    /* Пошуковий рядок із лупою та очищенням */
+    .search-box {
+      position: relative; flex: 1; max-width: 440px; min-width: 240px; display: flex; align-items: center;
+    }
+    .search-box-ico {
+      position: absolute; left: 13px; color: var(--muted); pointer-events: none; display: inline-flex;
+      transition: color 0.16s ease;
+    }
+    .search-box input[type="search"] {
+      width: 100%; height: 38px; padding: 0 34px 0 38px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-size: 13.5px; font-weight: 500; transition: all 0.16s ease;
+    }
+    .search-box input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-box input[type="search"]::placeholder { color: var(--muted); opacity: 0.9; }
+    .search-box input[type="search"]:focus {
+      outline: none; background: var(--surface); border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.16);
+    }
+    .search-box:focus-within .search-box-ico { color: var(--accent-2); }
+    .search-clear-btn {
+      position: absolute; right: 8px; width: 22px; height: 22px; border-radius: 6px; border: none;
+      background: transparent; color: var(--muted); font-size: 15px; line-height: 1;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
+    }
+    .search-clear-btn.visible { display: inline-flex; }
+    .search-clear-btn:hover { background: var(--accent-soft); color: var(--text); }
+
+    /* Ряд 2: Тулбар керування (Фільтри + Задачі зліва | Бренд + Ціна + Наявність по центру | Сортування справа) */
+    .controls-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .controls-left, .controls-middle, .controls-right {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .controls-middle { flex: 1; justify-content: center; }
+
+    /* Єдиний стандарт висоти та геометрії для всіх контролів тулбару */
+    .tool-btn, .price-range-wrap {
+      height: 40px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      transition: all 0.16s ease;
+    }
+    .tool-btn {
+      padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .tool-btn:hover { border-color: rgba(56,189,248,0.6); background: var(--accent-soft); }
+    .tool-btn .caret { font-size: 11px; opacity: 0.75; transition: transform 0.16s ease; }
+    .tool-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+
+    /* Кнопка "Фільтри" — чітка, солідна, без надлишкового неону */
+    .filter-toggle-btn {
+      background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.55); color: var(--text); font-weight: 700;
+    }
+    .filter-toggle-btn svg { color: var(--accent-2); flex-shrink: 0; }
+    .filter-toggle-btn:hover, .filter-toggle-btn.has-active {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      border-color: rgba(186,230,253,0.65); color: #fff; box-shadow: 0 4px 12px rgba(14,165,233,0.26);
+    }
+    .filter-toggle-btn:hover svg, .filter-toggle-btn.has-active svg { color: #fff; }
+    .filter-badge {
+      display: none; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+      background: #fff; color: #0f172a; font-size: 11.5px; font-weight: 800;
+      align-items: center; justify-content: center; line-height: 1;
+    }
+    .filter-toggle-btn.has-active .filter-badge { display: inline-flex; }
+
+    /* Дропдаун "Обрати під свої задачі" */
     .tasks-wrap { position: relative; display: inline-flex; align-items: center; }
-    .tasks-btn { background: var(--surface-2); color: var(--text); font-weight: 700; padding: 0 14px; white-space: nowrap; border-color: rgba(56,189,248,0.42) !important; }
-    .tasks-btn:hover { border-color: rgba(56,189,248,0.78) !important; background: var(--accent-soft); transform: translateY(-1px); }
-    .tasks-btn.has-selected { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); color: #fff; border-color: rgba(186,230,253,0.75) !important; box-shadow: 0 4px 14px rgba(14,165,233,0.34); }
+    .tasks-btn.has-selected {
+      background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.65); color: var(--accent-2);
+    }
     .tasks-menu {
-      position: absolute; left: 0; top: calc(100% + 8px); width: 345px; max-width: calc(100vw - 24px);
-      background: var(--surface); border: 1.5px solid rgba(56,189,248,0.6); border-radius: 14px; padding: 12px;
-      box-shadow: 0 16px 36px rgba(2,6,23,0.46), 0 0 20px rgba(56,189,248,0.2); display: none; flex-direction: column; gap: 8px; z-index: 48;
+      position: absolute; left: 0; top: calc(100% + 8px); width: 350px; max-width: calc(100vw - 24px);
+      background: var(--surface); border: 1.5px solid rgba(56,189,248,0.55); border-radius: 14px; padding: 12px;
+      box-shadow: 0 16px 36px rgba(2,6,23,0.46), 0 0 20px rgba(56,189,248,0.16); display: none; flex-direction: column; gap: 8px; z-index: 48;
     }
     .tasks-menu.open { display: flex; }
     .tasks-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
@@ -169,41 +252,66 @@
     .task-option-text { display: flex; flex-direction: column; gap: 2px; }
     .task-option-name { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
     .task-option-desc { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
-    .controls-center { display: flex; justify-content: center; width: 100%; }
-    .controls-center input[type="search"] {
-      width: 100%; max-width: 480px; background: rgba(15,23,42,0.72); border: 1.5px solid rgba(125,211,252,0.36);
-      color: #f8fafc; font-weight: 500; padding: 0 16px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.35);
+    .tasks-menu-footer { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 2px; }
+    .tasks-menu-footer .btn { flex: 1; height: 36px; justify-content: center; font-size: 13px; padding: 0 10px; }
+    .tasks-apply-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important; color: #fff !important; border-color: rgba(186, 230, 253, 0.65) !important; }
+
+    /* Кастомний дропдаун Бренду (замість системного select) */
+    .brand-wrap { position: relative; display: inline-flex; align-items: center; }
+    .brand-btn.has-selected { border-color: rgba(56,189,248,0.65); background: rgba(56,189,248,0.14); color: var(--accent-2); }
+    .brand-menu {
+      position: absolute; left: 0; top: calc(100% + 6px); min-width: 185px; background: var(--surface);
+      border: 1.5px solid rgba(56,189,248,0.55); border-radius: 12px; padding: 6px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.32); display: none; flex-direction: column; gap: 3px; z-index: 46;
     }
-    .controls-center input[type="search"]::placeholder { color: #cbd5e1; opacity: 0.92; }
-    :root[data-theme="light"] .controls-center input[type="search"] { background: #fff; border-color: rgba(37,99,235,0.38); color: #0f172a; box-shadow: inset 0 1px 2px rgba(15,23,42,0.06); }
-    :root[data-theme="light"] .controls-center input[type="search"]::placeholder { color: #475569; opacity: 0.9; }
-    .controls-center input[type="search"]:focus, .filter-right select:focus { outline: none; border-color: rgba(56,189,248,0.7); background: var(--surface); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
-    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
-    .filter-right select { padding-right: 28px !important; }
-    .filter-right select, .sort-btn, .stock-toggle-btn { background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer; padding: 0 14px; }
-    .filter-right select:hover, .sort-btn:hover, .stock-toggle-btn:hover { border-color: rgba(56,189,248,0.55) !important; background: var(--accent-soft); transform: translateY(-1px); }
-    .price-range-wrap { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); }
-    .price-range-input { width: 82px; height: 30px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 0 8px; outline: none; }
-    .price-range-input:focus { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+    .brand-menu.open { display: flex; }
+    .brand-option {
+      width: 100%; text-align: left; background: transparent; border: none; border-radius: 8px;
+      padding: 8px 11px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand-option:hover { background: var(--accent-soft); }
+    .brand-option.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; }
+
+    /* Компактний блок діапазону ціни */
+    .price-range-wrap { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
+    .price-range-wrap:focus-within { border-color: rgba(56,189,248,0.65); background: var(--surface); }
+    .price-range-input {
+      width: 78px; height: 28px; border: none; border-radius: 6px; background: transparent;
+      color: var(--text); font-size: 13.5px; font-weight: 600; padding: 0 4px; outline: none; text-align: center;
+    }
+    .price-range-input::placeholder { color: var(--muted); font-weight: 500; }
     .price-range-input::-webkit-outer-spin-button, .price-range-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .price-range-sep { color: var(--muted); font-weight: 700; font-size: 13px; user-select: none; }
-    .stock-toggle-btn { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-    .stock-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,0.22); flex-shrink: 0; }
-    .stock-toggle-btn.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6) !important; box-shadow: 0 6px 16px rgba(14,165,233,0.34); }
-    .stock-toggle-btn.active .stock-dot { background: #86efac; box-shadow: 0 0 0 2px rgba(255,255,255,0.28); }
-    .filter-toggle-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6) !important; padding: 0 16px; box-shadow: 0 4px 14px rgba(14,165,233,0.3); }
-    .filter-toggle-btn:hover { background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 100%); border-color: #fff !important; color: #fff; }
+    .price-range-sep { color: var(--muted); font-weight: 600; font-size: 13px; user-select: none; }
+    .price-currency { color: var(--muted); font-size: 12.5px; font-weight: 600; padding-left: 2px; border-left: 1px solid var(--border); }
+
+    /* Тумблер "Тільки в наявності" у стилі сучасного switch */
+    .stock-toggle-btn { gap: 9px; padding: 0 13px; }
+    .stock-switch-track {
+      position: relative; width: 32px; height: 18px; border-radius: 999px;
+      background: rgba(148,163,184,0.32); transition: background 0.18s ease; flex-shrink: 0;
+    }
+    .stock-switch-thumb {
+      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+      background: #cbd5e1; transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .stock-toggle-btn.active { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.12); color: var(--text); }
+    .stock-toggle-btn.active .stock-switch-track { background: #16a34a; }
+    .stock-toggle-btn.active .stock-switch-thumb { transform: translateX(14px); background: #fff; }
+
+    /* Дропдаун Сортування справа */
     .sort-wrap { position: relative; display: inline-flex; align-items: center; }
-    .sort-btn { display: inline-flex; align-items: center; gap: 6px; }
     .sort-menu {
       position: absolute; right: 0; top: calc(100% + 6px); min-width: 215px; background: var(--surface);
-      border: 1.5px solid rgba(56,189,248,0.55); border-radius: 10px; padding: 6px; box-shadow: 0 12px 24px rgba(0,0,0,0.28);
-      display: none; flex-direction: column; gap: 4px; z-index: 45;
+      border: 1.5px solid rgba(56,189,248,0.55); border-radius: 12px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+      display: none; flex-direction: column; gap: 3px; z-index: 45;
     }
     .sort-menu.open { display: flex; }
-    .sort-option { width: 100%; text-align: left; background: transparent; border: none; border-radius: 7px; padding: 8px 10px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .sort-option { width: 100%; text-align: left; background: transparent; border: none; border-radius: 8px; padding: 8px 11px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
     .sort-option:hover { background: var(--accent-soft); }
     .sort-option.active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; }
+    /* =============================================================================== */
+
     :root[data-theme="light"] { color-scheme: light; }
     :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="light"] select, :root[data-theme="light"] select option { background-color: #fff; color: #0f172a; }
@@ -221,7 +329,7 @@
     .drawer-footer { padding: 12px 16px; border-top: 1.5px solid var(--border); background: var(--surface); display: flex; gap: 8px; }
     .drawer-footer .btn { flex: 1; justify-content: center; }
     .drawer-apply { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #fff; border-color: rgba(186,230,253,0.6); }
-    .count-info { max-width: 1320px; margin: 8px auto 0; padding: 0 20px; color: var(--muted); font-size: 14px; }
+    .count-info { max-width: 1440px; margin: 8px auto 0; padding: 0 20px; color: var(--muted); font-size: 13.5px; font-weight: 500; }
     .grid { max-width: 1440px; margin: 14px auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -325,24 +433,30 @@
     .lb-prev { left: 16px; }
     .lb-next { right: 16px; }
     .lb-counter { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(125,211,252,0.32); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 125; }
+    @media (max-width: 960px) {
+      .bar-top-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .search-box { max-width: 100%; }
+      .controls-middle { justify-content: flex-start; }
+    }
     @media (max-width: 768px) {
       header { padding: 10px 12px; }
       .contacts-dropdown { position: static; }
       .contacts-menu { position: fixed; left: 50%; right: auto; top: 112px; transform: translateX(-50%); width: calc(100vw - 24px); max-width: 340px; min-width: 0; z-index: 200; }
       .filters-sticky-wrap { padding: 8px 10px 6px; }
       .filters-bar { padding: 10px 12px; border-radius: 12px; gap: 8px; }
-      .purpose-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; gap: 6px; }
+      .bar-top-row { padding-bottom: 8px; gap: 8px; }
+      .purpose-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
       .purpose-tabs::-webkit-scrollbar { display: none; }
-      .tab-btn { padding: 5px 10px; font-size: 12px; gap: 5px; }
-      .controls-row { grid-template-columns: 1fr; gap: 8px; align-items: stretch; }
+      .tab-btn { height: 32px; padding: 0 10px; font-size: 12px; gap: 5px; }
+      .controls-row { flex-direction: column; align-items: stretch; gap: 8px; }
       .controls-left { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
       .tasks-wrap { width: 100%; }
       .tasks-btn { width: 100%; justify-content: space-between; font-size: 13px; padding: 0 11px; }
       .tasks-menu { left: auto; right: 0; width: min(340px, calc(100vw - 20px)); }
-      .filter-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .filter-right .stock-toggle-btn, .price-range-wrap { grid-column: 1 / -1; justify-content: center; }
+      .controls-middle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .price-range-wrap { grid-column: 1 / -1; justify-content: space-between; }
       .price-range-input { flex: 1; width: auto; min-width: 0; }
-      .filter-right select, .sort-wrap, .sort-btn { width: 100%; }
+      .brand-wrap, .brand-btn, .stock-toggle-btn, .controls-right, .sort-wrap, .sort-btn { width: 100%; justify-content: space-between; }
       .count-info { padding: 0 12px; margin-top: 6px; font-size: 13px; }
       .grid { padding: 0 10px; margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .card { border-radius: 10px; min-width: 0; }
@@ -357,17 +471,6 @@
       .card-actions .btn-details { font-size: 12px; padding: 7px 8px; }
       .card-actions .btn-copy { font-size: 11.5px; padding: 7px 8px; }
     }
-    .tasks-menu-footer { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 2px; }
-    .tasks-menu-footer .btn { flex: 1; height: 36px; justify-content: center; font-size: 13px; padding: 0 10px; }
-    .tasks-apply-btn { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important; color: #fff !important; border-color: rgba(186, 230, 253, 0.65) !important; }
-    .contact-section-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); padding: 4px 6px 2px; }
-    .contact-divider { height: 1px; background: var(--border); margin: 2px 0; }
-    .vf-circle { width: 24px; height: 24px; border-radius: 50%; background: #e60000; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(230, 0, 0, 0.35); }
-    .vf-circle svg { width: 14px; height: 14px; display: block; }
-    .messenger-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 2px; }
-    .messenger-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; transition: all 0.15s ease; }
-    .messenger-btn:hover { border-color: rgba(56, 189, 248, 0.7); background: var(--accent-soft); transform: translateY(-1px); }
-    .messenger-btn svg { width: 28px; height: 28px; display: block; }
   </style>
 </head>
 <body>
@@ -429,22 +532,39 @@
 
   <div class="filters-sticky-wrap">
     <div class="filters-bar">
-      <div class="purpose-tabs" id="purposeTabs">
-        <button class="tab-btn active" data-purpose="all" type="button"><span class="tab-ico">&#10070;</span><span>Усі</span></button>
-        <button class="tab-btn" data-purpose="Бюджетний" type="button"><span class="tab-ico">&#128184;</span><span>Бюджетні</span></button>
-        <button class="tab-btn" data-purpose="Навчання" type="button"><span class="tab-ico">&#128196;</span><span>Навчання</span></button>
-        <button class="tab-btn" data-purpose="Офісні" type="button"><span class="tab-ico">&#128188;</span><span>Офісні</span></button>
-        <button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico ico-cpu"></span><span>Робочі станції</span></button>
-        <button class="tab-btn" data-purpose="Ігрові" type="button"><span class="tab-ico">&#127918;</span><span>Ігрові</span></button>
+      <!-- Ряд 1: Категорії-чіпи + Повноцінний пошук -->
+      <div class="bar-top-row">
+        <div class="purpose-tabs" id="purposeTabs">
+          <button class="tab-btn active" data-purpose="all" type="button"><span class="tab-ico">&#10070;</span><span>Усі</span></button>
+          <button class="tab-btn" data-purpose="Бюджетний" type="button"><span class="tab-ico">&#128184;</span><span>Бюджетні</span></button>
+          <button class="tab-btn" data-purpose="Навчання" type="button"><span class="tab-ico">&#128196;</span><span>Навчання</span></button>
+          <button class="tab-btn" data-purpose="Офісні" type="button"><span class="tab-ico">&#128188;</span><span>Офісні</span></button>
+          <button class="tab-btn" data-purpose="Робочі станції" type="button"><span class="tab-ico ico-cpu"></span><span>Робочі станції</span></button>
+          <button class="tab-btn" data-purpose="Ігрові" type="button"><span class="tab-ico">&#127918;</span><span>Ігрові</span></button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-box-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="searchInput" type="search" value="" autocomplete="off" placeholder="Пошук за моделлю, кодом, CPU або відеокартою..." />
+          <button id="searchClearBtn" class="search-clear-btn" type="button" title="Очистити пошук" aria-label="Очистити пошук">&#10005;</button>
+        </div>
       </div>
 
+      <!-- Ряд 2: Упорядкований тулбар фільтрів та сортування -->
       <div class="controls-row">
         <div class="controls-left">
-          <button id="openFiltersDrawer" class="btn filter-toggle-btn" type="button"><span>&#127899;</span><span>Фільтри</span></button>
+          <button id="openFiltersDrawer" class="tool-btn filter-toggle-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Фільтри</span>
+            <span id="activeFiltersBadge" class="filter-badge">0</span>
+          </button>
+
           <div class="tasks-wrap" id="tasksWrap">
-            <button id="tasksToggle" class="btn tasks-btn" type="button" aria-expanded="false">
-              <span id="tasksLabel">Обрати під свої задачі</span>
-              <span>&#9662;</span>
+            <button id="tasksToggle" class="tool-btn tasks-btn" type="button" aria-expanded="false">
+              <span id="tasksLabel">Підібрати під задачі</span>
+              <span class="caret">&#9662;</span>
             </button>
             <div class="tasks-menu" id="tasksMenu">
               <div class="tasks-menu-head">
@@ -495,33 +615,44 @@
             </div>
           </div>
         </div>
-        <div class="controls-center">
-          <input id="searchInput" type="search" value="" autocomplete="off" placeholder="Пошук за моделлю, кодом товару, CPU або відеокартою" />
-        </div>
-        <div class="filter-right">
+
+        <div class="controls-middle">
+          <div class="brand-wrap" id="brandWrap">
+            <button id="brandToggle" class="tool-btn brand-btn" type="button" aria-expanded="false">
+              <span id="brandLabel">Усі бренди</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <div class="brand-menu" id="brandMenu">
+              <button class="brand-option active" data-brand="all" type="button">Усі бренди</button>
+              <button class="brand-option" data-brand="Acer" type="button">Acer</button>
+              <button class="brand-option" data-brand="Asus" type="button">Asus</button>
+              <button class="brand-option" data-brand="Dell" type="button">Dell</button>
+              <button class="brand-option" data-brand="HP" type="button">HP</button>
+              <button class="brand-option" data-brand="Lenovo" type="button">Lenovo</button>
+              <button class="brand-option" data-brand="MacBook" type="button">MacBook</button>
+              <button class="brand-option" data-brand="MSI" type="button">MSI</button>
+            </div>
+          </div>
+
           <div class="price-range-wrap" aria-label="Діапазон ціни">
             <input id="minPriceInput" class="price-range-input" type="number" min="0" step="100" inputmode="numeric" placeholder="Ціна від" />
             <span class="price-range-sep">—</span>
             <input id="maxPriceInput" class="price-range-input" type="number" min="0" step="100" inputmode="numeric" placeholder="Ціна до" />
+            <span class="price-currency">грн</span>
           </div>
-          <button id="inStockToggle" class="stock-toggle-btn" type="button" aria-pressed="false">
-            <span class="stock-dot" aria-hidden="true"></span>
+
+          <button id="inStockToggle" class="tool-btn stock-toggle-btn" type="button" aria-pressed="false">
+            <span class="stock-switch-track" aria-hidden="true"><span class="stock-switch-thumb"></span></span>
             <span>Тільки в наявності</span>
           </button>
-          <select id="brandFilter" aria-label="Бренд">
-            <option value="all">Усі бренди</option>
-            <option value="Acer">Acer</option>
-            <option value="Asus">Asus</option>
-            <option value="Dell">Dell</option>
-            <option value="HP">HP</option>
-            <option value="Lenovo">Lenovo</option>
-            <option value="MacBook">MacBook</option>
-            <option value="MSI">MSI</option>
-          </select>
+        </div>
+
+        <div class="controls-right">
           <div class="sort-wrap" id="sortWrap">
-            <button id="sortToggle" class="sort-btn" type="button" aria-expanded="false">
-              <span id="sortLabel">Сортувати</span>
-              <span>&#9662;</span>
+            <button id="sortToggle" class="tool-btn sort-btn" type="button" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+              <span id="sortLabel">Спочатку нові</span>
+              <span class="caret">&#9662;</span>
             </button>
             <div class="sort-menu" id="sortMenu">
               <button class="sort-option active" data-sort="newest" type="button">Спочатку нові</button>
@@ -621,6 +752,7 @@
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
+    let selectedBrand = "all";
     const selectedTasks = new Set();
     let onlyInStock = false;
     let currentSort = "newest";
@@ -631,10 +763,14 @@
     const grid = document.getElementById("grid");
     const countInfo = document.getElementById("countInfo");
     const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
     const minPriceInput = document.getElementById("minPriceInput");
     const maxPriceInput = document.getElementById("maxPriceInput");
     const inStockToggle = document.getElementById("inStockToggle");
-    const brandFilter = document.getElementById("brandFilter");
+    const brandWrap = document.getElementById("brandWrap");
+    const brandToggle = document.getElementById("brandToggle");
+    const brandMenu = document.getElementById("brandMenu");
+    const brandLabel = document.getElementById("brandLabel");
     const tasksWrap = document.getElementById("tasksWrap");
     const tasksToggle = document.getElementById("tasksToggle");
     const tasksMenu = document.getElementById("tasksMenu");
@@ -648,6 +784,8 @@
     const contactsToggle = document.getElementById("contactsToggle");
     const contactsMenu = document.getElementById("contactsMenu");
     const drawerBackdrop = document.getElementById("filtersDrawerBackdrop");
+    const openFiltersBtn = document.getElementById("openFiltersDrawer");
+    const activeFiltersBadge = document.getElementById("activeFiltersBadge");
     const modal = document.getElementById("modal");
     const modalImg = document.getElementById("modalImg");
     const modalThumbs = document.getElementById("modalThumbs");
@@ -666,6 +804,14 @@
     const fHz = document.getElementById("fHz");
     const fTouch = document.getElementById("fTouch");
     const fBacklight = document.getElementById("fBacklight");
+
+    const ALL_DRAWER_SELECTS = [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight];
+
+    function syncDrawerFiltersBadge() {
+      const count = ALL_DRAWER_SELECTS.filter(sel => sel && sel.value !== "all").length;
+      if (activeFiltersBadge) activeFiltersBadge.textContent = String(count);
+      if (openFiltersBtn) openFiltersBtn.classList.toggle("has-active", count > 0);
+    }
 
     function updateStickyOffset() {
       const h = document.querySelector("header")?.offsetHeight || 64;
@@ -1124,7 +1270,7 @@
 
     function getFilteredSortedList() {
       const q = searchInput.value.trim().toLowerCase();
-      const brand = brandFilter.value;
+      const brand = selectedBrand;
       const minP = Number(minPriceInput?.value);
       const maxP = Number(maxPriceInput?.value);
       const hasMin = minPriceInput?.value !== "" && !Number.isNaN(minP) && minP > 0;
@@ -1212,6 +1358,7 @@
 
     function render(resetPage = false) {
       if (resetPage) currentPage = 1;
+      syncDrawerFiltersBadge();
       const fullList = getFilteredSortedList();
       const totalPages = Math.max(1, Math.ceil(fullList.length / ITEMS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
@@ -1508,9 +1655,16 @@
       } catch (err) { console.error(err); }
     }
 
+    function closeAllDropdowns(except = "") {
+      if (except !== "contacts") { contactsMenu.classList.remove("open"); contactsToggle.setAttribute("aria-expanded", "false"); }
+      if (except !== "tasks") { tasksMenu.classList.remove("open"); tasksToggle.setAttribute("aria-expanded", "false"); }
+      if (except !== "brand") { brandMenu.classList.remove("open"); brandToggle.setAttribute("aria-expanded", "false"); }
+      if (except !== "sort") { sortMenu.classList.remove("open"); sortToggle.setAttribute("aria-expanded", "false"); }
+    }
+
     function syncTasksButtonState() {
       const count = selectedTasks.size;
-      tasksLabel.textContent = count > 0 ? `Обрати під свої задачі (${count})` : "Обрати під свої задачі";
+      tasksLabel.textContent = count > 0 ? `Підібрати під задачі (${count})` : "Підібрати під задачі";
       tasksToggle.classList.toggle("has-selected", count > 0);
     }
 
@@ -1518,33 +1672,73 @@
       selectedTasks.clear();
       tasksList.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
       syncTasksButtonState();
-      render();
+      render(true);
     }
 
-    tasksToggle.addEventListener("click", e => { e.stopPropagation(); tasksMenu.classList.toggle("open"); });
+    tasksToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !tasksMenu.classList.contains("open");
+      closeAllDropdowns("tasks");
+      tasksMenu.classList.toggle("open", willOpen);
+      tasksToggle.setAttribute("aria-expanded", String(willOpen));
+    });
     tasksList.addEventListener("change", e => {
       const cb = e.target.closest('input[type="checkbox"]');
       if (!cb) return;
       if (cb.checked) selectedTasks.add(cb.value); else selectedTasks.delete(cb.value);
       syncTasksButtonState();
-      render();
+      render(true);
     });
     tasksClearBtn.addEventListener("click", e => { e.stopPropagation(); resetAllTasks(); });
     document.getElementById("tasksResetFooterBtn")?.addEventListener("click", e => { e.stopPropagation(); resetAllTasks(); });
     document.getElementById("tasksApplyBtn")?.addEventListener("click", e => {
       e.stopPropagation();
-      render();
-      tasksMenu.classList.remove("open");
+      render(true);
+      closeAllDropdowns();
     });
 
-    inStockToggle.addEventListener("click", () => { onlyInStock = !onlyInStock; inStockToggle.classList.toggle("active", onlyInStock); render(); });
-    sortToggle.addEventListener("click", e => { e.stopPropagation(); sortMenu.classList.toggle("open"); });
+    /* Кастомний дропдаун Бренду */
+    brandToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !brandMenu.classList.contains("open");
+      closeAllDropdowns("brand");
+      brandMenu.classList.toggle("open", willOpen);
+      brandToggle.setAttribute("aria-expanded", String(willOpen));
+    });
+    brandMenu.addEventListener("click", e => {
+      const btn = e.target.closest(".brand-option");
+      if (!btn) return;
+      selectedBrand = btn.dataset.brand;
+      brandLabel.textContent = selectedBrand === "all" ? "Усі бренди" : `Бренд: ${selectedBrand}`;
+      brandToggle.classList.toggle("has-selected", selectedBrand !== "all");
+      brandMenu.querySelectorAll(".brand-option").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      closeAllDropdowns();
+      render(true);
+    });
+
+    inStockToggle.addEventListener("click", () => {
+      onlyInStock = !onlyInStock;
+      inStockToggle.classList.toggle("active", onlyInStock);
+      inStockToggle.setAttribute("aria-pressed", String(onlyInStock));
+      render(true);
+    });
+
+    sortToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !sortMenu.classList.contains("open");
+      closeAllDropdowns("sort");
+      sortMenu.classList.toggle("open", willOpen);
+      sortToggle.setAttribute("aria-expanded", String(willOpen));
+    });
     sortMenu.addEventListener("click", e => {
       const btn = e.target.closest(".sort-option");
       if (!btn) return;
       currentSort = btn.dataset.sort; sortLabel.textContent = btn.textContent.trim();
       sortMenu.querySelectorAll(".sort-option").forEach(el => el.classList.remove("active"));
-      btn.classList.add("active"); sortMenu.classList.remove("open"); render();
+      btn.classList.add("active");
+      closeAllDropdowns();
+      render(true);
     });
 
     const lightbox = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCounter = document.getElementById("lbCounter");
@@ -1564,27 +1758,36 @@
     lbImg.addEventListener("click", e => { e.stopPropagation(); lbImg.classList.toggle("zoomed"); });
     lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-    document.getElementById("openFiltersDrawer").addEventListener("click", () => drawerBackdrop.classList.add("open"));
+    openFiltersBtn.addEventListener("click", () => drawerBackdrop.classList.add("open"));
     document.getElementById("closeFiltersDrawer").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
-    document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(); drawerBackdrop.classList.remove("open"); });
+    document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => {
-      [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight].forEach(sel => { sel.value = "all"; });
-      render();
+      ALL_DRAWER_SELECTS.forEach(sel => { sel.value = "all"; });
+      render(true);
     });
 
-    contactsToggle.addEventListener("click", e => { e.stopPropagation(); contactsMenu.classList.toggle("open"); });
+    contactsToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      const willOpen = !contactsMenu.classList.contains("open");
+      closeAllDropdowns("contacts");
+      contactsMenu.classList.toggle("open", willOpen);
+      contactsToggle.setAttribute("aria-expanded", String(willOpen));
+    });
     document.addEventListener("click", e => {
-      if (!document.getElementById("contactsDropdown").contains(e.target)) contactsMenu.classList.remove("open");
-      if (!tasksWrap.contains(e.target)) tasksMenu.classList.remove("open");
-      if (!document.getElementById("sortWrap").contains(e.target)) sortMenu.classList.remove("open");
+      if (!document.getElementById("contactsDropdown").contains(e.target) &&
+          !tasksWrap.contains(e.target) &&
+          !brandWrap.contains(e.target) &&
+          !document.getElementById("sortWrap").contains(e.target)) {
+        closeAllDropdowns();
+      }
     });
 
     document.getElementById("purposeTabs").addEventListener("click", e => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); selectedPurpose = btn.dataset.purpose; render();
+      btn.classList.add("active"); selectedPurpose = btn.dataset.purpose; render(true);
     });
 
     grid.addEventListener("click", async e => {
@@ -1605,10 +1808,20 @@
     }
     document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    searchInput.addEventListener("input", render);
+
+    searchInput.addEventListener("input", () => {
+      searchClearBtn.classList.toggle("visible", searchInput.value.length > 0);
+      render(true);
+    });
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      searchInput.focus();
+      render(true);
+    });
+
     minPriceInput?.addEventListener("input", () => render(true));
     maxPriceInput?.addEventListener("input", () => render(true));
-    brandFilter.addEventListener("change", render);
 
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
