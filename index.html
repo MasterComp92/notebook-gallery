@@ -1086,8 +1086,8 @@
         if ((fTouch.value === "yes" && !isTouch) || (fTouch.value === "no" && isTouch)) return false;
       }
       if (fBacklight.value !== "all") {
-        const blRaw = `${d.backlight || ""} ${d.extra || ""} ${item.title || ""} ${text || ""}`.toLowerCase();
-        const hasBl = Boolean(d.backlight && !/^(ні|no|немає|відсутня|-|—)$/i.test(String(d.backlight).trim())) || (/підсвітк|backlight/i.test(blRaw) && !/без\s+підсвітк|no\s+backlight/i.test(blRaw));
+        const blVal = String(d.backlight || "").trim().toLowerCase();
+        const hasBl = blVal === "так" || blVal === "+" || blVal === "yes" || blVal === "true";
         if ((fBacklight.value === "yes" && !hasBl) || (fBacklight.value === "no" && hasBl)) return false;
       }
       return true;
@@ -1359,7 +1359,7 @@
         storage: liMap.get("вінчестер") || liMap.get("об'єм ssd") || "", gpuInt: liMap.get("відеокарта інтегрована") || "",
         gpuDisc: liMap.get("відеокарта дискретна") || "", vram: normalizeVramToken(rawVram),
         battery: liMap.get("батарея") || liMap.get("акб") || "", wear: liMap.get("рівень зносу") || liMap.get("знос") || "",
-        backlight: liMap.get("підсвітка клавіатури") || "", extra: liMap.get("додаткові характеристики") || "",
+        backlight: liMap.get("підсвітка клавіатури") || liMap.get("підсвітка") || "",
         condition: liMap.get("специфікації") || liMap.get("стан") || ""
       };
     }
