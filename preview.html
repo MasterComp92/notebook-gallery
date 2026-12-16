@@ -215,6 +215,35 @@
       .mc-showcase-label { font-size: 12.5px; margin-top: 6px; }
       .mc-showcase-sub { font-size: 11px; }
     }
+    .mc-showcase-item { cursor: pointer; }
+    .mc-cat-modal {
+      position: fixed; inset: 0; background: rgba(8, 12, 22, 0.85);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 70;
+    }
+    .mc-cat-modal.open { display: flex; }
+    .mc-cat-box {
+      background: var(--surface); border: 2px solid rgba(56, 189, 248, 0.6);
+      box-shadow: 0 20px 48px rgba(2, 6, 23, 0.65); border-radius: 16px;
+      max-width: 640px; width: 100%; overflow: hidden; padding: 20px;
+    }
+    .mc-cat-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1.5px solid var(--border); margin-bottom: 16px;
+    }
+    .mc-cat-title { font-size: 19px; font-weight: 800; color: var(--text); margin: 0; }
+    .mc-cat-body { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: center; }
+    @media (max-width: 640px) { .mc-cat-body { grid-template-columns: 1fr; } }
+    .mc-cat-img-wrap {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .mc-cat-img-wrap img {
+      width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px; display: block;
+    }
+    .mc-cat-sub { font-size: 13px; font-weight: 700; color: var(--accent-2); margin-bottom: 8px; }
+    .mc-cat-desc { font-size: 14px; line-height: 1.48; color: var(--text); margin: 0 0 16px; }
+    .mc-cat-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     /* ========================================================================= */
 
     /* ================= ОНОВЛЕНА ПАНЕЛЬ КАТАЛОГУ (E-COMMERCE LEVEL) ================= */
@@ -881,7 +910,26 @@
     <button id="lbNext" class="lb-nav lb-next" type="button">&#8250;</button>
     <div class="lb-counter" id="lbCounter"></div>
   </div>
-
+<div class="mc-cat-modal" id="mcCatModal" aria-hidden="true">
+    <div class="mc-cat-box" role="dialog" aria-modal="true" aria-labelledby="mcCatModalTitle">
+      <div class="mc-cat-head">
+        <h3 class="mc-cat-title" id="mcCatModalTitle"></h3>
+        <button id="mcCatClose" class="btn" type="button">Закрити</button>
+      </div>
+      <div class="mc-cat-body">
+        <div class="mc-cat-img-wrap">
+          <img id="mcCatModalImg" src="" alt="" />
+        </div>
+        <div>
+          <div class="mc-cat-sub" id="mcCatModalSub"></div>
+          <p class="mc-cat-desc" id="mcCatModalDesc"></p>
+          <div class="mc-cat-actions">
+            <button id="mcCatFilterBtn" class="btn btn-primary" type="button">Показати в каталозі</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRs7gOHmvKZFRJIlIkBPOFd0jl1gECzrRWAhlqqHKlgCfjg-yQjYoNLYi5Q7v3kGCwqS9A0Om5GJsse/pub?gid=0&single=true&output=csv";
     const REMOTE_XML_URL = "https://meganotik.com/image/catalog/notebook/Laptops_Allbat.xml";
@@ -1995,6 +2043,124 @@
         const target = activeItems.find(x => String(x.code).toLowerCase() === String(urlCode).trim().toLowerCase());
         if (target) openModal(target.code);
       }
+    })();
+    (function () {
+      const SHOWCASE_INFO = {
+        "Офісний": {
+          desc: "Надійні моделі для щоденної роботи, таблиць, браузера, документів та навчання. Добре тримають темп у багатозадачності та не переплачують за зайву дискретну графіку.",
+          purpose: "Офісні",
+          brand: "all",
+          task: "office"
+        },
+        "Трансформер 2в1": {
+          desc: "Зручний формат із поворотним шарніром: можна працювати як на звичайному ноутбуці або скласти екран для читання, нотаток чи презентацій.",
+          purpose: "all",
+          brand: "all",
+          task: ""
+        },
+        "MacBook": {
+          desc: "Алюмінієвий корпус, тиха робота, плавний інтерфейс та хороша автономність для роботи в дорозі, офісі чи вдома.",
+          purpose: "all",
+          brand: "MacBook",
+          task: ""
+        },
+        "Робоча станція": {
+          desc: "Посилена система охолодження та продуктивна графіка для CAD, 3D, монтажу, рендеру й важких робочих програм.",
+          purpose: "Робочі станції",
+          brand: "all",
+          task: "photo_video_3d"
+        },
+        "Ігровий": {
+          desc: "Моделі з дискретною відеокартою та високою частотою оновлення екрана для ігор, стримінгу та роботи з графікою.",
+          purpose: "Ігрові",
+          brand: "all",
+          task: "gaming"
+        }
+      };
+
+      const showcaseWrap = document.querySelector(".mc-showcase-wrap");
+      const catModal = document.getElementById("mcCatModal");
+      const catTitle = document.getElementById("mcCatModalTitle");
+      const catImg = document.getElementById("mcCatModalImg");
+      const catSub = document.getElementById("mcCatModalSub");
+      const catDesc = document.getElementById("mcCatModalDesc");
+      const catFilterBtn = document.getElementById("mcCatFilterBtn");
+      const catCloseBtn = document.getElementById("mcCatClose");
+      let activeShowcaseKey = "";
+
+      function openShowcaseReview(itemEl) {
+        const label = itemEl.querySelector(".mc-showcase-label")?.textContent.trim() || "";
+        const sub = itemEl.querySelector(".mc-showcase-sub")?.textContent.trim() || "";
+        const img = itemEl.querySelector("img");
+        const info = SHOWCASE_INFO[label] || {
+          desc: "Перегляньте доступні моделі цього типу в каталозі нижче.",
+          purpose: "all",
+          brand: "all",
+          task: ""
+        };
+        activeShowcaseKey = label;
+        catTitle.textContent = label;
+        catSub.textContent = sub;
+        catDesc.textContent = info.desc;
+        catImg.src = img ? img.currentSrc || img.src : "";
+        catImg.alt = label;
+        catModal.classList.add("open");
+        catModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeShowcaseReview() {
+        catModal.classList.remove("open");
+        catModal.setAttribute("aria-hidden", "true");
+      }
+
+      showcaseWrap?.addEventListener("click", (e) => {
+        const item = e.target.closest(".mc-showcase-item");
+        if (!item) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openShowcaseReview(item);
+      });
+
+      catFilterBtn?.addEventListener("click", () => {
+        const info = SHOWCASE_INFO[activeShowcaseKey];
+        closeShowcaseReview();
+        if (!info) return;
+
+        if (info.brand && info.brand !== "all") {
+          const brandOpt = brandMenu?.querySelector(`.brand-option[data-brand="${info.brand}"]`);
+          brandOpt?.click();
+        } else {
+          const allBrandOpt = brandMenu?.querySelector(`.brand-option[data-brand="all"]`);
+          allBrandOpt?.click();
+        }
+
+        const tabBtn = document.querySelector(`#purposeTabs .tab-btn[data-purpose="${info.purpose}"]`) ||
+                       document.querySelector(`#purposeTabs .tab-btn[data-purpose="all"]`);
+        tabBtn?.click();
+
+        if (typeof resetAllTasks === "function") {
+          resetAllTasks();
+        }
+        if (info.task && tasksList) {
+          const cb = tasksList.querySelector(`input[type="checkbox"][value="${info.task}"]`);
+          if (cb) {
+            cb.checked = true;
+            cb.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+
+        document.querySelector(".filters-sticky-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      catCloseBtn?.addEventListener("click", closeShowcaseReview);
+      catModal?.addEventListener("click", (e) => {
+        if (e.target === catModal) closeShowcaseReview();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && catModal?.classList.contains("open")) {
+          closeShowcaseReview();
+        }
+      });
     })();
   </script>
 </body>
