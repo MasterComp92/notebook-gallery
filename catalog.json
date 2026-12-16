@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:21:02.821Z",
+  "updatedAt": "2026-12-16T17:48:10.546Z",
   "totalItems": 97,
   "totalPhotos": 593,
   "items": [
@@ -748,6 +748,22 @@
       ]
     },
     {
+      "offerId": "99999441",
+      "code": "Sh857",
+      "title": "Ноутбук Lenovo ThinkPad X1 Carbon Gen9 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
+      "vendor": "Lenovo",
+      "price": 17000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173322244.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173404470.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173442317.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173525444.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173559114.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173644520.jpg"
+      ]
+    },
+    {
       "offerId": "99999543",
       "code": "U4674",
       "title": "Ноутбук HP EliteBook 840 G8 | 14\" | Intel I7 - 1165G7 | 512GB SSD | 16GB",
@@ -831,6 +847,22 @@
       ]
     },
     {
+      "offerId": "99999442",
+      "code": "Sh854",
+      "title": "Ігровий ноутбук Dell Inspiron 15-5577 | Nvidia Geforce GTX 1050 4 GB | 15,6\" | Intel I7 - 7700HQ | 128GB SSD + 1TB HDD | 16GB",
+      "vendor": "Dell",
+      "price": 19000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181316286.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181344639.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181738642.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181823576.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181911221.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181957596.jpg"
+      ]
+    },
+    {
       "offerId": "99999549",
       "code": "U4668",
       "title": "Мобільна робоча станція Lenovo ThinkPad P52 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel Xeon E - 2176M | 512GB SSD | 16GB",
@@ -877,6 +909,22 @@
         "https://meganotik.com/image/catalog/notebook/U4691%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen8/PXL_20261127_165213732.jpg",
         "https://meganotik.com/image/catalog/notebook/U4691%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen8/PXL_20261127_165309051.jpg",
         "https://meganotik.com/image/catalog/notebook/U4691%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen8/PXL_20261127_165346013.jpg"
+      ]
+    },
+    {
+      "offerId": "99999443",
+      "code": "U4730",
+      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
+      "vendor": "Dell",
+      "price": 21000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171545885.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171631872.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171733785.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172004591.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172125556.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172221821.jpg"
       ]
     },
     {
@@ -1005,6 +1053,38 @@
         "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161806517.jpg",
         "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161849011.jpg",
         "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161937239.jpg"
+      ]
+    },
+    {
+      "offerId": "99999445",
+      "code": "U4732",
+      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
+      "vendor": "Dell",
+      "price": 22000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164513859.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164608641.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164638232.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164716101.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164752404.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164902452.jpg"
+      ]
+    },
+    {
+      "offerId": "99999444",
+      "code": "U4729",
+      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
+      "vendor": "Dell",
+      "price": 22000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170102326.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170149788.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170244619.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170327089.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170410270.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170504700.jpg"
       ]
     },
     {
@@ -1484,86 +1564,6 @@
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_174704998.jpg",
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_174738675.jpg",
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_175209823.jpg"
-      ]
-    },
-    {
-      "offerId": "99999445",
-      "code": "U4732",
-      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164513859.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164608641.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164638232.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164716101.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164752404.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4732%20Dell%20Latitude%205440/PXL_20261214_164902452.jpg"
-      ]
-    },
-    {
-      "offerId": "99999444",
-      "code": "U4729",
-      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170102326.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170149788.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170244619.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170327089.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170410270.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4729%20Dell%20Latitude%205440/PXL_20261214_170504700.jpg"
-      ]
-    },
-    {
-      "offerId": "99999443",
-      "code": "U4730",
-      "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 21000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171545885.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171631872.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_171733785.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172004591.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172125556.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4730%20Dell%20Latitude%205440/PXL_20261214_172221821.jpg"
-      ]
-    },
-    {
-      "offerId": "99999441",
-      "code": "Sh857",
-      "title": "Ноутбук Lenovo ThinkPad X1 Carbon Gen9 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
-      "vendor": "Lenovo",
-      "price": 17000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173322244.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173404470.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173442317.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173525444.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173559114.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh857%20Lenovo%20ThinkPad%20X1%20Carbon%20Gen9/PXL_20261214_173644520.jpg"
-      ]
-    },
-    {
-      "offerId": "99999442",
-      "code": "Sh854",
-      "title": "Ігровий ноутбук Dell Inspiron 15-5577 | Nvidia Geforce GTX 1050 4 GB | 15,6\" | Intel I7 - 7700HQ | 128GB SSD + 1TB HDD | 16GB",
-      "vendor": "Dell",
-      "price": 19000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181316286.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181344639.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181738642.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181823576.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181911221.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh854%20Dell%20Inspiron%2015-5577/PXL_20261214_181957596.jpg"
       ]
     }
   ]
