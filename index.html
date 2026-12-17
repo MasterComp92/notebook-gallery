@@ -587,6 +587,19 @@
       .card-actions .btn-details { font-size: 12px; padding: 7px 8px; }
       .card-actions .btn-copy { font-size: 11.5px; padding: 7px 8px; }
     }
+    .mc-top-title {
+  display: inline-block;
+  background: rgba(15,23,42,0.58);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(125,211,252,0.4);
+  box-shadow: 0 0 12px rgba(56,189,248,0.18);
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
   </style>
 </head>
 <body>
@@ -597,7 +610,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>
         </span>
         <span class="brand-title">MasterComp</span>
-        <span class="brand-badge">Якісні ноутбуки з Європи та США</span>
       </div>
       <div class="top-actions">
         <a class="btn btn-primary" href="https://tinyurl.com/notebook-price" target="_blank" rel="noopener">Прайс</a>
@@ -651,7 +663,7 @@
  <!-- ВЕРХНЯ ВІТРИНА (ВІД ПРОСТІШОГО ДО ДОРОЖЧОГО) -->
   <div class="mc-showcase-wrap">
     <div class="mc-top-showcase">
-      <div class="mc-top-title">Які ноутбуки бувають в наявності</div>
+      <div class="mc-top-title">Якісні ноутбуки з Європи та США</div>
       <div class="mc-marquee">
         <!-- Перший набір (5 фото) -->
         <div class="mc-marquee-track">
@@ -1821,6 +1833,7 @@
       const idxGaming = findHeaderIndex(clean, [h => /ігров|gaming/i.test(h)], 17);
       const idxStation = findHeaderIndex(clean, [h => /робоча\s*станц|станц|workstation/i.test(h)], 18);
       const idxDate = findHeaderIndex(clean, [h => /^дата|date/i.test(h)], 19);
+      const idxShow = findHeaderIndex(clean, [h => /^(показ|на\s*сайті)$/i.test(h)], -1);
 
       const result = [];
       let idxCounter = 0;
@@ -1831,6 +1844,8 @@
         const val = idx => (idx >= 0 ? (allVals[idx] || "").trim() : "");
         const code = val(idxCode), title = val(idxTitle);
         if (!code || !title || /^(код|sku|артикул)$/i.test(code) || /^ds\d+/i.test(code)) continue;
+        const showVal = val(idxShow);
+        if (showVal === "0") continue;
         idxCounter++;
         const numPrice = Number(val(idxPrice).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const wearMatch = allVals.join(" ").match(/(\d+\s*%)/);
