@@ -957,13 +957,8 @@
       "ryzen 5 5600h": "6 ядер / 12 потоків", "ryzen 7 5800h": "8 ядер / 16 потоків", "ryzen 5 4600h": "6 ядер / 12 потоків"
     };
 
-    const FALLBACK_LAPTOPS = [
-      { code: "U2038", title: "Dell Latitude E7450", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 6300, orderIdx: 1, detail: { ram: "8 GB" }, photos: [] },
-      { code: "U2214", title: "Dell Latitude 3590", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "reserved", price: 6500, orderIdx: 2, detail: { ram: "8 GB" }, photos: [] },
-      { code: "U2341", title: "Dell Latitude E7270", brand: "Dell", purposes: ["Бюджетний", "Навчання", "Офісні"], status: "available", price: 7000, orderIdx: 3, detail: { ram: "8 GB" }, photos: [] }
-    ];
-
-    let activeItems = FALLBACK_LAPTOPS.map(item => ({ ...item }));
+    const FALLBACK_LAPTOPS = [];
+    let activeItems = [];
     const xmlDataMap = new Map();
     const probedCodes = new Set();
     let selectedPurpose = "all";
