@@ -601,6 +601,8 @@
   margin-bottom: 12px;
 }
   </style>
+  <div class="mc-garland" aria-hidden="true" id="mcGarland"></div>
+  <div class="mc-snow-layer" aria-hidden="true" id="mcSnow"></div>
 </head>
 <body>
   <header>
@@ -2173,5 +2175,42 @@
       });
     })();
   </script>
+  <script>
+  (() => {
+    const garland = document.getElementById("mcGarland");
+    const snow = document.getElementById("mcSnow");
+    if (!garland || !snow) return;
+
+    const isMobile = matchMedia("(max-width:768px)").matches;
+    const bulbCount = isMobile ? 14 : 28;
+    const flakeCount = isMobile ? 10 : 18;
+
+    for (let i = 0; i < bulbCount; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = "mc-bulb";
+      garland.appendChild(bulb);
+    }
+
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement("span");
+      const size = 1.5 + Math.random() * 2;
+      flake.className = "mc-flake";
+      flake.style.cssText = `
+        width:${size}px;
+        height:${size}px;
+        left:${Math.random() * 100}%;
+        opacity:${0.18 + Math.random() * 0.35};
+        --drift:${(Math.random() - 0.5) * 90}px;
+        animation-duration:${9 + Math.random() * 10}s;
+        animation-delay:-${Math.random() * 12}s;
+      `;
+      snow.appendChild(flake);
+    }
+
+    window.toggleHolidayFx = () => {
+      document.documentElement.classList.toggle("mc-fx-off");
+    };
+  })();
 </body>
+</script>
 </html>
