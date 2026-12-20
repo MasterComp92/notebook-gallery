@@ -807,12 +807,12 @@
 
    const AUTO_VRAM = [
   [/\b(rtx\s*5090|rx\s*7900)\b/i, "24 GB"],
-  [/\b(rtx\s*4090|rtx\s*3080(\s*ti)?|rx\s*6800m|rtx\s*5080|a5000)\b/i, "16 GB"],
-  [/\b(rtx\s*4080|rtx\s*5070\s*ti|rx\s*6700m)\b/i, "12 GB"],
-  [/\b(rtx\s*4070|rtx\s*4060|rtx\s*5050|rtx\s*5060|rtx\s*5070|rtx\s*3070(\s*ti)?|rx\s*6600m|rx\s*7600m|rx\s*7700s|a4000|gtx\s*1070|gtx\s*1080)\b/i, "8 GB"],
-  [/\b(rtx\s*4050|rtx\s*3060|gtx\s*1660\s*ti|gtx\s*1060|rx\s*5600m|a3000)\b/i, "6 GB"],
-  [/\b(rtx\s*3050(\s*ti)?|rtx\s*2050|gtx\s*1650(\s*ti)?|gtx\s*1050\s*ti|rx\s*5500m|a2000|a1000|t1200|t600|t500|quadro\s*m1200|quadro\s*p(1000|2000|3000|4000|5000))\b/i, "4 GB"],
-  [/\b(quadro\s*p(500|520|600|620)|gtx\s*1050|mx\d{3}|quadro\s*k\d+|uhd|hd\s*graphics|iris\s*(plus|xe)?|radeon\s*(graphics|vega))\b/i, "2 GB"]
+  [/\b(rtx\s*4090|rtx\s*3080(\s*ti)?|rx\s*6800m|rtx\s*5080|a5000|rtx\s*5000\s*ada)\b/i, "16 GB"],
+  [/\b(rtx\s*4080|rtx\s*5070\s*ti|rx\s*6700m|rtx\s*4000\s*ada)\b/i, "12 GB"],
+  [/\b(rtx\s*4070|rtx\s*4060|rtx\s*5050|rtx\s*5060|rtx\s*5070|rtx\s*3070(\s*ti)?|rx\s*6600m|rx\s*7600m|rx\s*7700s|a4000|rtx\s*3000\s*ada|gtx\s*1070|gtx\s*1080)\b/i, "8 GB"],
+  [/\b(rtx\s*4050|rtx\s*3060|gtx\s*1660\s*ti|gtx\s*1060|rx\s*5600m|a3000|rtx\s*2000\s*ada)\b/i, "6 GB"],
+  [/\b(rtx\s*3050(\s*ti)?|rtx\s*2050|gtx\s*1650(\s*ti)?|gtx\s*1050\s*ti|rx\s*5500m|a2000|a1000|rtx\s*1000\s*ada|t1200|t1000|t600|t550|t500|quadro\s*m1200|quadro\s*m2000|quadro\s*p(1000|2000|3000|4000|5000))\b/i, "4 GB"],
+  [/\b(quadro\s*p(400|500|520|600|620)|quadro\s*m(500|600|620)|quadro\s*k\d+|gtx\s*1050|gtx\s*9\d{2}m?|mx\d{3}|uhd|hd\s*graphics|iris\s*(plus|xe)?|arc\s*graphics|radeon\s*(graphics|vega|r\d+|rx\s*5\d{2}m?))\b/i, "2 GB"]
 ];
 
 function splitGpuList(d) {
@@ -820,6 +820,7 @@ function splitGpuList(d) {
     ...splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s)),
     ...splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"))
   ].filter(Boolean);
+
   const unique = [];
   for (const item of list) {
     const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
@@ -830,18 +831,20 @@ function splitGpuList(d) {
       if (item.explicitType) found.explicitType = item.explicitType;
     }
   }
+
   const sheetVram = normalizeVramToken(d.vram || "");
   unique.forEach(g => {
     g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated";
     if (!g.vram) {
-      if (sheetVram) {
+      if (sheetVram && g.type === "dedicated") {
         g.vram = sheetVram;
       } else {
         const hit = AUTO_VRAM.find(([re]) => re.test(g.name));
-        g.vram = hit ? hit[1] : "";
+        g.vram = hit ? hit[1] : (sheetVram || "");
       }
     }
   });
+
   return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
 }
 
