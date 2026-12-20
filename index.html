@@ -805,22 +805,35 @@
     };
     const gpuVendorRank = n => /\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(n) ? 2 : (/\b(amd|radeon|vega)\b/i.test(n) && !/graphics/i.test(n) ? 1 : 0);
 
-    function splitGpuList(d) {
-      const list = [...splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s)), ...splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"))].filter(Boolean);
-      const unique = [];
-      for (const item of list) {
-        const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
-        const found = unique.find(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
-        if (!found) unique.push({ ...item }); else { if (!found.vram && item.vram) found.vram = item.vram; if (item.explicitType) found.explicitType = item.explicitType; }
-      }
-      unique.forEach(g => { g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated"; });
-      return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
-    }
+   function splitGpuList(d) {
+  const list = [
+    ...splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s)),
+    ...splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"))
+  ].filter(Boolean);
 
-    const formatGpuLinesHtml = gpus => gpus.map(g => {
-      const vramBadge = g.type === "dedicated" && g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
-      return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}</span>${vramBadge}</div>`;
-    }).join("");
+  const fallbackVram = normalizeVramToken(d.vram || d.gpuDisc || d.gpuInt || "");
+  const unique = [];
+  for (const item of list) {
+    const key = normalizeGpuKey(item.name) || item.name.toLowerCase();
+    const found = unique.find(u => (normalizeGpuKey(u.name) || u.name.toLowerCase()) === key);
+    if (!found) unique.push({ ...item });
+    else {
+      if (!found.vram && item.vram) found.vram = item.vram;
+      if (item.explicitType) found.explicitType = item.explicitType;
+    }
+  }
+  unique.forEach(g => {
+    g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated";
+    if (g.type === "dedicated" && !g.vram && fallbackVram) g.vram = fallbackVram;
+  });
+  return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
+}
+
+const formatGpuLinesHtml = gpus => gpus.map(g => {
+  const vramText = g.vram ? ` ${g.vram}` : "";
+  const vramBadge = g.type === "dedicated" && g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
+  return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}${g.type === "dedicated" ? "" : vramText}</span>${vramBadge}</div>`;
+}).join("");
 
     const detectBrand = t => {
       const s = String(t || "").toLowerCase();
