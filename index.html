@@ -835,7 +835,7 @@ function splitGpuList(d) {
   }
   unique.forEach(g => {
     g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated";
-    if (g.type === "dedicated" && !g.vram) {
+    if (!g.vram) {
       const s = g.name.toLowerCase();
       const hit = Object.entries(VRAM_MAP).find(([k]) => s.includes(k));
       g.vram = normalizeVramToken(d.vram || "") || (hit ? hit[1] : "");
@@ -845,7 +845,7 @@ function splitGpuList(d) {
 }
 
 const formatGpuLinesHtml = gpus => gpus.map(g => {
-  const vramBadge = g.type === "dedicated" && g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
+  const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
   return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}</span>${vramBadge}</div>`;
 }).join("");
     const detectBrand = t => {
