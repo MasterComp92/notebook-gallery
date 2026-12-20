@@ -719,8 +719,6 @@
   </header>
 
   <!-- ВЕРХНЯ ВІТРИНА З 5 ФОТО (АВТОПРОКРУТКА) -->
-  <!-- ВЕРХНЯ ВІТРИНА (ВІД ПРОСТІШОГО ДО ДОРОЖЧОГО) -->
- <!-- ВЕРХНЯ ВІТРИНА (ВІД ПРОСТІШОГО ДО ДОРОЖЧОГО) -->
   <div class="mc-showcase-wrap">
     <div class="mc-top-showcase">
       <div class="mc-top-title">Якісні ноутбуки з Європи та США</div>
@@ -928,8 +926,8 @@
         <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
       <div class="drawer-list">
-        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fIntelCpu"><option value="all">Усі</option><option value="celeron">Celeron</option><option value="pentium">Pentium</option><option value="i3">Core i3</option><option value="i5">Core i5</option><option value="i7">Core i7</option><option value="i9">Core i9</option><option value="ultra 5">Core Ultra 5</option><option value="ultra 7">Core Ultra 7</option><option value="ultra 9">Core Ultra 9</option><option value="xeon">Xeon</option></select></div></details>
-        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fAmdCpu"><option value="all">Усі</option><option value="ryzen 3">Ryzen 3</option><option value="ryzen 5">Ryzen 5</option><option value="ryzen 7">Ryzen 7</option><option value="ryzen 9">Ryzen 9</option></select></div></details>
+        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fIntelCpu"><option value="all">Усі</option><option value="celeron">Celeron</option><option value="pentium">Pentium</option><option value="i3">Core i3</option><option value="i5">Core i5</option><option value="i7">Core i7</option><option value="i9">Core i9</option><option value="ultra 5">Core Ultra 5</option><option value="ultra 7">Core Ultra 7</option><option value="ultra 9">Core Ultra 9</option><option value="xeon">Xeon</option></select><select id="fIntelGen"><option value="all">Покоління: Усі</option><option value="4">4-е пок. — Haswell</option><option value="5">5-е пок. — Broadwell</option><option value="6">6-е пок. — Skylake</option><option value="7">7-е пок. — Kaby Lake</option><option value="8">8-е пок. — Kaby Lake-R / Coffee Lake</option><option value="9">9-е пок. — Coffee Lake-R</option><option value="10">10-е пок. — Comet Lake</option><option value="11">11-е пок. — Tiger Lake</option><option value="12">12-е пок. — Alder Lake</option><option value="13">13-е пок. — Raptor Lake</option><option value="14">14-е пок. — Raptor Lake-R</option><option value="ultra-1">Core Ultra 1 — Meteor Lake</option><option value="ultra-2">Core Ultra 2 — Lunar / Arrow Lake</option></select></div></details>
+        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fAmdCpu"><option value="all">Усі</option><option value="ryzen 3">Ryzen 3</option><option value="ryzen 5">Ryzen 5</option><option value="ryzen 7">Ryzen 7</option><option value="ryzen 9">Ryzen 9</option></select><select id="fAmdGen"><option value="all">Покоління: Усі</option><option value="1">Ryzen 1000 — Zen</option><option value="2">Ryzen 2000 — Zen+</option><option value="3">Ryzen 3000 — Zen 2</option><option value="4">Ryzen 4000 — Zen 2</option><option value="5">Ryzen 5000 — Zen 3</option><option value="6">Ryzen 6000 — Zen 3+</option><option value="7">Ryzen 7000 — Zen 4</option><option value="8">Ryzen 8000 — Zen 4</option><option value="ai-300">Ryzen AI 300 — Zen 5</option><option value="9">Ryzen 9000 — Zen 5</option></select></div></details>
         <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fGpu"><option value="all">Усі</option><option value="інтегрована">Інтегрована</option><option value="quadro">NVIDIA Quadro / RTX A</option><option value="gtx">NVIDIA GTX</option><option value="rtx">NVIDIA GeForce RTX</option><option value="radeon">AMD Radeon</option></select></div></details>
         <details class="filter-acc"><summary><span>Об'єм відеопам'яті</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fVram"><option value="all">Усі</option><option value="2">2 ГБ</option><option value="4">4 ГБ</option><option value="6">6 ГБ</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option></select></div></details>
         <details class="filter-acc"><summary><span>Оперативна пам'ять</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRam"><option value="all">Усі</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option><option value="32">32 ГБ</option><option value="64">64 ГБ</option><option value="128">128 ГБ</option></select><select id="fRamType"><option value="all">Тип пам'яті: Усі</option><option value="ddr3">DDR3</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select></div></details>
@@ -1063,7 +1061,9 @@
     const modalDetails = document.getElementById("modalDetails");
 
     const fIntelCpu = document.getElementById("fIntelCpu");
+    const fIntelGen = document.getElementById("fIntelGen");
     const fAmdCpu = document.getElementById("fAmdCpu");
+    const fAmdGen = document.getElementById("fAmdGen");
     const fGpu = document.getElementById("fGpu");
     const fVram = document.getElementById("fVram");
     const fRam = document.getElementById("fRam");
@@ -1075,7 +1075,7 @@
     const fTouch = document.getElementById("fTouch");
     const fBacklight = document.getElementById("fBacklight");
 
-    const ALL_DRAWER_SELECTS = [fIntelCpu, fAmdCpu, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight];
+    const ALL_DRAWER_SELECTS = [fIntelCpu, fIntelGen, fAmdCpu, fAmdGen, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight];
 
     function syncDrawerFiltersBadge() {
       const count = ALL_DRAWER_SELECTS.filter(sel => sel && sel.value !== "all").length;
@@ -1470,7 +1470,23 @@
       const text = buildSpecText(item);
       const cpuText = `${item.title || ""} ${looksLikeStorageOrCores(d.cpu) ? "" : (d.cpu || "")}`.toLowerCase();
       if (fIntelCpu.value !== "all" && !new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\d])`, "i").test(cpuText)) return false;
+      if (fIntelGen.value !== "all") {
+        if (fIntelGen.value === "ultra-1") {
+          if (!/\bultra\s+[579]\s+1\d{2}[a-z]*\b/i.test(cpuText)) return false;
+        } else if (fIntelGen.value === "ultra-2") {
+          if (!/\bultra\s+[579]\s+2\d{2}[a-z]*\b/i.test(cpuText)) return false;
+        } else {
+          if (!new RegExp(`\\bi[3579][-\\s]+${fIntelGen.value}\\d{3}[a-z0-9]*\\b`, "i").test(cpuText)) return false;
+        }
+      }
       if (fAmdCpu.value !== "all" && !cpuText.includes(fAmdCpu.value)) return false;
+      if (fAmdGen.value !== "all") {
+        if (fAmdGen.value === "ai-300") {
+          if (!/\bryzen\s+ai\s+(?:[579]\s+)?3\d{2}[a-z]*\b/i.test(cpuText)) return false;
+        } else {
+          if (!new RegExp(`\\bryzen\\s*[3579]\\s*${fAmdGen.value}\\d{3}[a-z0-9]*\\b`, "i").test(cpuText)) return false;
+        }
+      }
       if (fGpu.value !== "all") {
         if (fGpu.value === "інтегрована" && /(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
         else if (fGpu.value === "quadro" && !/(quadro|rtx a\d+)/i.test(text)) return false;
@@ -1970,7 +1986,6 @@
       closeAllDropdowns();
     });
 
-    /* Кастомний дропдаун Бренду */
     brandToggle.addEventListener("click", e => {
       e.stopPropagation();
       const willOpen = !brandMenu.classList.contains("open");
