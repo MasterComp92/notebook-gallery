@@ -1019,24 +1019,60 @@
       }
     }
 
-    function parseGoogleSheetCsv(csvText) {
-      const rows = parseCsvRows(csvText);
-      const hIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
-      const headers = (rows[hIdx] || []).map(h => h.toLowerCase());
-      const f = (preds, fb) => { const i = headers.findIndex(h => preds.some(p => p.test(h))); return i !== -1 ? i : fb; };
-      const iCode = f([/код|sku/i], 0), iPrice = f([/ціна/i], 1), iTitle = f([/модель|назва/i], 2), iScreen = f([/екран/i], 3), iCpu = f([/процесор/i], 4), iStorage = f([/ssd|диск/i], 6), iRam = f([/озп|ram/i], 7), iGpu = f([/відео/i], 8);
-      const out = [];
-      for (let i = hIdx + 1; i < rows.length; i++) {
-        const r = rows[i]; if (!r || r.length < 3) continue;
-        const code = (r[iCode] || "").trim(), title = (r[iTitle] || "").trim();
-        if (!code || !title || /^ds\d+/i.test(code)) continue;
-        const price = Number((r[iPrice] || "").replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
-        const detail = { screen: r[iScreen] || "", cpu: r[iCpu] || extractCpuFromTitle(title), storage: r[iStorage] || "", ram: formatRamDisplay(r[iRam] || ""), gpuInt: r[iGpu] || "" };
-        const xml = xmlDataMap.get(code.toUpperCase());
-        out.push({ code, title, brand: detectBrand(title), purposes: detectPurposes(title, detail, price), status: "available", price, orderIdx: i, addedDateMs: i, detail, photos: xml?.photos || [] });
-      }
-      return out;
-    }
+    const parseSheetDateMs = (raw) => {
+  const s = String(raw || "").trim();
+  if (!s) return 0;
+
+  const full = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+  if (full) {
+    return new Date(Number(full[3]), Number(full[2]) - 1, Number(full[1])).getTime() || 0;
+  }
+
+  const short = s.match(/^(\d{1,2})[./-](\d{1,2})$/);
+  if (short) {
+    const year = new Date().getFullYear();
+    return new Date(year, Number(short[2]) - 1, Number(short[1])).getTime() || 0;
+  }
+
+  const parsed = Date.parse(s);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+const normalizeSheetStatus = (soldRaw, reserveRaw, showRaw, price) => {
+  const isPlus = (v) => String(v || "").trim() !== "" && !/^(0|ні|no|false|-)$/i.test(String(v).trim());
+  if (isPlus(soldRaw)) return "sold";
+  if (isPlus(reserveRaw) || String(showRaw || "").trim() === "0") return "reserved";
+  if (!(Number(price) > 0)) return "reserved";
+  return "available";
+};
+
+function parseGoogleSheetCsv(csvText) {
+  const rows = parseCsvRows(csvText);
+  const hIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
+  if (hIdx === -1) return [];
+  const headers = rows[hIdx].map(h => h.toLowerCase());
+  const f = (preds, fb) => { const i = headers.findIndex(h => preds.some(p => p.test(h))); return i !== -1 ? i : fb; };
+  const iCode = f([/код|sku/i], 0), iPrice = f([/ціна/i], 1), iTitle = f([/модель|назва/i], 2), iScreen = f([/екран/i], 3), iCpu = f([/процесор/i], 4), iStorage = f([/ssd|диск/i], 6), iRam = f([/озп|ram/i], 7), iGpu = f([/відео/i], 8);
+  const iReserve = f([/бронь/i], -1), iSold = f([/продано/i], -1), iDate = f([/дата/i], -1), iShow = f([/показ/i], -1);
+  const out = [];
+  for (let i = hIdx + 1; i < rows.length; i++) {
+    const r = rows[i]; if (!r || r.length < 3) continue;
+    const code = (r[iCode] || "").trim(), title = (r[iTitle] || "").trim();
+    if (!code || !title || /^\d+$/.test(code)) continue;
+    const price = Number((r[iPrice] || "").replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+    const detail = { screen: r[iScreen] || "", cpu: r[iCpu] || extractCpuFromTitle(title), storage: r[iStorage] || "", ram: formatRamDisplay(r[iRam] || ""), gpuInt: r[iGpu] || "" };
+    const xml = xmlDataMap.get(code.toUpperCase());
+    const status = normalizeSheetStatus(
+      iSold !== -1 ? r[iSold] : "",
+      iReserve !== -1 ? r[iReserve] : "",
+      iShow !== -1 ? r[iShow] : "",
+      price
+    );
+    const addedDateMs = iDate !== -1 ? parseSheetDateMs(r[iDate]) : 0;
+    out.push({ code, title, brand: detectBrand(title), purposes: detectPurposes(title, detail, price), status, price, orderIdx: i, addedDateMs, detail, photos: xml?.photos || [] });
+  }
+  return out;
+}
 
     async function loadFromGoogleSheet() {
       try { const r = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`); if (!r.ok) return; const p = parseGoogleSheetCsv(await r.text()); if (p.length) activeItems = p; } catch (_) {}
