@@ -836,27 +836,37 @@
     const getResolvedRamText = it => formatRamDisplay(it.detail?.ram, it.detail?.xmlRam);
     const buildSpecText = it => { const d = it.detail || {}; return [it.title, it.brand, d.cpu, d.screen, d.res, d.hz, getResolvedRamText(it), d.storage, d.gpuInt, d.gpuDisc, d.extra].filter(Boolean).join(" ").toLowerCase(); };
 
-    function matchesExtraFilters(item) {
-      const d = item.detail || {}, text = buildSpecText(item);
-      const ic = getChecked("intelCpu"), ig = getChecked("intelGen"), ac = getChecked("amdCpu"), ag = getChecked("amdGen");
-      const gpu = getChecked("gpu"), vram = getChecked("vram"), ram = getChecked("ram"), ramT = getChecked("ramType");
-      const stg = getChecked("storage"), scr = getChecked("screen"), res = getChecked("res"), hz = getChecked("hz"), tch = getChecked("touch"), bl = getChecked("backlight");
-      if (ic.length && !ic.some(v => text.includes(v))) return false;
-      if (ig.length && !ig.some(v => text.includes(v))) return false;
-      if (ac.length && !ac.some(v => text.includes(v))) return false;
-      if (ag.length && !ag.some(v => text.includes(v))) return false;
-      if (gpu.length && !gpu.some(v => text.includes(v))) return false;
-      if (vram.length && !vram.some(v => splitGpuList(d).map(g => g.vram).join(" ").includes(`${v} GB`))) return false;
-      if (ram.length && !ram.some(v => getResolvedRamText(item).includes(`${v} GB`))) return false;
-      if (ramT.length && !ramT.some(v => `${d.ram || ""} ${d.xmlRam || ""}`.toLowerCase().includes(v))) return false;
-      if (stg.length && !stg.some(v => String(d.storage || "").toLowerCase().includes(v))) return false;
-      if (scr.length && !scr.some(v => text.includes(v))) return false;
-      if (res.length && !res.some(v => text.includes(v))) return false;
-      if (hz.length && !hz.some(v => text.includes(`${v}hz`))) return false;
-      if (tch.length && !tch.some(v => (v === "yes") === /сенсор|touch/i.test(text))) return false;
-      if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
-      return true;
-    }
+    const matchesIntelGen = (text, gen) => {
+  if (gen === "ultra-1") return /\b(?:core\s*)?ultra\s*[1579]\s*1\d{2}\b|\bmeteor\s*lake\b/i.test(text);
+  if (gen === "ultra-2") return /\b(?:core\s*)?ultra\s*[1579]\s*2\d{2}\b|\blunar\s*lake\b|\barrow\s*lake\b/i.test(text);
+  if (Number(gen) >= 10) {
+    return new RegExp(`\\b(?:core\\s*)?i[3579][-\\s]?${gen}\\d{3,4}[a-z]*\\b|\\b${gen}th\\s*gen\\b`, "i").test(text);
+  }
+  return new RegExp(`\\b(?:core\\s*)?i[3579][-\\s]?${gen}\\d{3}[a-z]*\\b|\\b${gen}th\\s*gen\\b`, "i").test(text);
+};
+
+function matchesExtraFilters(item) {
+  const d = item.detail || {}, text = buildSpecText(item);
+  const cpuText = `${item.title || ""} ${d.cpu || ""} ${d.extra || ""}`.toLowerCase();
+  const ic = getChecked("intelCpu"), ig = getChecked("intelGen"), ac = getChecked("amdCpu"), ag = getChecked("amdGen");
+  const gpu = getChecked("gpu"), vram = getChecked("vram"), ram = getChecked("ram"), ramT = getChecked("ramType");
+  const stg = getChecked("storage"), scr = getChecked("screen"), res = getChecked("res"), hz = getChecked("hz"), tch = getChecked("touch"), bl = getChecked("backlight");
+  if (ic.length && !ic.some(v => text.includes(v))) return false;
+  if (ig.length && !ig.some(v => matchesIntelGen(cpuText, v))) return false;
+  if (ac.length && !ac.some(v => text.includes(v))) return false;
+  if (ag.length && !ag.some(v => text.includes(v))) return false;
+  if (gpu.length && !gpu.some(v => text.includes(v))) return false;
+  if (vram.length && !vram.some(v => splitGpuList(d).map(g => g.vram).join(" ").includes(`${v} GB`))) return false;
+  if (ram.length && !ram.some(v => getResolvedRamText(item).includes(`${v} GB`))) return false;
+  if (ramT.length && !ramT.some(v => `${d.ram || ""} ${d.xmlRam || ""}`.toLowerCase().includes(v))) return false;
+  if (stg.length && !stg.some(v => String(d.storage || "").toLowerCase().includes(v))) return false;
+  if (scr.length && !scr.some(v => text.includes(v))) return false;
+  if (res.length && !res.some(v => text.includes(v))) return false;
+  if (hz.length && !hz.some(v => text.includes(`${v}hz`))) return false;
+  if (tch.length && !tch.some(v => (v === "yes") === /сенсор|touch/i.test(text))) return false;
+  if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
+  return true;
+}
 
     const SPEC_ICONS = {
       cpu: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>`,
