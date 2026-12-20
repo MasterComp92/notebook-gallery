@@ -925,18 +925,97 @@
         <span>Фільтри</span>
         <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
-      <div class="drawer-list">
-        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fIntelCpu"><option value="all">Усі</option><option value="celeron">Celeron</option><option value="pentium">Pentium</option><option value="i3">Core i3</option><option value="i5">Core i5</option><option value="i7">Core i7</option><option value="i9">Core i9</option><option value="ultra 5">Core Ultra 5</option><option value="ultra 7">Core Ultra 7</option><option value="ultra 9">Core Ultra 9</option><option value="xeon">Xeon</option></select><select id="fIntelGen"><option value="all">Покоління: Усі</option><option value="4">4-е пок. — Haswell</option><option value="5">5-е пок. — Broadwell</option><option value="6">6-е пок. — Skylake</option><option value="7">7-е пок. — Kaby Lake</option><option value="8">8-е пок. — Kaby Lake-R / Coffee Lake</option><option value="9">9-е пок. — Coffee Lake-R</option><option value="10">10-е пок. — Comet Lake</option><option value="11">11-е пок. — Tiger Lake</option><option value="12">12-е пок. — Alder Lake</option><option value="13">13-е пок. — Raptor Lake</option><option value="14">14-е пок. — Raptor Lake-R</option><option value="ultra-1">Core Ultra 1 — Meteor Lake</option><option value="ultra-2">Core Ultra 2 — Lunar / Arrow Lake</option></select></div></details>
-        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fAmdCpu"><option value="all">Усі</option><option value="ryzen 3">Ryzen 3</option><option value="ryzen 5">Ryzen 5</option><option value="ryzen 7">Ryzen 7</option><option value="ryzen 9">Ryzen 9</option></select><select id="fAmdGen"><option value="all">Покоління: Усі</option><option value="1">Ryzen 1000 — Zen</option><option value="2">Ryzen 2000 — Zen+</option><option value="3">Ryzen 3000 — Zen 2</option><option value="4">Ryzen 4000 — Zen 2</option><option value="5">Ryzen 5000 — Zen 3</option><option value="6">Ryzen 6000 — Zen 3+</option><option value="7">Ryzen 7000 — Zen 4</option><option value="8">Ryzen 8000 — Zen 4</option><option value="ai-300">Ryzen AI 300 — Zen 5</option><option value="9">Ryzen 9000 — Zen 5</option></select></div></details>
-        <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fGpu"><option value="all">Усі</option><option value="інтегрована">Інтегрована</option><option value="quadro">NVIDIA Quadro / RTX A</option><option value="gtx">NVIDIA GTX</option><option value="rtx">NVIDIA GeForce RTX</option><option value="radeon">AMD Radeon</option></select></div></details>
-        <details class="filter-acc"><summary><span>Об'єм відеопам'яті</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fVram"><option value="all">Усі</option><option value="2">2 ГБ</option><option value="4">4 ГБ</option><option value="6">6 ГБ</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option></select></div></details>
-        <details class="filter-acc"><summary><span>Оперативна пам'ять</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRam"><option value="all">Усі</option><option value="8">8 ГБ</option><option value="16">16 ГБ</option><option value="32">32 ГБ</option><option value="64">64 ГБ</option><option value="128">128 ГБ</option></select><select id="fRamType"><option value="all">Тип пам'яті: Усі</option><option value="ddr3">DDR3</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select></div></details>
-        <details class="filter-acc"><summary><span>Накопичувач</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fStorage"><option value="all">Усі</option><option value="128">128 ГБ SSD</option><option value="240">240–256 ГБ SSD</option><option value="480">480 ГБ SSD</option><option value="512">512 ГБ SSD</option><option value="1 tb">1 ТБ SSD</option><option value="2 tb">2 ТБ SSD</option></select></div></details>
-        <details class="filter-acc"><summary><span>Діагональ екрану</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fScreen"><option value="all">Усі</option><option value="12.5">12.5"</option><option value="13.3">13.3"</option><option value="14">14"</option><option value="15.6">15.6"</option><option value="16">16"</option><option value="17.3">17.3"</option></select></div></details>
-        <details class="filter-acc"><summary><span>Розширення екрану</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fRes"><option value="all">Усі</option><option value="hd">HD / HD+</option><option value="1920">Full HD (1920x1080)</option><option value="2560">2K / QHD</option><option value="3840">4K / UHD</option></select></div></details>
-        <details class="filter-acc"><summary><span>Частота оновлення</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fHz"><option value="all">Усі</option><option value="60">60 Гц</option><option value="120">120 Гц</option><option value="144">144 Гц</option><option value="165">165 Гц</option><option value="240">240 Гц</option><option value="360">360 Гц</option></select></div></details>
-        <details class="filter-acc"><summary><span>Сенсорний екран</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fTouch"><option value="all">Усі</option><option value="yes">Так (сенсорний)</option><option value="no">Ні (звичайний)</option></select></div></details>
-        <details class="filter-acc"><summary><span>Підсвітка клавіатури</span><span>&#9662;</span></summary><div class="filter-acc-body"><select id="fBacklight"><option value="all">Усі</option><option value="yes">Так (з підсвіткою)</option><option value="no">Ні (без підсвітки)</option></select></div></details>
+      <div class="drawer-list" id="mcMultiFilters">
+        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="intelCpu">
+          <label><input type="checkbox" value="celeron"> Celeron</label>
+          <label><input type="checkbox" value="pentium"> Pentium</label>
+          <label><input type="checkbox" value="i3"> Core i3</label>
+          <label><input type="checkbox" value="i5"> Core i5</label>
+          <label><input type="checkbox" value="i7"> Core i7</label>
+          <label><input type="checkbox" value="i9"> Core i9</label>
+          <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label>
+          <label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
+          <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label>
+          <label><input type="checkbox" value="xeon"> Xeon</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Покоління Intel</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="intelGen">
+          <label><input type="checkbox" value="4"> 4-е пок.</label>
+          <label><input type="checkbox" value="5"> 5-е пок.</label>
+          <label><input type="checkbox" value="6"> 6-е пок.</label>
+          <label><input type="checkbox" value="7"> 7-е пок.</label>
+          <label><input type="checkbox" value="8"> 8-е пок.</label>
+          <label><input type="checkbox" value="9"> 9-е пок.</label>
+          <label><input type="checkbox" value="10"> 10-е пок.</label>
+          <label><input type="checkbox" value="11"> 11-е пок.</label>
+          <label><input type="checkbox" value="12"> 12-е пок.</label>
+          <label><input type="checkbox" value="13"> 13-е пок.</label>
+          <label><input type="checkbox" value="14"> 14-е пок.</label>
+          <label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
+          <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="amdCpu">
+          <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label>
+          <label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
+          <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label>
+          <label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Покоління AMD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="amdGen">
+          <label><input type="checkbox" value="1"> Ryzen 1000</label>
+          <label><input type="checkbox" value="2"> Ryzen 2000</label>
+          <label><input type="checkbox" value="3"> Ryzen 3000</label>
+          <label><input type="checkbox" value="4"> Ryzen 4000</label>
+          <label><input type="checkbox" value="5"> Ryzen 5000</label>
+          <label><input type="checkbox" value="6"> Ryzen 6000</label>
+          <label><input type="checkbox" value="7"> Ryzen 7000</label>
+          <label><input type="checkbox" value="8"> Ryzen 8000</label>
+          <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label>
+          <label><input type="checkbox" value="9"> Ryzen 9000</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="gpu">
+          <label><input type="checkbox" value="інтегрована"> Інтегрована</label>
+          <label><input type="checkbox" value="quadro"> Quadro / RTX A</label>
+          <label><input type="checkbox" value="gtx"> GTX</label>
+          <label><input type="checkbox" value="rtx"> GeForce RTX</label>
+          <label><input type="checkbox" value="radeon"> Radeon</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Відеопам'ять</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="vram">
+          <label><input type="checkbox" value="2"> 2 ГБ</label><label><input type="checkbox" value="4"> 4 ГБ</label>
+          <label><input type="checkbox" value="6"> 6 ГБ</label><label><input type="checkbox" value="8"> 8 ГБ</label>
+          <label><input type="checkbox" value="16"> 16 ГБ</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ram">
+          <label><input type="checkbox" value="8"> 8 ГБ</label><label><input type="checkbox" value="16"> 16 ГБ</label>
+          <label><input type="checkbox" value="32"> 32 ГБ</label><label><input type="checkbox" value="64"> 64 ГБ</label>
+          <label><input type="checkbox" value="128"> 128 ГБ</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Тип ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ramType">
+          <label><input type="checkbox" value="ddr3"> DDR3</label><label><input type="checkbox" value="ddr4"> DDR4</label><label><input type="checkbox" value="ddr5"> DDR5</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>SSD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="storage">
+          <label><input type="checkbox" value="128"> 128 ГБ</label><label><input type="checkbox" value="240"> 240–256 ГБ</label>
+          <label><input type="checkbox" value="480"> 480 ГБ</label><label><input type="checkbox" value="512"> 512 ГБ</label>
+          <label><input type="checkbox" value="1 tb"> 1 ТБ</label><label><input type="checkbox" value="2 tb"> 2 ТБ</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Екран</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="screen">
+          <label><input type="checkbox" value="12.5"> 12.5"</label><label><input type="checkbox" value="13.3"> 13.3"</label>
+          <label><input type="checkbox" value="14"> 14"</label><label><input type="checkbox" value="15.6"> 15.6"</label>
+          <label><input type="checkbox" value="16"> 16"</label><label><input type="checkbox" value="17.3"> 17.3"</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Роздільна здатність</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="res">
+          <label><input type="checkbox" value="hd"> HD</label><label><input type="checkbox" value="1920"> Full HD</label>
+          <label><input type="checkbox" value="2560"> 2K</label><label><input type="checkbox" value="3840"> 4K</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Гц</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="hz">
+          <label><input type="checkbox" value="60"> 60</label><label><input type="checkbox" value="120"> 120</label>
+          <label><input type="checkbox" value="144"> 144</label><label><input type="checkbox" value="165"> 165</label>
+          <label><input type="checkbox" value="240"> 240</label><label><input type="checkbox" value="360"> 360</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Сенсор</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="touch">
+          <label><input type="checkbox" value="yes"> Так</label><label><input type="checkbox" value="no"> Ні</label>
+        </div></details>
+        <details class="filter-acc"><summary><span>Підсвітка</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="backlight">
+          <label><input type="checkbox" value="yes"> Так</label><label><input type="checkbox" value="no"> Ні</label>
+        </div></details>
       </div>
       <div class="drawer-footer">
         <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
@@ -1075,12 +1154,35 @@
     const fTouch = document.getElementById("fTouch");
     const fBacklight = document.getElementById("fBacklight");
 
-    const ALL_DRAWER_SELECTS = [fIntelCpu, fIntelGen, fAmdCpu, fAmdGen, fGpu, fVram, fRam, fRamType, fStorage, fScreen, fRes, fHz, fTouch, fBacklight];
-
+    const getChecked = g => [...document.querySelectorAll(`#mcMultiFilters [data-group="${g}"] input:checked`)].map(i => i.value);
+    const ALL_DRAWER_SELECTS = [];
     function syncDrawerFiltersBadge() {
-      const count = ALL_DRAWER_SELECTS.filter(sel => sel && sel.value !== "all").length;
+      const count = [...document.querySelectorAll('#mcMultiFilters input:checked')].length;
       if (activeFiltersBadge) activeFiltersBadge.textContent = String(count);
       if (openFiltersBtn) openFiltersBtn.classList.toggle("has-active", count > 0);
+    }
+    function matchesExtraFilters(item) {
+      const d = item.detail || {}, text = buildSpecText(item);
+      const cpuText = `${item.title || ""} ${looksLikeStorageOrCores(d.cpu) ? "" : (d.cpu || "")}`.toLowerCase();
+      const ic = getChecked("intelCpu"), ig = getChecked("intelGen"), ac = getChecked("amdCpu"), ag = getChecked("amdGen");
+      const gpu = getChecked("gpu"), vram = getChecked("vram"), ram = getChecked("ram"), ramT = getChecked("ramType");
+      const stg = getChecked("storage"), scr = getChecked("screen"), res = getChecked("res"), hz = getChecked("hz");
+      const tch = getChecked("touch"), bl = getChecked("backlight");
+      if (ic.length && !ic.some(v => new RegExp(`\\b${v}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText))) return false;
+      if (ig.length && !ig.some(v => v === "ultra-1" ? /ultra\s*[3579]?\s*[-]?\s*1\d{2}/i.test(cpuText) : v === "ultra-2" ? /ultra\s*[3579]?\s*[-]?\s*2\d{2}/i.test(cpuText) : new RegExp(`(?:i[3579]|core\\s*[3579]|xeon(?:\\s*[a-z])?)\\s*[-–]?\\s*${v}\\d{2,3}[a-z0-9]*`, "i").test(cpuText))) return false;
+      if (ac.length && !ac.some(v => new RegExp(`\\b${v.replace(" ", "\\s*")}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText))) return false;
+      if (ag.length && !ag.some(v => v === "ai-300" ? /ryzen\s*ai\s*(?:[3579]\s*)?(?:[a-z]+\s*)?3\d{2}/i.test(cpuText) : new RegExp(`(?:ryzen|r)\\s*[3579]?\\s*(?:pro\\s*)?[-–]?\\s*${v}\\d{3}`, "i").test(cpuText))) return false;
+      if (gpu.length && !gpu.some(v => v === "інтегрована" ? !/(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text) : v === "quadro" ? /(quadro|rtx a\d+)/i.test(text) : v === "rtx" ? /geforce rtx|rtx \d{4}/i.test(text) : text.includes(v))) return false;
+      if (vram.length) { const nums = [...splitGpuList(d).map(g => g.vram).filter(Boolean).join(" ").matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]); if (!vram.some(v => nums.includes(v))) return false; }
+      if (ram.length && !ram.some(v => new RegExp(`\\b${v}\\s*(?:гб|gb)\\b`, "i").test(getResolvedRamText(item)))) return false;
+      if (ramT.length && !ramT.some(v => new RegExp(`\\b${v}\\b`, "i").test(`${d.ram || ""} ${d.xmlRam || ""}`))) return false;
+      if (stg.length) { const s = String(d.storage || "").toLowerCase(); if (!stg.some(v => v === "240" ? /(240|256)\s*(гб|gb)/i.test(s) : v === "1 tb" ? /(1\s*(tb|тб)|1000|1024)/i.test(s) : v === "2 tb" ? /(2\s*(tb|тб)|2000|2048)/i.test(s) : new RegExp(`\\b${v}\\s*(?:гб|gb)\\b`, "i").test(s))) return false; }
+      if (scr.length && !scr.some(v => text.includes(v) || text.includes(v.replace(".", ",")))) return false;
+      if (res.length && !res.some(v => v === "hd" ? /\b(1366|1600|hd\+?)\b/i.test(text) : text.includes(v))) return false;
+      if (hz.length && !hz.some(v => text.includes(`${v} гц`) || text.includes(`${v}hz`))) return false;
+      if (tch.length) { const isT = /сенсор|touch/i.test(text); if (!tch.some(v => (v === "yes") === isT)) return false; }
+      if (bl.length) { const b = String(d.backlight || "").trim().toLowerCase(); const isB = b === "так" || b === "+" || b === "yes" || b === "true"; if (!bl.some(v => (v === "yes") === isB)) return false; }
+      return true;
     }
 
     function updateStickyOffset() {
@@ -1461,68 +1563,6 @@
         if (task === "gaming") {
           if (!isGamingOnly) return false;
         }
-      }
-      return true;
-    }
-
-    function matchesExtraFilters(item) {
-      const d = item.detail || {};
-      const text = buildSpecText(item);
-      const cpuText = `${item.title || ""} ${looksLikeStorageOrCores(d.cpu) ? "" : (d.cpu || "")}`.toLowerCase();
-      if (fIntelCpu.value !== "all" && !new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText)) return false;
-if (fIntelGen.value !== "all") {
-  if (fIntelGen.value === "ultra-1") {
-    if (!/ultra\s*[3579]?\s*[-]?\s*1\d{2}/i.test(cpuText)) return false;
-  } else if (fIntelGen.value === "ultra-2") {
-    if (!/ultra\s*[3579]?\s*[-]?\s*2\d{2}/i.test(cpuText)) return false;
-  } else {
-    const g = fIntelGen.value;
-    if (!new RegExp(`(?:i[3579]|core\\s*[3579]|xeon(?:\\s*[a-z])?)\\s*[-–]?\\s*${g}\\d{2,3}[a-z0-9]*`, "i").test(cpuText)) return false;
-  }
-}
-if (fAmdCpu.value !== "all" && !new RegExp(`\\b${fAmdCpu.value.replace(" ", "\\s*")}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText)) return false;
-if (fAmdGen.value !== "all") {
-  if (fAmdGen.value === "ai-300") {
-    if (!/ryzen\s*ai\s*(?:[3579]\s*)?(?:[a-z]+\s*)?3\d{2}/i.test(cpuText)) return false;
-  } else {
-    const g = fAmdGen.value;
-    if (!new RegExp(`(?:ryzen|r)\\s*[3579]?\\s*(?:pro\\s*)?[-–]?\\s*${g}\\d{3}`, "i").test(cpuText)) return false;
-  }
-}
-      if (fGpu.value !== "all") {
-        if (fGpu.value === "інтегрована" && /(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
-        else if (fGpu.value === "quadro" && !/(quadro|rtx a\d+)/i.test(text)) return false;
-        else if (fGpu.value === "rtx" && !/geforce rtx|rtx \d{4}/i.test(text)) return false;
-        else if (!["інтегрована", "quadro", "rtx"].includes(fGpu.value) && !text.includes(fGpu.value)) return false;
-      }
-      if (fVram.value !== "all") {
-        const gpus = splitGpuList(d);
-        const vramNums = [...gpus.map(g => g.vram).filter(Boolean).join(" ").matchAll(/\b(\d+)\s*(?:гб|gb)\b/gi)].map(m => m[1]);
-        if (!vramNums.includes(fVram.value)) return false;
-      }
-      if (fRam.value !== "all" && !new RegExp(`\\b${fRam.value}\\s*(?:гб|gb)\\b`, "i").test(getResolvedRamText(item))) return false;
-      if (fRamType.value !== "all" && !new RegExp(`\\b${fRamType.value}\\b`, "i").test(`${d.ram || ""} ${d.xmlRam || ""}`)) return false;
-      if (fStorage.value !== "all") {
-        const st = String(d.storage || "").toLowerCase();
-        if (fStorage.value === "240" && !/(240|256)\s*(гб|gb)/i.test(st)) return false;
-        else if (fStorage.value === "1 tb" && !/(1\s*(tb|тб)|1000\s*(gb|гб)|1024\s*(gb|гб))/i.test(st)) return false;
-        else if (fStorage.value === "2 tb" && !/(2\s*(tb|тб)|2000\s*(gb|гб)|2048\s*(gb|гб))/i.test(st)) return false;
-        else if (!["240", "1 tb", "2 tb"].includes(fStorage.value) && !new RegExp(`\\b${fStorage.value}\\s*(?:гб|gb)\\b`, "i").test(st)) return false;
-      }
-      if (fScreen.value !== "all" && !text.includes(fScreen.value) && !text.includes(fScreen.value.replace(".", ","))) return false;
-      if (fRes.value !== "all") {
-        if (fRes.value === "hd" && !/\b(1366|1600|hd\+?)\b/i.test(text)) return false;
-        else if (fRes.value !== "hd" && !text.includes(fRes.value)) return false;
-      }
-      if (fHz.value !== "all" && !text.includes(`${fHz.value} гц`) && !text.includes(`${fHz.value}hz`)) return false;
-      if (fTouch.value !== "all") {
-        const isTouch = /сенсор|touch/i.test(text);
-        if ((fTouch.value === "yes" && !isTouch) || (fTouch.value === "no" && isTouch)) return false;
-      }
-      if (fBacklight.value !== "all") {
-        const blVal = String(d.backlight || "").trim().toLowerCase();
-        const hasBl = blVal === "так" || blVal === "+" || blVal === "yes" || blVal === "true";
-        if ((fBacklight.value === "yes" && !hasBl) || (fBacklight.value === "no" && hasBl)) return false;
       }
       return true;
     }
@@ -2053,7 +2093,7 @@ if (fAmdGen.value !== "all") {
     drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => {
-      ALL_DRAWER_SELECTS.forEach(sel => { sel.value = "all"; });
+      document.querySelectorAll('#mcMultiFilters input[type="checkbox"]').forEach(cb => { cb.checked = false; });
       render(true);
     });
 
