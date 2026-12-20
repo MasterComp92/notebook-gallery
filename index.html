@@ -834,8 +834,7 @@ function splitGpuList(d) {
   unique.forEach(g => {
     g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated";
     if (!g.vram) {
-      const hit = AUTO_VRAM.find(([re]) => re.test(g.name));
-      g.vram = (g.type === "dedicated" && sheetVram) || (hit ? hit[1] : sheetVram || "");
+      g.vram = sheetVram;
     }
   });
   return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
