@@ -892,6 +892,11 @@
       const hasPhoto = Array.isArray(it?.photos) && it.photos.length > 0;
       return inStock && hasPrice && hasPhoto;
     };
+    const isMissingPhotoAndPrice = (it) => {
+  const noPrice = !(Number(it?.price) > 0);
+  const noPhoto = !(Array.isArray(it?.photos) && it.photos.length > 0);
+  return noPhoto && noPrice;
+};
     const formatPriceHtml = (price, s) => {
       if (!price) return s === "sold" ? `<span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-unavail-note">Недоступний</span>` : "Ціну уточнюйте";
       const f = `${price.toLocaleString("uk-UA")} грн`;
@@ -981,14 +986,15 @@
         if (!matchesExtraFilters(it)) return false;
         return !q || it.title.toLowerCase().includes(q) || it.code.toLowerCase().includes(q) || buildSpecText(it).includes(q);
       });
-      list.sort((a, b) => {
-        const aSell = isSellableItem(a) ? 1 : 0;
-        const bSell = isSellableItem(b) ? 1 : 0;
-        if (aSell !== bSell) return bSell - aSell;
-        if (currentSort === "asc") return (a.price || 0) - (b.price || 0);
-        if (currentSort === "desc") return (b.price || 0) - (a.price || 0);
-        return (b.addedDateMs || 0) - (a.addedDateMs || 0) || (a.orderIdx || 0) - (b.orderIdx || 0);
-      });
+     list.sort((a, b) => {
+    const aEmpty = isMissingPhotoAndPrice(a);
+    const bEmpty = isMissingPhotoAndPrice(b);
+    if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
+
+    if (currentSort === "asc") return (a.price || 0) - (b.price || 0);
+    if (currentSort === "desc") return (b.price || 0) - (a.price || 0);
+    return (b.addedDateMs || 0) - (a.addedDateMs || 0) || (a.orderIdx || 0) - (b.orderIdx || 0);
+  });
       return list;
     }
 
