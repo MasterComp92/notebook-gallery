@@ -1469,24 +1469,26 @@
       const d = item.detail || {};
       const text = buildSpecText(item);
       const cpuText = `${item.title || ""} ${looksLikeStorageOrCores(d.cpu) ? "" : (d.cpu || "")}`.toLowerCase();
-      if (fIntelCpu.value !== "all" && !new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\d])`, "i").test(cpuText)) return false;
-      if (fIntelGen.value !== "all") {
-        if (fIntelGen.value === "ultra-1") {
-          if (!/\bultra\s+[579]\s+1\d{2}[a-z]*\b/i.test(cpuText)) return false;
-        } else if (fIntelGen.value === "ultra-2") {
-          if (!/\bultra\s+[579]\s+2\d{2}[a-z]*\b/i.test(cpuText)) return false;
-        } else {
-          if (!new RegExp(`\\bi[3579][-\\s]+${fIntelGen.value}\\d{3}[a-z0-9]*\\b`, "i").test(cpuText)) return false;
-        }
-      }
-      if (fAmdCpu.value !== "all" && !cpuText.includes(fAmdCpu.value)) return false;
-      if (fAmdGen.value !== "all") {
-        if (fAmdGen.value === "ai-300") {
-          if (!/\bryzen\s+ai\s+(?:[579]\s+)?3\d{2}[a-z]*\b/i.test(cpuText)) return false;
-        } else {
-          if (!new RegExp(`\\bryzen\\s*[3579]\\s*${fAmdGen.value}\\d{3}[a-z0-9]*\\b`, "i").test(cpuText)) return false;
-        }
-      }
+      if (fIntelCpu.value !== "all" && !new RegExp(`\\b${fIntelCpu.value}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText)) return false;
+if (fIntelGen.value !== "all") {
+  if (fIntelGen.value === "ultra-1") {
+    if (!/ultra\s*[3579]?\s*[-]?\s*1\d{2}/i.test(cpuText)) return false;
+  } else if (fIntelGen.value === "ultra-2") {
+    if (!/ultra\s*[3579]?\s*[-]?\s*2\d{2}/i.test(cpuText)) return false;
+  } else {
+    const g = fIntelGen.value;
+    if (!new RegExp(`(?:i[3579]|core\\s*[3579]|xeon(?:\\s*[a-z])?)\\s*[-–]?\\s*${g}\\d{2,3}[a-z0-9]*`, "i").test(cpuText)) return false;
+  }
+}
+if (fAmdCpu.value !== "all" && !new RegExp(`\\b${fAmdCpu.value.replace(" ", "\\s*")}(?:\\b|[-\\s]?\\d)`, "i").test(cpuText)) return false;
+if (fAmdGen.value !== "all") {
+  if (fAmdGen.value === "ai-300") {
+    if (!/ryzen\s*ai\s*(?:[3579]\s*)?(?:[a-z]+\s*)?3\d{2}/i.test(cpuText)) return false;
+  } else {
+    const g = fAmdGen.value;
+    if (!new RegExp(`(?:ryzen|r)\\s*[3579]?\\s*(?:pro\\s*)?[-–]?\\s*${g}\\d{3}`, "i").test(cpuText)) return false;
+  }
+}
       if (fGpu.value !== "all") {
         if (fGpu.value === "інтегрована" && /(quadro|gtx|rtx|radeon|mx\d{3})/i.test(text)) return false;
         else if (fGpu.value === "quadro" && !/(quadro|rtx a\d+)/i.test(text)) return false;
