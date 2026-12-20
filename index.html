@@ -796,13 +796,13 @@
     const splitCombinedGpuString = g => { const s = String(g || "").trim(); return (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) ? [] : s.replace(/\\n|\r?\n/g, " | ").split(/\s*[,;/|]\s*/).filter(Boolean); };
     const normalizeVramToken = v => { const m = String(v || "").match(/\b(1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b/i); return m ? `${m[1]} GB` : ""; };
     const parseGpuWithVram = (raw, explicitType = "") => {
-      let s = String(raw || "").trim();
-      if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return null;
-      const m = s.match(/[\[(]?\s*\b(\d{1,3})\s*(?:GB|ГБ|G|Г)\b\s*[\])]?/i);
-      const vram = m ? `${m[1]} GB` : "";
-      if (m) s = s.replace(m[0], " ").replace(/\s+/g, " ").trim();
-      return { name: s, vram, explicitType };
-    };
+  let s = String(raw || "").trim();
+  if (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) return null;
+  const m = s.match(/[\[(]?\s*\b(\d{1,3})\s*(?:GB|ГБ|G|Г)\b\s*[\])]?/i);
+  const vram = m ? `${m[1]} GB` : "";
+  if (m) s = s.replace(m[0], " ").replace(/\s+/g, " ").trim();
+  return { name: s, vram, explicitType };
+};
     const gpuVendorRank = n => /\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(n) ? 2 : (/\b(amd|radeon|vega)\b/i.test(n) && !/graphics/i.test(n) ? 1 : 0);
 
    const VRAM_FALLBACK = { "rtx 3060": "6 GB" };
