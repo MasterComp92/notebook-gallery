@@ -969,34 +969,129 @@ function matchesExtraFilters(item) {
       modalThumbs.querySelectorAll("img").forEach((el, i) => el.classList.toggle("active", i === modalPhotoIndex));
     }
 
-    function openModal(code) {
-      const item = activeItems.find(x => x.code === code);
-      if (!item) return;
-      currentModalCode = item.code;
-      const s = item.status || "available";
-      modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(s, true, item)}`;
-      modalPhotos = [...(item.photos || [])];
-      modalThumbs.innerHTML = "";
-      if (modalPhotos.length) {
-        modalImg.style.display = "block";
-        modalPhotos.forEach((src, i) => { const img = document.createElement("img"); img.src = src; img.addEventListener("click", () => setModalPhoto(i)); modalThumbs.appendChild(img); });
-        setModalPhoto(0);
-      } else { modalImg.style.display = "none"; modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото оновлюються</span>"; }
-      const d = item.detail || {}, scr = formatScreenFull(d), gpus = splitGpuList(d);
-      modalDetails.innerHTML = `
-        <div class="detail-card"><div class="detail-card-title">Основна інформація</div><div class="detail-table">
-          <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
-          <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, s)}</span></div>
-        </div></div>
-        <div class="detail-card"><div class="detail-card-title">Характеристики</div><div class="detail-table">
-          <div class="detail-row"><span class="detail-key">Процесор:</span><span class="detail-val">${formatCpuFull(d.cpu, d.cores, item.title) || "Уточнюйте"}</span></div>
-          <div class="detail-row"><span class="detail-key">Екран:</span><span class="detail-val">${scr.text || "Уточнюйте"} ${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}</span></div>
-          <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${getResolvedRamText(item) || "Уточнюйте"}</span></div>
-          <div class="detail-row"><span class="detail-key">SSD:</span><span class="detail-val">${d.storage || "Уточнюйте"}</span></div>
-          <div class="detail-row"><span class="detail-key">Відео:</span><span class="detail-val">${gpus.length ? formatGpuLinesHtml(gpus) : "Інтегрована"}</span></div>
-        </div></div>`;
-      modal.classList.add("open");
-    }
+    const formatWarrantyText = (raw) => {
+  const s = String(raw || "").trim();
+  if (!s) return "30 днів";
+  return /дн|міс|рок|гарант/i.test(s) ? s : `${s} днів`;
+};
+
+function buildUsageContent(item) {
+  const p = applyBudgetTag(item.purposes || [], item.price);
+  const d = item.detail || {};
+  if (d.description && String(d.description).trim()) {
+    return {
+      role: formatPurposesList(item.purposes, item.price),
+      items: String(d.description).split(/\r?\n|•|;/).map(x => x.trim()).filter(Boolean),
+      note: ""
+    };
+  }
+  if (p.includes("Ігрові")) {
+    return {
+      role: "Ігровий",
+      items: [
+        "Сучасні ігри, CS2, GTA V, шутери та важкі графічні задачі.",
+        "Ефективна система охолодження під тривалі навантаження."
+      ],
+      note: "Також підійде для монтажу, 3D та роботи."
+    };
+  }
+  if (p.includes("Робочі станції")) {
+    return {
+      role: "Робоча станція",
+      items: [
+        "Створений для 3D-програм, рендерингу, інженерії та відеомонтажу (Blender, 3ds Max, AutoCAD, SolidWorks, Premiere Pro, Photoshop).",
+        "Розрахований на тривалі робочі навантаження зі стабільним охолодженням."
+      ],
+      note: "А також підійде для ігор."
+    };
+  }
+  if (p.includes("Бюджетний")) {
+    return {
+      role: "Бюджетний",
+      items: [
+        "Оптимальний варіант для навчання, браузера, документів, Zoom/Meet та фільмів.",
+        "Надійний робочий ноутбук для щоденних базових задач."
+      ],
+      note: ""
+    };
+  }
+  return {
+    role: "Навчання / Офіс",
+    items: [
+      "Комфортна робота в браузері з багатьма вкладками, Office, Google Таблицях, Zoom/Meet.",
+      "Швидка реакція системи для навчання, дому та бізнесу."
+    ],
+    note: ""
+  };
+}
+
+function openModal(code) {
+  const item = activeItems.find(x => x.code === code);
+  if (!item) return;
+  currentModalCode = item.code;
+  const s = item.status || "available";
+  const d = item.detail || {};
+  const scr = formatScreenFull(d);
+  const gpus = splitGpuList(d);
+  const purposesText = formatPurposesList(item.purposes, item.price);
+  const shareUrl = `${location.origin}${location.pathname}?code=${encodeURIComponent(item.code)}`;
+  const statusText = s === "sold" ? "Продано" : s === "reserved" ? "Недоступний" : "В наявності";
+  const warrantyText = formatWarrantyText(d.warranty);
+
+  modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(s, true, item)}`;
+  modalPhotos = [...(item.photos || [])];
+  modalThumbs.innerHTML = "";
+  if (modalPhotos.length) {
+    modalImg.style.display = "block";
+    modalPhotos.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.addEventListener("click", () => setModalPhoto(i));
+      modalThumbs.appendChild(img);
+    });
+    setModalPhoto(0);
+  } else {
+    modalImg.style.display = "none";
+    modalThumbs.innerHTML = "<span style='color:var(--muted);font-size:13px;'>Фото оновлюються</span>";
+  }
+
+  const usage = buildUsageContent(item);
+  document.getElementById("modalUsageBox").innerHTML = `
+    <div class="usage-box">
+      <div class="usage-title">
+        <span>Для яких задач та програм підійде</span>
+        <span style="color:var(--muted);font-weight:600;font-size:12.5px;">${usage.role}</span>
+      </div>
+      <ul class="usage-list">${usage.items.map(t => `<li>${t}</li>`).join("")}</ul>
+      ${usage.note ? `<div style="margin-top:8px;font-size:12.5px;color:var(--text);font-weight:600;">${usage.note}</div>` : ""}
+    </div>`;
+
+  const extraRows = [];
+  if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
+  extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight || "Уточнюйте"}</span></div>`);
+  extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "В гарному стані"}</span></div>`);
+  extraRows.push(`<div class="detail-row"><span class="detail-key">Гарантія:</span><span class="detail-val">${warrantyText}</span></div>`);
+
+  modalDetails.innerHTML = `
+    <div class="detail-card"><div class="detail-card-title">Основна інформація</div><div class="detail-table">
+      <div class="detail-row"><span class="detail-key">Модель:</span><span class="detail-val">${item.title}</span></div>
+      <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
+      <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${purposesText}</span></div>
+      <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusText}</span></div>
+      <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, s)}</span></div>
+      <div class="detail-row"><span class="detail-key">Посилання:</span><span class="detail-val"><a href="${shareUrl}" target="_blank" rel="noopener" style="color:var(--accent-2);word-break:break-all;">${shareUrl}</a></span></div>
+    </div></div>
+    <div class="detail-card"><div class="detail-card-title">Технічні характеристики</div><div class="detail-table">
+      <div class="detail-row"><span class="detail-key">Процесор:</span><span class="detail-val">${formatCpuFull(d.cpu, d.cores, item.title) || "Уточнюйте"}</span></div>
+      <div class="detail-row"><span class="detail-key">Екран:</span><span class="detail-val">${scr.text || "Уточнюйте"} ${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}</span></div>
+      <div class="detail-row"><span class="detail-key">ОЗП:</span><span class="detail-val">${getResolvedRamText(item) || "Уточнюйте"}</span></div>
+      <div class="detail-row"><span class="detail-key">Накопичувач:</span><span class="detail-val">${d.storage || "Уточнюйте"}</span></div>
+      <div class="detail-row"><span class="detail-key">Відеокарта:</span><span class="detail-val">${gpus.length ? formatGpuLinesHtml(gpus) : "Інтегрована"}</span></div>
+      <div class="detail-row"><span class="detail-key">Батарея:</span><span class="detail-val">${d.battery || "Уточнюйте"}</span></div>
+    </div></div>
+    <div class="detail-card"><div class="detail-card-title">Додатково</div><div class="detail-table">${extraRows.join("")}</div></div>`;
+  modal.classList.add("open");
+}
 
     function parseCsvRows(text) {
       const rows = []; let row = [], cell = "", q = false;
