@@ -288,7 +288,7 @@
     .thumbs-row img { width: 64px; height: 48px; object-fit: cover; border-radius: 7px; cursor: pointer; opacity: 0.65; border: 2px solid transparent; }
     .thumbs-row img.active { opacity: 1; border-color: var(--accent-2); }
     .usage-box { margin-top: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .usage-title { font-size: 14.5px; font-weight: 800; color: var(--accent-2); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .usage-title { font-size: 14.5px; font-weight: 800; color: var(--accent-2); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .usage-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .detail-sections { display: flex; flex-direction: column; gap: 14px; }
     .detail-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
@@ -323,7 +323,6 @@
     @keyframes mcFall { 0% { transform: translate(0, -10px); } 100% { transform: translate(var(--drift, 40px), 105vh); } }
     .mc-fx-off .mc-garland, .mc-fx-off .mc-snow-layer { display: none; }
 
-    /* ================= СУЧАСНА МОБІЛЬНА ВЕРСІЯ ================= */
     @media (max-width: 768px) {
       header { padding: 8px 10px; }
       .header-top { gap: 8px; }
@@ -443,18 +442,18 @@
       <div class="mc-top-title">Якісні ноутбуки з Європи та США</div>
       <div class="mc-marquee">
         <div class="mc-marquee-track">
-          <div class="mc-showcase-item"><img src="Laptop/Dell%20Latitude.jpg" alt="Офісний ноутбук" /><div class="mc-showcase-label">Офісний</div><div class="mc-showcase-sub">Робота, навчання, дім</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер 2в1" /><div class="mc-showcase-label">Трансформер 2в1</div><div class="mc-showcase-sub">Ноутбук + планшет в одному</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Macbook.jpg" alt="MacBook" /><div class="mc-showcase-label">MacBook</div><div class="mc-showcase-sub">Стиль та автономність</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Dell%20Precision.jpg" alt="Робоча станція" /><div class="mc-showcase-label">Робоча станція</div><div class="mc-showcase-sub">Графіка, монтаж, 3D</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" /><div class="mc-showcase-label">Ігровий</div><div class="mc-showcase-sub">Ігри та висока потужність</div></div>
+          <div class="mc-showcase-item" data-cat="office"><img src="Laptop/Dell%20Latitude.jpg" alt="Офісний ноутбук" /><div class="mc-showcase-label">Офісний</div><div class="mc-showcase-sub">Робота, навчання, дім</div></div>
+          <div class="mc-showcase-item" data-cat="tablet"><img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер 2в1" /><div class="mc-showcase-label">Трансформер 2в1</div><div class="mc-showcase-sub">Ноутбук + планшет в одному</div></div>
+          <div class="mc-showcase-item" data-cat="macbook"><img src="Laptop/Macbook.jpg" alt="MacBook" /><div class="mc-showcase-label">MacBook</div><div class="mc-showcase-sub">Стиль та автономність</div></div>
+          <div class="mc-showcase-item" data-cat="workstation"><img src="Laptop/Dell%20Precision.jpg" alt="Робоча станція" /><div class="mc-showcase-label">Робоча станція</div><div class="mc-showcase-sub">Графіка, монтаж, 3D</div></div>
+          <div class="mc-showcase-item" data-cat="gaming"><img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" /><div class="mc-showcase-label">Ігровий</div><div class="mc-showcase-sub">Ігри та висока потужність</div></div>
         </div>
         <div class="mc-marquee-track" aria-hidden="true">
-          <div class="mc-showcase-item"><img src="Laptop/Dell%20Latitude.jpg" alt="Офісний ноутбук" /><div class="mc-showcase-label">Офісний</div><div class="mc-showcase-sub">Робота, навчання, дім</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер 2в1" /><div class="mc-showcase-label">Трансформер 2в1</div><div class="mc-showcase-sub">Ноутбук + планшет в одному</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Macbook.jpg" alt="MacBook" /><div class="mc-showcase-label">MacBook</div><div class="mc-showcase-sub">Стиль та автономність</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/Dell%20Precision.jpg" alt="Робоча станція" /><div class="mc-showcase-label">Робоча станція</div><div class="mc-showcase-sub">Графіка, монтаж, 3D</div></div>
-          <div class="mc-showcase-item"><img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" /><div class="mc-showcase-label">Ігровий</div><div class="mc-showcase-sub">Ігри та висока потужність</div></div>
+          <div class="mc-showcase-item" data-cat="office"><img src="Laptop/Dell%20Latitude.jpg" alt="Офісний ноутбук" /><div class="mc-showcase-label">Офісний</div><div class="mc-showcase-sub">Робота, навчання, дім</div></div>
+          <div class="mc-showcase-item" data-cat="tablet"><img src="Laptop/Lenovo%20Tablet.jpg" alt="Трансформер 2в1" /><div class="mc-showcase-label">Трансформер 2в1</div><div class="mc-showcase-sub">Ноутбук + планшет в одному</div></div>
+          <div class="mc-showcase-item" data-cat="macbook"><img src="Laptop/Macbook.jpg" alt="MacBook" /><div class="mc-showcase-label">MacBook</div><div class="mc-showcase-sub">Стиль та автономність</div></div>
+          <div class="mc-showcase-item" data-cat="workstation"><img src="Laptop/Dell%20Precision.jpg" alt="Робоча станція" /><div class="mc-showcase-label">Робоча станція</div><div class="mc-showcase-sub">Графіка, монтаж, 3D</div></div>
+          <div class="mc-showcase-item" data-cat="gaming"><img src="Laptop/MSI%20Gaming.jpg" alt="Ігровий ноутбук" /><div class="mc-showcase-label">Ігровий</div><div class="mc-showcase-sub">Ігри та висока потужність</div></div>
         </div>
       </div>
     </div>
@@ -709,12 +708,19 @@
       "i5-8265u": "4/8", "i5-8250u": "4/8", "i5-7300u": "2/4",
       "ryzen 5 5600h": "6/12", "ryzen 7 5800h": "8/16", "ryzen 5 4600h": "6/12"
     };
+    const CAT_INFO = {
+      office: { title: "Офісні ноутбуки", sub: "Робота, навчання, дім", desc: "Надійні бізнес-моделі (Dell Latitude, HP ProBook/EliteBook, Lenovo ThinkPad) для документів, браузера, таблиць та відеозв'язку.", purpose: "Офісні" },
+      tablet: { title: "Трансформери 2в1", sub: "Ноутбук + планшет в одному", desc: "Сенсорні екрани та шарніри 360° для нотаток, презентацій, читання й мобільної роботи.", purpose: "Навчання" },
+      macbook: { title: "MacBook", sub: "Стиль та автономність", desc: "Алюмінієвий корпус, тиха робота та тривалий час автономності для дизайну, коду та поїздок.", purpose: "all" },
+      workstation: { title: "Робочі станції", sub: "Графіка, монтаж, 3D", desc: "Сертифіковані серії Dell Precision, HP ZBook та ThinkPad P з дискретною графікою під CAD, 3D і рендер.", purpose: "Робочі станції" },
+      gaming: { title: "Ігрові ноутбуки", sub: "Ігри та висока потужність", desc: "Моделі з GeForce RTX / GTX та екранами високої герцовки для кіберспорту, монтажу й важких задач.", purpose: "Ігрові" }
+    };
+
     let activeItems = [];
     const xmlDataMap = new Map();
-    const probedCodes = new Set();
     let selectedPurpose = "all", selectedBrand = "all", onlyInStock = false, currentSort = "newest";
     const selectedTasks = new Set();
-    let modalPhotos = [], modalPhotoIndex = 0, currentModalCode = "", currentPage = 1;
+    let modalPhotos = [], modalPhotoIndex = 0, currentModalCode = "", currentPage = 1, activeCatPurpose = "all";
     const ITEMS_PER_PAGE = 15;
 
     const grid = document.getElementById("grid"), countInfo = document.getElementById("countInfo"), paginationEl = document.getElementById("pagination");
@@ -727,6 +733,8 @@
     const sortWrap = document.getElementById("sortWrap"), sortToggle = document.getElementById("sortToggle"), sortMenu = document.getElementById("sortMenu"), sortLabel = document.getElementById("sortLabel");
     const contactsToggle = document.getElementById("contactsToggle"), contactsMenu = document.getElementById("contactsMenu"), themeToggle = document.getElementById("themeToggle");
     const modal = document.getElementById("modal"), modalImg = document.getElementById("modalImg"), modalThumbs = document.getElementById("modalThumbs"), modalTitle = document.getElementById("modalTitle"), modalDetails = document.getElementById("modalDetails");
+    const lightbox = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCounter = document.getElementById("lbCounter");
+    const mcCatModal = document.getElementById("mcCatModal");
 
     const getChecked = g => [...document.querySelectorAll(`#mcMultiFilters [data-group="${g}"] input:checked`)].map(i => i.value);
     const syncDrawerFiltersBadge = () => {
@@ -772,6 +780,7 @@
       const lbl = (w >= 3800 || h >= 2160) ? "4K" : (w >= 2500 || h >= 1440) ? "2K" : (w >= 1900 || h >= 1080) ? "Full HD" : (w >= 1280 || h >= 720) ? "HD" : "";
       return lbl ? `${t} (${lbl})` : t;
     };
+
     const formatScreenFull = d => {
       let rs = String(d.screen || "").trim(), rr = String(d.res || "").trim();
       const isTouch = /сенсор|touch/i.test(`${rs} ${rr} ${d.touch || ""} ${d.extra || ""}`);
@@ -782,6 +791,7 @@
       const diag = rs.match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(".", ",") || "";
       return { text: appendResolutionLabel([diag ? `${diag}"` : "", rr.replace(/[x×]/gi, "*")].filter(Boolean).join(" ").trim()), hz: hz ? (hz.endsWith("Hz") ? hz : `${hz}Hz`) : "", touchLabel: isTouch ? "Touch Screen" : "" };
     };
+
     const normalizeGpuKey = n => String(n || "").toLowerCase().replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1").replace(/[^a-z0-9]+/g, " ").trim();
     const splitCombinedGpuString = g => { const s = String(g || "").trim(); return (!s || /^(відсутня|ні|no|-|—)$/i.test(s)) ? [] : s.replace(/\\n|\r?\n/g, " | ").split(/\s*[,;/|]\s*/).filter(Boolean); };
     const normalizeVramToken = v => { const m = String(v || "").match(/\b(1|2|3|4|6|8|12|16|24)\s*(?:GB|ГБ)\b/i); return m ? `${m[1]} GB` : ""; };
@@ -794,6 +804,7 @@
       return { name: s, vram, explicitType };
     };
     const gpuVendorRank = n => /\b(nvidia|geforce|rtx|gtx|quadro|mx\d|a\d{3,4}|t\d{3,4}|radeon\s*rx|rx\s*\d{3,4})\b/i.test(n) ? 2 : (/\b(amd|radeon|vega)\b/i.test(n) && !/graphics/i.test(n) ? 1 : 0);
+
     function splitGpuList(d) {
       const list = [...splitCombinedGpuString(d.gpuInt).map(s => parseGpuWithVram(s)), ...splitCombinedGpuString(d.gpuDisc).map(s => parseGpuWithVram(s, "dedicated"))].filter(Boolean);
       const unique = [];
@@ -805,10 +816,12 @@
       unique.forEach(g => { g.type = (g.explicitType === "dedicated" || gpuVendorRank(g.name) > 0) ? "dedicated" : "integrated"; });
       return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
     }
+
     const formatGpuLinesHtml = gpus => gpus.map(g => {
       const vramBadge = g.type === "dedicated" && g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
       return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}</span>${vramBadge}</div>`;
     }).join("");
+
     const detectBrand = t => {
       const s = String(t || "").toLowerCase();
       if (s.includes("dell")) return "Dell"; if (s.includes("hp")) return "HP";
@@ -817,14 +830,15 @@
       if (s.includes("msi")) return "MSI"; if (s.includes("asus")) return "Asus"; if (s.includes("acer")) return "Acer";
       return "Інший";
     };
+
     const applyBudgetTag = (p, price) => { const list = Array.isArray(p) ? [...p] : []; if (price > 0 && price <= 10000 && !list.includes("Бюджетний")) list.unshift("Бюджетний"); return [...new Set(list)]; };
     const detectPurposes = (title, d, price) => {
       const gpus = splitGpuList(d);
-      if (/(\bgl\s*\d{2}\b|\brog\b|\btuf\b|\blegion\b|\bnitro\b|\bomen\b|\bvictus\b|\bstealth\b|\bgaming\b)/i.test(title)) return applyBudgetTag(["Ігрові"], price);
+      if (/(\bgl\s*\d{2}\b|\brog\b|\btuf\b|\blegion\b|\bnitro\b|\bomen\b|\bvictus\b)/i.test(title)) return applyBudgetTag(["Ігрові"], price);
       if (gpus.some(g => g.type === "dedicated") && /(\bprecision\b|\bzbook\b|thinkpad\s+p\d+|quadro|rtx\s*a\d+)/i.test(`${title} ${gpus.map(x => x.name).join(" ")}`)) return applyBudgetTag(["Офісні", "Робочі станції"], price);
-      if (gpus.some(g => g.type === "dedicated" && /\b(rtx\s*[2345]\d{3}|gtx\s*1[06]\d{2})\b/i.test(g.name))) return applyBudgetTag(["Ігрові"], price);
       return applyBudgetTag(["Навчання", "Офісні"], price);
     };
+
     const formatPurposesList = (p, price = 0) => applyBudgetTag(p, price).join(", ");
     const isUnavailableStatus = s => s === "reserved" || s === "sold";
     const isActuallyInStock = it => it && (it.status || "available") === "available" && (Number(it.price) > 0 || it.photos?.length);
@@ -858,6 +872,19 @@
       return new RegExp(`\\b(?:core\\s*)?i[3579][-\\s]?${gen}\\d{3}[a-z]*\\b|\\b${gen}th\\s*gen\\b`, "i").test(text);
     };
 
+    function matchesTaskFilters(item) {
+      if (!selectedTasks.size) return true;
+      const d = item.detail || {}, t = buildSpecText(item), gpus = splitGpuList(d);
+      const hasDed = gpus.some(g => g.type === "dedicated");
+      const diag = parseFloat(String(d.screen || "").replace(",", "."));
+      for (const task of selectedTasks) {
+        if (task === "portable" && !(diag > 0 && diag <= 14.2)) return false;
+        if (task === "photo_video_3d" && !hasDed && !/macbook|pro|ryzen\s*[79]|core\s*ultra/i.test(t)) return false;
+        if (task === "gaming" && !hasDed && !/rtx|gtx|radeon\s*rx/i.test(t)) return false;
+      }
+      return true;
+    }
+
     function matchesExtraFilters(item) {
       const d = item.detail || {}, text = buildSpecText(item);
       const cpuText = `${item.title || ""} ${d.cpu || ""} ${d.extra || ""}`.toLowerCase();
@@ -878,6 +905,7 @@
       if (hz.length && !hz.some(v => text.includes(`${v}hz`))) return false;
       if (tch.length && !tch.some(v => (v === "yes") === /сенсор|touch/i.test(text))) return false;
       if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
+      if (!matchesTaskFilters(item)) return false;
       return true;
     }
 
@@ -989,14 +1017,16 @@
     function buildUsageContent(item) {
       const p = applyBudgetTag(item.purposes || [], item.price);
       const d = item.detail || {};
-      if (d.description && String(d.description).trim()) {
+      const rawDesc = String(d.description || "").trim();
+      const isSpecDump = /характеристики\s+ноутбука|виробник:|артикул:|модель\s+процесора:|відеокарта\s+інтегрована|відеокарта\s+дискретна/i.test(rawDesc);
+      if (rawDesc && !isSpecDump) {
         return {
           role: formatPurposesList(item.purposes, item.price),
-          items: String(d.description).split(/\r?\n|•|;/).map(x => x.trim()).filter(Boolean),
+          items: rawDesc.split(/\r?\n|•|;/).map(x => x.trim()).filter(Boolean),
           note: ""
         };
       }
-      if (p.includes("Ігрові") || /rtx\s*30\d0|rtx\s*40\d0|gtx\s*16\d0/i.test(`${item.title} ${d.gpuDisc || ""} ${d.gpuInt || ""}`)) {
+      if (p.includes("Ігрові") || /stealth|rtx\s*[2345]\d{3}|gtx\s*16\d0/i.test(`${item.title} ${d.gpuDisc || ""} ${d.gpuInt || ""}`)) {
         return {
           role: "Орієнтир у Full HD",
           items: [
@@ -1067,10 +1097,11 @@
       }
 
       const usage = buildUsageContent(item);
+      const usageHeading = usage.role === "Орієнтир у Full HD" ? "Для ігор та роботи з графікою" : "Для яких задач та програм підійде";
       document.getElementById("modalUsageBox").innerHTML = `
         <div class="usage-box">
           <div class="usage-title">
-            <span>Для яких задач та програм підійде</span>
+            <span>${usageHeading}</span>
             <span style="color:var(--muted);font-weight:600;font-size:12.5px;">${usage.role}</span>
           </div>
           <ul class="usage-list">${usage.items.map(t => `<li>${t}</li>`).join("")}</ul>
@@ -1104,6 +1135,23 @@
       modal.classList.add("open");
     }
 
+    function stepModalLaptop(delta) {
+      const list = getFilteredSortedList();
+      if (!list.length) return;
+      const idx = list.findIndex(x => x.code === currentModalCode);
+      const next = list[(idx + delta + list.length) % list.length];
+      if (next) openModal(next.code);
+    }
+
+    function openLightbox(idx) {
+      if (!modalPhotos.length) return;
+      modalPhotoIndex = (idx + modalPhotos.length) % modalPhotos.length;
+      lbImg.src = modalPhotos[modalPhotoIndex];
+      lbImg.classList.remove("zoomed");
+      lbCounter.textContent = `${modalPhotoIndex + 1} / ${modalPhotos.length}`;
+      lightbox.classList.add("open");
+    }
+
     function parseCsvRows(text) {
       const rows = []; let row = [], cell = "", q = false;
       for (let i = 0; i < text.length; i++) {
@@ -1130,15 +1178,23 @@
           const v = (p.textContent || "").trim();
           if (k && v) params[k] = v;
         });
+        let gpuDisc = params["відеокарта"] || params["дискретна відеокарта"] || "";
+        const vramRaw = params["відеопам'ять"] || params["об'єм відеопам'яті"] || params["пам'ять відеокарти"] || "";
+        const vramNorm = normalizeVramToken(vramRaw);
+        if (gpuDisc && vramNorm && !/\b\d+\s*(?:gb|гб)\b/i.test(gpuDisc)) {
+          gpuDisc = `${gpuDisc} ${vramNorm}`;
+        }
+        const rawDesc = (offer.querySelector("description")?.textContent || "").trim();
+        const cleanDesc = /характеристики\s+ноутбука|виробник:|артикул:|модель\s+процесора:/i.test(rawDesc) ? "" : rawDesc;
         xmlDataMap.set(code, {
           photos,
           ram: params["об'єм оперативної пам'яті"] || params["озп"] || params["оперативна пам'ять"] || "",
-          gpuDisc: params["відеокарта"] || params["дискретна відеокарта"] || "",
+          gpuDisc,
           battery: params["батарея"] || params["акумулятор"] || "",
           extra: params["додаткові характеристики"] || params["роз'єми"] || params["порти"] || "",
           backlight: params["підсвітка клавіатури"] || params["підсвічування клавіатури"] || "",
           condition: params["стан"] || "",
-          description: (offer.querySelector("description")?.textContent || "").trim()
+          description: cleanDesc
         });
       });
     }
@@ -1247,6 +1303,14 @@
     sortToggle.addEventListener("click", e => { e.stopPropagation(); const o = !sortMenu.classList.contains("open"); closeAll("sort"); sortMenu.classList.toggle("open", o); });
     document.addEventListener("click", () => closeAll());
 
+    const syncTasksLabel = () => {
+      const n = selectedTasks.size;
+      tasksLabel.textContent = n ? `Задачі (${n})` : "Підібрати під задачі";
+    };
+    document.getElementById("tasksClearBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); });
+    document.getElementById("tasksResetFooterBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); selectedTasks.clear(); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
+    document.getElementById("tasksApplyBtn").addEventListener("click", () => { selectedTasks.clear(); tasksList.querySelectorAll("input:checked").forEach(c => selectedTasks.add(c.value)); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
+
     brandMenu.addEventListener("click", e => { const b = e.target.closest(".brand-option"); if (!b) return; selectedBrand = b.dataset.brand; brandLabel.textContent = selectedBrand === "all" ? "Усі бренди" : `Бренд: ${selectedBrand}`; brandMenu.querySelectorAll(".brand-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
     sortMenu.addEventListener("click", e => { const b = e.target.closest(".sort-option"); if (!b) return; currentSort = b.dataset.sort; sortLabel.textContent = b.textContent.trim(); sortMenu.querySelectorAll(".sort-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
     inStockToggle.addEventListener("click", () => { onlyInStock = !onlyInStock; inStockToggle.classList.toggle("active", onlyInStock); render(true); });
@@ -1261,15 +1325,62 @@
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => { document.querySelectorAll('#mcMultiFilters input:checked').forEach(c => c.checked = false); render(true); });
 
+    document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
+      item.addEventListener("click", () => {
+        const info = CAT_INFO[item.dataset.cat];
+        if (!info) return;
+        activeCatPurpose = info.purpose;
+        document.getElementById("mcCatModalTitle").textContent = info.title;
+        document.getElementById("mcCatModalSub").textContent = info.sub;
+        document.getElementById("mcCatModalDesc").textContent = info.desc;
+        document.getElementById("mcCatModalImg").src = item.querySelector("img")?.src || "";
+        mcCatModal.classList.add("open");
+      });
+    });
+    document.getElementById("mcCatClose").addEventListener("click", () => mcCatModal.classList.remove("open"));
+    mcCatModal.addEventListener("click", e => { if (e.target === mcCatModal) mcCatModal.classList.remove("open"); });
+    document.getElementById("mcCatFilterBtn").addEventListener("click", () => {
+      selectedPurpose = activeCatPurpose;
+      document.querySelectorAll("#purposeTabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.purpose === selectedPurpose));
+      mcCatModal.classList.remove("open");
+      render(true);
+    });
+
     grid.addEventListener("click", async e => {
       const cp = e.target.closest("[data-copy-code]");
-      if (cp) { e.stopPropagation(); const u = `https://mastercomp92.github.io/notebook-gallery/preview.html?code=${encodeURIComponent(cp.dataset.copyCode)}`; try { await navigator.clipboard.writeText(u); cp.textContent = "Скопійовано"; setTimeout(() => cp.textContent = "Копіювати", 1400); } catch (_) {} return; }
+      if (cp) { e.stopPropagation(); const u = `https://mastercomp92.github.io/notebook-gallery/preview.html?code=${encodeURIComponent(cp.dataset.copyCode)}`; try { await navigator.clipboard.writeText(u); cp.textContent = "Скопійовано"; cp.classList.add("copied"); setTimeout(() => { cp.textContent = "Копіювати"; cp.classList.remove("copied"); }, 1400); } catch (_) {} return; }
       const el = e.target.closest("[data-code]");
       if (el) openModal(el.dataset.code);
     });
+
     document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    document.getElementById("modalPrevLaptop").addEventListener("click", () => stepModalLaptop(-1));
+    document.getElementById("modalNextLaptop").addEventListener("click", () => stepModalLaptop(1));
     document.getElementById("galPrev").addEventListener("click", () => setModalPhoto(modalPhotoIndex - 1));
     document.getElementById("galNext").addEventListener("click", () => setModalPhoto(modalPhotoIndex + 1));
+    modalImg.addEventListener("click", () => openLightbox(modalPhotoIndex));
+
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(modalPhotoIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(modalPhotoIndex + 1));
+    lbImg.addEventListener("click", () => lbImg.classList.toggle("zoomed"));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    document.addEventListener("keydown", e => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") lightbox.classList.remove("open");
+        if (e.key === "ArrowLeft") openLightbox(modalPhotoIndex - 1);
+        if (e.key === "ArrowRight") openLightbox(modalPhotoIndex + 1);
+        return;
+      }
+      if (modal.classList.contains("open")) {
+        if (e.key === "Escape") modal.classList.remove("open");
+        if (e.key === "ArrowLeft") stepModalLaptop(-1);
+        if (e.key === "ArrowRight") stepModalLaptop(1);
+      }
+    });
+
     themeToggle.addEventListener("click", () => { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("mastercomp_preview_theme", n); } catch (_) {} });
 
     (() => {
@@ -1279,7 +1390,14 @@
       for (let i = 0; i < (isMob ? 10 : 18); i++) { const f = document.createElement("span"); f.className = "mc-flake"; const sz = 1.5 + Math.random() * 2; f.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;opacity:${0.2 + Math.random() * 0.35};--drift:${(Math.random() - 0.5) * 90}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 12}s`; snow.appendChild(f); }
     })();
 
-    (async () => { render(); await loadXmlData(); await loadFromGoogleSheet(); render(); })();
+    (async () => {
+      render();
+      await loadXmlData();
+      await loadFromGoogleSheet();
+      render();
+      const qCode = new URLSearchParams(location.search).get("code");
+      if (qCode) openModal(qCode);
+    })();
   </script>
 </body>
 </html>
