@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T11:01:51.637Z",
-  "totalItems": 100,
-  "totalPhotos": 616,
+  "updatedAt": "2026-12-22T18:49:46.919Z",
+  "totalItems": 101,
+  "totalPhotos": 625,
   "items": [
     {
       "offerId": "99999982",
@@ -488,6 +488,22 @@
       ]
     },
     {
+      "offerId": "99999593",
+      "code": "U4522",
+      "title": "Ноутбук Dell Vostro 3400 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
+      "vendor": "Dell",
+      "price": 14000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171651366.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171726859.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171820486.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172045970.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172221391.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172321004.jpg"
+      ]
+    },
+    {
       "offerId": "99999589",
       "code": "U4285",
       "title": "Захищений ноутбук Dell Latitude 14 Rugged 5414 | 14\" | Intel I5 - 6300U | 256GB SSD | 8GB",
@@ -518,22 +534,6 @@
         "https://meganotik.com/image/catalog/notebook/U4662%20Asus%20VivoBook%20S433E/PXL_20261112_160243338.jpg",
         "https://meganotik.com/image/catalog/notebook/U4662%20Asus%20VivoBook%20S433E/PXL_20261112_160257147.jpg",
         "https://meganotik.com/image/catalog/notebook/U4662%20Asus%20VivoBook%20S433E/PXL_20261112_160324129.jpg"
-      ]
-    },
-    {
-      "offerId": "99999593",
-      "code": "U4522",
-      "title": "Ноутбук Dell Vostro 3400 | 14\" | Intel I5 - 1135 G7 | 256GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 14000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171651366.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171726859.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_171820486.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172045970.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172221391.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4522%20Dell%20Vostro%203400/PXL_20261103_172321004.jpg"
       ]
     },
     {
@@ -631,6 +631,25 @@
         "https://meganotik.com/image/catalog/notebook/U4601%20Lenovo%20ThinkPad%20P51/PXL_20261215_151811516.jpg",
         "https://meganotik.com/image/catalog/notebook/U4601%20Lenovo%20ThinkPad%20P51/PXL_20261215_151848915.jpg",
         "https://meganotik.com/image/catalog/notebook/U4601%20Lenovo%20ThinkPad%20P51/PXL_20261215_151931915.jpg"
+      ]
+    },
+    {
+      "offerId": "99999423",
+      "code": "U4737",
+      "title": "Ноутбук Lenovo ThinkPad T490s | 14\" | Intel I7 - 8665U | 512GB SSD | 16GB",
+      "vendor": "Lenovo",
+      "price": 15000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_124659006.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_124757630.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_124843766.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_124945798.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_125034736.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_125113586.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_125113587.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_125113596.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4737%20Lenovo%20ThinkPad%20T490s/PXL_20261221_125113597.jpg"
       ]
     },
     {
@@ -914,22 +933,6 @@
       ]
     },
     {
-      "offerId": "99999546",
-      "code": "U4665",
-      "title": "Ноутбук Dell Latitude 5540 | 15,6\" | Intel I7 - 1365U | 256GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165012981.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165101420.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165152087.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170507674.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170601716.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170707816.jpg"
-      ]
-    },
-    {
       "offerId": "99999645",
       "code": "U4565",
       "title": "Захищений ноутбук Dell Latitude 5420 Rugged | 14\" | Intel I5 - 8350U | 500GB SSD | 16GB",
@@ -943,6 +946,22 @@
         "https://meganotik.com/image/catalog/notebook/U4565%20Dell%20Latitude%205420%20Rugged/PXL_20261007_152330170.jpg",
         "https://meganotik.com/image/catalog/notebook/U4565%20Dell%20Latitude%205420%20Rugged/PXL_20261007_152443453.jpg",
         "https://meganotik.com/image/catalog/notebook/U4565%20Dell%20Latitude%205420%20Rugged/PXL_20261007_152539283.jpg"
+      ]
+    },
+    {
+      "offerId": "99999546",
+      "code": "U4665",
+      "title": "Ноутбук Dell Latitude 5540 | 15,6\" | Intel I7 - 1365U | 256GB SSD | 8GB",
+      "vendor": "Dell",
+      "price": 22000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165012981.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165101420.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_165152087.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170507674.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170601716.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4665%20Dell%20Latitude%205540/PXL_20261113_170707816.jpg"
       ]
     },
     {
