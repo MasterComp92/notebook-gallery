@@ -890,9 +890,9 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   const isGamingSeries = /(\bgl\s*\d{2}\b|\bgf\s*\d{2}\b|\bkatana\b|\bcyborg\b|\bsword\b|\braider\b|\bstealth\b|\brog\b|\btuf\b|\blegion\b|\bloqing\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|\bdell\s*g[357]\b|\balienware\b|\bideapad\s*gaming\b|\bhpavilion\s*gaming\b)/i.test(title);
   const hasGamingGpu = gpus.some(g => g.type === "dedicated" && /\b(rtx\s*(?!a\d)|gtx|rx\s*\d{4}m?)\b/i.test(g.name));
   if (isWorkstation) return applyBudgetTag(["Офісні", "Робочі станції"], price);
-  if (isWorkstation) return applyBudgetTag(["Офісні", "Робочі станції"], price);
-if (isGamingSeries || hasGamingGpu) return applyBudgetTag(["Ігрові"], price);
-return applyBudgetTag(["Навчання", "Офісні"], price);
+  if (isGamingSeries || hasGamingGpu) return applyBudgetTag(["Ігрові"], price);
+  return applyBudgetTag(["Навчання", "Офісні"], price);
+};
 
     const formatPurposesList = (p, price = 0) => applyBudgetTag(p, price).join(", ");
     const isUnavailableStatus = s => s === "reserved" || s === "sold";
