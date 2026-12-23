@@ -251,6 +251,9 @@
     .tag-status.available { background: #16a34a; }
     .tag-status.unavailable { background: #64748b; }
     .tag-status.preparing { background: #d97706; }
+    .prep-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prep-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: #d97706; color: #fff; font-size: 10.5px; font-weight: 800; text-transform: uppercase; }
+    .prep-code { font-size: 11px; font-weight: 700; color: var(--muted); }
     .tag-code { position: absolute; bottom: 8px; right: 8px; background: rgba(12,22,41,0.86); color: #e0f2fe; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; z-index: 2; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
@@ -883,7 +886,7 @@
     const statusBadgeHtml = (s, inline = false, it = null) => {
   const st = inline ? ` style="position:static;"` : "";
   if (s === "sold") return `<span class="tag-status unavailable"${st}>Продано</span>`;
-  if (isPreparingItem(it) || s === "preparing") return `<span class="tag-status preparing"${st}>Готується до продажу</span>`;
+  if (isPreparingItem(it) || s === "preparing") return "";
   if (s === "reserved") return `<span class="tag-status unavailable"${st}>Недоступний</span>`;
   return isActuallyInStock(it) ? `<span class="tag-status available"${st}>В наявності</span>` : "";
 };
@@ -1028,13 +1031,13 @@
             ${photo ? `<img src="${photo}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
             <span class="tag-purpose">${formatPurposesList(item.purposes, item.price)}</span>
             ${statusBadgeHtml(s, false, item)}
-            <span class="tag-code">${item.code}</span>
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
             <div class="specs-list">${renderCardSpecs(item)}</div>
-           <span class="price">${formatPriceHtml(item.price, s, item)}</span>
-            <div class="card-actions">
+           ${(isPreparingItem(item) || s === "preparing")
+  ? `<span class="prep-row"><span class="prep-badge">Готується до продажу</span><span class="prep-code">${item.code}</span></span>`
+  : `<span class="price">${formatPriceHtml(item.price, s, item)}</span>`}
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
               <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
             </div>
