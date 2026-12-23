@@ -1334,8 +1334,20 @@
     }
 
     async function loadFromGoogleSheet() {
-      try { const r = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`); if (!r.ok) return; const p = parseGoogleSheetCsv(await r.text()); if (p.length) activeItems = p; } catch (_) {}
+  try {
+    const r = await fetch(`${PUB_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) {
+      console.warn("CSV HTTP error:", r.status);
+      return;
     }
+    const text = await r.text();
+    const p = parseGoogleSheetCsv(text);
+    console.log("CSV items loaded:", p.length, "last:", p.at(-1)?.code);
+    if (p.length) activeItems = p;
+  } catch (err) {
+    console.error("CSV load failed:", err);
+  }
+}
 
     const closeAll = (ex = "") => {
       if (ex !== "contacts") contactsMenu.classList.remove("open");
