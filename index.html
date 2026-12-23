@@ -862,6 +862,18 @@
       const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
       return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}</span>${vramBadge}</div>`;
     }).join("");
+    const formatStorageLinesHtml = (raw) => {
+  const s = String(raw || "").trim();
+  if (!s) return "Уточнюйте";
+  const parts = s
+    .replace(/\\n|\r?\n/g, " | ")
+    .split(/\s*(?:\+|\/|;|\|)\s*|\s+(?=(?:SSD|HDD|NVMe|M\.2)\b)/i)
+    .map(x => x.trim())
+    .filter(Boolean);
+  const list = parts.length > 1 ? parts : [s];
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<div class="storage-stack">${list.map(d => `<div class="storage-line">${esc(d)}</div>`).join("")}</div>`;
+};
     const detectBrand = t => {
       const s = String(t || "").toLowerCase();
       if (s.includes("dell")) return "Dell"; if (s.includes("hp")) return "HP";
