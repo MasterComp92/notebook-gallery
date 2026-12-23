@@ -1032,7 +1032,10 @@
           <div class="card-body">
             <div class="card-title">${item.title}</div>
             <div class="specs-list">${renderCardSpecs(item)}</div>
-           <span class="price">${formatPriceHtml(item.price, s, item)}</span>
+          <div class="price-row">
+              <span class="price">${formatPriceHtml(item.price, s, item)}</span>
+            </div>
+            <div class="card-actions">
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
               <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
             </div>
