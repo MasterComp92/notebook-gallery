@@ -25,17 +25,35 @@ function sanitizeUrl(raw) {
   }
 }
 
-async function run() {
-  const res = await fetch(XML_URL, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; MasterCompCatalogBot/1.0)',
-      'Accept': 'application/xml, text/xml, */*'
+async function fetchXmlWithFallback(url) {
+  const attempts = [
+    {
+      headers: {
+        'Accept': 'application/xml, text/xml;q=0.9, */*;q=0.8'
+      }
+    },
+    {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': '*/*'
+      }
     }
-  });
+  ];
 
-  if (!res.ok) {
-    throw new Error(`Не вдалося завантажити XML: HTTP ${res.status}`);
+  let lastRes = null;
+  for (const opts of attempts) {
+    const res = await fetch(url, opts);
+    lastRes = res;
+    if (res.ok) return res;
+    if (res.status !== 415 && res.status !== 403 && res.status !== 406) break;
   }
+
+  const bodyPreview = (await lastRes.text()).slice(0, 200).replace(/\s+/g, ' ');
+  throw new Error(`Не вдалося завантажити XML: HTTP ${lastRes.status} (${bodyPreview})`);
+}
+
+async function run() {
+  const res = await fetchXmlWithFallback(XML_URL);
 
   const xmlText = await res.text();
   const parser = new XMLParser({
