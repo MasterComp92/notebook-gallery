@@ -871,11 +871,16 @@
 
     const applyBudgetTag = (p, price) => { const list = Array.isArray(p) ? [...p] : []; if (price > 0 && price <= 10000 && !list.includes("Бюджетний")) list.unshift("Бюджетний"); return [...new Set(list)]; };
     const detectPurposes = (title, d, price) => {
-      const gpus = splitGpuList(d);
-      if (/(\bgl\s*\d{2}\b|\brog\b|\btuf\b|\blegion\b|\bnitro\b|\bomen\b|\bvictus\b)/i.test(title)) return applyBudgetTag(["Ігрові"], price);
-      if (gpus.some(g => g.type === "dedicated") && /(\bprecision\b|\bzbook\b|thinkpad\s+p\d+|quadro|rtx\s*a\d+)/i.test(`${title} ${gpus.map(x => x.name).join(" ")}`)) return applyBudgetTag(["Офісні", "Робочі станції"], price);
-      return applyBudgetTag(["Навчання", "Офісні"], price);
-    };
+  const gpus = splitGpuList(d);
+  const full = `${title} ${gpus.map(x => x.name).join(" ")} ${d.gpuDisc || ""} ${d.extra || ""}`;
+  const isWorkstation = /(\bprecision\b|\bzbook\b|thinkpad\s+p\d+|quadro|\brtx\s*a\d{3,4}\b|\brtx\s*[1-6]000\s*ada\b|wx\s*\d{4})/i.test(full);
+  const isGamingSeries = /(\bgl\s*\d{2}\b|\bgf\s*\d{2}\b|\bkatana\b|\bcyborg\b|\bsword\b|\braider\b|\bstealth\b|\brog\b|\btuf\b|\blegion\b|\bloqing\b|\bnitro\b|\bpredator\b|\bomen\b|\bvictus\b|\bdell\s*g[357]\b|\balienware\b|\bideapad\s*gaming\b|\bhpavilion\s*gaming\b)/i.test(title);
+  const hasGamingGpu = gpus.some(g => g.type === "dedicated" && /\b(rtx\s*(?!a\d)|gtx|rx\s*\d{4}m?)\b/i.test(g.name));
+  if (isWorkstation && (isGamingSeries || hasGamingGpu)) return applyBudgetTag(["Робочі станції", "Ігрові"], price);
+  if (isWorkstation) return applyBudgetTag(["Офісні", "Робочі станції"], price);
+  if (isGamingSeries || hasGamingGpu) return applyBudgetTag(["Ігрові"], price);
+  return applyBudgetTag(["Навчання", "Офісні"], price);
+};
 
     const formatPurposesList = (p, price = 0) => applyBudgetTag(p, price).join(", ");
     const isUnavailableStatus = s => s === "reserved" || s === "sold";
@@ -1071,9 +1076,11 @@
           note: ""
         };
       }
-      if (p.includes("Ігрові") || /stealth|rtx\s*[2345]\d{3}|gtx\s*16\d0/i.test(`${item.title} ${d.gpuDisc || ""} ${d.gpuInt || ""}`)) {
+      const gpus = splitGpuList(d);
+      const hasGamingGpu = gpus.some(g => g.type === "dedicated" && /\b(rtx\s*(?!a\d)|gtx|rx\s*\d{4}m?)\b/i.test(g.name));
+      if (p.includes("Ігрові") || hasGamingGpu || /stealth|rtx\s*[2345]\d{3}|gtx\s*16\d0/i.test(`${item.title} ${d.gpuDisc || ""} ${d.gpuInt || ""}`)) {
         return {
-          role: "Орієнтир у Full HD",
+          role: "Ігровий",
           items: [
             "Впевнено тягне онлайн-шутери й популярні проєкти у Full HD (1920*1080).",
             "Підходить для монтажу відео, обробки фото та графічних задач (Premiere Pro, CapCut, Photoshop, DaVinci Resolve)."
@@ -1081,6 +1088,7 @@
           note: ""
         };
       }
+
       if (p.includes("Робочі станції")) {
         return {
           role: "Робоча станція",
@@ -1165,7 +1173,7 @@
           <div class="detail-row"><span class="detail-key">SKU:</span><span class="detail-val">${item.code}</span></div>
           <div class="detail-row"><span class="detail-key">Для чого:</span><span class="detail-val">${purposesText}</span></div>
           <div class="detail-row"><span class="detail-key">Статус:</span><span class="detail-val">${statusText}</span></div>
-          <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, s)}</span></div>
+          <div class="detail-row"><span class="detail-key">Ціна:</span><span class="detail-val detail-price">${formatPriceHtml(item.price, s, item)}</span></div>
           <div class="detail-row"><span class="detail-key">Посилання:</span><span class="detail-val"><a href="${shareUrl}" target="_blank" rel="noopener" style="color:var(--accent-2);word-break:break-all;">${shareUrl}</a></span></div>
         </div></div>
         <div class="detail-card"><div class="detail-card-title">Технічні характеристики</div><div class="detail-table">
