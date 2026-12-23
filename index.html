@@ -942,15 +942,17 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   const ssdGb = parseInt(String(d.storage || "").match(/\d+/)?.[0] || "0", 10);
   const hasDed = gpus.some(g => g.type === "dedicated");
   const isProGpu = /\b(quadro|rtx\s*a\d|workstation|zbook|precision|thinkpad\s*p)\b/i.test(t);
+  const isGamingGpu = /\b(rtx|gtx|radeon\s*rx|arc)\b/i.test(t);
+  const isSimpleGpu = !isProGpu && !isGamingGpu;
   const maxVram = Math.max(0, ...gpus.map(g => Number(g.vram) || 0));
-  const hasStrongGpu = isProGpu || maxVram > 2 || /\b(rtx|gtx|rx\s*\d{4}|arc)\b/i.test(t);
+  const hasStrongGpu = isProGpu || maxVram > 4 || isGamingGpu;
   const diag = parseFloat(String(d.screen || "").replace(",", "."));
   for (const task of selectedTasks) {
-    if (task === "study" && !(ramGb <= 8 && ssdGb <= 256 && maxVram <= 2 && !isProGpu)) return false;
-    if (task === "office" && !(ramGb >= 16 && ssdGb >= 480 && maxVram <= 2 && !isProGpu)) return false;
+    if (task === "study" && !(ramGb <= 8 && ssdGb <= 256 && maxVram <= 2 && isSimpleGpu)) return false;
+    if (task === "office" && !(ramGb >= 16 && ramGb <= 32 && ssdGb >= 512 && ssdGb <= 1024 && maxVram <= 4 && isSimpleGpu && !/\b(legion|rog|tuf|nitro|predator|omen|victus|katana|cyborg|stealth|raider|alienware|loq|g5|g15)\b/i.test(t))) return false;
     if (task === "portable" && !(diag > 0 && diag <= 14.2)) return false;
     if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]|core\s*ultra/i.test(t))) return false;
-    if (task === "gaming" && (!hasDed || !/\b(rtx|gtx|radeon\s*rx|arc)\b/i.test(t))) return false;
+    if (task === "gaming" && (!hasDed || !isGamingGpu)) return false;
   }
   return true;
 }
