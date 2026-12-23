@@ -938,12 +938,16 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
     function matchesTaskFilters(item) {
   if (!selectedTasks.size) return true;
   const d = item.detail || {}, t = buildSpecText(item), gpus = splitGpuList(d);
+  const ramGb = parseInt(String(getResolvedRamText(item) || d.ram || "").match(/\d+/)?.[0] || "0", 10);
+  const ssdGb = parseInt(String(d.storage || "").match(/\d+/)?.[0] || "0", 10);
   const hasDed = gpus.some(g => g.type === "dedicated");
   const isProGpu = /\b(quadro|rtx\s*a\d|workstation|zbook|precision|thinkpad\s*p)\b/i.test(t);
   const maxVram = Math.max(0, ...gpus.map(g => Number(g.vram) || 0));
   const hasStrongGpu = isProGpu || maxVram > 2 || /\b(rtx|gtx|rx\s*\d{4}|arc)\b/i.test(t);
   const diag = parseFloat(String(d.screen || "").replace(",", "."));
   for (const task of selectedTasks) {
+    if (task === "study" && !(ramGb <= 8 && ssdGb <= 256 && maxVram <= 2 && !isProGpu)) return false;
+    if (task === "office" && !(ramGb >= 16 && ssdGb >= 480 && maxVram <= 2 && !isProGpu)) return false;
     if (task === "portable" && !(diag > 0 && diag <= 14.2)) return false;
     if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]|core\s*ultra/i.test(t))) return false;
     if (task === "gaming" && (!hasDed || !/\b(rtx|gtx|radeon\s*rx|arc)\b/i.test(t))) return false;
@@ -1389,7 +1393,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
 
     const syncTasksLabel = () => {
       const n = selectedTasks.size;
-      tasksLabel.textContent = n ? `Задачі (${n})` : "Підібрати під задачі";
+      tasksLabel.textContent = n ? `Задачі (${n})` : "Обрати під свої задачі";
     };
     document.getElementById("tasksClearBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); });
     document.getElementById("tasksResetFooterBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); selectedTasks.clear(); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
