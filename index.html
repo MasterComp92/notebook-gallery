@@ -1028,6 +1028,7 @@
             ${photo ? `<img src="${photo}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'" />` : `<div class="thumb-placeholder">Фото оновлюються</div>`}
             <span class="tag-purpose">${formatPurposesList(item.purposes, item.price)}</span>
             ${statusBadgeHtml(s, false, item)}
+            <span class="tag-code">${item.code}</span>
           </div>
           <div class="card-body">
             <div class="card-title">${item.title}</div>
