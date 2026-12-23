@@ -857,7 +857,10 @@
 
       return unique.sort((a, b) => (a.type === "dedicated" ? 1 : 0) - (b.type === "dedicated" ? 1 : 0));
     }
-
+const formatGpuLinesHtml = gpus => gpus.map(g => {
+  const vramBadge = g.vram ? `<span class="vram-pill">${g.vram}</span>` : "";
+  return `<div class="gpu-line"><span class="gpu-type-tag">${g.type === "dedicated" ? "ДИСКР:" : "ІНТ:"}</span><span>${g.name}</span>${vramBadge}</div>`;
+}).join("");
     const formatStorageLinesHtml = (raw) => {
   const s = String(raw || "").trim();
   if (!s) return "";
