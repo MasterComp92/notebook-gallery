@@ -250,6 +250,7 @@
     .tag-status { position: absolute; top: 8px; right: 8px; color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; z-index: 2; }
     .tag-status.available { background: #16a34a; }
     .tag-status.unavailable { background: #64748b; }
+    .tag-status.preparing { background: #d97706; }
     .tag-code { position: absolute; bottom: 8px; right: 8px; background: rgba(12,22,41,0.86); color: #e0f2fe; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; z-index: 2; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
@@ -880,11 +881,12 @@
     const isUnavailableStatus = s => s === "reserved" || s === "sold";
     const isActuallyInStock = it => it && (it.status || "available") === "available" && (Number(it.price) > 0 || it.photos?.length);
     const statusBadgeHtml = (s, inline = false, it = null) => {
-      const st = inline ? ` style="position:static;"` : "";
-      if (s === "sold") return `<span class="tag-status unavailable"${st}>Продано</span>`;
-      if (s === "reserved") return `<span class="tag-status unavailable"${st}>Недоступний</span>`;
-      return isActuallyInStock(it) ? `<span class="tag-status available"${st}>В наявності</span>` : "";
-    };
+  const st = inline ? ` style="position:static;"` : "";
+  if (s === "sold") return `<span class="tag-status unavailable"${st}>Продано</span>`;
+  if (isPreparingItem(it) || s === "preparing") return `<span class="tag-status preparing"${st}>Готується до продажу</span>`;
+  if (s === "reserved") return `<span class="tag-status unavailable"${st}>Недоступний</span>`;
+  return isActuallyInStock(it) ? `<span class="tag-status available"${st}>В наявності</span>` : "";
+};
     const isSellableItem = (it) => {
       const st = String(it?.status || "available").toLowerCase();
       const inStock = st === "available" || st === "in_stock" || st === "наявний";
@@ -897,11 +899,13 @@
   const noPhoto = !(Array.isArray(it?.photos) && it.photos.length > 0);
   return noPhoto && noPrice;
 };
-    const formatPriceHtml = (price, s) => {
-      if (!price) return s === "sold" ? `<span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-unavail-note">Недоступний</span>` : "Ціну уточнюйте";
-      const f = `${price.toLocaleString("uk-UA")} грн`;
-      return s === "sold" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Недоступний</span>` : f;
-    };
+    const isPreparingItem = (it) => isMissingPhotoAndPrice(it) && String(it?.status || "").toLowerCase() !== "sold";
+    const formatPriceHtml = (price, s, it = null) => {
+  if (isPreparingItem(it) || s === "preparing") return `<span class="price-unavail-note">Готується до продажу</span>`;
+  if (!price) return s === "sold" ? `<span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-unavail-note">Недоступний</span>` : "Ціну уточнюйте";
+  const f = `${price.toLocaleString("uk-UA")} грн`;
+  return s === "sold" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Недоступний</span>` : f;
+};
     const getResolvedRamText = it => formatRamDisplay(it.detail?.ram, it.detail?.xmlRam);
     const buildSpecText = it => { const d = it.detail || {}; return [it.title, it.brand, d.cpu, d.screen, d.res, d.hz, getResolvedRamText(it), d.storage, d.gpuInt, d.gpuDisc, d.extra].filter(Boolean).join(" ").toLowerCase(); };
 
@@ -987,13 +991,9 @@
         return !q || it.title.toLowerCase().includes(q) || it.code.toLowerCase().includes(q) || buildSpecText(it).includes(q);
       });
      list.sort((a, b) => {
-    const aEmpty = isMissingPhotoAndPrice(a);
-    const bEmpty = isMissingPhotoAndPrice(b);
-    if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
-
     if (currentSort === "asc") return (a.price || 0) - (b.price || 0);
     if (currentSort === "desc") return (b.price || 0) - (a.price || 0);
-    return (b.addedDateMs || 0) - (a.addedDateMs || 0) || (a.orderIdx || 0) - (b.orderIdx || 0);
+    return (b.addedDateMs || 0) - (a.addedDateMs || 0) || (b.orderIdx || 0) - (a.orderIdx || 0);
   });
       return list;
     }
@@ -1033,7 +1033,7 @@
           <div class="card-body">
             <div class="card-title">${item.title}</div>
             <div class="specs-list">${renderCardSpecs(item)}</div>
-            <div class="price-row"><span class="price">${formatPriceHtml(item.price, s)}</span></div>
+           <span class="price">${formatPriceHtml(item.price, s, item)}</span>
             <div class="card-actions">
               <button class="btn btn-details" type="button" data-code="${item.code}">Детальніше</button>
               <button class="btn btn-copy" type="button" data-copy-code="${item.code}">Копіювати</button>
@@ -1119,7 +1119,7 @@
       const gpus = splitGpuList(d);
       const purposesText = formatPurposesList(item.purposes, item.price);
       const shareUrl = `https://mastercomp92.github.io/notebook-gallery/preview.html?code=${encodeURIComponent(item.code)}`;
-      const statusText = s === "sold" ? "Продано" : s === "reserved" ? "Недоступний" : "В наявності";
+      const statusText = s === "sold" ? "Продано" : isPreparingItem(item) || s === "preparing" ? "Готується до продажу" : s === "reserved" ? "Недоступний" : "В наявності";
       const warrantyText = formatWarrantyText(d.warranty);
 
       modalTitle.innerHTML = `<span>${item.title}</span> ${statusBadgeHtml(s, true, item)}`;
@@ -1261,13 +1261,14 @@
       return Number.isFinite(parsed) ? parsed : 0;
     };
 
-    const normalizeSheetStatus = (soldRaw, reserveRaw, showRaw, price) => {
-      const isPlus = (v) => String(v || "").trim() !== "" && !/^(0|ні|no|false|-)$/i.test(String(v).trim());
-      if (isPlus(soldRaw)) return "sold";
-      if (isPlus(reserveRaw) || String(showRaw || "").trim() === "0") return "reserved";
-      if (!(Number(price) > 0)) return "reserved";
-      return "available";
-    };
+    const normalizeSheetStatus = (soldRaw, reserveRaw, showRaw, price, hasPhotos = false) => {
+  const isPlus = (v) => String(v || "").trim() !== "" && !/^(0|ні|no|false|-)$/i.test(String(v).trim());
+  if (isPlus(soldRaw)) return "sold";
+  if (isPlus(reserveRaw) || String(showRaw || "").trim() === "0") return "reserved";
+  if (!(Number(price) > 0) && !hasPhotos) return "preparing";
+  if (!(Number(price) > 0)) return "reserved";
+  return "available";
+};
 
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
