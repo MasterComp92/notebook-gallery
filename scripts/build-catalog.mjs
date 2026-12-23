@@ -56,6 +56,9 @@ async function run() {
   const res = await fetchXmlWithFallback(XML_URL);
 
   const xmlText = await res.text();
+  if (!xmlText.includes('<offer') && !xmlText.includes('<yml_catalog')) {
+    throw new Error(`Отримано не XML: ${xmlText.slice(0, 200).replace(/\s+/g, ' ')}`);
+  }
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: '@_',
