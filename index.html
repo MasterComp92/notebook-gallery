@@ -1294,21 +1294,22 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
 
     const normalizeSheetStatus = (soldRaw, reserveRaw, showRaw, price, hasPhotos = false) => {
   const clean = (v) => String(v ?? "").trim();
-  const isPlus = (v) => clean(v) !== "" && !/^(0|ні|no|false|-)$/i.test(clean(v));
+  const isYes = (v) => /^(так|yes|\+|1|true|наявний)$/i.test(clean(v));
+  const isNo = (v) => /^(ні|no|-|0|false)$/i.test(clean(v));
   const soldVal = clean(soldRaw);
   const availVal = clean(reserveRaw);
   const showVal = clean(showRaw);
   const numPrice = Number(price) || 0;
 
-  if (isPlus(soldVal)) return "sold";
-  if (/^(бронь|reserved)$/i.test(availVal)) return "reserved";
-  if (isPlus(availVal)) return "available";
   if (showVal === "0") return "reserved";
+  if (isYes(soldVal)) return "sold";
+  if (/^(бронь|reserved)$/i.test(availVal)) return "reserved";
+  if (isYes(availVal)) return "available";
+  if (isNo(availVal)) return "reserved";
   if (!availVal && !soldVal && numPrice <= 0 && !hasPhotos) return "preparing";
   if (numPrice <= 0) return "preparing";
   return "preparing";
 };
-
     function parseGoogleSheetCsv(csvText) {
       const rows = parseCsvRows(csvText);
       const hIdx = rows.findIndex(r => r.some(c => /код\s*товару|артикул|sku/i.test(c)));
