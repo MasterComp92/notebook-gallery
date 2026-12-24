@@ -882,7 +882,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       return "Інший";
     };
 
-    const applyBudgetTag = (p, price) => { const list = Array.isArray(p) ? [...p] : []; if (price > 0 && price <= 10000 && !list.includes("Бюджетний")) list.unshift("Бюджетний"); return [...new Set(list)]; };
+    const applyBudgetTag = (p, price) => { const list = Array.isArray(p) ? [...p] : []; if (price > 0 && price <= 12000 && !list.includes("Бюджетний")) list.unshift("Бюджетний"); return [...new Set(list)]; };
     const detectPurposes = (title, d, price) => {
   const gpus = splitGpuList(d);
   const full = `${title} ${gpus.map(x => x.name).join(" ")} ${d.gpuDisc || ""} ${d.extra || ""}`;
