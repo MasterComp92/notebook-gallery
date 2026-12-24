@@ -1361,12 +1361,14 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
           warranty: iWarranty !== -1 ? (r[iWarranty] || "") : "",
           description: (iDesc !== -1 ? r[iDesc] : "") || xml.description || ""
         };
+        const showVal = iShow !== -1 ? String(r[iShow] ?? "").trim() : "";
+if (showVal === "0") continue;
         const status = normalizeSheetStatus(
-          iSold !== -1 ? r[iSold] : "",
-          iReserve !== -1 ? r[iReserve] : "",
-          iShow !== -1 ? r[iShow] : "",
-          price
-        );
+      iSold !== -1 ? r[iSold] : "",
+      iReserve !== -1 ? r[iReserve] : "",
+      showVal,
+      price
+    );
         const addedDateMs = iDate !== -1 ? parseSheetDateMs(r[iDate]) : 0;
         out.push({ code, title, brand: detectBrand(title), purposes: detectPurposes(title, detail, price), status, price, orderIdx: i, addedDateMs, detail, photos: xml.photos || [] });
       }
