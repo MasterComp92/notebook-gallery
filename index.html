@@ -1293,12 +1293,20 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
     };
 
     const normalizeSheetStatus = (soldRaw, reserveRaw, showRaw, price, hasPhotos = false) => {
-  const isPlus = (v) => String(v || "").trim() !== "" && !/^(0|ні|no|false|-)$/i.test(String(v).trim());
-  if (isPlus(soldRaw)) return "sold";
-  if (isPlus(reserveRaw) || String(showRaw || "").trim() === "0") return "reserved";
-  if (!(Number(price) > 0) && !hasPhotos) return "preparing";
-  if (!(Number(price) > 0)) return "reserved";
-  return "available";
+  const clean = (v) => String(v ?? "").trim();
+  const isPlus = (v) => clean(v) !== "" && !/^(0|ні|no|false|-)$/i.test(clean(v));
+  const soldVal = clean(soldRaw);
+  const availVal = clean(reserveRaw);
+  const showVal = clean(showRaw);
+  const numPrice = Number(price) || 0;
+
+  if (isPlus(soldVal)) return "sold";
+  if (/^(бронь|reserved)$/i.test(availVal)) return "reserved";
+  if (isPlus(availVal)) return "available";
+  if (showVal === "0") return "reserved";
+  if (!availVal && !soldVal && numPrice <= 0 && !hasPhotos) return "preparing";
+  if (numPrice <= 0) return "preparing";
+  return "preparing";
 };
 
     function parseGoogleSheetCsv(csvText) {
@@ -1324,7 +1332,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       const iCondition = f([/стан|дефект/i], -1);
       const iWarranty = f([/гарант/i], -1);
       const iDesc = f([/опис|задач/i], -1);
-      const iReserve = f([/бронь/i], -1);
+      const iReserve = f([/наявн|бронь/i], -1);
       const iSold = f([/продано/i], -1);
       const iDate = f([/дата/i], -1);
       const iShow = f([/показ/i], -1);
