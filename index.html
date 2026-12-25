@@ -956,7 +956,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
     if (task === "study" && !(ramGb <= 8 && ssdGb <= 256 && maxVram <= 2 && isSimpleGpu)) return false;
     if (task === "office" && !(ramGb >= 16 && ramGb <= 32 && ssdGb >= 512 && ssdGb <= 1024 && maxVram <= 4 && isSimpleGpu && !/\b(legion|rog|tuf|nitro|predator|omen|victus|katana|cyborg|stealth|raider|alienware|loq|g5|g15)\b/i.test(t))) return false;
     if (task === "portable" && !(diag > 0 && diag <= 14.2)) return false;
-    if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]|core\s*ultra/i.test(t))) return false;
+    if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]/i.test(t))) return false;
     if (task === "gaming" && !gpus.some(g => /geforce\s*rtx/i.test(g.name))) return false;
   }
   return true;
