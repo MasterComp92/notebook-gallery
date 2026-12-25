@@ -490,7 +490,7 @@
 
           <div class="tasks-wrap" id="tasksWrap">
             <button id="tasksToggle" class="tool-btn tasks-btn" type="button" aria-expanded="false">
-              <span id="tasksLabel">Підібрати під задачі</span>
+              <span id="tasksLabel">Підібрати під свої задачі</span>
               <span>&#9662;</span>
             </button>
             <div class="tasks-menu" id="tasksMenu">
@@ -1429,12 +1429,24 @@ if (showVal === "0") continue;
     document.addEventListener("click", () => closeAll());
 
     const syncTasksLabel = () => {
-      const n = selectedTasks.size;
-      tasksLabel.textContent = n ? `Задачі (${n})` : "Обрати під свої задачі";
-    };
-    document.getElementById("tasksClearBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); });
-    document.getElementById("tasksResetFooterBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); selectedTasks.clear(); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
-    document.getElementById("tasksApplyBtn").addEventListener("click", () => { selectedTasks.clear(); tasksList.querySelectorAll("input:checked").forEach(c => selectedTasks.add(c.value)); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
+  const n = selectedTasks.size;
+  tasksLabel.textContent = "Підібрати під свої задачі" + (n ? ` (${n})` : "");
+};
+const applyTasks = () => {
+  selectedTasks.clear();
+  tasksList.querySelectorAll("input:checked").forEach(c => selectedTasks.add(c.value));
+  syncTasksLabel();
+  render(true);
+};
+const clearTasks = () => {
+  tasksList.querySelectorAll("input").forEach(c => c.checked = false);
+  applyTasks();
+};
+tasksMenu.addEventListener("click", e => e.stopPropagation());
+tasksList.addEventListener("change", applyTasks);
+document.getElementById("tasksClearBtn").addEventListener("click", clearTasks);
+document.getElementById("tasksResetFooterBtn").addEventListener("click", clearTasks);
+document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMenu.classList.remove("open"));
 
     brandMenu.addEventListener("click", e => { const b = e.target.closest(".brand-option"); if (!b) return; selectedBrand = b.dataset.brand; brandLabel.textContent = selectedBrand === "all" ? "Усі бренди" : `Бренд: ${selectedBrand}`; brandMenu.querySelectorAll(".brand-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
     sortMenu.addEventListener("click", e => { const b = e.target.closest(".sort-option"); if (!b) return; currentSort = b.dataset.sort; sortLabel.textContent = b.textContent.trim(); sortMenu.querySelectorAll(".sort-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
