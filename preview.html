@@ -995,8 +995,8 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   if (!scr.some(v => Number(v) === diag)) return false;
 }
       if (res.length && !res.some(v => text.includes(v))) return false;
-      if (hz.length && !hz.some(v => text.includes(`${v}hz`))) return false;
-      if (tch.length && !tch.some(v => (v === "yes") === /сенсор|touch/i.test(text))) return false;
+      if (hz.length && !hz.includes(String(parseInt(formatScreenFull(d).hz, 10)))) return false;
+      if (tch.length && !tch.some(v => (v === "yes") === (hasTouchScreen(d) || /сенсор|touch/i.test(item.title)))) return false;
       if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
       if (!matchesTaskFilters(item)) return false;
       return true;
