@@ -792,7 +792,7 @@
       const rm = rs.match(/(\d{3,4}\s*[*x×]\s*\d{3,4})/i);
       if (rm) { if (!rr) rr = rm[0].replace(/\s+/g, ""); rs = rs.replace(rm[0], " "); }
       const diag = rs.match(/(\d{2}(?:[.,]\d)?)/)?.[1]?.replace(".", ",") || "";
-      return { text: appendResolutionLabel([diag ? `${diag}"` : "", rr.replace(/[x×]/gi, "*")].filter(Boolean).join(" ").trim()), hz: hz ? (hz.endsWith("Hz") ? hz : `${hz}Hz`) : "", touchLabel: isTouch ? "Touch Screen" : "" };
+      return { text: appendResolutionLabel([diag ? `${diag}"` : "", rr.replace(/[x×]/gi, "*")].filter(Boolean).join(" ").trim()) + (isTouch ? " · Сенсорний" : ""), hz: hz ? (hz.endsWith("Hz") ? hz : `${hz}Hz`) : "", touchLabel: isTouch ? "Touch Screen" : "" };
     };
 
     const normalizeGpuKey = n => String(n || "").toLowerCase().replace(/\b(?:nvidia\s+)?(?:geforce\s+|quadro\s+)?rtx\s*a?(\d{3,4})\b/g, "rtx$1").replace(/[^a-z0-9]+/g, " ").trim();
