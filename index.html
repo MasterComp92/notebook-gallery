@@ -923,6 +923,11 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   const f = `${price.toLocaleString("uk-UA")} грн`;
   return s === "sold" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Продано</span>` : s === "reserved" ? `<span class="price-strike">${f}</span><span class="price-unavail-note">Недоступний</span>` : f;
 };
+    const hasTouchScreen = (detail) => {
+  const raw = String(detail?.touch ?? "").trim();
+  if (raw && !/^(ні|no|-|0|false)$/i.test(raw)) return true;
+  return /\b(touch|сенсор|тач)\b/i.test(String(detail?.screen ?? ""));
+};
     const getResolvedRamText = it => formatRamDisplay(it.detail?.ram, it.detail?.xmlRam);
     const buildSpecText = it => { const d = it.detail || {}; return [it.title, it.brand, d.cpu, d.screen, d.res, d.hz, getResolvedRamText(it), d.storage, d.gpuInt, d.gpuDisc, d.extra].filter(Boolean).join(" ").toLowerCase(); };
 
@@ -1337,6 +1342,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       const iSold = f([/продано/i], -1);
       const iDate = f([/дата/i], -1);
       const iShow = f([/показ/i], -1);
+      const iTouch = f([/сенсор|тач|touch/i], -1);
 
       const out = [];
       for (let i = hIdx + 1; i < rows.length; i++) {
@@ -1346,22 +1352,23 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
         const price = Number((r[iPrice] || "").replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         const xml = xmlDataMap.get(code.toUpperCase()) || {};
         const detail = {
-          screen: r[iScreen] || "",
-          cpu: r[iCpu] || extractCpuFromTitle(title),
-          cores: iCores !== -1 ? (r[iCores] || "") : "",
-          storage: r[iStorage] || "",
-          ram: formatRamDisplay(r[iRam] || "", xml.ram || ""),
-          xmlRam: xml.ram || "",
-          gpuInt: r[iGpuInt] || "",
-          gpuDisc: (iGpuDisc !== -1 ? r[iGpuDisc] : "") || xml.gpuDisc || "",
-          vram: (iVram !== -1 ? r[iVram] : "") || xml.vram || "",
-          battery: (iBattery !== -1 ? r[iBattery] : "") || xml.battery || "",
-          extra: (iExtra !== -1 ? r[iExtra] : "") || xml.extra || "",
-          backlight: (iBacklight !== -1 ? r[iBacklight] : "") || xml.backlight || "",
-          condition: (iCondition !== -1 ? r[iCondition] : "") || xml.condition || "",
-          warranty: iWarranty !== -1 ? (r[iWarranty] || "") : "",
-          description: (iDesc !== -1 ? r[iDesc] : "") || xml.description || ""
-        };
+      screen: r[iScreen] || "",
+      touch: iTouch !== -1 ? String(r[iTouch] ?? "").trim() : "",
+      cpu: r[iCpu] || extractCpuFromTitle(title),
+      cores: iCores !== -1 ? (r[iCores] || "") : "",
+      storage: r[iStorage] || "",
+      ram: formatRamDisplay(r[iRam] || "", xml.ram || ""),
+      xmlRam: xml.ram || "",
+      gpuInt: r[iGpuInt] || "",
+      gpuDisc: (iGpuDisc !== -1 ? r[iGpuDisc] : "") || xml.gpuDisc || "",
+      vram: (iVram !== -1 ? r[iVram] : "") || xml.vram || "",
+      battery: (iBattery !== -1 ? r[iBattery] : "") || xml.battery || "",
+      extra: (iExtra !== -1 ? r[iExtra] : "") || xml.extra || "",
+      backlight: (iBacklight !== -1 ? r[iBacklight] : "") || xml.backlight || "",
+      condition: (iCondition !== -1 ? r[iCondition] : "") || xml.condition || "",
+      warranty: iWarranty !== -1 ? (r[iWarranty] || "") : "",
+      description: (iDesc !== -1 ? r[iDesc] : "") || xml.description || ""
+    };
         const showVal = iShow !== -1 ? String(r[iShow] ?? "").trim() : "";
 if (showVal === "0") continue;
         const status = normalizeSheetStatus(
