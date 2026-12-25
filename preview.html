@@ -974,7 +974,18 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (ag.length && !ag.some(v => v === "ai-300"
   ? /ryzen\s*ai\s*(?:[579]\s*)?(?:hx\s*)?(?:pro\s*)?3\d{2}/i.test(cpuText)
   : new RegExp(`ryzen\\s*[3579][\\s-]*(?:pro[\\s-]*)?${v}\\d{3}`, "i").test(cpuText))) return false;
-      if (gpu.length && !gpu.some(v => text.includes(v))) return false;
+      if (gpu.length) {
+  const gpus = splitGpuList(d);
+  const names = gpus.map(g => g.name).join(" ").toLowerCase();
+  const tests = {
+    "інтегрована": () => !gpus.some(g => g.type === "dedicated"),
+    quadro: () => /quadro|rtx\s*a\d{3,4}/.test(names),
+    gtx: () => /gtx/.test(names),
+    rtx: () => /rtx\s*\d{4}/.test(names),
+    radeon: () => /radeon|\brx\s*\d/.test(names)
+  };
+  if (!gpu.some(v => tests[v]())) return false;
+}
       if (vram.length && !vram.some(v => splitGpuList(d).map(g => g.vram).join(" ").includes(`${v} GB`))) return false;
       if (ram.length && !ram.some(v => getResolvedRamText(item).includes(`${v} GB`))) return false;
       if (ramT.length && !ramT.some(v => `${d.ram || ""} ${d.xmlRam || ""}`.toLowerCase().includes(v))) return false;
