@@ -977,7 +977,10 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (ram.length && !ram.some(v => getResolvedRamText(item).includes(`${v} GB`))) return false;
       if (ramT.length && !ramT.some(v => `${d.ram || ""} ${d.xmlRam || ""}`.toLowerCase().includes(v))) return false;
       if (stg.length && !stg.some(v => String(d.storage || "").toLowerCase().includes(v))) return false;
-      if (scr.length && !scr.some(v => text.includes(v))) return false;
+     if (scr.length) {
+  const diag = parseFloat(formatScreenFull(d).text.replace(",", "."));
+  if (!scr.some(v => Number(v) === diag)) return false;
+}
       if (res.length && !res.some(v => text.includes(v))) return false;
       if (hz.length && !hz.some(v => text.includes(`${v}hz`))) return false;
       if (tch.length && !tch.some(v => (v === "yes") === /сенсор|touch/i.test(text))) return false;
