@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25T04:59:24.115Z",
-  "totalItems": 111,
-  "totalPhotos": 690,
+  "updatedAt": "2026-12-25T12:03:16.259Z",
+  "totalItems": 102,
+  "totalPhotos": 637,
   "items": [
     {
       "offerId": "99999982",
@@ -292,21 +292,6 @@
         "https://meganotik.com/image/catalog/notebook/U4738%20Lenovo%20ThinkPad%20T490s/PXL_20261217_161730890.jpg",
         "https://meganotik.com/image/catalog/notebook/U4738%20Lenovo%20ThinkPad%20T490s/PXL_20261217_161823372.jpg",
         "https://meganotik.com/image/catalog/notebook/U4738%20Lenovo%20ThinkPad%20T490s/PXL_20261217_161826827.jpg"
-      ]
-    },
-    {
-      "offerId": "99999514",
-      "code": "U4091",
-      "title": "Ноутбук Dell Latitude E5570 | AMD Radeon R7 M360 2 GB | 15,6\" | Intel I5 - 6300U | 256GB SSD | 8GB",
-      "vendor": "Dell",
-      "price": 12000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4091%20Dell%20Latitude%20E5570/PXL_20261125_142856034.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4091%20Dell%20Latitude%20E5570/PXL_20261125_142912787.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4091%20Dell%20Latitude%20E5570/PXL_20261125_142930162.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4091%20Dell%20Latitude%20E5570/PXL_20261125_143001929.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4091%20Dell%20Latitude%20E5570/PXL_20261125_143024953.jpg"
       ]
     },
     {
@@ -839,22 +824,6 @@
       ]
     },
     {
-      "offerId": "99999449",
-      "code": "U4264",
-      "title": "Ноутбук Dell Latitude 7420 | 14\" | Intel I7 - 1185 G7 | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 18000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165035605.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165051714.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165120592.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165226731.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165310475.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4264%20Dell%20Latitude%207420/PXL_20261209_165355228.jpg"
-      ]
-    },
-    {
       "offerId": "99999438",
       "code": "U4742",
       "title": "Ноутбук HP EliteBook 840 G8 | 14\" | Intel I7 - 1165G7 | 512GB SSD | 16GB",
@@ -1081,22 +1050,6 @@
       ]
     },
     {
-      "offerId": "99999451",
-      "code": "U4686",
-      "title": "Мобільна робоча станція Dell Precision 5530 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I9 - 8950HK | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161555730.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161623701.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161642099.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161806517.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161849011.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4686%20Dell%20Precision%205530/PXL_20261209_161937239.jpg"
-      ]
-    },
-    {
       "offerId": "99999445",
       "code": "U4732",
       "title": "Ноутбук Dell Latitude 5440 | 14\" | Intel I7 - 1355U | 256GB SSD | 16GB",
@@ -1158,22 +1111,6 @@
         "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_114943522.jpg",
         "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_115023714.jpg",
         "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_115059889.jpg"
-      ]
-    },
-    {
-      "offerId": "99999418",
-      "code": "U4688",
-      "title": "Мобільна робоча станція Dell Precision 5530 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I9 - 8950HK | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_115949241.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_120012495.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_120046830.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_120122908.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_120142864.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4688%20Dell%20Precision%205530/PXL_20261222_120218733.jpg"
       ]
     },
     {
@@ -1353,22 +1290,6 @@
       ]
     },
     {
-      "offerId": "99999489",
-      "code": "Sh887",
-      "title": "Ноутбук Dell Vostro 15 7510 | Nvidia GeForce RTX 3050 Ti 4 GB | 15,6\" | Intel I7 - 11800H | 1TB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 33000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161402136.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161443331.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161504362.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161546277.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161625063.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh887%20Dell%20Vostro%2015%207510/PXL_20261127_161708160.jpg"
-      ]
-    },
-    {
       "offerId": "99999469",
       "code": "Sh866",
       "title": "Ноутбук Dell Latitude 5455 | 14\" | Snapdragon XPlus - X1P64100 | 512GB SSD | 16GB",
@@ -1414,22 +1335,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh894%20Dell%20Vostro%2015%207510/PXL_20261211_165801590.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh894%20Dell%20Vostro%2015%207510/PXL_20261211_165850615.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh894%20Dell%20Vostro%2015%207510/PXL_20261211_170103897.jpg"
-      ]
-    },
-    {
-      "offerId": "99999440",
-      "code": "Sh905",
-      "title": "Ігровий ноутбук Lenovo Legion Y7000P | Nvidia Geforce RTX 2060 6 GB | 15,6\" | Intel I7 - 10875H | 512GB SSD | 16GB",
-      "vendor": "Lenovo",
-      "price": 33000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_175241953.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_175533228.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_175533237.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_175713957.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_175714001.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh905%20Lenovo%20Legion%20Y7000P/PXL_20261214_180017461.jpg"
       ]
     },
     {
@@ -1614,38 +1519,6 @@
       ]
     },
     {
-      "offerId": "99999480",
-      "code": "Sh873",
-      "title": "Ноутбук Lenovo ThinkPad T15g Gen 2 | Nvidia Geforce RTX 3070 8 GB | 15,6\" | Intel I9 - 11950H | 512GB SSD | 32GB",
-      "vendor": "Lenovo",
-      "price": 50000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095028106.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095054403.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095125279.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095210312.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095328442.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh873%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_095442601.jpg"
-      ]
-    },
-    {
-      "offerId": "99999479",
-      "code": "Sh872",
-      "title": "Ноутбук Lenovo ThinkPad T15g Gen 2 | Nvidia Geforce RTX 3070 8 GB | 15,6\" | Intel I9 - 11950H | 512GB SSD | 32GB",
-      "vendor": "Lenovo",
-      "price": 50000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_102558593.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_102642961.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_102704253.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_102745922.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_102844356.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh872%20Lenovo%20ThinkPad%20T15g%20Gen%202/PXL_20261130_103041181.jpg"
-      ]
-    },
-    {
       "offerId": "99999461",
       "code": "Sh892",
       "title": "Мобільна робоча станція Dell Precision 7740 | Nvidia Quadro RTX 5000 16 GB | 17,3\" | Intel I9 - 9880H | 1TB SSD | 64GB",
@@ -1690,22 +1563,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111459855.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111601529.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111804673.jpg"
-      ]
-    },
-    {
-      "offerId": "99999453",
-      "code": "Sh884",
-      "title": "Ігровий ноутбук MSI Vector GP76 12UGS | Nvidia GeForce RTX 3070Ti 8 GB | 17,3\" | Intel I7 - 12700H | 1TB SSD | 32GB",
-      "vendor": "MSI",
-      "price": 53000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174526749.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174635084.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174730852.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174808514.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174841814.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh884%20MSI%20Vector%20GP76%2012UGS/PXL_20261209_174933212.jpg"
       ]
     },
     {
