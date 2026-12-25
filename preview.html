@@ -971,7 +971,9 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (ic.length && !ic.some(v => text.includes(v))) return false;
       if (ig.length && !ig.some(v => matchesIntelGen(cpuText, v))) return false;
       if (ac.length && !ac.some(v => text.includes(v))) return false;
-      if (ag.length && !ag.some(v => text.includes(v))) return false;
+      if (ag.length && !ag.some(v => v === "ai-300"
+  ? /ryzen\s*ai\s*(?:[579]\s*)?(?:hx\s*)?(?:pro\s*)?3\d{2}/i.test(cpuText)
+  : new RegExp(`ryzen\\s*[3579][\\s-]*(?:pro[\\s-]*)?${v}\\d{3}`, "i").test(cpuText))) return false;
       if (gpu.length && !gpu.some(v => text.includes(v))) return false;
       if (vram.length && !vram.some(v => splitGpuList(d).map(g => g.vram).join(" ").includes(`${v} GB`))) return false;
       if (ram.length && !ram.some(v => getResolvedRamText(item).includes(`${v} GB`))) return false;
