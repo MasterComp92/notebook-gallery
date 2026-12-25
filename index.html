@@ -786,7 +786,7 @@
 
     const formatScreenFull = d => {
       let rs = String(d.screen || "").trim(), rr = String(d.res || "").trim();
-      const isTouch = /сенсор|touch/i.test(`${rs} ${rr} ${d.touch || ""} ${d.extra || ""}`);
+      const isTouch = hasTouchScreen(d) || /сенсор|тач|touch/i.test(`${rs} ${rr} ${d.touch || ""} ${d.extra || ""}`);
       const hz = String(d.hz || rs.match(/\(?\s*(\d{2,3})\s*(?:гц|hz)\s*\)?/i)?.[1] || "").replace(/гц/i, "Hz");
       rs = rs.replace(/touch\s*screen/gi, "").replace(/\(?\s*\d{2,3}\s*(?:гц|hz)\s*\)?/gi, " ").trim();
       const rm = rs.match(/(\d{3,4}\s*[*x×]\s*\d{3,4})/i);
@@ -1190,6 +1190,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       const extraRows = [];
       if (d.extra) extraRows.push(`<div class="detail-row"><span class="detail-key">Додаткові характеристики:</span><span class="detail-val">${d.extra}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Підсвітка клавіатури:</span><span class="detail-val">${d.backlight || "Уточнюйте"}</span></div>`);
+      if (hasTouchScreen(d)) extraRows.push(`<div class="detail-row"><span class="detail-key">Сенсорний екран:</span><span class="detail-val">${d.touch && !/^(так|yes|\+|1|true)$/i.test(d.touch) ? d.touch : "Так"}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Стан:</span><span class="detail-val">${d.condition || "В гарному стані"}</span></div>`);
       extraRows.push(`<div class="detail-row"><span class="detail-key">Гарантія:</span><span class="detail-val">${warrantyText}</span></div>`);
 
