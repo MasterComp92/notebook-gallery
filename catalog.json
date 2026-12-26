@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-26T11:28:22.261Z",
-  "totalItems": 102,
-  "totalPhotos": 637,
+  "updatedAt": "2026-12-26T17:24:26.629Z",
+  "totalItems": 99,
+  "totalPhotos": 619,
   "items": [
     {
       "offerId": "99999982",
@@ -537,22 +537,6 @@
         "https://meganotik.com/image/catalog/notebook/U4676%20Lenovo%20ThinkPad%20T480s/PXL_20261127_163808137.jpg",
         "https://meganotik.com/image/catalog/notebook/U4676%20Lenovo%20ThinkPad%20T480s/PXL_20261127_163808141.jpg",
         "https://meganotik.com/image/catalog/notebook/U4676%20Lenovo%20ThinkPad%20T480s/PXL_20261127_163808147.jpg"
-      ]
-    },
-    {
-      "offerId": "99999425",
-      "code": "U4632",
-      "title": "Мобільна робоча станція Lenovo ThinkPad P50 | Nvidia Quadro M1000M 4 GB | 15,6\" | Intel I7 - 6820HQ | 512GB SSD | 16GB",
-      "vendor": "Lenovo",
-      "price": 14000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_145946396.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_150106727.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_150148637.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_150226813.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_150321076.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4632%20Lenovo%20ThinkPad%20P50/PXL_20261221_150416877.jpg"
       ]
     },
     {
@@ -1354,22 +1338,6 @@
       ]
     },
     {
-      "offerId": "99999429",
-      "code": "U4697",
-      "title": "Мобільна робоча станція Dell Precision 7740 | Nvidia Quadro RTX 3000 6 GB | 17,3\" | Intel I7 - 9850H | 512GB SSD | 32GB",
-      "vendor": "Dell",
-      "price": 33000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130538357.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130616799.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130644433.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130727067.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130801283.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4697%20Dell%20Precision%207740/PXL_20261221_130857200.jpg"
-      ]
-    },
-    {
       "offerId": "99999436",
       "code": "Sh902",
       "title": "Мобільна робоча станція Dell Precision 3571 | Nvidia RTX A1000 4 GB | 15,6\" | Intel I7 - 12800H | 512GB SSD | 16GB",
@@ -1547,22 +1515,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh921%20Dell%20Precision%207760/PXL_20261222_122642256.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh921%20Dell%20Precision%207760/PXL_20261222_122710627.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh921%20Dell%20Precision%207760/PXL_20261222_122809450.jpg"
-      ]
-    },
-    {
-      "offerId": "99999459",
-      "code": "Sh883",
-      "title": "Ігровий ноутбук MSI Katana GF76 12UGS | Nvidia Geforce RTX 3070 Ti 8 GB | 17,3\" | Intel I7 - 12700H | 1TB SSD | 32GB",
-      "vendor": "MSI",
-      "price": 53000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111212789.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111301446.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111346566.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111459855.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111601529.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh883%20MSI%20Katana%20GF76%2012UGS/PXL_20261207_111804673.jpg"
       ]
     },
     {
