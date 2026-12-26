@@ -1017,7 +1017,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (cpu) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpu}</span></div>`);
       const ram = getResolvedRamText(item);
       if (ram) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.ram}</span><span class="spec-val">${ram}</span></div>`);
-      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.storage}</span><span class="spec-val">${d.storage}</span></div>`);
+     if (d.storage) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.storage}</span><div class="spec-val">${formatStorageLinesHtml(d.storage)}</div></div>`);
       const gpus = splitGpuList(d);
       if (gpus.length) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.gpu}</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
       return rows.join("");
