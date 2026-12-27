@@ -390,6 +390,19 @@
       .modal-switch { top: auto; bottom: 12px; transform: none; width: 42px; height: 42px; border-radius: 50%; font-size: 20px; }
       .detail-row { grid-template-columns: 105px 1fr; gap: 6px; font-size: 12px; }
     }
+    .mc-top-title {
+  font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #fff;
+  padding: 9px 26px; border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border: 1px solid #bae6fd; box-shadow: 0 0 18px rgba(56,189,248,0.45);
+  text-shadow: 0 1px 3px rgba(2,6,23,0.5);
+}
+@media (max-width: 768px) {
+  .mc-top-title { font-size: 15px; padding: 7px 14px; }
+}
+.search-box input[type="search"] { border: 1.5px solid #38bdf8; }
+.search-box input[type="search"]::placeholder { color: var(--text); opacity: 0.85; }
+.search-box-ico { color: var(--accent-2); }
   </style>
 </head>
 <body>
