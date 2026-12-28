@@ -403,6 +403,109 @@
 .search-box input[type="search"] { border: 1.5px solid #38bdf8; }
 .search-box input[type="search"]::placeholder { color: var(--text); opacity: 0.85; }
 .search-box-ico { color: var(--accent-2); }
+    .catalog-layout{max-width:1440px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.filters-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;position:sticky;top:calc(var(--header-h,64px) + 12px)}
+.filters-sidebar-title{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);color:var(--accent-2)}
+.price-inputs-row{display:flex;align-items:center;gap:6px;margin:8px 0 12px}
+.price-inputs-row input{width:84px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:13px}
+.price-ok-btn{padding:6px 12px;border-radius:8px;border:none;background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%);color:#fff;font-weight:700;cursor:pointer}
+.price-slider-wrap{position:relative;height:22px;display:flex;align-items:center}
+.price-range-track,.price-range-fill{position:absolute;height:4px;border-radius:4px}
+.price-range-track{left:0;right:0;background:var(--border)}
+.price-range-fill{background:#38bdf8}
+.price-slider-wrap input[type="range"]{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;pointer-events:none;-webkit-appearance:none;background:transparent}
+.price-slider-wrap input[type="range"]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid #38bdf8;cursor:pointer}
+.catalog-layout .grid,.catalog-layout .count-info,.catalog-layout .pagination{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.catalog-layout .grid{margin-top:8px}
+@media(max-width:900px){.catalog-layout{grid-template-columns:1fr;padding:0 10px}.filters-sidebar{position:static}}
+    .filters-sidebar-title{text-transform:none !important}
+.filters-sidebar .drawer-list{padding:0;gap:6px;overflow:visible;max-height:none}
+.filters-sidebar .drawer-footer{padding:12px 0 0;border-top:1px solid var(--border);margin-top:10px}
+    .catalog-layout .grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.catalog-layout .card,.catalog-layout .card *{min-width:0;box-sizing:border-box}
+.catalog-layout .card-actions,.catalog-layout .card-btns{display:flex;gap:8px;flex-wrap:wrap}
+.catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 0;min-width:0;white-space:nowrap}
+@media(max-width:900px){.catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){.catalog-layout .grid{grid-template-columns:1fr}.catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 100%}}
+    .catalog-layout .card{overflow:hidden}
+.catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:6px !important;width:100%}
+.catalog-layout .card-actions > *,.catalog-layout .card-btns > *,.catalog-layout .card-footer > *{width:100% !important;min-width:0 !important;max-width:100% !important;padding:7px 6px !important;font-size:12px !important;white-space:nowrap}
+@media(max-width:520px){
+  .catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{grid-template-columns:1fr !important}
+}
+    .filters-sidebar > div[style*="margin-bottom:4px"],
+.price-box-title {
+  text-align: center !important;
+  width: 100%;
+}
+@media (min-width: 1280px) {
+  .catalog-layout .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+.price-inputs-row input::placeholder { color: var(--muted); font-size: 11.5px; }
+    .filters-sidebar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.price-box,
+.filters-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.price-box-title {
+  display: block !important;
+  text-align: center !important;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-2);
+  margin-bottom: 8px;
+}
+.filters-box-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+    .price-box-title {
+  display: none !important;
+}
+.price-labels-row,
+.price-inputs-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+.price-labels-row {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-align: center;
+  margin-bottom: 5px;
+}
+.price-inputs-row {
+  margin: 0 0 12px !important;
+}
+.price-inputs-row input {
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: center;
+}
+.price-ok-btn {
+  width: 46px !important;
+  padding: 6px 0 !important;
+  text-align: center;
+}
   </style>
 </head>
 <body>
@@ -637,9 +740,13 @@
           <label><input type="checkbox" value="16"> 16"</label><label><input type="checkbox" value="17.3"> 17.3"</label>
         </div></details>
         <details class="filter-acc"><summary><span>Роздільна здатність</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="res">
-          <label><input type="checkbox" value="hd"> HD</label><label><input type="checkbox" value="1920"> Full HD</label>
-          <label><input type="checkbox" value="2560"> 2K</label><label><input type="checkbox" value="3840"> 4K</label>
-        </div></details>
+            <label><input type="checkbox" value="hd"> HD (1366×768)</label>
+          <label><input type="checkbox" value="hdplus"> HD+ (1440×900 / 1600×900)</label>
+            <label><input type="checkbox" value="1920"> Full HD</label>
+            <label><input type="checkbox" value="2560"> 2K</label>
+            <label><input type="checkbox" value="3000"> 3K</label>
+            <label><input type="checkbox" value="3840"> 4K</label>
+          </div></details>
         <details class="filter-acc"><summary><span>Гц</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="hz">
           <label><input type="checkbox" value="60"> 60</label><label><input type="checkbox" value="120"> 120</label>
           <label><input type="checkbox" value="144"> 144</label><label><input type="checkbox" value="165"> 165</label>
@@ -659,9 +766,37 @@
     </aside>
   </div>
 
+  <div class="catalog-layout">
+  <aside class="filters-sidebar" aria-label="Бокові фільтри">
+    <div class="price-box">
+     <div class="price-labels-row">
+        <span>Ціна від</span>
+        <span>Ціна до</span>
+        <span></span>
+      </div>
+      <div class="price-inputs-row">
+        <input id="sideMinPrice" type="number" min="0" max="150000" placeholder="0" aria-label="Ціна від" />
+        <input id="sideMaxPrice" type="number" min="0" max="150000" placeholder="0" aria-label="Ціна до" />
+        <button id="sidePriceOk" class="price-ok-btn" type="button">OK</button>
+      </div>
+      <div class="price-slider-wrap">
+        <div class="price-range-track"></div>
+        <div class="price-range-fill" id="priceRangeFill"></div>
+        <input id="rangeMin" type="range" min="6500" max="150000" step="500" value="6500" />
+        <input id="rangeMax" type="range" min="6500" max="150000" step="500" value="150000" />
+      </div>
+    </div>
+    <div class="filters-box" id="sidebarFiltersBox">
+      <div class="filters-box-head">Фільтри</div>
+    </div>
+  </aside>
+  <main>
+
   <div class="count-info" id="countInfo"></div>
   <div class="grid" id="grid"></div>
   <div class="pagination" id="pagination"></div>
+  </main>
+  </div> 
 
   <div class="modal" id="modal">
     <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">&#8249;</button>
@@ -789,13 +924,28 @@
     };
 
     const appendResolutionLabel = t => {
-      if (!t || /\b(full\s*hd|fhd|2k|qhd|wqhd|4k|uhd|hd)\b/i.test(t)) return t;
-      const m = t.match(/(\d{3,4})\s*[*x×]\s*(\d{3,4})/i);
-      if (!m) return t;
-      const w = +m[1], h = +m[2];
-      const lbl = (w >= 3800 || h >= 2160) ? "4K" : (w >= 2500 || h >= 1440) ? "2K" : (w >= 1900 || h >= 1080) ? "Full HD" : (w >= 1280 || h >= 720) ? "HD" : "";
-      return lbl ? `${t} (${lbl})` : t;
-    };
+  if (!t) return t;
+  const m = t.match(/(\d{3,4})\s*[*x×]\s*(\d{3,4})/i);
+  if (!m) return t;
+  const w = +m[1], h = +m[2];
+  const is3k =
+    (w === 3072 && h === 1920) ||
+    (w === 3000 && h === 2000) ||
+    (w === 2880 && h === 1800) ||
+    (w === 3200 && (h === 1800 || h === 2000)) ||
+    (w >= 2800 && w < 3800 && h >= 1800 && h < 2160);
+  const lbl =
+    (w >= 3800 || h >= 2160) ? "4K" :
+    is3k ? "3K" :
+    (w >= 2500 || h >= 1440) ? "2K" :
+    (w >= 1900 || h >= 1080) ? "Full HD" :
+    (w >= 1280 || h >= 720) ? "HD" : "";
+  if (!lbl) return t;
+  if (/\(\s*(?:hd|full\s*hd|fhd|2k|3k|4k|qhd|wqhd|uhd)\s*\)/i.test(t)) {
+    return t.replace(/\(\s*(?:hd|full\s*hd|fhd|2k|3k|4k|qhd|wqhd|uhd)\s*\)/i, `(${lbl})`);
+  }
+  return `${t} (${lbl})`;
+};
 
     const formatScreenFull = d => {
       let rs = String(d.screen || "").trim(), rr = String(d.res || "").trim();
@@ -1011,7 +1161,30 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   return target === 17.3 ? Math.abs(diag - 17.3) < 0.2 : diag === target;
 })) return false;
 }
-      if (res.length && !res.some(v => text.includes(v))) return false;
+      if (res.length) {
+  const scrText = `${d.screen || ""} ${d.res || ""}`.toLowerCase();
+  const has3k = /\b(?:3k|2880\s*[*x×]\s*1800|3000\s*[*x×]\s*2000|3072\s*[*x×]\s*1920|3200\s*[*x×]\s*(?:1800|2000))\b/i.test(scrText);
+  const has4k = /\b(?:4k|uhd|3840\s*[*x×]\s*(?:2160|2400)|4096\s*[*x×]\s*2160)\b/i.test(scrText);
+  const has2k = /\b(?:2k|qhd|wqhd|2560\s*[*x×]\s*(?:1440|1600|1080)|2256\s*[*x×]\s*1504|2496\s*[*x×]\s*1664)\b/i.test(scrText) && !has3k && !has4k;
+
+  const okRes = res.some(v => {
+    if (v === "hd") {
+      return /\b1366\s*[*x×]\s*768\b/i.test(scrText) && !has2k && !has3k && !has4k;
+    }
+    if (v === "hdplus") {
+      return /\b(?:1440\s*[*x×]\s*900|1600\s*[*x×]\s*900)\b/i.test(scrText) && !has2k && !has3k && !has4k;
+    }
+    if (v === "1920") {
+      const hasFhd = /\b1920\s*[*x×]\s*(?:1080|1200|1280)\b/i.test(scrText);
+      return hasFhd && !has2k && !has3k && !has4k;
+    }
+    if (v === "2560") return has2k;
+    if (v === "3000") return has3k;
+    if (v === "3840") return has4k;
+    return scrText.includes(v);
+  });
+  if (!okRes) return false;
+}
       if (hz.length && !hz.includes(String(parseInt(formatScreenFull(d).hz, 10)))) return false;
       if (tch.length && !tch.some(v => (v === "yes") === (hasTouchScreen(d) || /сенсор|touch/i.test(item.title)))) return false;
       if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
@@ -1321,7 +1494,9 @@ async function loadSheetPhotos() {
     parseCsvRows(await r.text()).forEach(row => {
       const code = String(row[1] || "").trim().toUpperCase();
       const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
-      const old = xmlDataMap.get(code) || {};
+     if (!code || !cell) return;
+const old = xmlDataMap.get(code) || {};
+if (old.photos?.length) return;
       const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
       xmlDataMap.set(code, { ...old, photos });
     });
@@ -1495,6 +1670,16 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     document.getElementById("closeFiltersDrawer").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => { document.querySelectorAll('#mcMultiFilters input:checked').forEach(c => c.checked = false); render(true); });
+   (() => {
+  const box = document.getElementById("sidebarFiltersBox");
+  const drawer = document.getElementById("filterDrawer");
+  const list = document.getElementById("mcMultiFilters");
+  const footer = drawer?.querySelector(".drawer-footer");
+  if (!box || !list || !footer) return;
+  box.appendChild(list);
+  box.appendChild(footer);
+  document.getElementById("openFiltersDrawer")?.remove();
+})();
 
     document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
       item.addEventListener("click", () => {
@@ -1564,11 +1749,42 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     (async () => {
       render();
       await loadXmlData();
+      await loadSheetPhotos();
       await loadFromGoogleSheet();
       render();
       const qCode = new URLSearchParams(location.search).get("code");
       if (qCode) openModal(qCode);
     })();
+    (() => {
+  const sMin = document.getElementById("sideMinPrice"), sMax = document.getElementById("sideMaxPrice");
+  const rMin = document.getElementById("rangeMin"), rMax = document.getElementById("rangeMax");
+  const fill = document.getElementById("priceRangeFill"), okBtn = document.getElementById("sidePriceOk");
+  if (!sMin || !sMax || !rMin || !rMax || !fill) return;
+  const MIN = 6500, MAX = 150000;
+  const paint = () => {
+    const a = Math.max(MIN, Math.min(Number(rMin.value), Number(rMax.value)));
+    const b = Math.min(MAX, Math.max(Number(rMin.value), Number(rMax.value)));
+    fill.style.left = `${((a - MIN) / (MAX - MIN)) * 100}%`;
+    fill.style.right = `${100 - ((b - MIN) / (MAX - MIN)) * 100}%`;
+  };
+  const apply = () => {
+    let a = Math.max(MIN, Math.min(Number(sMin.value) || MIN, MAX));
+    let b = Math.min(MAX, Math.max(Number(sMax.value) || MAX, MIN));
+    if (a > b) [a, b] = [b, a];
+    sMin.value = rMin.value = a;
+    sMax.value = rMax.value = b;
+    minPriceInput.value = a > MIN ? a : "";
+    maxPriceInput.value = b < MAX ? b : "";
+    paint();
+    render(true);
+  };
+  rMin.addEventListener("input", () => { if (+rMin.value > +rMax.value) rMin.value = rMax.value; sMin.value = rMin.value; paint(); });
+  rMax.addEventListener("input", () => { if (+rMax.value < +rMin.value) rMax.value = rMin.value; sMax.value = rMax.value; paint(); });
+  rMin.addEventListener("change", apply);
+  rMax.addEventListener("change", apply);
+  okBtn.addEventListener("click", apply);
+  paint();
+})();
   </script>
   <script data-goatcounter="https://mastercomp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
