@@ -1317,7 +1317,6 @@ async function loadSheetPhotos() {
     parseCsvRows(await r.text()).forEach(row => {
       const code = String(row[1] || "").trim().toUpperCase();
       const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
-      if (!code || !cell) return;
       const old = xmlDataMap.get(code) || {};
       const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
       if (code === "D37") console.log("D37 sheet photos:", photos, "cell:", cell);
