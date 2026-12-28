@@ -1747,9 +1747,11 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     })();
 
     (async () => {
-      render();
-      await loadXmlData();
-      await loadSheetPhotos();
+      countInfo.textContent = "Завантаження ноутбуків...";
+      await Promise.all([
+        loadXmlData(),
+        loadSheetPhotos()
+      ]);
       await loadFromGoogleSheet();
       render();
       const qCode = new URLSearchParams(location.search).get("code");
