@@ -646,9 +646,32 @@
     </aside>
   </div>
 
+  <div class="catalog-layout">
+  <aside class="filters-sidebar" id="filtersSidebar">
+    <div class="filters-sidebar-title">Фільтри</div>
+    <div class="price-filter-box">
+      <div style="font-weight:600; font-size:14px;">Ціна (від 6 500 до 150 000 грн)</div>
+      <div class="price-inputs-row">
+        <input type="number" id="sideMinPrice" value="6500" min="6500" max="150000" step="500">
+        <span>-</span>
+        <input type="number" id="sideMaxPrice" value="150000" min="6500" max="150000" step="500">
+        <button type="button" class="price-ok-btn" id="sidePriceOk">OK</button>
+      </div>
+      <div class="price-range-wrap">
+        <div class="price-range-track"></div>
+        <div class="price-range-fill" id="priceRangeFill"></div>
+        <input type="range" id="rangeMin" min="6500" max="150000" value="6500" step="500">
+        <input type="range" id="rangeMax" min="6500" max="150000" value="150000" step="500">
+      </div>
+    </div>
+  </aside>
+  <main>
+
   <div class="count-info" id="countInfo"></div>
   <div class="grid" id="grid"></div>
   <div class="pagination" id="pagination"></div>
+  </main>
+  </div>
 
   <div class="modal" id="modal">
     <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">&#8249;</button>
@@ -1523,6 +1546,46 @@ if (showVal === "0") continue;
       const qCode = new URLSearchParams(location.search).get("code");
       if (qCode) openModal(qCode);
     })();
+    (function initPriceSlider() {
+  const MIN = 6500, MAX = 150000;
+  const rMin = document.getElementById("rangeMin");
+  const rMax = document.getElementById("rangeMax");
+  const iMin = document.getElementById("sideMinPrice");
+  const iMax = document.getElementById("sideMaxPrice");
+  const fill = document.getElementById("priceRangeFill");
+  const okBtn = document.getElementById("sidePriceOk");
+  if (!rMin || !rMax) return;
+
+  function updateUI() {
+    let v1 = Math.max(MIN, Math.min(MAX, Number(rMin.value)));
+    let v2 = Math.max(MIN, Math.min(MAX, Number(rMax.value)));
+    if (v1 > v2) [v1, v2] = [v2, v1];
+    iMin.value = v1;
+    iMax.value = v2;
+    const p1 = ((v1 - MIN) / (MAX - MIN)) * 100;
+    const p2 = ((v2 - MIN) / (MAX - MIN)) * 100;
+    fill.style.left = p1 + "%";
+    fill.style.width = (p2 - p1) + "%";
+  }
+
+  function applyPrice() {
+    if (typeof minPriceInput !== "undefined" && minPriceInput) minPriceInput.value = iMin.value;
+    if (typeof maxPriceInput !== "undefined" && maxPriceInput) maxPriceInput.value = iMax.value;
+    if (typeof render === "function") render();
+    else if (typeof applyFilters === "function") applyFilters();
+  }
+
+  rMin.addEventListener("input", updateUI);
+  rMax.addEventListener("input", updateUI);
+  rMin.addEventListener("change", applyPrice);
+  rMax.addEventListener("change", applyPrice);
+
+  iMin.addEventListener("input", () => { rMin.value = iMin.value; updateUI(); });
+  iMax.addEventListener("input", () => { rMax.value = iMax.value; updateUI(); });
+  okBtn.addEventListener("click", applyPrice);
+
+  updateUI();
+})();
   </script>
 </body>
 </html>
