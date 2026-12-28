@@ -1309,6 +1309,25 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       });
     }
 
+    const SOURCE_SHEET_URL = "ВСТАВТЕ_ПОСИЛАННЯ";
+async function loadSheetPhotos() {
+  try {
+    const r = await fetch(SOURCE_SHEET_URL, { cache: "no-store" });
+    if (!r.ok) return;
+    parseCsvRows(await r.text()).forEach(row => {
+      const code = String(row[1] || "").trim().toUpperCase();
+      const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
+      if (!code || !cell) return;
+      const old = xmlDataMap.get(code) || {};
+      if (old.photos?.length) return;
+      const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
+      xmlDataMap.set(code, { ...old, photos });
+    });
+  } catch (err) {
+    console.warn("Фото з таблиці не завантажились:", err);
+  }
+}
+
     async function loadXmlData() {
       const ts = Date.now();
       for (const src of [`https://meganotik-xml.remont-pc1151.workers.dev/?t=${ts}`, `${REMOTE_XML_URL}?t=${ts}`]) {
