@@ -1320,6 +1320,7 @@ async function loadSheetPhotos() {
       if (!code || !cell) return;
       const old = xmlDataMap.get(code) || {};
       const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
+      if (code === "D37") console.log("D37 sheet photos:", photos, "cell:", cell);
       xmlDataMap.set(code, { ...old, photos });
     });
   } catch (err) {
