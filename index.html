@@ -1319,7 +1319,6 @@ async function loadSheetPhotos() {
       const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
       const old = xmlDataMap.get(code) || {};
       const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
-      if (code === "D37") console.log("D37 sheet photos:", photos, "cell:", cell);
       xmlDataMap.set(code, { ...old, photos });
     });
   } catch (err) {
