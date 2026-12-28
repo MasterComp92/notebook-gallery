@@ -508,6 +508,9 @@
   padding: 6px 0 !important;
   text-align: center;
 }
+    @media (max-width: 900px) {
+  #openFiltersDrawer { display: inline-flex !important; }
+}
   </style>
 </head>
 <body>
@@ -1680,7 +1683,7 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
   if (!box || !list || !footer) return;
   box.appendChild(list);
   box.appendChild(footer);
-  document.getElementById("openFiltersDrawer")?.remove();
+  // document.getElementById("openFiltersDrawer")?.remove();
 })();
 
     document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
