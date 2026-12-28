@@ -740,9 +740,12 @@
           <label><input type="checkbox" value="16"> 16"</label><label><input type="checkbox" value="17.3"> 17.3"</label>
         </div></details>
         <details class="filter-acc"><summary><span>Роздільна здатність</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="res">
-          <label><input type="checkbox" value="hd"> HD</label><label><input type="checkbox" value="1920"> Full HD</label>
-          <label><input type="checkbox" value="2560"> 2K</label><label><input type="checkbox" value="3840"> 4K</label>
-        </div></details>
+            <label><input type="checkbox" value="hd"> HD (1366×768)</label>
+            <label><input type="checkbox" value="1920"> Full HD</label>
+            <label><input type="checkbox" value="2560"> 2K</label>
+            <label><input type="checkbox" value="3000"> 3K</label>
+            <label><input type="checkbox" value="3840"> 4K</label>
+          </div></details>
         <details class="filter-acc"><summary><span>Гц</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="hz">
           <label><input type="checkbox" value="60"> 60</label><label><input type="checkbox" value="120"> 120</label>
           <label><input type="checkbox" value="144"> 144</label><label><input type="checkbox" value="165"> 165</label>
@@ -1144,15 +1147,24 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
 }
       if (res.length) {
   const scrText = `${d.screen || ""} ${d.res || ""}`.toLowerCase();
+  const has3k = /\b(?:3k|2880\s*[*x×]\s*1800|3000\s*[*x×]\s*2000|3072\s*[*x×]\s*1920|3200\s*[*x×]\s*(?:1800|2000))\b/i.test(scrText);
+  const has4k = /\b(?:4k|uhd|3840\s*[*x×]\s*(?:2160|2400)|4096\s*[*x×]\s*2160)\b/i.test(scrText);
+  const has2k = /\b(?:2k|qhd|wqhd|2560\s*[*x×]\s*(?:1440|1600|1080)|2256\s*[*x×]\s*1504|2496\s*[*x×]\s*1664)\b/i.test(scrText) && !has3k && !has4k;
+
   const okRes = res.some(v => {
-    if (v === "hd") return /\b1366\s*[*x×]\s*768\b/i.test(scrText);
+    if (v === "hd") {
+      return /\b1366\s*[*x×]\s*768\b/i.test(scrText) && !has2k && !has3k && !has4k;
+    }
+    if (v === "hdplus") {
+      return /\b(?:1440\s*[*x×]\s*900|1600\s*[*x×]\s*900)\b/i.test(scrText) && !has2k && !has3k && !has4k;
+    }
     if (v === "1920") {
-  const hasRealFhd = /\b1920\s*[*x×]\s*(?:1080|1200)\b/i.test(scrText);
-  const hasHigherRes = /\b(?:2k|qhd|wqhd|4k|uhd|2560|2880|3072|3200|3840)\b/i.test(scrText);
-  return hasRealFhd && !hasHigherRes;
-}
-    if (v === "2560") return /\b(2k|qhd|wqhd|2560\s*[*x×]\s*1440|2560\s*[*x×]\s*1600)\b/i.test(scrText);
-    if (v === "3840") return /\b(4k|uhd|3840\s*[*x×]\s*2160|3840\s*[*x×]\s*2400)\b/i.test(scrText);
+      const hasFhd = /\b1920\s*[*x×]\s*(?:1080|1200|1280)\b/i.test(scrText);
+      return hasFhd && !has2k && !has3k && !has4k;
+    }
+    if (v === "2560") return has2k;
+    if (v === "3000") return has3k;
+    if (v === "3840") return has4k;
     return scrText.includes(v);
   });
   if (!okRes) return false;
