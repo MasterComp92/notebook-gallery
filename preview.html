@@ -421,6 +421,18 @@
     .filters-sidebar-title{text-transform:none !important}
 .filters-sidebar .drawer-list{padding:0;gap:6px;overflow:visible;max-height:none}
 .filters-sidebar .drawer-footer{padding:12px 0 0;border-top:1px solid var(--border);margin-top:10px}
+    .catalog-layout .grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.catalog-layout .card,.catalog-layout .card *{min-width:0;box-sizing:border-box}
+.catalog-layout .card-actions,.catalog-layout .card-btns{display:flex;gap:8px;flex-wrap:wrap}
+.catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 0;min-width:0;white-space:nowrap}
+@media(max-width:900px){.catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){.catalog-layout .grid{grid-template-columns:1fr}.catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 100%}}
+    .catalog-layout .card{overflow:hidden}
+.catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:6px !important;width:100%}
+.catalog-layout .card-actions > *,.catalog-layout .card-btns > *,.catalog-layout .card-footer > *{width:100% !important;min-width:0 !important;max-width:100% !important;padding:7px 6px !important;font-size:12px !important;white-space:nowrap}
+@media(max-width:520px){
+  .catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{grid-template-columns:1fr !important}
+}
   </style>
 </head>
 <body>
@@ -679,22 +691,23 @@
 
   <div class="catalog-layout">
   <aside class="filters-sidebar" aria-label="Бокові фільтри">
-    <div class="filters-sidebar-title">Фільтри</div>
-   <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:4px;">
-      <span>ціна від: <strong style="color:var(--text);">6 500</strong></span>
-      <span>ціна до: <strong style="color:var(--text);">150 000</strong></span>
+    <div class="price-box">
+      <div class="price-box-title">Ціна від — Ціна до</div>
+      <div class="price-inputs-row">
+        <input id="sideMinPrice" type="number" min="6500" max="150000" value="6500" />
+        <span>—</span>
+        <input id="sideMaxPrice" type="number" min="6500" max="150000" value="150000" />
+        <button id="sidePriceOk" class="price-ok-btn" type="button">OK</button>
+      </div>
+      <div class="price-slider-wrap">
+        <div class="price-range-track"></div>
+        <div class="price-range-fill" id="priceRangeFill"></div>
+        <input id="rangeMin" type="range" min="6500" max="150000" step="500" value="6500" />
+        <input id="rangeMax" type="range" min="6500" max="150000" step="500" value="150000" />
+      </div>
     </div>
-    <div class="price-inputs-row">
-      <input id="sideMinPrice" type="number" min="6500" max="150000" value="6500" />
-      <span>—</span>
-      <input id="sideMaxPrice" type="number" min="6500" max="150000" value="150000" />
-      <button id="sidePriceOk" class="price-ok-btn" type="button">OK</button>
-    </div>
-    <div class="price-slider-wrap">
-      <div class="price-range-track"></div>
-      <div class="price-range-fill" id="priceRangeFill"></div>
-      <input id="rangeMin" type="range" min="6500" max="150000" step="500" value="6500" />
-      <input id="rangeMax" type="range" min="6500" max="150000" step="500" value="150000" />
+    <div class="filters-box" id="sidebarFiltersBox">
+      <div class="filters-box-head">Фільтри</div>
     </div>
   </aside>
   <main>
@@ -1537,14 +1550,14 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     document.getElementById("closeFiltersDrawer").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => { document.querySelectorAll('#mcMultiFilters input:checked').forEach(c => c.checked = false); render(true); });
-    (() => {
-  const sidebar = document.querySelector(".filters-sidebar");
+   (() => {
+  const box = document.getElementById("sidebarFiltersBox");
   const drawer = document.getElementById("filterDrawer");
   const list = document.getElementById("mcMultiFilters");
   const footer = drawer?.querySelector(".drawer-footer");
-  if (!sidebar || !list || !footer) return;
-  sidebar.appendChild(list);
-  sidebar.appendChild(footer);
+  if (!box || !list || !footer) return;
+  box.appendChild(list);
+  box.appendChild(footer);
   document.getElementById("openFiltersDrawer")?.remove();
 })();
 
