@@ -443,8 +443,38 @@
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
 }
-    .price-box-title { display: none; }
 .price-inputs-row input::placeholder { color: var(--muted); font-size: 11.5px; }
+    .filters-sidebar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.price-box,
+.filters-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.price-box-title {
+  display: block !important;
+  text-align: center !important;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-2);
+  margin-bottom: 8px;
+}
+.filters-box-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
   </style>
 </head>
 <body>
@@ -706,8 +736,8 @@
     <div class="price-box">
       <div class="price-box-title">Ціна від — Ціна до</div>
       <div class="price-inputs-row">
-        <input id="sideMinPrice" type="number" min="6500" max="150 000" value="6 500" placeholder="Ціна від" aria-label="Ціна від" />
-        <input id="sideMaxPrice" type="number" min="6500" max="15 0000" value="15 0000" placeholder="Ціна до" aria-label="Ціна до" />
+        <input id="sideMinPrice" type="number" min="6500" max="150000" value="6500" placeholder="Ціна від" aria-label="Ціна від" />
+        <input id="sideMaxPrice" type="number" min="6500" max="150000" value="150000" placeholder="Ціна до" aria-label="Ціна до" />
         <button id="sidePriceOk" class="price-ok-btn" type="button">OK</button>
       </div>
       <div class="price-slider-wrap">
