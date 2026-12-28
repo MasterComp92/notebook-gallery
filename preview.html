@@ -418,6 +418,9 @@
 .catalog-layout .grid,.catalog-layout .count-info,.catalog-layout .pagination{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 .catalog-layout .grid{margin-top:8px}
 @media(max-width:900px){.catalog-layout{grid-template-columns:1fr;padding:0 10px}.filters-sidebar{position:static}}
+    .filters-sidebar-title{text-transform:none !important}
+.filters-sidebar .drawer-list{padding:0;gap:6px;overflow:visible;max-height:none}
+.filters-sidebar .drawer-footer{padding:12px 0 0;border-top:1px solid var(--border);margin-top:10px}
   </style>
 </head>
 <body>
@@ -677,7 +680,7 @@
   <div class="catalog-layout">
   <aside class="filters-sidebar" aria-label="Бокові фільтри">
     <div class="filters-sidebar-title">Фільтри</div>
-    <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">Ціна (від 6 500 до 150 000 грн)</div>
+   <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">Ціна від — Ціна до</div>
     <div class="price-inputs-row">
       <input id="sideMinPrice" type="number" min="6500" max="150000" value="6500" />
       <span>—</span>
@@ -1531,6 +1534,16 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     document.getElementById("closeFiltersDrawer").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     document.getElementById("applyDrawerBtn").addEventListener("click", () => { render(true); drawerBackdrop.classList.remove("open"); });
     document.getElementById("resetDrawerBtn").addEventListener("click", () => { document.querySelectorAll('#mcMultiFilters input:checked').forEach(c => c.checked = false); render(true); });
+    (() => {
+  const sidebar = document.querySelector(".filters-sidebar");
+  const drawer = document.getElementById("filterDrawer");
+  const list = document.getElementById("mcMultiFilters");
+  const footer = drawer?.querySelector(".drawer-footer");
+  if (!sidebar || !list || !footer) return;
+  sidebar.appendChild(list);
+  sidebar.appendChild(footer);
+  document.getElementById("openFiltersDrawer")?.remove();
+})();
 
     document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
       item.addEventListener("click", () => {
