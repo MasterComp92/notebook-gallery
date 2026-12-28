@@ -1681,9 +1681,10 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
   const list = document.getElementById("mcMultiFilters");
   const footer = drawer?.querySelector(".drawer-footer");
   if (!box || !list || !footer) return;
-  box.appendChild(list);
-  box.appendChild(footer);
-  // document.getElementById("openFiltersDrawer")?.remove();
+ if (window.innerWidth > 900) {
+    box.appendChild(list);
+    box.appendChild(footer);
+  }
 })();
 
     document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
