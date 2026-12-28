@@ -1146,7 +1146,11 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   const scrText = `${d.screen || ""} ${d.res || ""}`.toLowerCase();
   const okRes = res.some(v => {
     if (v === "hd") return /\b1366\s*[*x×]\s*768\b/i.test(scrText);
-    if (v === "1920") return /\b(full\s*hd|fhd|1920\s*[*x×]\s*1080|1920\s*[*x×]\s*1200)\b/i.test(scrText);
+    if (v === "1920") {
+  const hasRealFhd = /\b1920\s*[*x×]\s*(?:1080|1200)\b/i.test(scrText);
+  const hasHigherRes = /\b(?:2k|qhd|wqhd|4k|uhd|2560|2880|3072|3200|3840)\b/i.test(scrText);
+  return hasRealFhd && !hasHigherRes;
+}
     if (v === "2560") return /\b(2k|qhd|wqhd|2560\s*[*x×]\s*1440|2560\s*[*x×]\s*1600)\b/i.test(scrText);
     if (v === "3840") return /\b(4k|uhd|3840\s*[*x×]\s*2160|3840\s*[*x×]\s*2400)\b/i.test(scrText);
     return scrText.includes(v);
