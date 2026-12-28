@@ -1142,7 +1142,17 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
   return target === 17.3 ? Math.abs(diag - 17.3) < 0.2 : diag === target;
 })) return false;
 }
-      if (res.length && !res.some(v => text.includes(v))) return false;
+      if (res.length) {
+  const scrText = `${d.screen || ""} ${d.res || ""}`.toLowerCase();
+  const okRes = res.some(v => {
+    if (v === "hd") return /\b1366\s*[*x×]\s*768\b/i.test(scrText);
+    if (v === "1920") return /\b(full\s*hd|fhd|1920\s*[*x×]\s*1080|1920\s*[*x×]\s*1200)\b/i.test(scrText);
+    if (v === "2560") return /\b(2k|qhd|wqhd|2560\s*[*x×]\s*1440|2560\s*[*x×]\s*1600)\b/i.test(scrText);
+    if (v === "3840") return /\b(4k|uhd|3840\s*[*x×]\s*2160|3840\s*[*x×]\s*2400)\b/i.test(scrText);
+    return scrText.includes(v);
+  });
+  if (!okRes) return false;
+}
       if (hz.length && !hz.includes(String(parseInt(formatScreenFull(d).hz, 10)))) return false;
       if (tch.length && !tch.some(v => (v === "yes") === (hasTouchScreen(d) || /сенсор|touch/i.test(item.title)))) return false;
       if (bl.length && !bl.some(v => (v === "yes") === /^(так|\+|yes)$/i.test(String(d.backlight || "").trim()))) return false;
