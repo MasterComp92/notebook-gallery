@@ -1417,7 +1417,9 @@ async function loadSheetPhotos() {
     parseCsvRows(await r.text()).forEach(row => {
       const code = String(row[1] || "").trim().toUpperCase();
       const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
-      const old = xmlDataMap.get(code) || {};
+     if (!code || !cell) return;
+const old = xmlDataMap.get(code) || {};
+if (old.photos?.length) return;
       const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
       xmlDataMap.set(code, { ...old, photos });
     });
@@ -1670,6 +1672,7 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     (async () => {
       render();
       await loadXmlData();
+      await loadSheetPhotos();
       await loadFromGoogleSheet();
       render();
       const qCode = new URLSearchParams(location.search).get("code");
