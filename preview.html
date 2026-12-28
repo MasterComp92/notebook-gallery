@@ -390,6 +390,34 @@
       .modal-switch { top: auto; bottom: 12px; transform: none; width: 42px; height: 42px; border-radius: 50%; font-size: 20px; }
       .detail-row { grid-template-columns: 105px 1fr; gap: 6px; font-size: 12px; }
     }
+    .mc-top-title {
+  font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #fff;
+  padding: 9px 26px; border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border: 1px solid #bae6fd; box-shadow: 0 0 18px rgba(56,189,248,0.45);
+  text-shadow: 0 1px 3px rgba(2,6,23,0.5);
+}
+@media (max-width: 768px) {
+  .mc-top-title { font-size: 15px; padding: 7px 14px; }
+}
+.search-box input[type="search"] { border: 1.5px solid #38bdf8; }
+.search-box input[type="search"]::placeholder { color: var(--text); opacity: 0.85; }
+.search-box-ico { color: var(--accent-2); }
+    .catalog-layout{max-width:1440px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.filters-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;position:sticky;top:calc(var(--header-h,64px) + 12px)}
+.filters-sidebar-title{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);color:var(--accent-2)}
+.price-inputs-row{display:flex;align-items:center;gap:6px;margin:8px 0 12px}
+.price-inputs-row input{width:84px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:13px}
+.price-ok-btn{padding:6px 12px;border-radius:8px;border:none;background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%);color:#fff;font-weight:700;cursor:pointer}
+.price-slider-wrap{position:relative;height:22px;display:flex;align-items:center}
+.price-range-track,.price-range-fill{position:absolute;height:4px;border-radius:4px}
+.price-range-track{left:0;right:0;background:var(--border)}
+.price-range-fill{background:#38bdf8}
+.price-slider-wrap input[type="range"]{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;pointer-events:none;-webkit-appearance:none;background:transparent}
+.price-slider-wrap input[type="range"]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid #38bdf8;cursor:pointer}
+.catalog-layout .grid,.catalog-layout .count-info,.catalog-layout .pagination{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.catalog-layout .grid{margin-top:8px}
+@media(max-width:900px){.catalog-layout{grid-template-columns:1fr;padding:0 10px}.filters-sidebar{position:static}}
   </style>
 </head>
 <body>
@@ -402,7 +430,7 @@
         <span class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>
         </span>
-        <a class="brand-title" href="?" style="text-decoration:none">MasterComp</a>
+        <a class="brand-title" href="./" style="text-decoration:none">MasterComp</a>
         <span class="mc-santa-wrap" aria-hidden="true">
           <span>🎅</span><span>🎁</span><span>🎁</span>
         </span>
@@ -490,7 +518,7 @@
 
           <div class="tasks-wrap" id="tasksWrap">
             <button id="tasksToggle" class="tool-btn tasks-btn" type="button" aria-expanded="false">
-              <span id="tasksLabel">Підібрати під задачі</span>
+              <span id="tasksLabel">Підібрати під свої задачі</span>
               <span>&#9662;</span>
             </button>
             <div class="tasks-menu" id="tasksMenu">
@@ -647,22 +675,20 @@
   </div>
 
   <div class="catalog-layout">
-  <aside class="filters-sidebar" id="filtersSidebar">
+  <aside class="filters-sidebar" aria-label="Бокові фільтри">
     <div class="filters-sidebar-title">Фільтри</div>
-    <div class="price-filter-box">
-      <div style="font-weight:600; font-size:14px;">Ціна (від 6 500 до 150 000 грн)</div>
-      <div class="price-inputs-row">
-        <input type="number" id="sideMinPrice" value="6500" min="6500" max="150000" step="500">
-        <span>-</span>
-        <input type="number" id="sideMaxPrice" value="150000" min="6500" max="150000" step="500">
-        <button type="button" class="price-ok-btn" id="sidePriceOk">OK</button>
-      </div>
-      <div class="price-range-wrap">
-        <div class="price-range-track"></div>
-        <div class="price-range-fill" id="priceRangeFill"></div>
-        <input type="range" id="rangeMin" min="6500" max="150000" value="6500" step="500">
-        <input type="range" id="rangeMax" min="6500" max="150000" value="150000" step="500">
-      </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px;">Ціна (від 6 500 до 150 000 грн)</div>
+    <div class="price-inputs-row">
+      <input id="sideMinPrice" type="number" min="6500" max="150000" value="6500" />
+      <span>—</span>
+      <input id="sideMaxPrice" type="number" min="6500" max="150000" value="150000" />
+      <button id="sidePriceOk" class="price-ok-btn" type="button">OK</button>
+    </div>
+    <div class="price-slider-wrap">
+      <div class="price-range-track"></div>
+      <div class="price-range-fill" id="priceRangeFill"></div>
+      <input id="rangeMin" type="range" min="6500" max="150000" step="500" value="6500" />
+      <input id="rangeMax" type="range" min="6500" max="150000" step="500" value="150000" />
     </div>
   </aside>
   <main>
@@ -671,7 +697,7 @@
   <div class="grid" id="grid"></div>
   <div class="pagination" id="pagination"></div>
   </main>
-  </div>
+  </div> 
 
   <div class="modal" id="modal">
     <button id="modalPrevLaptop" class="modal-switch modal-switch-prev" type="button">&#8249;</button>
@@ -979,8 +1005,8 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
     if (task === "study" && !(ramGb <= 8 && ssdGb <= 256 && maxVram <= 2 && isSimpleGpu)) return false;
     if (task === "office" && !(ramGb >= 16 && ramGb <= 32 && ssdGb >= 512 && ssdGb <= 1024 && maxVram <= 4 && isSimpleGpu && !/\b(legion|rog|tuf|nitro|predator|omen|victus|katana|cyborg|stealth|raider|alienware|loq|g5|g15)\b/i.test(t))) return false;
     if (task === "portable" && !(diag > 0 && diag <= 14.2)) return false;
-    if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]|core\s*ultra/i.test(t))) return false;
-    if (task === "gaming" && (!hasDed || !isGamingGpu)) return false;
+    if (task === "photo_video_3d" && !(hasStrongGpu || /macbook\s*pro|ryzen\s*[79]/i.test(t))) return false;
+    if (task === "gaming" && !gpus.some(g => /geforce\s*rtx/i.test(g.name))) return false;
   }
   return true;
 }
@@ -1015,7 +1041,11 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (stg.length && !stg.some(v => String(d.storage || "").toLowerCase().includes(v))) return false;
      if (scr.length) {
   const diag = parseFloat(formatScreenFull(d).text.replace(",", "."));
-  if (!scr.some(v => Number(v) === diag)) return false;
+  if (!scr.some(v => {
+  const target = parseFloat(String(v).replace(",", "."));
+  if (Number.isNaN(target) || Number.isNaN(diag)) return false;
+  return target === 17.3 ? Math.abs(diag - 17.3) < 0.2 : diag === target;
+})) return false;
 }
       if (res.length && !res.some(v => text.includes(v))) return false;
       if (hz.length && !hz.includes(String(parseInt(formatScreenFull(d).hz, 10)))) return false;
@@ -1040,7 +1070,7 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (cpu) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.cpu}</span><span class="spec-val">${cpu}</span></div>`);
       const ram = getResolvedRamText(item);
       if (ram) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.ram}</span><span class="spec-val">${ram}</span></div>`);
-      if (d.storage) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.storage}</span><span class="spec-val">${d.storage}</span></div>`);
+     if (d.storage) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.storage}</span><div class="spec-val">${formatStorageLinesHtml(d.storage)}</div></div>`);
       const gpus = splitGpuList(d);
       if (gpus.length) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.gpu}</span><div class="spec-val gpu-stack">${formatGpuLinesHtml(gpus)}</div></div>`);
       return rows.join("");
@@ -1319,6 +1349,23 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       });
     }
 
+    const SOURCE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1iRY31vht6Gu_1TYvszz7FVb8S_KMVaxqGEqPiOAHPrY/export?format=csv&gid=1602299066";
+async function loadSheetPhotos() {
+  try {
+    const r = await fetch(SOURCE_SHEET_URL, { cache: "no-store" });
+    if (!r.ok) return;
+    parseCsvRows(await r.text()).forEach(row => {
+      const code = String(row[1] || "").trim().toUpperCase();
+      const cell = row.find(c => c.startsWith("https://meganotik.com/image/"));
+      const old = xmlDataMap.get(code) || {};
+      const photos = filterOutPaperBlank(cell.split("|").slice(1)).map(u => encodeURI(u));
+      xmlDataMap.set(code, { ...old, photos });
+    });
+  } catch (err) {
+    console.warn("Фото з таблиці не завантажились:", err);
+  }
+}
+
     async function loadXmlData() {
       const ts = Date.now();
       for (const src of [`https://meganotik-xml.remont-pc1151.workers.dev/?t=${ts}`, `${REMOTE_XML_URL}?t=${ts}`]) {
@@ -1452,12 +1499,24 @@ if (showVal === "0") continue;
     document.addEventListener("click", () => closeAll());
 
     const syncTasksLabel = () => {
-      const n = selectedTasks.size;
-      tasksLabel.textContent = n ? `Задачі (${n})` : "Обрати під свої задачі";
-    };
-    document.getElementById("tasksClearBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); });
-    document.getElementById("tasksResetFooterBtn").addEventListener("click", () => { tasksList.querySelectorAll("input").forEach(c => c.checked = false); selectedTasks.clear(); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
-    document.getElementById("tasksApplyBtn").addEventListener("click", () => { selectedTasks.clear(); tasksList.querySelectorAll("input:checked").forEach(c => selectedTasks.add(c.value)); syncTasksLabel(); render(true); tasksMenu.classList.remove("open"); });
+  const n = selectedTasks.size;
+  tasksLabel.textContent = "Підібрати під свої задачі" + (n ? ` (${n})` : "");
+};
+const applyTasks = () => {
+  selectedTasks.clear();
+  tasksList.querySelectorAll("input:checked").forEach(c => selectedTasks.add(c.value));
+  syncTasksLabel();
+  render(true);
+};
+const clearTasks = () => {
+  tasksList.querySelectorAll("input").forEach(c => c.checked = false);
+  applyTasks();
+};
+tasksMenu.addEventListener("click", e => e.stopPropagation());
+tasksList.addEventListener("change", applyTasks);
+document.getElementById("tasksClearBtn").addEventListener("click", clearTasks);
+document.getElementById("tasksResetFooterBtn").addEventListener("click", clearTasks);
+document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMenu.classList.remove("open"));
 
     brandMenu.addEventListener("click", e => { const b = e.target.closest(".brand-option"); if (!b) return; selectedBrand = b.dataset.brand; brandLabel.textContent = selectedBrand === "all" ? "Усі бренди" : `Бренд: ${selectedBrand}`; brandMenu.querySelectorAll(".brand-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
     sortMenu.addEventListener("click", e => { const b = e.target.closest(".sort-option"); if (!b) return; currentSort = b.dataset.sort; sortLabel.textContent = b.textContent.trim(); sortMenu.querySelectorAll(".sort-option").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(true); });
@@ -1546,46 +1605,37 @@ if (showVal === "0") continue;
       const qCode = new URLSearchParams(location.search).get("code");
       if (qCode) openModal(qCode);
     })();
-    (function initPriceSlider() {
+    (() => {
+  const sMin = document.getElementById("sideMinPrice"), sMax = document.getElementById("sideMaxPrice");
+  const rMin = document.getElementById("rangeMin"), rMax = document.getElementById("rangeMax");
+  const fill = document.getElementById("priceRangeFill"), okBtn = document.getElementById("sidePriceOk");
+  if (!sMin || !sMax || !rMin || !rMax || !fill) return;
   const MIN = 6500, MAX = 150000;
-  const rMin = document.getElementById("rangeMin");
-  const rMax = document.getElementById("rangeMax");
-  const iMin = document.getElementById("sideMinPrice");
-  const iMax = document.getElementById("sideMaxPrice");
-  const fill = document.getElementById("priceRangeFill");
-  const okBtn = document.getElementById("sidePriceOk");
-  if (!rMin || !rMax) return;
-
-  function updateUI() {
-    let v1 = Math.max(MIN, Math.min(MAX, Number(rMin.value)));
-    let v2 = Math.max(MIN, Math.min(MAX, Number(rMax.value)));
-    if (v1 > v2) [v1, v2] = [v2, v1];
-    iMin.value = v1;
-    iMax.value = v2;
-    const p1 = ((v1 - MIN) / (MAX - MIN)) * 100;
-    const p2 = ((v2 - MIN) / (MAX - MIN)) * 100;
-    fill.style.left = p1 + "%";
-    fill.style.width = (p2 - p1) + "%";
-  }
-
-  function applyPrice() {
-    if (typeof minPriceInput !== "undefined" && minPriceInput) minPriceInput.value = iMin.value;
-    if (typeof maxPriceInput !== "undefined" && maxPriceInput) maxPriceInput.value = iMax.value;
-    if (typeof render === "function") render();
-    else if (typeof applyFilters === "function") applyFilters();
-  }
-
-  rMin.addEventListener("input", updateUI);
-  rMax.addEventListener("input", updateUI);
-  rMin.addEventListener("change", applyPrice);
-  rMax.addEventListener("change", applyPrice);
-
-  iMin.addEventListener("input", () => { rMin.value = iMin.value; updateUI(); });
-  iMax.addEventListener("input", () => { rMax.value = iMax.value; updateUI(); });
-  okBtn.addEventListener("click", applyPrice);
-
-  updateUI();
+  const paint = () => {
+    const a = Math.max(MIN, Math.min(Number(rMin.value), Number(rMax.value)));
+    const b = Math.min(MAX, Math.max(Number(rMin.value), Number(rMax.value)));
+    fill.style.left = `${((a - MIN) / (MAX - MIN)) * 100}%`;
+    fill.style.right = `${100 - ((b - MIN) / (MAX - MIN)) * 100}%`;
+  };
+  const apply = () => {
+    let a = Math.max(MIN, Math.min(Number(sMin.value) || MIN, MAX));
+    let b = Math.min(MAX, Math.max(Number(sMax.value) || MAX, MIN));
+    if (a > b) [a, b] = [b, a];
+    sMin.value = rMin.value = a;
+    sMax.value = rMax.value = b;
+    minPriceInput.value = a > MIN ? a : "";
+    maxPriceInput.value = b < MAX ? b : "";
+    paint();
+    render(true);
+  };
+  rMin.addEventListener("input", () => { if (+rMin.value > +rMax.value) rMin.value = rMax.value; sMin.value = rMin.value; paint(); });
+  rMax.addEventListener("input", () => { if (+rMax.value < +rMin.value) rMax.value = rMin.value; sMax.value = rMax.value; paint(); });
+  rMin.addEventListener("change", apply);
+  rMax.addEventListener("change", apply);
+  okBtn.addEventListener("click", apply);
+  paint();
 })();
   </script>
+  <script data-goatcounter="https://mastercomp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
