@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-28T07:46:20.552Z",
-  "totalItems": 99,
-  "totalPhotos": 619,
+  "updatedAt": "2026-12-28T18:38:36.778Z",
+  "totalItems": 100,
+  "totalPhotos": 625,
   "items": [
     {
       "offerId": "99999982",
@@ -588,6 +588,22 @@
         "https://meganotik.com/image/catalog/notebook/U4419%20Dell%20Latitude%207430/PXL_20260829_115733093.jpg",
         "https://meganotik.com/image/catalog/notebook/U4419%20Dell%20Latitude%207430/PXL_20260829_115825705.jpg",
         "https://meganotik.com/image/catalog/notebook/U4419%20Dell%20Latitude%207430/PXL_20260829_115825715.jpg"
+      ]
+    },
+    {
+      "offerId": "99999688",
+      "code": "U4224",
+      "title": "Мобільна робоча станція HP zBook 15 G5 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I7 - 8850H | 256GB SSD | 16GB",
+      "vendor": "HP",
+      "price": 18000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094511638.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094549864.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094611849.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094659461.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094730086.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4224%20HP%20zBook%2015%20G5/PXL_20260905_094806314.jpg"
       ]
     },
     {
