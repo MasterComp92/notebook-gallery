@@ -1005,7 +1005,11 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       if (stg.length && !stg.some(v => String(d.storage || "").toLowerCase().includes(v))) return false;
      if (scr.length) {
   const diag = parseFloat(formatScreenFull(d).text.replace(",", "."));
-  if (!scr.some(v => Number(v) === diag)) return false;
+  if (!scr.some(v => {
+  const target = parseFloat(String(v).replace(",", "."));
+  if (Number.isNaN(target) || Number.isNaN(diag)) return false;
+  return target === 17.3 ? Math.abs(diag - 17.3) < 0.2 : diag === target;
+})) return false;
 }
       if (res.length && !res.some(v => text.includes(v))) return false;
       if (hz.length && !hz.includes(String(parseInt(formatScreenFull(d).hz, 10)))) return false;
