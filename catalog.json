@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-29T02:11:56.848Z",
-  "totalItems": 100,
-  "totalPhotos": 625,
+  "updatedAt": "2026-12-29T10:29:33.015Z",
+  "totalItems": 106,
+  "totalPhotos": 659,
   "items": [
     {
       "offerId": "99999982",
@@ -1626,6 +1626,100 @@
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_174704998.jpg",
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_174738675.jpg",
         "https://meganotik.com/image/catalog/notebook/U4704%20Dell%20Precision%207770/PXL_20261127_175209823.jpg"
+      ]
+    },
+    {
+      "offerId": "99999412",
+      "code": "Sh919",
+      "title": "Мобільна робоча станція HP zBook 15u G6 | AMD Radeon Pro WX3200 4 GB | 15,6\" | Intel I5 - 8265U | 256GB SSD | 8GB",
+      "vendor": "HP",
+      "price": 15000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh919%20HP%20zBook%2015u%20G6/PXL_20261223_131423911.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh919%20HP%20zBook%2015u%20G6/PXL_20261223_131508777.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh919%20HP%20zBook%2015u%20G6/PXL_20261223_131609544.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh919%20HP%20zBook%2015u%20G6/PXL_20261223_131745849.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh919%20HP%20zBook%2015u%20G6/PXL_20261223_131829760.jpg"
+      ]
+    },
+    {
+      "offerId": "99999411",
+      "code": "D37",
+      "title": "Ноутбук Lenovo Slim 7 ProX 14ARH7 | Nvidia GeForce RTX 3050 4 GB | 14,5\" | AMD Ryzen 9 - 6900HS | 1TB SSD | 32GB",
+      "vendor": "Lenovo",
+      "price": 36000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163509866.jpg",
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163539100.jpg",
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163618124.jpg",
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163712785.jpg",
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163740002.jpg",
+        "https://meganotik.com/image/catalog/notebook/D37%20Lenovo%20Slim%207ProX%2014ARH7/PXL_20250717_163834872.jpg"
+      ]
+    },
+    {
+      "offerId": "99999410",
+      "code": "U4714",
+      "title": "Ноутбук Asus ExpertBook P3540FA | 15,6\" | Intel I7 - 8565U | 512GB SSD | 16GB",
+      "vendor": "Asus",
+      "price": 15000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4714%20Asus%20ExpertBook%20P3540FA/PXL_20261224_093548876.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4714%20Asus%20ExpertBook%20P3540FA/PXL_20261224_093632760.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4714%20Asus%20ExpertBook%20P3540FA/PXL_20261224_093653237.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4714%20Asus%20ExpertBook%20P3540FA/PXL_20261224_093734207.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4714%20Asus%20ExpertBook%20P3540FA/PXL_20261224_093817133.jpg"
+      ]
+    },
+    {
+      "offerId": "99999409",
+      "code": "U4427",
+      "title": "Захищений ноутбук Dell Latitude Rugged 5414 | 14\" | Intel I5 - 6300U | 240GB SSD | 8GB",
+      "vendor": "Dell",
+      "price": 14000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095210476.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095308090.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095350728.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095502627.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095608156.jpg",
+        "https://meganotik.com/image/catalog/notebook/U4427%20Dell%20Latitude%20Rugged%205414/PXL_20261224_095723722.jpg"
+      ]
+    },
+    {
+      "offerId": "99999408",
+      "code": "Sh928",
+      "title": "Мобільна робоча станція HP zBook 17 G4 | Nvidia Quadro P4000 8 GB | 17,3\" | Intel I7 - 7820HQ | 512GB SSD | 32GB",
+      "vendor": "HP",
+      "price": 24000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_100844121.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_100929491.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_101025874.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_101135463.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_101343134.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh928%20HP%20zBook%2017%20G4/PXL_20261224_101444709.jpg"
+      ]
+    },
+    {
+      "offerId": "99999407",
+      "code": "Sh918",
+      "title": "Мобільна робоча станція Dell Precision 7540 | Nvidia Quadro RTX 3000 6 GB | 15,6\" | Intel I7 - 9850H | 1TB SSD | 32GB",
+      "vendor": "Dell",
+      "price": 33000,
+      "currency": "UAH",
+      "photos": [
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103423880.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103454534.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103519104.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103557973.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103622175.jpg",
+        "https://meganotik.com/image/catalog/notebook/Sh918%20Dell%20Precision%207540/PXL_20261224_103740484.jpg"
       ]
     }
   ]
