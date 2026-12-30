@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T07:39:20.652Z",
-  "totalItems": 99,
-  "totalPhotos": 616,
+  "updatedAt": "2026-12-30T15:49:16.453Z",
+  "totalItems": 95,
+  "totalPhotos": 590,
   "items": [
     {
       "offerId": "99999982",
@@ -919,22 +919,6 @@
       ]
     },
     {
-      "offerId": "99999427",
-      "code": "U4733",
-      "title": "Мобільна робоча станція Dell Precision 7530 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I5 - 8300H | 512GB SSD | 32GB",
-      "vendor": "Dell",
-      "price": 21000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_135601194.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_135658828.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_135737536.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_135814046.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_135928669.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4733%20Dell%20Precision%207530/PXL_20261221_140012945.jpg"
-      ]
-    },
-    {
       "offerId": "99999546",
       "code": "U4665",
       "title": "Ноутбук Dell Latitude 5540 | 15,6\" | Intel I7 - 1365U | 256GB SSD | 8GB",
@@ -1255,22 +1239,6 @@
       ]
     },
     {
-      "offerId": "99999516",
-      "code": "Sh865",
-      "title": "Мобільна робоча станція Dell Precision 5750 | Nvidia Quadro RTX 3000 6 GB | 17\" | Intel I7 - 10750H | 512GB SSD | 32GB",
-      "vendor": "Dell",
-      "price": 33000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_164958365.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_165105285.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_165146620.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_165238317.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_165404231.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh865%20Dell%20Precision%205750/PXL_20261125_165516849.jpg"
-      ]
-    },
-    {
       "offerId": "99999469",
       "code": "Sh866",
       "title": "Ноутбук Dell Latitude 5455 | 14\" | Snapdragon XPlus - X1P64100 | 512GB SSD | 16GB",
@@ -1381,24 +1349,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh839%20MSI%20GS66%20Stealth%2011UE/PXL_20261222_174514987.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh839%20MSI%20GS66%20Stealth%2011UE/PXL_20261222_174621036.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh839%20MSI%20GS66%20Stealth%2011UE/PXL_20261222_174703262.jpg"
-      ]
-    },
-    {
-      "offerId": "99999430",
-      "code": "Sh909",
-      "title": "Ігровий ноутбук MSI GS66 Stealth 11UE | Nvidia GeForce RTX 3060 6 GB | 15,6\" | Intel I7 - 11800H | 1TB SSD | 16GB",
-      "vendor": "MSI",
-      "price": 39000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153531856.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153620877.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153659101.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153756510.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153900212.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_153903751.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_154718655.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh909%20MSI%20GS66%20Stealth%2011UE/PXL_20261217_154943375.jpg"
       ]
     },
     {
@@ -1544,22 +1494,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh870%20Dell%20Precision%207560/PXL_20261125_163434523.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh870%20Dell%20Precision%207560/PXL_20261125_163619549.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh870%20Dell%20Precision%207560/PXL_20261125_163726005.jpg"
-      ]
-    },
-    {
-      "offerId": "99999478",
-      "code": "Sh869",
-      "title": "Мобільна робоча станція Dell Precision 7560 | Nvidia RTX A5000 16 GB | 15,6\" | Intel I7 - 11850H | 1TB SSD | 32GB",
-      "vendor": "Dell",
-      "price": 60000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_105041393.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_105144968.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_105216109.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_105306723.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_105306727.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh869%20Dell%20Precision%207560/PXL_20261130_110147639.jpg"
       ]
     },
     {
