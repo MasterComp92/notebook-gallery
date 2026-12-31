@@ -892,30 +892,7 @@ body [class*="cat"] img {
   box-sizing: border-box !important;
 }
 
-@media (max-width: 1100px) {
-  body .categories-row,
-  body .categories-grid,
-  body .category-carousel,
-  body .cat-grid,
-  body .cat-track,
-  body [class*="cat"] [class*="track"],
-  body [class*="cat"] [class*="grid"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 680px) {
-  body .categories-row,
-  body .categories-grid,
-  body .category-carousel,
-  body .cat-grid,
-  body .cat-track,
-  body [class*="cat"] [class*="track"],
-  body [class*="cat"] [class*="grid"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-    /* Карусель mc-marquee: без обрезанных хвостов и с цельным фото ноутбука */
+/* Карусель mc-marquee: без обрізання фото */
 body .mc-marquee,
 body [class*="mc-marq"] {
   overflow: hidden !important;
@@ -934,23 +911,17 @@ body [class*="mc-show"] img {
   padding: 6px !important;
   box-sizing: border-box !important;
 }
-    /* Мобільний застосунок-режим: тільки до 768px */
+
+/* Мобільна версія: ОДИН чистий блок без конфліктів */
 @media (max-width: 768px) {
-  body {
-    padding-bottom: 74px !important;
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
     overflow-x: hidden !important;
+    padding-bottom: 76px !important;
   }
 
-  /* Верхня зона не розпирає екран */
-  header,
-  .topbar,
-  .search-row {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 40 !important;
-  }
-
-  /* Категорії / карусель — плавний горизонтальний скрол */
+  /* Категорії / карусель — горизонтальний скрол */
   .mc-marquee,
   [class*="mc-marq"],
   .category-pills,
@@ -972,67 +943,93 @@ body [class*="mc-show"] img {
     scroll-snap-align: start !important;
   }
 
-  /* Сітка товарів: 1 або 2 акуратні картки без обрізаних кнопок */
-  body .cards-grid,
-  body .products-grid,
-  body .catalog-grid,
-  body .grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-    padding-inline: 12px !important;
+  /* Головний контейнер: 1 колонка на всю ширину */
+  .catalog-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 10px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
   }
 
-  body .card-actions,
-  body .card-btns,
-  body .actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-
-  /* Фільтри ховаємо в окремий режим/шторку, щоб не давили список */
-  body .filters-sidebar:not(.is-open),
-  body #filtersSidebar:not(.is-open) {
-    display: none !important;
-  }
-}
-@media (max-width: 768px) {
-  body.mc-mobile-app {
-    padding-bottom: 74px !important;
-    overflow-x: hidden !important;
-  }
-
-  body.mc-mobile-app .filters-sidebar,
-  body.mc-mobile-app #filtersSidebar {
+  /* За замовчуванням ховаємо бічну панель фільтрів */
+  .catalog-layout .filters-sidebar,
+  .catalog-layout #filtersSidebar {
     display: none !important;
   }
 
-  body.mc-mobile-app[data-mc-tab="filters"] .filters-sidebar,
-  body.mc-mobile-app[data-mc-tab="filters"] #filtersSidebar {
+  /* Вкладка "Фільтри" — показуємо тільки фільтри */
+  body[data-mc-tab="filters"] .catalog-layout .filters-sidebar,
+  body[data-mc-tab="filters"] .catalog-layout #filtersSidebar {
     display: block !important;
     width: 100% !important;
     padding: 12px !important;
+    box-sizing: border-box !important;
   }
 
-  body.mc-mobile-app[data-mc-tab="home"] .catalog-layout > :not(.filters-sidebar):not(#filtersSidebar) {
+  body[data-mc-tab="filters"] .catalog-layout > :nth-child(2) {
     display: none !important;
   }
 
-  body.mc-mobile-app[data-mc-tab="catalog"] .mc-marquee,
-  body.mc-mobile-app[data-mc-tab="catalog"] [class*="mc-marq"] {
+  /* Вкладка "Головна" — ховаємо список карток */
+  body[data-mc-tab="home"] .catalog-layout > :nth-child(2) {
     display: none !important;
   }
 
-  body.mc-mobile-app .cards-grid,
-  body.mc-mobile-app .products-grid,
-  body.mc-mobile-app .catalog-grid,
-  body.mc-mobile-app .grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
+  /* Вкладка "Каталог" — ховаємо верхню карусель */
+  body[data-mc-tab="catalog"] .mc-marquee,
+  body[data-mc-tab="catalog"] [class*="mc-marq"] {
+    display: none !important;
+  }
+
+  /* Список карток — строго 1 широка картка по центру */
+  .catalog-layout > :nth-child(2),
+  .catalog-layout > :nth-child(2) > * {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     gap: 12px !important;
-    padding-inline: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
   }
 
+  /* Сама картка ноутбука — без зсуву і розриву по 1 літері */
+  .catalog-layout [class*="card"],
+  .catalog-layout article {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  /* Кнопки всередині картки — рівно 50/50 без обрізання */
+  .catalog-layout [class*="card"] .card-actions,
+  .catalog-layout [class*="card"] .card-btns,
+  .catalog-layout [class*="card"] .actions,
+  .catalog-layout [class*="card"] [class*="btn-row"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .catalog-layout [class*="card"] button,
+  .catalog-layout [class*="card"] a {
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Нижня навігація */
   .mc-bottom-nav {
     position: fixed !important;
     left: 0 !important;
@@ -1066,92 +1063,6 @@ body [class*="mc-show"] img {
 @media (min-width: 769px) {
   .mc-bottom-nav {
     display: none !important;
-  }
-}
-    @media (max-width: 768px) {
-  body.mc-mobile-app {
-    padding-bottom: 76px !important;
-    overflow-x: hidden !important;
-  }
-
-  /* У мобільному режимі керуємо двома дітьми .catalog-layout: фільтри і список карток */
-  body.mc-mobile-app .catalog-layout {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-inline: 10px !important;
-    box-sizing: border-box !important;
-  }
-
-  body.mc-mobile-app .catalog-layout > * {
-    display: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  body.mc-mobile-app[data-mc-tab="filters"] .catalog-layout > :first-child {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  body.mc-mobile-app[data-mc-tab="catalog"] .catalog-layout > :nth-child(2) {
-    display: block !important;
-  }
-
-  body.mc-mobile-app[data-mc-tab="catalog"] .catalog-layout > :nth-child(2) > * {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-    width: 100% !important;
-  }
-
-  /* Кнопки всередині картки — рівно 50/50 без обрізання */
-  body.mc-mobile-app [class*="card"] .card-actions,
-  body.mc-mobile-app [class*="card"] .actions,
-  body.mc-mobile-app [class*="card"] [class*="btn-row"] {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-
-  body.mc-mobile-app [class*="card"] button,
-  body.mc-mobile-app [class*="card"] a {
-    font-size: 12px !important;
-    padding: 8px 6px !important;
-    white-space: nowrap !important;
-  }
-}
-    /* ФІКС МОБІЛЬНОЇ СІТКИ: 1 широка картка по центру, без зсуву вліво */
-@media (max-width: 768px) {
-  .catalog-layout,
-  .catalog-layout > div,
-  .catalog-layout > div > div,
-  .catalog-layout [class*="grid"],
-  .catalog-layout [class*="cards"],
-  .catalog-layout [class*="list"] {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    gap: 12px !important;
-    box-sizing: border-box !important;
-  }
-
-  .catalog-layout [class*="card"],
-  .catalog-layout article {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    flex: 0 0 auto !important;
-    box-sizing: border-box !important;
   }
 }
   </style>
