@@ -802,6 +802,25 @@ body [class*="card"] [class*="action"] > * {
   box-sizing: border-box !important;
   text-align: center !important;
 }
+    /* +~0.5 см ширини на кожну картку за рахунок gap, сайдбару та padding */
+body .catalog-layout {
+  grid-template-columns: 190px minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
+
+body .cards-grid,
+body .products-grid,
+body .catalog-grid,
+body .grid {
+  gap: 10px !important;
+}
+
+body .card,
+body .product-card,
+body .nb-card,
+body .laptop-card {
+  padding: 10px !important;
+}
   </style>
   <script>
   (async () => {
