@@ -1123,6 +1123,47 @@ body [class*="mc-show"] img {
     white-space: nowrap !important;
   }
 }
+    /* ФІКС МОБІЛЬНОЇ СІТКИ: 1 широка картка по центру, без зсуву вліво */
+@media (max-width: 768px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .catalog-layout,
+  .catalog-layout > div,
+  .catalog-layout [class*="grid"],
+  .catalog-layout [class*="cards"],
+  .catalog-layout [class*="list"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: 10px !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Якщо картки лежать в окремому контейнері з фіксованою шириною */
+  .catalog-layout > :last-child,
+  .catalog-layout > :last-child > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* Кнопки картки — без обрізання */
+  .catalog-layout [class*="card"] button,
+  .catalog-layout [class*="card"] a {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+  }
+}
   </style>
   <script>
   (async () => {
