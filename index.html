@@ -715,6 +715,213 @@ body .actions {
   gap: 8px !important;
   flex-wrap: wrap !important;
 }
+    /* === ФІКС: повне фото ноутбуків без обрізання + без зсуву на телефоні === */
+    .mc-showcase-item img {
+      width: 100% !important;
+      height: 155px !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #0d1522 !important;
+      padding: 6px !important;
+      border-radius: 8px !important;
+    }
+
+    body .thumb {
+      background: #0d1522 !important;
+      aspect-ratio: 16 / 10 !important;
+    }
+
+    body .thumb img,
+    body .card .thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #0d1522 !important;
+      padding: 4px !important;
+      border-radius: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      .mc-showcase-item img {
+        height: 110px !important;
+        padding: 4px !important;
+      }
+      body .catalog-layout {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 10px !important;
+        margin-inline: auto !important;
+      }
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+    }
+    /* Крок 1: прибираємо боковий сайдбар (і дубль ціни), залишаємо кнопку зверху */
+    .filters-sidebar,
+    #filtersSidebar {
+      display: none !important;
+    }
+
+    body .catalog-layout {
+      display: block !important;
+      max-width: 1440px !important;
+      margin-inline: auto !important;
+      padding: 0 20px !important;
+    }
+  /* === ФІНАЛЬНИЙ ФІКС: 5 на ПК по центру, 2 на телефоні по центру, фільтри зліва, повне фото === */
+    .filters-sidebar,
+    #filtersSidebar {
+      display: none !important;
+    }
+
+    body .catalog-layout {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1440px !important;
+      margin-inline: auto !important;
+      padding: 0 20px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Виїжджаюча панель фільтрів — зліва */
+    .drawer-backdrop {
+      justify-content: flex-start !important;
+    }
+    .filter-drawer {
+      border-left: none !important;
+      border-right: 2px solid rgba(56, 189, 248, 0.6) !important;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    /* ПК: рівно 5 колонок по центру */
+    body .catalog-layout .grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      width: 100% !important;
+      margin-inline: auto !important;
+      justify-content: center !important;
+    }
+
+    body .thumb {
+      background: #0d1522 !important;
+      aspect-ratio: 16 / 10 !important;
+    }
+
+    body .thumb img,
+    body .card .thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #0d1522 !important;
+      padding: 5px !important;
+      border-radius: 0 !important;
+    }
+
+    /* Планшети / середні екрани */
+    @media (max-width: 1280px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (max-width: 980px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+
+    /* Телефон: рівно 2 колонки по центру без зсуву */
+    @media (max-width: 768px) {
+      body .catalog-layout {
+        padding: 0 10px !important;
+      }
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100% !important;
+        margin-inline: auto !important;
+      }
+      body .thumb img,
+      body .card .thumb img {
+        padding: 4px !important;
+      }
+    }
+    /* === Вирівнювання каталогу по ширині верху + ширші картки й чіткіше фото === */
+    body .catalog-layout {
+      display: block !important;
+      width: 100% !important;
+      max-width: min(1680px, 96vw) !important;
+      margin-inline: auto !important;
+      padding: 0 12px !important;
+      box-sizing: border-box !important;
+    }
+
+    body .catalog-layout .count-info {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+
+    body .catalog-layout .grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      width: 100% !important;
+      margin-inline: auto !important;
+    }
+
+    body .catalog-layout .card {
+      padding: 0 !important;
+    }
+
+    body .thumb {
+      aspect-ratio: 16 / 10 !important;
+      min-height: 145px !important;
+      background: #0d1522 !important;
+    }
+
+    body .thumb img,
+    body .card .thumb img {
+      padding: 6px !important;
+      object-fit: contain !important;
+    }
+
+    @media (max-width: 1280px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body .catalog-layout {
+        max-width: 100% !important;
+        padding: 0 10px !important;
+      }
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      body .thumb {
+        min-height: 105px !important;
+      }
+    }
+    .mc-top-showcase,
+    .filters-bar {
+      max-width: min(1680px, 96vw) !important;
+    }
   </style>
   <script>
   (async () => {
@@ -1155,7 +1362,7 @@ body .actions {
     let selectedPurpose = "all", selectedBrand = "all", onlyInStock = false, currentSort = "newest";
     const selectedTasks = new Set();
     let modalPhotos = [], modalPhotoIndex = 0, currentModalCode = "", currentPage = 1, activeCatPurpose = "all";
-    const ITEMS_PER_PAGE = 15;
+    const getItemsPerPage = () => (window.innerWidth <= 768 ? 16 : 20);
 
     const grid = document.getElementById("grid"), countInfo = document.getElementById("countInfo"), paginationEl = document.getElementById("pagination");
     const searchInput = document.getElementById("searchInput"), searchClearBtn = document.getElementById("searchClearBtn");
@@ -1540,9 +1747,10 @@ const SPEC_ICONS = {
       if (resetPage) currentPage = 1;
       syncDrawerFiltersBadge();
       const full = getFilteredSortedList();
-      const totalPages = Math.max(1, Math.ceil(full.length / ITEMS_PER_PAGE));
+      const perPage = getItemsPerPage();
+      const totalPages = Math.max(1, Math.ceil(full.length / perPage));
       if (currentPage > totalPages) currentPage = totalPages;
-      const list = full.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+      const list = full.slice((currentPage - 1) * perPage, currentPage * perPage);
       countInfo.textContent = `Показано ноутбуків: ${full.length} з ${activeItems.length} (сторінка ${currentPage} з ${totalPages})`;
       grid.innerHTML = "";
       for (const item of list) {
