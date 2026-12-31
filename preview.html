@@ -115,8 +115,8 @@
     .contact-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 8px; text-decoration: none; color: var(--text); background: var(--surface-2); font-weight: 600; font-size: 14px; }
     .contact-section-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); padding: 4px 6px 2px; }
     .contact-divider { height: 1px; background: var(--border); margin: 2px 0; }
-    .vf-circle { width: 24px; height: 24px; border-radius: 50%; background: #e60000; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .vf-circle svg { width: 14px; height: 14px; display: block; }
+    .vf-circle { width: 26px; height: 26px; border-radius: 50%; background: transparent; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 0; }
+    .vf-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
     .messenger-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 2px; }
     .messenger-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; }
     .messenger-btn svg { width: 28px; height: 28px; display: block; }
@@ -425,13 +425,15 @@
 .catalog-layout .card,.catalog-layout .card *{min-width:0;box-sizing:border-box}
 .catalog-layout .card-actions,.catalog-layout .card-btns{display:flex;gap:8px;flex-wrap:wrap}
 .catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 0;min-width:0;white-space:nowrap}
-@media(max-width:900px){.catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:520px){.catalog-layout .grid{grid-template-columns:1fr}.catalog-layout .card-actions > *,.catalog-layout .card-btns > *{flex:1 1 100%}}
-    .catalog-layout .card{overflow:hidden}
-.catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:6px !important;width:100%}
-.catalog-layout .card-actions > *,.catalog-layout .card-btns > *,.catalog-layout .card-footer > *{width:100% !important;min-width:0 !important;max-width:100% !important;padding:7px 6px !important;font-size:12px !important;white-space:nowrap}
+@media(max-width:900px){
+  .filters-sidebar{display:none !important}
+  .catalog-layout{display:block !important;padding:0 10px !important;margin-top:8px !important}
+  .catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+}
 @media(max-width:520px){
-  .catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{grid-template-columns:1fr !important}
+  .catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  .catalog-layout .card-actions,.catalog-layout .card-btns,.catalog-layout .card-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:5px !important}
+  .catalog-layout .card-actions > *,.catalog-layout .card-btns > *,.catalog-layout .card-footer > *{padding:6px 5px !important;font-size:11px !important}
 }
     .filters-sidebar > div[style*="margin-bottom:4px"],
 .price-box-title {
@@ -506,7 +508,275 @@
   padding: 6px 0 !important;
   text-align: center;
 }
+    @media (max-width: 900px) {
+  #openFiltersDrawer { display: inline-flex !important; }
+}
+    .filter-acc-body.mc-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.mc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mc-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.7;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+    /* Вертикальный список внутри раскрытых фильтров */
+.filter-acc-body.mc-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Более широкий контейнер и 5 колонок на больших экранах */
+.container,
+.catalog-wrap,
+.page-wrap {
+  max-width: min(1760px, 96vw);
+  width: 100%;
+}
+
+.catalog-layout {
+  gap: 20px;
+}
+
+.cards-grid,
+.products-grid,
+.catalog-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Крупнее и читабельнее шрифты в карточках */
+body {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.card,
+.product-card,
+.nb-card {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.card-title,
+.product-title {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.card-price,
+.product-price {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.card-specs,
+.card-meta,
+.specs-list {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1500px) {
+  .cards-grid,
+  .products-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1150px) {
+  .cards-grid,
+  .products-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-grid,
+  .products-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* Універсальний центр і сітка для будь-якого монітора та масштабу */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body .catalog-wrap,
+body .page-wrap,
+body .container,
+body main > .container,
+body header .container,
+body nav .container {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(12px, 2vw, 28px) !important;
+  box-sizing: border-box !important;
+}
+
+body .catalog-layout {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.5vw, 20px) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+}
+
+body .filters-sidebar,
+body #filtersSidebar,
+body .price-box {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+/* Автопідбір колонок під будь-яку ширину вікна */
+body .cards-grid,
+body .products-grid,
+body .catalog-grid,
+body .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: clamp(12px, 1.2vw, 18px) !important;
+  width: 100% !important;
+}
+
+/* На вузьких екранах (планшети, малі вікна, телефони) — 1 колонка для лейауту */
+@media (max-width: 960px) {
+  body .catalog-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Картки і фото без роздування */
+body .card,
+body .product-card,
+body .nb-card,
+body .laptop-card {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body .card img,
+body .product-card img,
+body .nb-card img,
+body .laptop-card img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}
+
+body .card-actions,
+body .card-btns,
+body .actions {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+    /* === ФІКС: повне фото ноутбуків без обрізання + без зсуву на телефоні === */
+    .mc-showcase-item img {
+      width: 100% !important;
+      height: 155px !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #0d1522 !important;
+      padding: 6px !important;
+      border-radius: 8px !important;
+    }
+
+    body .thumb {
+      background: #0d1522 !important;
+      aspect-ratio: 16 / 10 !important;
+    }
+
+    body .thumb img,
+    body .card .thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #0d1522 !important;
+      padding: 4px !important;
+      border-radius: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      .mc-showcase-item img {
+        height: 110px !important;
+        padding: 4px !important;
+      }
+      body .catalog-layout {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 10px !important;
+        margin-inline: auto !important;
+      }
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+    }
   </style>
+  <script>
+  (async () => {
+    const blocked = ["RU", "BY"];
+    try {
+      const res = await fetch("https://ipapi.co/json/");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (blocked.includes((data.country_code || "").toUpperCase())) {
+        document.documentElement.innerHTML =
+          '<body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f141e;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:20px;">' +
+          '<div><h1 style="margin:0 0 10px;">Доступ обмежено</h1><p style="color:#94a3b8;margin:0;">Цей сайт недоступний у вашому регіоні.</p></div>' +
+          '</body>';
+      }
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
   <div class="mc-garland" aria-hidden="true" id="mcGarland"></div>
@@ -528,23 +798,23 @@
         <div class="contacts-dropdown" id="contactsDropdown">
           <button id="contactsToggle" class="btn" type="button" aria-expanded="false">Зв'язок &#9662;</button>
           <div class="contacts-menu" id="contactsMenu">
-            <div class="contact-section-label">Контакти</div>
-            <a class="contact-item" href="tel:+380993601614">
-              <span>(099) 360 16 14</span>
-              <span class="vf-circle" aria-label="Vodafone"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12.7 3.2c4.4.4 7.7 4 7.6 8.4-.1 4.6-3.9 8.2-8.5 8.1-4.3-.1-7.8-3.6-7.8-7.9 0-2.1.8-4 2.2-5.4.5-.5 1.3-.4 1.6.2.3.5.1 1.1-.3 1.5-1 1-1.6 2.4-1.6 3.9 0 3.1 2.5 5.6 5.6 5.7 3.3.1 6-2.5 6.1-5.8.1-3.2-2.3-5.9-5.5-6.1-.6 0-1.1-.5-1.1-1.1 0-.6.5-1.1 1.2-1.1z"/></svg></span>
-            </a>
-            <a class="contact-item" href="tel:+380936157573">
-              <span>(093) 615 75 73</span>
-              <span class="vf-circle" aria-label="Vodafone"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12.7 3.2c4.4.4 7.7 4 7.6 8.4-.1 4.6-3.9 8.2-8.5 8.1-4.3-.1-7.8-3.6-7.8-7.9 0-2.1.8-4 2.2-5.4.5-.5 1.3-.4 1.6.2.3.5.1 1.1-.3 1.5-1 1-1.6 2.4-1.6 3.9 0 3.1 2.5 5.6 5.6 5.7 3.3.1 6-2.5 6.1-5.8.1-3.2-2.3-5.9-5.5-6.1-.6 0-1.1-.5-1.1-1.1 0-.6.5-1.1 1.2-1.1z"/></svg></span>
-            </a>
-            <div class="contact-divider"></div>
-            <div class="contact-section-label">Месенджери</div>
-            <div class="messenger-actions-row">
-              <a class="messenger-btn" href="https://t.me/remont_pc1151" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#24A1DE"/><path fill="#FFF" d="M34.6 14.3c.3-.1.6.1.5.5l-3.4 16.1c-.1.5-.7.7-1.1.4l-4.7-3.5-2.3 2.2c-.2.2-.6.1-.7-.2l-1.5-5-4.5-1.4c-.4-.1-.4-.7 0-.9l18-6.6z"/></svg></a>
-              <a class="messenger-btn" href="viber://chat?number=%2B380993601614" aria-label="Viber"><svg viewBox="0 0 48 48"><path fill="#7360F2" d="M24 5C12.4 5 4 12.6 4 22.8c0 5.4 2.7 10.2 7.1 13.4l-.9 5.8c-.1.6.6 1 1.1.6l6.4-3.7c1.4.4 2.9.6 4.3.6 11.6 0 20-7.6 20-17.8S35.6 5 24 5z"/><path fill="#FFF" d="M33.2 28.4c-.5-.3-2.9-1.4-3.4-1.6-.4-.2-.8-.2-1.1.3-.3.5-1.2 1.5-1.5 1.8-.3.3-.6.3-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.3-.3.4-.5.5-.9.1-.3.1-.6-.1-.9-.1-.3-1.1-2.6-1.5-3.6-.4-.9-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.3.6-.5.5-1.8 1.7-1.8 4.2 0 2.5 1.8 4.9 2.1 5.2.3.4 3.5 5.4 8.6 7.5 1.2.5 2.1.8 2.9 1 1.2.4 2.3.3 3.2.2 1-.1 2.9-1.2 3.3-2.3.4-1.1.4-2.1.3-2.3-.1-.2-.5-.4-1-.6z"/></svg></a>
-              <a class="messenger-btn" href="https://www.messenger.com/t/remont.komp.texniky" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0084FF"/><path fill="#FFF" d="M24 11c-7.4 0-13 5.4-13 12.5 0 3.7 1.5 7 4 9.2.2.2.3.5.3.8l.1 2.5c0 .8.8 1.3 1.5 1l2.8-1.2c.2-.1.5-.1.8 0 1.1.3 2.3.5 3.5.5 7.4 0 13-5.4 13-12.5S31.4 11 24 11zm1.3 16.8-3.3-3.5-6.5 3.5 7.1-7.6 3.4 3.5 6.4-3.5-7 7.6z"/></svg></a>
+              <div class="contact-section-label">Контакти</div>
+              <a class="contact-item" href="tel:+380993601614">
+                <span>(099) 360 16 14</span>
+               <span class="vf-circle" aria-label="Vodafone"><img src="./Vodafone.jpg" alt="Vodafone"></span>
+              </a>
+              <a class="contact-item" href="tel:+380936157573">
+                <span>(093) 615 75 73</span>
+               <span class="vf-circle" aria-label="Vodafone"><img src="./Vodafone.jpg" alt="Vodafone"></span>
+              </a>
+              <div class="contact-divider"></div>
+              <div class="contact-section-label">Месенджери</div>
+              <div class="messenger-actions-row">
+                <a class="messenger-btn" href="https://t.me/remont_pc1151" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#24A1DE"/><path fill="#FFF" d="M34.6 14.3c.3-.1.6.1.5.5l-3.4 16.1c-.1.5-.7.7-1.1.4l-4.7-3.5-2.3 2.2c-.2.2-.6.1-.7-.2l-1.5-4.5-4.5-1.4c-.4-.1-.4-.7 0-.9l18.5-7.3z"/></svg></a>
+                <a class="messenger-btn" href="viber://chat?number=%2B380993601614" aria-label="Viber"><svg viewBox="0 0 48 48"><path fill="#7360F2" d="M24 5C12.4 5 4 12.6 4 22.8c0 5.4 2.7 10.2 7.1 13.4l-.9 5.8c-.1.6.6 1 1.1.6l6.4-3.7c1.4.4 2.9.6 4.3.6 11.6 0 20-7.6 20-17.8S35.6 5 24 5z"/><path fill="#FFF" d="M33.2 28.4c-.5-.3-2.9-1.4-3.3-1.6-.4-.2-.7-.3-1 .3-.3.6-1.2 1.5-1.5 1.8-.3.3-.5.3-1 .1-1.9-.9-3.5-2-4.9-3.6-.8-.9-1.4-1.9-1.8-2.9-.2-.5 0-.8.3-1.1.3-.3.6-.7.8-1 .2-.3.3-.6.1-1-.2-.4-1.1-2.7-1.5-3.7-.4-.9-.8-.8-1.1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.5-1.6 3.7s1.6 4.3 1.8 4.6c.2.3 3.1 4.9 7.7 6.7 3.8 1.5 4.6 1.2 5.4 1.1.8-.1 2.7-1.1 3.1-2.2.4-1.1.4-2 .3-2.2-.1-.2-.4-.3-.9-.6z"/></svg></a>
+                <a class="messenger-btn" href="https://www.messenger.com/t/remont.komp.texniky" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0084FF"/><path fill="#FFF" d="M24 11c-7.4 0-13 5.4-13 12.5 0 3.7 1.5 7 4 9.2.2.2.3.5.3.8l.1 2.5c0 .8.8 1.3 1.5 1l2.8-1.2c.3-.1.6-.1.9 0 1.4.4 2.7.6 4.1.6 7.4 0 13-5.4 13-12.5S31.4 11 24 11zm1.3 16.8-3.3-3.5-6.4 3.5 7-7.5 3.4 3.5 6.3-3.5-7 7.5z"/></svg></a>
+              </div>
             </div>
-          </div>
         </div>
         <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-label="Перемкнути тему">
           <span class="theme-switch-thumb" aria-hidden="true">
@@ -683,82 +953,140 @@
         <span>Фільтри</span>
         <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
-      <div class="drawer-list" id="mcMultiFilters">
-        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="intelCpu">
-          <label><input type="checkbox" value="celeron"> Celeron</label><label><input type="checkbox" value="pentium"> Pentium</label>
-          <label><input type="checkbox" value="i3"> Core i3</label><label><input type="checkbox" value="i5"> Core i5</label>
-          <label><input type="checkbox" value="i7"> Core i7</label><label><input type="checkbox" value="i9"> Core i9</label>
-          <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label><label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
-          <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label><label><input type="checkbox" value="xeon"> Xeon</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Покоління Intel</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="intelGen">
-          <label><input type="checkbox" value="4"> 4-е пок.</label><label><input type="checkbox" value="5"> 5-е пок.</label>
-          <label><input type="checkbox" value="6"> 6-е пок.</label><label><input type="checkbox" value="7"> 7-е пок.</label>
-          <label><input type="checkbox" value="8"> 8-е пок.</label><label><input type="checkbox" value="9"> 9-е пок.</label>
-          <label><input type="checkbox" value="10"> 10-е пок.</label><label><input type="checkbox" value="11"> 11-е пок.</label>
-          <label><input type="checkbox" value="12"> 12-е пок.</label><label><input type="checkbox" value="13"> 13-е пок.</label>
-          <label><input type="checkbox" value="14"> 14-е пок.</label><label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
-          <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="amdCpu">
-          <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label><label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
-          <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label><label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Покоління AMD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="amdGen">
-          <label><input type="checkbox" value="1"> Ryzen 1000</label><label><input type="checkbox" value="2"> Ryzen 2000</label>
-          <label><input type="checkbox" value="3"> Ryzen 3000</label><label><input type="checkbox" value="4"> Ryzen 4000</label>
-          <label><input type="checkbox" value="5"> Ryzen 5000</label><label><input type="checkbox" value="6"> Ryzen 6000</label>
-          <label><input type="checkbox" value="7"> Ryzen 7000</label><label><input type="checkbox" value="8"> Ryzen 8000</label>
-          <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label><label><input type="checkbox" value="9"> Ryzen 9000</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="gpu">
-          <label><input type="checkbox" value="інтегрована"> Інтегрована</label><label><input type="checkbox" value="quadro"> Quadro / RTX A</label>
-          <label><input type="checkbox" value="gtx"> GTX</label><label><input type="checkbox" value="rtx"> GeForce RTX</label>
-          <label><input type="checkbox" value="radeon"> Radeon</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Відеопам'ять</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="vram">
-          <label><input type="checkbox" value="2"> 2 ГБ</label><label><input type="checkbox" value="4"> 4 ГБ</label>
-          <label><input type="checkbox" value="6"> 6 ГБ</label><label><input type="checkbox" value="8"> 8 ГБ</label>
-          <label><input type="checkbox" value="16"> 16 ГБ</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ram">
-          <label><input type="checkbox" value="8"> 8 ГБ</label><label><input type="checkbox" value="16"> 16 ГБ</label>
-          <label><input type="checkbox" value="32"> 32 ГБ</label><label><input type="checkbox" value="64"> 64 ГБ</label>
-          <label><input type="checkbox" value="128"> 128 ГБ</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Тип ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ramType">
-          <label><input type="checkbox" value="ddr3"> DDR3</label><label><input type="checkbox" value="ddr4"> DDR4</label><label><input type="checkbox" value="ddr5"> DDR5</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>SSD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="storage">
-          <label><input type="checkbox" value="128"> 128 ГБ</label><label><input type="checkbox" value="240"> 240–256 ГБ</label>
-          <label><input type="checkbox" value="480"> 480 ГБ</label><label><input type="checkbox" value="512"> 512 ГБ</label>
-          <label><input type="checkbox" value="1 tb"> 1 ТБ</label><label><input type="checkbox" value="2 tb"> 2 ТБ</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Екран</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="screen">
-          <label><input type="checkbox" value="12.5"> 12.5"</label><label><input type="checkbox" value="13.3"> 13.3"</label>
-          <label><input type="checkbox" value="14"> 14"</label><label><input type="checkbox" value="15.6"> 15.6"</label>
-          <label><input type="checkbox" value="16"> 16"</label><label><input type="checkbox" value="17.3"> 17.3"</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Роздільна здатність</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="res">
-            <label><input type="checkbox" value="hd"> HD (1366×768)</label>
-          <label><input type="checkbox" value="hdplus"> HD+ (1440×900 / 1600×900)</label>
-            <label><input type="checkbox" value="1920"> Full HD</label>
-            <label><input type="checkbox" value="2560"> 2K</label>
-            <label><input type="checkbox" value="3000"> 3K</label>
-            <label><input type="checkbox" value="3840"> 4K</label>
-          </div></details>
-        <details class="filter-acc"><summary><span>Гц</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="hz">
-          <label><input type="checkbox" value="60"> 60</label><label><input type="checkbox" value="120"> 120</label>
-          <label><input type="checkbox" value="144"> 144</label><label><input type="checkbox" value="165"> 165</label>
-          <label><input type="checkbox" value="240"> 240</label><label><input type="checkbox" value="360"> 360</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Сенсор</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="touch">
-          <label><input type="checkbox" value="yes"> Так</label><label><input type="checkbox" value="no"> Ні</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Підсвітка</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="backlight">
-          <label><input type="checkbox" value="yes"> Так</label><label><input type="checkbox" value="no"> Ні</label>
-        </div></details>
-      </div>
+   <div class="drawer-list" id="mcMultiFilters">
+  <details class="filter-acc"><summary><span>Екран</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
+    <div class="mc-group" data-group="screen">
+      <div class="mc-col-title">Діагональ</div>
+      <label><input type="checkbox" value="12.5"> 12.5"</label>
+      <label><input type="checkbox" value="13.3"> 13.3"</label>
+      <label><input type="checkbox" value="14"> 14"</label>
+      <label><input type="checkbox" value="15.6"> 15.6"</label>
+      <label><input type="checkbox" value="16"> 16"</label>
+      <label><input type="checkbox" value="17.3"> 17.3"</label>
+    </div>
+    <div class="mc-group" data-group="res">
+      <div class="mc-col-title">Роздільна здатність</div>
+      <label><input type="checkbox" value="hd"> HD (1366×768)</label>
+      <label><input type="checkbox" value="hdplus"> HD+ (1440×900 / 1600×900)</label>
+      <label><input type="checkbox" value="1920"> Full HD</label>
+      <label><input type="checkbox" value="2560"> 2K</label>
+      <label><input type="checkbox" value="3000"> 3K</label>
+      <label><input type="checkbox" value="3840"> 4K</label>
+    </div>
+    <div class="mc-group" data-group="hz">
+      <div class="mc-col-title">Частота оновлення екрану</div>
+      <label><input type="checkbox" value="60"> 60 Гц</label>
+      <label><input type="checkbox" value="120"> 120 Гц</label>
+      <label><input type="checkbox" value="144"> 144 Гц</label>
+      <label><input type="checkbox" value="165"> 165 Гц</label>
+      <label><input type="checkbox" value="240"> 240 Гц</label>
+      <label><input type="checkbox" value="360"> 360 Гц</label>
+    </div>
+    <div class="mc-group" data-group="touch">
+      <div class="mc-col-title">Сенсорний екран</div>
+      <label><input type="checkbox" value="yes"> Так</label>
+      <label><input type="checkbox" value="no"> Ні</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="intelCpu">
+    <div class="mc-group">
+      <div class="mc-col-title">Серія</div>
+      <label><input type="checkbox" value="celeron"> Celeron</label>
+      <label><input type="checkbox" value="pentium"> Pentium</label>
+      <label><input type="checkbox" value="i3"> Core i3</label>
+      <label><input type="checkbox" value="i5"> Core i5</label>
+      <label><input type="checkbox" value="i7"> Core i7</label>
+      <label><input type="checkbox" value="i9"> Core i9</label>
+      <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label>
+      <label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
+      <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label>
+      <label><input type="checkbox" value="xeon"> Xeon</label>
+    </div>
+    <div class="mc-group">
+      <div class="mc-col-title">Покоління</div>
+      <label><input type="checkbox" value="4"> 4-е пок.</label>
+      <label><input type="checkbox" value="5"> 5-е пок.</label>
+      <label><input type="checkbox" value="6"> 6-е пок.</label>
+      <label><input type="checkbox" value="7"> 7-е пок.</label>
+      <label><input type="checkbox" value="8"> 8-е пок.</label>
+      <label><input type="checkbox" value="9"> 9-е пок.</label>
+      <label><input type="checkbox" value="10"> 10-е пок.</label>
+      <label><input type="checkbox" value="11"> 11-е пок.</label>
+      <label><input type="checkbox" value="12"> 12-е пок.</label>
+      <label><input type="checkbox" value="13"> 13-е пок.</label>
+      <label><input type="checkbox" value="14"> 14-е пок.</label>
+      <label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
+      <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="amdCpu">
+    <div class="mc-group">
+      <div class="mc-col-title">Серія</div>
+      <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label>
+      <label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
+      <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label>
+      <label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
+    </div>
+    <div class="mc-group">
+      <div class="mc-col-title">Покоління</div>
+      <label><input type="checkbox" value="1"> Ryzen 1000</label>
+      <label><input type="checkbox" value="2"> Ryzen 2000</label>
+      <label><input type="checkbox" value="3"> Ryzen 3000</label>
+      <label><input type="checkbox" value="4"> Ryzen 4000</label>
+      <label><input type="checkbox" value="5"> Ryzen 5000</label>
+      <label><input type="checkbox" value="6"> Ryzen 6000</label>
+      <label><input type="checkbox" value="7"> Ryzen 7000</label>
+      <label><input type="checkbox" value="8"> Ryzen 8000</label>
+      <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label>
+      <label><input type="checkbox" value="9"> Ryzen 9000</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Об'єм ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ram">
+    <label><input type="checkbox" value="8"> 8 ГБ</label>
+    <label><input type="checkbox" value="16"> 16 ГБ</label>
+    <label><input type="checkbox" value="32"> 32 ГБ</label>
+    <label><input type="checkbox" value="64"> 64 ГБ</label>
+    <label><input type="checkbox" value="128"> 128 ГБ</label>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Накопичувач</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="storage">
+    <label><input type="checkbox" value="128"> 128 ГБ</label>
+    <label><input type="checkbox" value="240"> 240-256 ГБ</label>
+    <label><input type="checkbox" value="480"> 480 ГБ</label>
+    <label><input type="checkbox" value="512"> 512 ГБ</label>
+    <label><input type="checkbox" value="1 tb"> 1 ТБ</label>
+    <label><input type="checkbox" value="2 tb"> 2 ТБ</label>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
+    <div class="mc-group" data-group="gpu">
+      <div class="mc-col-title">Відеокарта</div>
+      <label><input type="checkbox" value="інтегрована"> Інтегрована</label>
+      <label><input type="checkbox" value="geforce"> NVIDIA GeForce</label>
+      <label><input type="checkbox" value="mx"> NVIDIA MX</label>
+      <label><input type="checkbox" value="gtx"> NVIDIA GTX</label>
+      <label><input type="checkbox" value="rtx"> NVIDIA RTX</label>
+      <label><input type="checkbox" value="quadro"> NVIDIA Quadro / RTX A</label>
+      <label><input type="checkbox" value="radeon"> AMD Radeon</label>
+    </div>
+    <div class="mc-group" data-group="vram">
+      <div class="mc-col-title">Пам'ять</div>
+      <label><input type="checkbox" value="2"> 2 ГБ</label>
+      <label><input type="checkbox" value="4"> 4 ГБ</label>
+      <label><input type="checkbox" value="6"> 6 ГБ</label>
+      <label><input type="checkbox" value="8"> 8 ГБ</label>
+      <label><input type="checkbox" value="16"> 16 ГБ</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Підсвітка клавіатури</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="backlight">
+    <label><input type="checkbox" value="yes"> Так</label>
+    <label><input type="checkbox" value="no"> Ні</label>
+  </div></details>
+</div>
       <div class="drawer-footer">
         <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
         <button id="applyDrawerBtn" class="btn drawer-apply" type="button">Показати</button>
@@ -939,7 +1267,8 @@
     is3k ? "3K" :
     (w >= 2500 || h >= 1440) ? "2K" :
     (w >= 1900 || h >= 1080) ? "Full HD" :
-    (w >= 1280 || h >= 720) ? "HD" : "";
+    (w >= 1440 || h >= 900) ? "HD+" :
+(w >= 1280 || h >= 720) ? "HD" : "";
   if (!lbl) return t;
   if (/\(\s*(?:hd|full\s*hd|fhd|2k|3k|4k|qhd|wqhd|uhd)\s*\)/i.test(t)) {
     return t.replace(/\(\s*(?:hd|full\s*hd|fhd|2k|3k|4k|qhd|wqhd|uhd)\s*\)/i, `(${lbl})`);
@@ -1192,13 +1521,19 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       return true;
     }
 
-    const SPEC_ICONS = {
-      cpu: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>`,
-      screen: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
-      ram: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="10" rx="2"/></svg>`,
-      storage: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>`,
-      gpu: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="11" rx="2"/></svg>`
-    };
+    const svgIcon = body => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const SPEC_ICONS = {
+  // монітор
+  screen: svgIcon(`<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>`),
+  // процесор з ніжками
+  cpu: svgIcon(`<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>`),
+  // планка пам'яті
+  ram: svgIcon(`<path d="M2 7h20v10h-8v-2h-4v2H2z"/><path d="M6 10v2M10 10v2M14 10v2M18 10v2M5 17v2M8 17v2M16 17v2M19 17v2"/>`),
+  // накопичувач
+  storage: svgIcon(`<path d="M5.5 5h13L22 12v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/><path d="M2 12h20M6 15.5h.01M10 15.5h.01"/>`),
+  // відеокарта з вентиляторами
+  gpu: svgIcon(`<path d="M2 3v18M2 6h19a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H2"/><circle cx="8.5" cy="11.5" r="3"/><circle cx="16.5" cy="11.5" r="3"/><path d="M6 17v3h8v-3"/>`)
+};
 
     function renderCardSpecs(item) {
       const d = item.detail || {}, rows = [], scr = formatScreenFull(d);
@@ -1676,9 +2011,10 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
   const list = document.getElementById("mcMultiFilters");
   const footer = drawer?.querySelector(".drawer-footer");
   if (!box || !list || !footer) return;
-  box.appendChild(list);
-  box.appendChild(footer);
-  document.getElementById("openFiltersDrawer")?.remove();
+ if (window.innerWidth > 900) {
+    box.appendChild(list);
+    box.appendChild(footer);
+  }
 })();
 
     document.querySelectorAll(".mc-showcase-item[data-cat]").forEach(item => {
@@ -1747,9 +2083,11 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     })();
 
     (async () => {
-      render();
-      await loadXmlData();
-      await loadSheetPhotos();
+      countInfo.textContent = "Завантаження ноутбуків...";
+      await Promise.all([
+        loadXmlData(),
+        loadSheetPhotos()
+      ]);
       await loadFromGoogleSheet();
       render();
       const qCode = new URLSearchParams(location.search).get("code");
