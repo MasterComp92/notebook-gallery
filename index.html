@@ -622,6 +622,50 @@ body {
     gap: 12px;
   }
 }
+  /* Розтягуємо сторінку і сітку ближче до ширини екрана */
+body .container,
+body .catalog-wrap,
+body .page-wrap,
+body main,
+body .catalog-layout {
+  max-width: 98vw !important;
+  width: 98vw !important;
+}
+
+/* Трохи вужчий сайдбар, щоб карткам лишалось більше місця */
+body .filters-sidebar {
+  width: 240px !important;
+  min-width: 240px !important;
+}
+
+/* 5 широких колонок на ПК */
+body .cards-grid,
+body .products-grid,
+body .catalog-grid,
+body .grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+/* Фото на всю ширину картки без стискання */
+body .card img,
+body .product-card img,
+body .nb-card img,
+body .laptop-card img {
+  width: 100% !important;
+  height: 170px !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}
+
+/* Щоб нижні кнопки не злипались */
+body .card-actions,
+body .card-btns,
+body .actions {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}  
   </style>
   <script>
   (async () => {
