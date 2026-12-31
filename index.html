@@ -622,32 +622,85 @@ body {
     gap: 12px;
   }
 }
- /* Розтягуємо сторінку і сітку ближче до ширини екрана */
-body .container,
+ /* Універсальна сітка і вирівнювання для 27", 24" і менших екранів */
 body .catalog-wrap,
-body .page-wrap,
-body main,
+body .page-wrap {
+  width: 100% !important;
+  max-width: min(1760px, 96vw) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(10px, 1.2vw, 20px) !important;
+  padding-right: clamp(10px, 1.2vw, 20px) !important;
+  box-sizing: border-box !important;
+}
+
 body .catalog-layout {
-  max-width: 1680px !important;
-  width: 96vw !important;
+  display: grid !important;
+  grid-template-columns: clamp(200px, 15vw, 250px) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.2vw, 20px) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
 }
 
-/* Трохи вужчий сайдбар, щоб карткам лишалось більше місця */
-body .filters-sidebar {
-  width: 240px !important;
-  min-width: 240px !important;
+body .filters-sidebar,
+body #filtersSidebar,
+body .price-box {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
 }
 
-/* 5 широких колонок на ПК */
+/* 5 колонок на широких 27" */
 body .cards-grid,
 body .products-grid,
 body .catalog-grid,
 body .grid {
+  display: grid !important;
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  gap: 16px !important;
+  gap: clamp(12px, 1vw, 18px) !important;
+  width: 100% !important;
 }
 
-/* Фото без жорсткої висоти, щоб не роздувало картки */
+/* 24" або масштабування / менша ширина вікна */
+@media (max-width: 1650px) {
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Ноутбуки та вужчі вікна */
+@media (max-width: 1280px) {
+  body .catalog-layout {
+    grid-template-columns: 210px minmax(0, 1fr) !important;
+  }
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Планшети / мобільні */
+@media (max-width: 900px) {
+  body .catalog-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Фото без роздування картки */
 body .card img,
 body .product-card img,
 body .nb-card img,
@@ -666,74 +719,6 @@ body .actions {
   display: flex !important;
   gap: 8px !important;
   flex-wrap: wrap !important;
-}
-    /* Вирівнюємо контейнер і сітку по центру */
-body .container,
-body .catalog-wrap,
-body .page-wrap,
-body main,
-body .catalog-layout {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-
-/* Окремо для сітки, щоб не тягнуло вправо */
-body .catalog-layout {
-  width: 100% !important;
-  max-width: 1680px !important;
-}
-    /* Центруємо всю зону фільтрів + карток */
-body .catalog-layout,
-body .catalog-wrap,
-body .page-wrap {
-  margin: 0 auto !important;
-  max-width: 1680px !important;
-  width: 96vw !important;
-  justify-content: center !important;
-}
-
-/* Прибираємо зсув, якщо він сидить на батьківському блоці */
-body .catalog-layout > * {
-  max-width: 100%;
-}
-    /* Однакові відступи зліва і справа для всього каталогу */
-body .catalog-layout,
-body .catalog-wrap,
-body .page-wrap {
-  width: 100% !important;
-  max-width: min(1760px, 96vw) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
-  box-sizing: border-box !important;
-}
-
-/* Прибираємо зайвий лівий зсув на самих фільтрах */
-body .filters-sidebar,
-body #filtersSidebar,
-body .price-box {
-  margin-left: 0 !important;
-}
-    /* Рівні краї зліва і справа для всього каталогу */
-body .catalog-layout,
-body .catalog-wrap,
-body .page-wrap {
-  width: 100% !important;
-  max-width: 1860px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-  box-sizing: border-box !important;
-}
-
-body .catalog-layout {
-  display: grid !important;
-  grid-template-columns: 230px minmax(0, 1fr) !important;
-  gap: 16px !important;
-  justify-content: stretch !important;
 }
   </style>
   <script>
