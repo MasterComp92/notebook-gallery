@@ -667,6 +667,22 @@ body .actions {
   gap: 8px !important;
   flex-wrap: wrap !important;
 }
+    /* Вирівнюємо контейнер і сітку по центру */
+body .container,
+body .catalog-wrap,
+body .page-wrap,
+body main,
+body .catalog-layout {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Окремо для сітки, щоб не тягнуло вправо */
+body .catalog-layout {
+  width: 100% !important;
+  max-width: 1680px !important;
+}
   </style>
   <script>
   (async () => {
