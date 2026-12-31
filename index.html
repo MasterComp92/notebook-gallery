@@ -856,6 +856,65 @@ body [class*="card"] img {
   border-radius: 10px !important;
   box-sizing: border-box !important;
 }
+    /* Карусель категорій: без краю картки зліва і з цільним фото */
+body .categories-row,
+body .categories-grid,
+body .category-carousel,
+body .cat-grid,
+body .cat-track,
+body [class*="cat"] [class*="track"],
+body [class*="cat"] [class*="grid"] {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+body [class*="cat"] [class*="card"] {
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body [class*="cat"] img {
+  width: 100% !important;
+  height: 118px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #0d1522 !important;
+  padding: 4px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1100px) {
+  body .categories-row,
+  body .categories-grid,
+  body .category-carousel,
+  body .cat-grid,
+  body .cat-track,
+  body [class*="cat"] [class*="track"],
+  body [class*="cat"] [class*="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  body .categories-row,
+  body .categories-grid,
+  body .category-carousel,
+  body .cat-grid,
+  body .cat-track,
+  body [class*="cat"] [class*="track"],
+  body [class*="cat"] [class*="grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
   </style>
   <script>
   (async () => {
