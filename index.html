@@ -511,6 +511,28 @@
     @media (max-width: 900px) {
   #openFiltersDrawer { display: inline-flex !important; }
 }
+    .filter-acc-body.mc-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.mc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mc-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.7;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
   </style>
   <script>
   (async () => {
@@ -705,28 +727,58 @@
         <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
       <div class="drawer-list" id="mcMultiFilters">
-        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="intelCpu">
-  <label><input type="checkbox" value="celeron"> Celeron</label><label><input type="checkbox" value="pentium"> Pentium</label>
-  <label><input type="checkbox" value="i3"> Core i3</label><label><input type="checkbox" value="i5"> Core i5</label>
-  <label><input type="checkbox" value="i7"> Core i7</label><label><input type="checkbox" value="i9"> Core i9</label>
-  <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label><label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
-  <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label><label><input type="checkbox" value="xeon"> Xeon</label>
-  <label><input type="checkbox" value="4"> 4-е пок.</label><label><input type="checkbox" value="5"> 5-е пок.</label>
-  <label><input type="checkbox" value="6"> 6-е пок.</label><label><input type="checkbox" value="7"> 7-е пок.</label>
-  <label><input type="checkbox" value="8"> 8-е пок.</label><label><input type="checkbox" value="9"> 9-е пок.</label>
-  <label><input type="checkbox" value="10"> 10-е пок.</label><label><input type="checkbox" value="11"> 11-е пок.</label>
-  <label><input type="checkbox" value="12"> 12-е пок.</label><label><input type="checkbox" value="13"> 13-е пок.</label>
-  <label><input type="checkbox" value="14"> 14-е пок.</label><label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
-  <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
+        <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body mc-two-cols" data-group="intelCpu">
+  <div class="mc-col">
+    <div class="mc-col-title">Моделі</div>
+    <label><input type="checkbox" value="celeron"> Celeron</label>
+    <label><input type="checkbox" value="pentium"> Pentium</label>
+    <label><input type="checkbox" value="i3"> Core i3</label>
+    <label><input type="checkbox" value="i5"> Core i5</label>
+    <label><input type="checkbox" value="i7"> Core i7</label>
+    <label><input type="checkbox" value="i9"> Core i9</label>
+    <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label>
+    <label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
+    <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label>
+    <label><input type="checkbox" value="xeon"> Xeon</label>
+  </div>
+  <div class="mc-col">
+    <div class="mc-col-title">Покоління</div>
+    <label><input type="checkbox" value="4"> 4-е пок.</label>
+    <label><input type="checkbox" value="5"> 5-е пок.</label>
+    <label><input type="checkbox" value="6"> 6-е пок.</label>
+    <label><input type="checkbox" value="7"> 7-е пок.</label>
+    <label><input type="checkbox" value="8"> 8-е пок.</label>
+    <label><input type="checkbox" value="9"> 9-е пок.</label>
+    <label><input type="checkbox" value="10"> 10-е пок.</label>
+    <label><input type="checkbox" value="11"> 11-е пок.</label>
+    <label><input type="checkbox" value="12"> 12-е пок.</label>
+    <label><input type="checkbox" value="13"> 13-е пок.</label>
+    <label><input type="checkbox" value="14"> 14-е пок.</label>
+    <label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
+    <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
+  </div>
 </div></details>
-<details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="amdCpu">
-  <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label><label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
-  <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label><label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
-  <label><input type="checkbox" value="1"> Ryzen 1000</label><label><input type="checkbox" value="2"> Ryzen 2000</label>
-  <label><input type="checkbox" value="3"> Ryzen 3000</label><label><input type="checkbox" value="4"> Ryzen 4000</label>
-  <label><input type="checkbox" value="5"> Ryzen 5000</label><label><input type="checkbox" value="6"> Ryzen 6000</label>
-  <label><input type="checkbox" value="7"> Ryzen 7000</label><label><input type="checkbox" value="8"> Ryzen 8000</label>
-  <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label><label><input type="checkbox" value="9"> Ryzen 9000</label>
+<details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body mc-two-cols" data-group="amdCpu">
+  <div class="mc-col">
+    <div class="mc-col-title">Моделі</div>
+    <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label>
+    <label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
+    <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label>
+    <label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
+  </div>
+  <div class="mc-col">
+    <div class="mc-col-title">Покоління</div>
+    <label><input type="checkbox" value="1"> Ryzen 1000</label>
+    <label><input type="checkbox" value="2"> Ryzen 2000</label>
+    <label><input type="checkbox" value="3"> Ryzen 3000</label>
+    <label><input type="checkbox" value="4"> Ryzen 4000</label>
+    <label><input type="checkbox" value="5"> Ryzen 5000</label>
+    <label><input type="checkbox" value="6"> Ryzen 6000</label>
+    <label><input type="checkbox" value="7"> Ryzen 7000</label>
+    <label><input type="checkbox" value="8"> Ryzen 8000</label>
+    <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label>
+    <label><input type="checkbox" value="9"> Ryzen 9000</label>
+  </div>
 </div></details>
         <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="gpu">
           <label><input type="checkbox" value="gtx"> GTX</label><label><input type="checkbox" value="rtx"> GeForce RTX</label>
