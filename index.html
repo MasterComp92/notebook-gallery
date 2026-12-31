@@ -741,6 +741,37 @@ body .actions > a {
   box-sizing: border-box !important;
   text-align: center !important;
 }
+    /* Розширюємо рамки кнопок, щоб усі літери влізали без обрізання */
+body .card-actions,
+body .card-btns,
+body .actions,
+body [class*="card"] .btns,
+body [class*="card"] [class*="action"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+body .card-actions > *,
+body .card-btns > *,
+body .actions > *,
+body [class*="card"] .btns > *,
+body [class*="card"] [class*="action"] > * {
+  flex: 1 1 auto !important;
+  min-width: fit-content !important;
+  width: auto !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  box-sizing: border-box !important;
+}
   </style>
   <script>
   (async () => {
