@@ -821,6 +821,21 @@ body .nb-card,
 body .laptop-card {
   padding: 10px !important;
 }
+    /* Ноутбук повністю в кадрі без обрізання */
+body .card img,
+body .product-card img,
+body .nb-card img,
+body .laptop-card img {
+  width: 100% !important;
+  height: 150px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #0d1522 !important;
+  padding: 6px !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
   </style>
   <script>
   (async () => {
