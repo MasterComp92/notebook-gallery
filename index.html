@@ -673,9 +673,6 @@ body .grid {
 
 /* На вузьких екранах (планшети, малі вікна, телефони) — 1 колонка для лейауту */
 @media (max-width: 960px) {
-  body .catalog-layout {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
 }
 
 @media (max-width: 560px) {
@@ -841,7 +838,6 @@ body [class*="card"] :is(img, picture, .thumb, .img-wrap, .photo, .media) {
   max-width: 100% !important;
   max-height: none !important;
   height: auto !important;
-  min-height: 170px !important;
   aspect-ratio: auto !important;
   object-fit: contain !important;
   object-position: center !important;
@@ -983,26 +979,6 @@ body [class*="mc-show"] img {
     display: none !important;
   }
 
-  /* Список карток — строго 1 широка картка по центру */
-  .catalog-layout > :nth-child(2),
-  .catalog-layout > :nth-child(2) > *,
-  .catalog-layout .cards-grid,
-  .catalog-layout .products-grid,
-  .catalog-layout .catalog-grid,
-  .catalog-layout .grid,
-  .catalog-layout [class*="grid"],
-  .catalog-layout [class*="cards"] {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-  }
-
   /* Сама картка ноутбука — без зсуву і розриву по 1 літері */
   .catalog-layout [class*="card"],
   .catalog-layout article,
@@ -1032,6 +1008,10 @@ body [class*="mc-show"] img {
     font-size: 12px !important;
     padding: 8px 6px !important;
     white-space: nowrap !important;
+  }
+  .catalog-layout .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
   }
   /* Нижня навігація */
   .mc-bottom-nav {
