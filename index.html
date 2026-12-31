@@ -622,22 +622,22 @@ body {
     gap: 12px;
   }
 }
- /* Універсальна сітка і вирівнювання для 27", 24" і менших екранів */
+/* Єдиний стандарт ширини і центрування для всіх моніторів */
 body .catalog-wrap,
 body .page-wrap {
   width: 100% !important;
-  max-width: min(1760px, 96vw) !important;
+  max-width: 1440px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: clamp(10px, 1.2vw, 20px) !important;
-  padding-right: clamp(10px, 1.2vw, 20px) !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
   box-sizing: border-box !important;
 }
 
 body .catalog-layout {
   display: grid !important;
-  grid-template-columns: clamp(200px, 15vw, 250px) minmax(0, 1fr) !important;
-  gap: clamp(12px, 1.2vw, 20px) !important;
+  grid-template-columns: 230px minmax(0, 1fr) !important;
+  gap: 16px !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 auto !important;
@@ -653,29 +653,18 @@ body .price-box {
   margin-left: 0 !important;
 }
 
-/* 5 колонок на широких 27" */
+/* Стандартна сітка: 4 колонки на ПК, щоб картки не розтягувало на 27" і не різало на 24" */
 body .cards-grid,
 body .products-grid,
 body .catalog-grid,
 body .grid {
   display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  gap: clamp(12px, 1vw, 18px) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
   width: 100% !important;
 }
 
-/* 24" або масштабування / менша ширина вікна */
-@media (max-width: 1650px) {
-  body .cards-grid,
-  body .products-grid,
-  body .catalog-grid,
-  body .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
-}
-
-/* Ноутбуки та вужчі вікна */
-@media (max-width: 1280px) {
+@media (max-width: 1180px) {
   body .catalog-layout {
     grid-template-columns: 210px minmax(0, 1fr) !important;
   }
@@ -687,7 +676,6 @@ body .grid {
   }
 }
 
-/* Планшети / мобільні */
 @media (max-width: 900px) {
   body .catalog-layout {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -697,6 +685,7 @@ body .grid {
   body .catalog-grid,
   body .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
   }
 }
 
