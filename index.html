@@ -1068,6 +1068,22 @@ body [class*="mc-show"] img {
     display: none !important;
   }
 }
+    @media (max-width: 768px) {
+  body.mc-mobile-app {
+    padding-bottom: 74px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Прибираємо обрізання тексту на кнопках у мобільній картці */
+  body.mc-mobile-app [class*="card"] button,
+  body.mc-mobile-app [class*="card"] a {
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
   </style>
   <script>
   (async () => {
@@ -2434,6 +2450,7 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
   </script>
   <script data-goatcounter="https://mastercomp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>
+<script>
 (() => {
   const MQ = window.matchMedia('(max-width: 768px)');
   const nav = document.createElement('nav');
@@ -2445,19 +2462,28 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
     <button type="button" data-tab="filters">Фільтри</button>
   `;
 
+  function findTarget(tab) {
+    if (tab === 'home') return document.querySelector('header') || document.body;
+    if (tab === 'filters') {
+      return document.querySelector('#filtersSidebar, .filters-sidebar, [class*="filter"]');
+    }
+    return document.querySelector('.cards-grid, .products-grid, .catalog-grid, [class*="grid"]');
+  }
+
   function setTab(tab) {
     document.body.dataset.mcTab = tab;
     nav.querySelectorAll('button').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.tab === tab));
     });
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const el = findTarget(tab);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function sync() {
     if (MQ.matches) {
       document.body.classList.add('mc-mobile-app');
       if (!nav.isConnected) document.body.appendChild(nav);
-      if (!document.body.dataset.mcTab) setTab('home');
+      if (!document.body.dataset.mcTab) document.body.dataset.mcTab = 'home';
     } else {
       document.body.classList.remove('mc-mobile-app');
       delete document.body.dataset.mcTab;
