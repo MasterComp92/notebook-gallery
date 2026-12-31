@@ -2515,7 +2515,7 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
       btn.setAttribute('aria-pressed', String(btn.dataset.tab === tab));
     });
     const el = findTarget(tab);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function sync() {
