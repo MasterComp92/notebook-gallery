@@ -697,6 +697,25 @@ body .page-wrap {
 body .catalog-layout > * {
   max-width: 100%;
 }
+    /* Однакові відступи зліва і справа для всього каталогу */
+body .catalog-layout,
+body .catalog-wrap,
+body .page-wrap {
+  width: 100% !important;
+  max-width: min(1760px, 96vw) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Прибираємо зайвий лівий зсув на самих фільтрах */
+body .filters-sidebar,
+body #filtersSidebar,
+body .price-box {
+  margin-left: 0 !important;
+}
   </style>
   <script>
   (async () => {
