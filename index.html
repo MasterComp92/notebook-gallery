@@ -934,6 +934,68 @@ body [class*="mc-show"] img {
   padding: 6px !important;
   box-sizing: border-box !important;
 }
+    /* Мобільний застосунок-режим: тільки до 768px */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 74px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Верхня зона не розпирає екран */
+  header,
+  .topbar,
+  .search-row {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+  }
+
+  /* Категорії / карусель — плавний горизонтальний скрол */
+  .mc-marquee,
+  [class*="mc-marq"],
+  .category-pills,
+  .categories-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .mc-marquee > *,
+  [class*="mc-marq"] > *,
+  .category-pills > * {
+    flex: 0 0 76% !important;
+    scroll-snap-align: start !important;
+  }
+
+  /* Сітка товарів: 1 або 2 акуратні картки без обрізаних кнопок */
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding-inline: 12px !important;
+  }
+
+  body .card-actions,
+  body .card-btns,
+  body .actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* Фільтри ховаємо в окремий режим/шторку, щоб не давили список */
+  body .filters-sidebar:not(.is-open),
+  body #filtersSidebar:not(.is-open) {
+    display: none !important;
+  }
+}
   </style>
   <script>
   (async () => {
