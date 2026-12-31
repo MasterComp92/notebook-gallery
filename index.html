@@ -715,6 +715,32 @@ body .actions {
   gap: 8px !important;
   flex-wrap: wrap !important;
 }
+    /* Фікс кнопок «Детальніше» та «Копіювати» в картках */
+body .card-actions,
+body .card-btns,
+body .actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+body .card-actions > button,
+body .card-actions > a,
+body .card-btns > button,
+body .card-btns > a,
+body .actions > button,
+body .actions > a {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 8px 10px !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
   </style>
   <script>
   (async () => {
