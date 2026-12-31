@@ -996,6 +996,78 @@ body [class*="mc-show"] img {
     display: none !important;
   }
 }
+@media (max-width: 768px) {
+  body.mc-mobile-app {
+    padding-bottom: 74px !important;
+    overflow-x: hidden !important;
+  }
+
+  body.mc-mobile-app .filters-sidebar,
+  body.mc-mobile-app #filtersSidebar {
+    display: none !important;
+  }
+
+  body.mc-mobile-app[data-mc-tab="filters"] .filters-sidebar,
+  body.mc-mobile-app[data-mc-tab="filters"] #filtersSidebar {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px !important;
+  }
+
+  body.mc-mobile-app[data-mc-tab="home"] .catalog-layout > :not(.filters-sidebar):not(#filtersSidebar) {
+    display: none !important;
+  }
+
+  body.mc-mobile-app[data-mc-tab="catalog"] .mc-marquee,
+  body.mc-mobile-app[data-mc-tab="catalog"] [class*="mc-marq"] {
+    display: none !important;
+  }
+
+  body.mc-mobile-app .cards-grid,
+  body.mc-mobile-app .products-grid,
+  body.mc-mobile-app .catalog-grid,
+  body.mc-mobile-app .grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding-inline: 12px !important;
+  }
+
+  .mc-bottom-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 9999 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    background: #0b1220 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important;
+    gap: 6px !important;
+  }
+
+  .mc-bottom-nav button {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    padding: 8px 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+
+  .mc-bottom-nav button[aria-pressed="true"] {
+    background: #1d4ed8 !important;
+    color: #fff !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mc-bottom-nav {
+    display: none !important;
+  }
+}
   </style>
   <script>
   (async () => {
@@ -2361,5 +2433,47 @@ document.getElementById("tasksApplyBtn").addEventListener("click", () => tasksMe
 })();
   </script>
   <script data-goatcounter="https://mastercomp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+(() => {
+  const MQ = window.matchMedia('(max-width: 768px)');
+  const nav = document.createElement('nav');
+  nav.className = 'mc-bottom-nav';
+  nav.setAttribute('aria-label', 'Мобільна навігація');
+  nav.innerHTML = `
+    <button type="button" data-tab="home">Головна</button>
+    <button type="button" data-tab="catalog">Каталог</button>
+    <button type="button" data-tab="filters">Фільтри</button>
+  `;
+
+  function setTab(tab) {
+    document.body.dataset.mcTab = tab;
+    nav.querySelectorAll('button').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.tab === tab));
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function sync() {
+    if (MQ.matches) {
+      document.body.classList.add('mc-mobile-app');
+      if (!nav.isConnected) document.body.appendChild(nav);
+      if (!document.body.dataset.mcTab) setTab('home');
+    } else {
+      document.body.classList.remove('mc-mobile-app');
+      delete document.body.dataset.mcTab;
+      nav.remove();
+    }
+  }
+
+  nav.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-tab]');
+    if (btn) setTab(btn.dataset.tab);
+  });
+
+  MQ.addEventListener('change', sync);
+  document.addEventListener('DOMContentLoaded', sync);
+  sync();
+})();
+</script>
 </body>
 </html>
