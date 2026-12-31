@@ -622,25 +622,32 @@ body {
     gap: 12px;
   }
 }
-/* Єдиний стандарт ширини і центрування для всіх моніторів */
+/* Універсальний центр і сітка для будь-якого монітора та масштабу */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body .catalog-wrap,
-body .page-wrap {
+body .page-wrap,
+body .container,
+body main > .container,
+body header .container,
+body nav .container {
   width: 100% !important;
   max-width: 1440px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(12px, 2vw, 28px) !important;
   box-sizing: border-box !important;
 }
 
 body .catalog-layout {
   display: grid !important;
-  grid-template-columns: 230px minmax(0, 1fr) !important;
-  gap: 16px !important;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.5vw, 20px) !important;
   width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
+  margin-inline: auto !important;
   align-items: start !important;
   box-sizing: border-box !important;
 }
@@ -650,46 +657,46 @@ body #filtersSidebar,
 body .price-box {
   width: 100% !important;
   min-width: 0 !important;
-  margin-left: 0 !important;
+  margin: 0 !important;
 }
 
-/* Стандартна сітка: 4 колонки на ПК, щоб картки не розтягувало на 27" і не різало на 24" */
+/* Автопідбір колонок під будь-яку ширину вікна */
 body .cards-grid,
 body .products-grid,
 body .catalog-grid,
 body .grid {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 16px !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: clamp(12px, 1.2vw, 18px) !important;
   width: 100% !important;
 }
 
-@media (max-width: 1180px) {
-  body .catalog-layout {
-    grid-template-columns: 210px minmax(0, 1fr) !important;
-  }
-  body .cards-grid,
-  body .products-grid,
-  body .catalog-grid,
-  body .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 900px) {
+/* На вузьких екранах (планшети, малі вікна, телефони) — 1 колонка для лейауту */
+@media (max-width: 960px) {
   body .catalog-layout {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+}
+
+@media (max-width: 560px) {
   body .cards-grid,
   body .products-grid,
   body .catalog-grid,
   body .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 }
 
-/* Фото без роздування картки */
+/* Картки і фото без роздування */
+body .card,
+body .product-card,
+body .nb-card,
+body .laptop-card {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
 body .card img,
 body .product-card img,
 body .nb-card img,
@@ -701,7 +708,6 @@ body .laptop-card img {
   border-radius: 10px !important;
 }
 
-/* Щоб нижні кнопки не злипались */
 body .card-actions,
 body .card-btns,
 body .actions {
