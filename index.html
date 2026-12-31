@@ -1476,14 +1476,99 @@ const formatGpuLinesHtml = gpus => gpus.map(g => {
       return true;
     }
 
-    const SPEC_ICONS = {
-      cpu: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>`,
-      screen: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
-      ram: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="10" rx="2"/></svg>`,
-      storage: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>`,
-      gpu: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="18" height="11" rx="2"/></svg>`
-    };
+    /* Універсальний центр і сітка для будь-якого монітора та масштабу */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
 
+body .catalog-wrap,
+body .page-wrap,
+body .container,
+body main > .container,
+body header .container,
+body nav .container {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(12px, 2vw, 28px) !important;
+  box-sizing: border-box !important;
+}
+
+body .catalog-layout {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.5vw, 20px) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+}
+
+body .filters-sidebar,
+body #filtersSidebar,
+body .price-box {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+/* Автопідбір колонок під будь-яку ширину вікна */
+body .cards-grid,
+body .products-grid,
+body .catalog-grid,
+body .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: clamp(12px, 1.2vw, 18px) !important;
+  width: 100% !important;
+}
+
+/* На вузьких екранах (планшети, малі вікна, телефони) — 1 колонка для лейауту */
+@media (max-width: 960px) {
+  body .catalog-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body .cards-grid,
+  body .products-grid,
+  body .catalog-grid,
+  body .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Картки і фото без роздування */
+body .card,
+body .product-card,
+body .nb-card,
+body .laptop-card {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body .card img,
+body .product-card img,
+body .nb-card img,
+body .laptop-card img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}
+
+body .card-actions,
+body .card-btns,
+body .actions {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
     function renderCardSpecs(item) {
       const d = item.detail || {}, rows = [], scr = formatScreenFull(d);
       if (scr.text) rows.push(`<div class="spec-line"><span class="spec-icon">${SPEC_ICONS.screen}</span><span class="spec-val">${scr.text}${scr.hz ? `<span class="hz-pill">${scr.hz}</span>` : ""}</span></div>`);
