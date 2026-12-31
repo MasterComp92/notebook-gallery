@@ -1084,6 +1084,50 @@ body [class*="mc-show"] img {
     text-overflow: ellipsis !important;
   }
 }
+    @media (max-width: 768px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Прибираємо 2-колонкове стискання каталогу на телефоні */
+  .catalog-layout,
+  [class*="catalog-layout"],
+  .cards-grid,
+  .products-grid,
+  .catalog-grid,
+  [class*="grid"] {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-inline: 10px !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Кожна картка — на повну ширину екрана */
+  .catalog-layout > *,
+  [class*="grid"] > .card,
+  [class*="grid"] > [class*="card"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Кнопки всередині картки — рівно 50/50 без обрізання */
+  [class*="card"] .card-actions,
+  [class*="card"] .actions,
+  [class*="card"] [class*="btn-row"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+}
   </style>
   <script>
   (async () => {
