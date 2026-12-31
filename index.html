@@ -622,14 +622,14 @@ body {
     gap: 12px;
   }
 }
-  /* Розтягуємо сторінку і сітку ближче до ширини екрана */
+ /* Розтягуємо сторінку і сітку ближче до ширини екрана */
 body .container,
 body .catalog-wrap,
 body .page-wrap,
 body main,
 body .catalog-layout {
-  max-width: 98vw !important;
-  width: 98vw !important;
+  max-width: 1680px !important;
+  width: 96vw !important;
 }
 
 /* Трохи вужчий сайдбар, щоб карткам лишалось більше місця */
@@ -647,13 +647,14 @@ body .grid {
   gap: 16px !important;
 }
 
-/* Фото на всю ширину картки без стискання */
+/* Фото без жорсткої висоти, щоб не роздувало картки */
 body .card img,
 body .product-card img,
 body .nb-card img,
 body .laptop-card img {
   width: 100% !important;
-  height: 170px !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
   object-fit: cover !important;
   border-radius: 10px !important;
 }
@@ -665,7 +666,7 @@ body .actions {
   display: flex !important;
   gap: 8px !important;
   flex-wrap: wrap !important;
-}  
+}
   </style>
   <script>
   (async () => {
