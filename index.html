@@ -915,6 +915,25 @@ body [class*="cat"] img {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+    /* Карусель mc-marquee: без обрезанных хвостов и с цельным фото ноутбука */
+body .mc-marquee,
+body [class*="mc-marq"] {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body [class*="mc-marquee"] img,
+body [class*="mc-marq"] img,
+body [class*="mc-show"] img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #0d1522 !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
   </style>
   <script>
   (async () => {
