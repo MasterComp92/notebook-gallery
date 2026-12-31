@@ -727,126 +727,139 @@
         <button id="closeFiltersDrawer" class="btn" type="button">&#10005;</button>
       </div>
       <div class="drawer-list" id="mcMultiFilters">
-       <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="intelCpu">
-  <div class="mc-group">
-    <div class="mc-col-title">Серія</div>
-    <label><input type="checkbox" value="celeron"> Celeron</label>
-    <label><input type="checkbox" value="pentium"> Pentium</label>
-    <label><input type="checkbox" value="i3"> Core i3</label>
-    <label><input type="checkbox" value="i5"> Core i5</label>
-    <label><input type="checkbox" value="i7"> Core i7</label>
-    <label><input type="checkbox" value="i9"> Core i9</label>
-    <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label>
-    <label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
-    <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label>
-    <label><input type="checkbox" value="xeon"> Xeon</label>
-  </div>
-  <div class="mc-group">
-    <div class="mc-col-title">Покоління</div>
-    <label><input type="checkbox" value="4"> 4-е пок.</label>
-    <label><input type="checkbox" value="5"> 5-е пок.</label>
-    <label><input type="checkbox" value="6"> 6-е пок.</label>
-    <label><input type="checkbox" value="7"> 7-е пок.</label>
-    <label><input type="checkbox" value="8"> 8-е пок.</label>
-    <label><input type="checkbox" value="9"> 9-е пок.</label>
-    <label><input type="checkbox" value="10"> 10-е пок.</label>
-    <label><input type="checkbox" value="11"> 11-е пок.</label>
-    <label><input type="checkbox" value="12"> 12-е пок.</label>
-    <label><input type="checkbox" value="13"> 13-е пок.</label>
-    <label><input type="checkbox" value="14"> 14-е пок.</label>
-    <label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
-    <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
-  </div>
-</div></details>
-<details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="amdCpu">
-  <div class="mc-group">
-    <div class="mc-col-title">Серія</div>
-    <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label>
-    <label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
-    <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label>
-    <label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
-  </div>
-  <div class="mc-group">
-    <div class="mc-col-title">Покоління</div>
-    <label><input type="checkbox" value="1"> Ryzen 1000</label>
-    <label><input type="checkbox" value="2"> Ryzen 2000</label>
-    <label><input type="checkbox" value="3"> Ryzen 3000</label>
-    <label><input type="checkbox" value="4"> Ryzen 4000</label>
-    <label><input type="checkbox" value="5"> Ryzen 5000</label>
-    <label><input type="checkbox" value="6"> Ryzen 6000</label>
-    <label><input type="checkbox" value="7"> Ryzen 7000</label>
-    <label><input type="checkbox" value="8"> Ryzen 8000</label>
-    <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label>
-    <label><input type="checkbox" value="9"> Ryzen 9000</label>
-  </div>
-</div></details>
-        <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
-  <div class="mc-group" data-group="gpu">
-    <div class="mc-col-title">Відеокарта</div>
-    <label><input type="checkbox" value="інтегрована"> Інтегрована</label>
-    <label><input type="checkbox" value="geforce"> NVIDIA GeForce</label>
-    <label><input type="checkbox" value="mx"> NVIDIA MX</label>
-    <label><input type="checkbox" value="gtx"> NVIDIA GTX</label>
-    <label><input type="checkbox" value="rtx"> NVIDIA RTX</label>
-    <label><input type="checkbox" value="quadro"> NVIDIA Quadro / RTX A</label>
-    <label><input type="checkbox" value="radeon"> AMD Radeon</label>
-  </div>
-  <div class="mc-group" data-group="vram">
-    <div class="mc-col-title">Пам'ять</div>
-    <label><input type="checkbox" value="2"> 2 ГБ</label>
-    <label><input type="checkbox" value="4"> 4 ГБ</label>
-    <label><input type="checkbox" value="6"> 6 ГБ</label>
+  <details class="filter-acc"><summary><span>Екран</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
+    <div class="mc-group" data-group="screen">
+      <div class="mc-col-title">Діагональ</div>
+      <label><input type="checkbox" value="12.5"> 12.5"</label>
+      <label><input type="checkbox" value="13.3"> 13.3"</label>
+      <label><input type="checkbox" value="14"> 14"</label>
+      <label><input type="checkbox" value="15.6"> 15.6"</label>
+      <label><input type="checkbox" value="16"> 16"</label>
+      <label><input type="checkbox" value="17.3"> 17.3"</label>
+    </div>
+    <div class="mc-group" data-group="res">
+      <div class="mc-col-title">Роздільна здатність</div>
+      <label><input type="checkbox" value="hd"> HD (1366×768)</label>
+      <label><input type="checkbox" value="hdplus"> HD+ (1440×900 / 1600×900)</label>
+      <label><input type="checkbox" value="1920"> Full HD</label>
+      <label><input type="checkbox" value="2560"> 2K</label>
+      <label><input type="checkbox" value="3000"> 3K</label>
+      <label><input type="checkbox" value="3840"> 4K</label>
+    </div>
+    <div class="mc-group" data-group="hz">
+      <div class="mc-col-title">Частота оновлення екрану</div>
+      <label><input type="checkbox" value="60"> 60 Гц</label>
+      <label><input type="checkbox" value="120"> 120 Гц</label>
+      <label><input type="checkbox" value="144"> 144 Гц</label>
+      <label><input type="checkbox" value="165"> 165 Гц</label>
+      <label><input type="checkbox" value="240"> 240 Гц</label>
+      <label><input type="checkbox" value="360"> 360 Гц</label>
+    </div>
+    <div class="mc-group" data-group="touch">
+      <div class="mc-col-title">Сенсорний екран</div>
+      <label><input type="checkbox" value="yes"> Так</label>
+      <label><input type="checkbox" value="no"> Ні</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Процесор Intel</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="intelCpu">
+    <div class="mc-group">
+      <div class="mc-col-title">Серія</div>
+      <label><input type="checkbox" value="celeron"> Celeron</label>
+      <label><input type="checkbox" value="pentium"> Pentium</label>
+      <label><input type="checkbox" value="i3"> Core i3</label>
+      <label><input type="checkbox" value="i5"> Core i5</label>
+      <label><input type="checkbox" value="i7"> Core i7</label>
+      <label><input type="checkbox" value="i9"> Core i9</label>
+      <label><input type="checkbox" value="ultra 5"> Core Ultra 5</label>
+      <label><input type="checkbox" value="ultra 7"> Core Ultra 7</label>
+      <label><input type="checkbox" value="ultra 9"> Core Ultra 9</label>
+      <label><input type="checkbox" value="xeon"> Xeon</label>
+    </div>
+    <div class="mc-group">
+      <div class="mc-col-title">Покоління</div>
+      <label><input type="checkbox" value="4"> 4-е пок.</label>
+      <label><input type="checkbox" value="5"> 5-е пок.</label>
+      <label><input type="checkbox" value="6"> 6-е пок.</label>
+      <label><input type="checkbox" value="7"> 7-е пок.</label>
+      <label><input type="checkbox" value="8"> 8-е пок.</label>
+      <label><input type="checkbox" value="9"> 9-е пок.</label>
+      <label><input type="checkbox" value="10"> 10-е пок.</label>
+      <label><input type="checkbox" value="11"> 11-е пок.</label>
+      <label><input type="checkbox" value="12"> 12-е пок.</label>
+      <label><input type="checkbox" value="13"> 13-е пок.</label>
+      <label><input type="checkbox" value="14"> 14-е пок.</label>
+      <label><input type="checkbox" value="ultra-1"> Core Ultra 1</label>
+      <label><input type="checkbox" value="ultra-2"> Core Ultra 2</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Процесор AMD</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack" data-group="amdCpu">
+    <div class="mc-group">
+      <div class="mc-col-title">Серія</div>
+      <label><input type="checkbox" value="ryzen 3"> Ryzen 3</label>
+      <label><input type="checkbox" value="ryzen 5"> Ryzen 5</label>
+      <label><input type="checkbox" value="ryzen 7"> Ryzen 7</label>
+      <label><input type="checkbox" value="ryzen 9"> Ryzen 9</label>
+    </div>
+    <div class="mc-group">
+      <div class="mc-col-title">Покоління</div>
+      <label><input type="checkbox" value="1"> Ryzen 1000</label>
+      <label><input type="checkbox" value="2"> Ryzen 2000</label>
+      <label><input type="checkbox" value="3"> Ryzen 3000</label>
+      <label><input type="checkbox" value="4"> Ryzen 4000</label>
+      <label><input type="checkbox" value="5"> Ryzen 5000</label>
+      <label><input type="checkbox" value="6"> Ryzen 6000</label>
+      <label><input type="checkbox" value="7"> Ryzen 7000</label>
+      <label><input type="checkbox" value="8"> Ryzen 8000</label>
+      <label><input type="checkbox" value="ai-300"> Ryzen AI 300</label>
+      <label><input type="checkbox" value="9"> Ryzen 9000</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Об'єм ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ram">
     <label><input type="checkbox" value="8"> 8 ГБ</label>
     <label><input type="checkbox" value="16"> 16 ГБ</label>
-  </div>
-</div></details>
-        <details class="filter-acc"><summary><span>Об'єм ОЗП</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="ram">
-          <label><input type="checkbox" value="8"> 8 ГБ</label><label><input type="checkbox" value="16"> 16 ГБ</label>
-          <label><input type="checkbox" value="32"> 32 ГБ</label><label><input type="checkbox" value="64"> 64 ГБ</label>
-          <label><input type="checkbox" value="128"> 128 ГБ</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Накопичувач</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="storage">
-          <label><input type="checkbox" value="128"> 128 ГБ</label><label><input type="checkbox" value="240"> 240–256 ГБ</label>
-          <label><input type="checkbox" value="480"> 480 ГБ</label><label><input type="checkbox" value="512"> 512 ГБ</label>
-          <label><input type="checkbox" value="1 tb"> 1 ТБ</label><label><input type="checkbox" value="2 tb"> 2 ТБ</label>
-        </div></details>
-        <details class="filter-acc"><summary><span>Екран</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
-  <div class="mc-group" data-group="screen">
-    <div class="mc-col-title">Діагональ</div>
-    <label><input type="checkbox" value="12.5"> 12.5"</label>
-    <label><input type="checkbox" value="13.3"> 13.3"</label>
-    <label><input type="checkbox" value="14"> 14"</label>
-    <label><input type="checkbox" value="15.6"> 15.6"</label>
-    <label><input type="checkbox" value="16"> 16"</label>
-    <label><input type="checkbox" value="17.3"> 17.3"</label>
-  </div>
-  <div class="mc-group" data-group="res">
-    <div class="mc-col-title">Роздільна здатність</div>
-    <label><input type="checkbox" value="hd"> HD (1366×768)</label>
-    <label><input type="checkbox" value="hdplus"> HD+ (1440×900 / 1600×900)</label>
-    <label><input type="checkbox" value="1920"> Full HD</label>
-    <label><input type="checkbox" value="2560"> 2K</label>
-    <label><input type="checkbox" value="3000"> 3K</label>
-    <label><input type="checkbox" value="3840"> 4K</label>
-  </div>
-  <div class="mc-group" data-group="hz">
-    <div class="mc-col-title">Частота оновлення екрану</div>
-    <label><input type="checkbox" value="60"> 60 Гц</label>
-    <label><input type="checkbox" value="120"> 120 Гц</label>
-    <label><input type="checkbox" value="144"> 144 Гц</label>
-    <label><input type="checkbox" value="165"> 165 Гц</label>
-    <label><input type="checkbox" value="240"> 240 Гц</label>
-    <label><input type="checkbox" value="360"> 360 Гц</label>
-  </div>
-  <div class="mc-group" data-group="touch">
-    <div class="mc-col-title">Сенсорний екран</div>
+    <label><input type="checkbox" value="32"> 32 ГБ</label>
+    <label><input type="checkbox" value="64"> 64 ГБ</label>
+    <label><input type="checkbox" value="128"> 128 ГБ</label>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Накопичувач</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="storage">
+    <label><input type="checkbox" value="128"> 128 ГБ</label>
+    <label><input type="checkbox" value="240"> 240-256 ГБ</label>
+    <label><input type="checkbox" value="480"> 480 ГБ</label>
+    <label><input type="checkbox" value="512"> 512 ГБ</label>
+    <label><input type="checkbox" value="1 tb"> 1 ТБ</label>
+    <label><input type="checkbox" value="2 tb"> 2 ТБ</label>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Відеокарта</span><span>&#9662;</span></summary><div class="filter-acc-body mc-list-stack">
+    <div class="mc-group" data-group="gpu">
+      <div class="mc-col-title">Відеокарта</div>
+      <label><input type="checkbox" value="інтегрована"> Інтегрована</label>
+      <label><input type="checkbox" value="geforce"> NVIDIA GeForce</label>
+      <label><input type="checkbox" value="mx"> NVIDIA MX</label>
+      <label><input type="checkbox" value="gtx"> NVIDIA GTX</label>
+      <label><input type="checkbox" value="rtx"> NVIDIA RTX</label>
+      <label><input type="checkbox" value="quadro"> NVIDIA Quadro / RTX A</label>
+      <label><input type="checkbox" value="radeon"> AMD Radeon</label>
+    </div>
+    <div class="mc-group" data-group="vram">
+      <div class="mc-col-title">Пам'ять</div>
+      <label><input type="checkbox" value="2"> 2 ГБ</label>
+      <label><input type="checkbox" value="4"> 4 ГБ</label>
+      <label><input type="checkbox" value="6"> 6 ГБ</label>
+      <label><input type="checkbox" value="8"> 8 ГБ</label>
+      <label><input type="checkbox" value="16"> 16 ГБ</label>
+    </div>
+  </div></details>
+
+  <details class="filter-acc"><summary><span>Підсвітка клавіатури</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="backlight">
     <label><input type="checkbox" value="yes"> Так</label>
     <label><input type="checkbox" value="no"> Ні</label>
-  </div>
-</div></details>
-        <details class="filter-acc"><summary><span>Підсвітка клавіатури</span><span>&#9662;</span></summary><div class="filter-acc-body" data-group="backlight">
-          <label><input type="checkbox" value="yes"> Так</label><label><input type="checkbox" value="no"> Ні</label>
-        </div></details>
+  </div></details>
+</div>
       </div>
       <div class="drawer-footer">
         <button id="resetDrawerBtn" class="btn" type="button">Скинути</button>
