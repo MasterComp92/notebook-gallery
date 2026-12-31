@@ -852,6 +852,72 @@ body .actions {
         padding: 4px !important;
       }
     }
+    /* === Вирівнювання каталогу по ширині верху + ширші картки й чіткіше фото === */
+    body .catalog-layout {
+      display: block !important;
+      width: 100% !important;
+      max-width: min(1680px, 96vw) !important;
+      margin-inline: auto !important;
+      padding: 0 12px !important;
+      box-sizing: border-box !important;
+    }
+
+    body .catalog-layout .count-info {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+
+    body .catalog-layout .grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      width: 100% !important;
+      margin-inline: auto !important;
+    }
+
+    body .catalog-layout .card {
+      padding: 0 !important;
+    }
+
+    body .thumb {
+      aspect-ratio: 16 / 10 !important;
+      min-height: 145px !important;
+      background: #0d1522 !important;
+    }
+
+    body .thumb img,
+    body .card .thumb img {
+      padding: 6px !important;
+      object-fit: contain !important;
+    }
+
+    @media (max-width: 1280px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body .catalog-layout {
+        max-width: 100% !important;
+        padding: 0 10px !important;
+      }
+      body .catalog-layout .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      body .thumb {
+        min-height: 105px !important;
+      }
+    }
   </style>
   <script>
   (async () => {
