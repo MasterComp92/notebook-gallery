@@ -683,6 +683,20 @@ body .catalog-layout {
   width: 100% !important;
   max-width: 1680px !important;
 }
+    /* Центруємо всю зону фільтрів + карток */
+body .catalog-layout,
+body .catalog-wrap,
+body .page-wrap {
+  margin: 0 auto !important;
+  max-width: 1680px !important;
+  width: 96vw !important;
+  justify-content: center !important;
+}
+
+/* Прибираємо зсув, якщо він сидить на батьківському блоці */
+body .catalog-layout > * {
+  max-width: 100%;
+}
   </style>
   <script>
   (async () => {
