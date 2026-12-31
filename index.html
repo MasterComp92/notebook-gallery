@@ -836,6 +836,26 @@ body .laptop-card img {
   border-radius: 10px !important;
   box-sizing: border-box !important;
 }
+    /* Ноутбук повністю в кадрі без обрізання */
+body [class*="card"] :is(img, picture, .thumb, .img-wrap, .photo, .media) {
+  max-width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  min-height: 170px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  overflow: visible !important;
+}
+
+body [class*="card"] img {
+  width: 100% !important;
+  display: block !important;
+  background: #0d1522 !important;
+  padding: 6px !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
   </style>
   <script>
   (async () => {
