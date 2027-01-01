@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T08:47:22.433Z",
-  "totalItems": 95,
-  "totalPhotos": 590,
+  "updatedAt": "2027-01-01T00:00:27.503Z",
+  "totalItems": 93,
+  "totalPhotos": 578,
   "items": [
     {
       "offerId": "99999982",
@@ -1047,22 +1047,6 @@
       ]
     },
     {
-      "offerId": "99999419",
-      "code": "U4687",
-      "title": "Мобільна робоча станція Dell Precision 5530 | Nvidia Quadro P2000 4 GB | 15,6\" | Intel I9 - 8950HK | 512GB SSD | 16GB",
-      "vendor": "Dell",
-      "price": 22000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_114807350.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_114841160.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_114908405.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_114943522.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_115023714.jpg",
-        "https://meganotik.com/image/catalog/notebook/U4687%20Dell%20Precision%205530/PXL_20261222_115059889.jpg"
-      ]
-    },
-    {
       "offerId": "99999510",
       "code": "U4692",
       "title": "Ноутбук Lenovo ThinkPad X1 Carbon Gen9 | 14\" | Intel I7 - 1165 G7 | 1TB SSD | 16GB",
@@ -1382,22 +1366,6 @@
         "https://meganotik.com/image/catalog/notebook/Sh915%20Lenovo%20LOQ%2015ARP9/PXL_20261222_165451751.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh915%20Lenovo%20LOQ%2015ARP9/PXL_20261222_165535862.jpg",
         "https://meganotik.com/image/catalog/notebook/Sh915%20Lenovo%20LOQ%2015ARP9/PXL_20261222_165706958.jpg"
-      ]
-    },
-    {
-      "offerId": "99999507",
-      "code": "Sh859",
-      "title": "Мобільна робоча станція Dell Precision 7750 | Nvidia RTX 4000 8 GB | 17,3\" | Intel Xeon W - 10855M | 1TB SSD | 32GB",
-      "vendor": "Dell",
-      "price": 43000,
-      "currency": "UAH",
-      "photos": [
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095313248.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095340486.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095422204.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095459321.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095622796.jpg",
-        "https://meganotik.com/image/catalog/notebook/Sh859%20Dell%20Precision%207750/PXL_20261126_095709306.jpg"
       ]
     },
     {
